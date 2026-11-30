@@ -4,6 +4,7 @@
 # שלחו טופס (form_submit), עברו לתשלום (checkout_pay_redirect), רכישות מאומתות.
 # ובנוסף: lenatzeach_w40 לפני הטופס (19.11 - 22.11 10:32) מול אחרי, באותם מדדים (לפני הטופס: "עברו לתשלום" = הגיעו לסליקה).
 # אותם כללים כמו daily_0811.py: בלי בדיקות פנימיות, בלי סריקות של Meta, עסקה אחת פעם אחת.
+# ב132 (30.11): גם a5s2 נספר (אותם מקורות), ובסוף שורת גרסה 1 מול גרסה 2 (exp=a5s_v1/a5s_v2, מ-30.11 09:32), אתמול ומצטבר.
 # שימוש: python3 a5s_line.py <json של הגיליון> "<עכשיו YYYY-MM-DD HH:MM>"
 # ב131: בלי ביקורי סורק הקישורים של מערכת המייל - ביקור עם variant=undefined שכולו ממכשיר m-win-web, או עד 5 שניות בלי גלילה (רץ בשעת שליחת המיילים). כל השורות של הביקור מוסרות.
 def _noscan(c):
@@ -30,7 +31,7 @@ def _noscan(c):
 import json, base64, re, sys, urllib.parse as up
 from datetime import datetime, timedelta
 from collections import defaultdict
-FORM, W40 = datetime(2026, 11, 22, 10, 32), datetime(2026, 11, 19)
+FORM, W40, V2 = datetime(2026, 11, 22, 10, 32), datetime(2026, 11, 19), datetime(2026, 11, 30, 9, 32)
 o = json.load(open(sys.argv[1])); c=_noscan(o["content"])
 try: t = base64.b64decode(c).decode()
 except Exception: t = c
@@ -68,9 +69,11 @@ for r in R:
     s = S.get(r["sid"])
     if s is None:
         if r["ev"] != "view": continue
-        if r["variant"] != "a5s": S[r["sid"]] = False; continue
+        if r["variant"] not in ("a5s", "a5s2"): S[r["sid"]] = False; continue
         p = up.parse_qs(r["qs"])
-        s = S[r["sid"]] = {"t": r["t"], "vid": r["vid"] or r["sid"], "src": src(p), "open": 0, "sub": 0, "pay": 0, "chk": 0, "buy": 0}
+        # ב132 (30.11 09:32): גרסה 2 = הדף a5s2 או exp=a5s_v2; השאר גרסה 1
+        ver = "v2" if (r["variant"] == "a5s2" or (p.get("exp") or [""])[0] == "a5s_v2") else "v1"
+        s = S[r["sid"]] = {"t": r["t"], "vid": r["vid"] or r["sid"], "src": src(p), "ver": ver, "open": 0, "sub": 0, "pay": 0, "chk": 0, "buy": 0}
     if s is False: continue
     e = r["ev"]
     if e == "form_open": s["open"] = 1
@@ -99,3 +102,7 @@ for lab, only_y in (("אתמול (%s)" % Y.strftime("%d.%m"), True), ("מצטב�
 b = agg(lambda s: s["t"] < FORM and s["src"] == "נשים"); a = agg(lambda s: s["t"] >= FORM and s["src"] == "נשים")
 print("נשים (lenatzeach_w40) לפני הטופס (19.11 - 22.11 10:32): מבקרים %d, הגיעו לסליקה %d, רכישות %d" % (b[0], b[4], b[5]))
 print(line("נשים (lenatzeach_w40) אחרי הטופס (מ-22.11 10:32)", a))
+print("b132 a5s_v1 vs a5s_v2 (by device), from 30.11 09:32 (deploy); v2 = a5s2.html / exp=a5s_v2")
+for lab, only_y in (("אתמול (%s)" % Y.strftime("%d.%m"), True), ("מצטבר מ-30.11 09:32", False)):
+    for ver, vl in (("v1", "גרסה 1 (a5s)"), ("v2", "גרסה 2 (a5s2)")):
+        print(line("%s %s" % (vl, lab), agg(lambda s: s["t"] >= V2 and s["ver"] == ver and (not only_y or s["t"].date() == Y))))

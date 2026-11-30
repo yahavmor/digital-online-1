@@ -47,6 +47,6 @@ var NLP_OWNER=(function(){var K="nlp_aff",D=2592e6,now=Date.now(),cur=null;
   var v2=null; try{ v2=localStorage.getItem("nlp_v2"); }catch(e){} var fv=q.get("v2"); if(fv==="0"||fv==="1") v2=fv;
   if(v2!=="0"&&v2!=="1") v2=Math.random()<0.5?"1":"0"; try{ localStorage.setItem("nlp_v2",v2); }catch(e){} q.delete("v2");
   q.set("exp",v2==="1"?"a5s_v2":"a5s_v1"); try{ localStorage.setItem("nlp_co_ab","b2"); }catch(e){}
-  location.replace((v2==="1"?"a5s2.html?":"a5s.html?")+q.toString());
+  location.replace((v2==="1"?"a5s2.html?":"a5s.html?")+q.toString()+location.hash);
 })();
 </script></head><body>טוען...</body></html>

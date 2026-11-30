@@ -1,0 +1,24 @@
+const {chromium}=require("playwright"),fs=require("fs");const [GO,A5S,A5S2]=process.argv.slice(2);
+const F={"go.html":GO,"a5s.html":A5S,"a5s2.html":A5S2};let ok=0,bad=0;
+function t(n,c){c?ok++:bad++;console.log((c?"ok   ":"FAIL ")+n)}
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:800}});
+await c.route("**/*",r=>{const u=new URL(r.request().url());const f=u.pathname.split("/").pop();
+ if(u.hostname==="funnel.digitalonline.co.il"&&F[f])return r.fulfill({status:200,contentType:"text/html",body:fs.readFileSync(F[f],"utf8")});
+ if(u.hostname==="funnel.digitalonline.co.il")return r.fulfill({status:204,body:""});
+ if(u.pathname.includes("9yp88pz9"))return r.fulfill({status:200,contentType:"application/json",body:"{}"});
+ if(/hook\.|facebook|clarity|google|gstatic|cardcom/.test(u.hostname))return r.fulfill({status:204,body:""});return r.continue();});
+const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
+await p.goto("https://funnel.digitalonline.co.il/nlp/a5s.html?v2=1&utm_source=email&utm_medium=recovery&utm_campaign=bf_2611#offer",{waitUntil:"load"});await p.waitForTimeout(1500);
+const u=new URL(p.url());t("a5s#offer עם v2=1 מגיע ל-a5s2 עם exp=a5s_v2 והעוגן נשמר",u.pathname.endsWith("a5s2.html")&&u.searchParams.get("exp")==="a5s_v2"&&u.hash==="#offer"&&!u.searchParams.has("v2"));
+const st=await p.evaluate(()=>{const o=document.getElementById("offer");const r=o.getBoundingClientRect();return{top:r.top,y:scrollY,bf:!document.getElementById("bfBar").hidden,gift:!document.getElementById("bfGift").hidden,v:document.documentElement.dataset.variant}});
+t("הדף נגלל לעוגן ההצעה (scrollY>0, ההצעה בחלק העליון)",st.y>200&&st.top<400);
+t("מתנת בלאק פריידיי מוצגת בגרסה 2 (bfBar+bfGift)",st.bf&&st.gift);
+t("variant a5s2",st.v==="a5s2");
+await p.goto("https://funnel.digitalonline.co.il/nlp/go.html?v2=1&utm_source=email&utm_medium=recovery#offer",{waitUntil:"load"});await p.waitForTimeout(1500);
+const u2=new URL(p.url());t("go.html#offer עם v2=1 -> a5s2 עם העוגן",u2.pathname.endsWith("a5s2.html")&&u2.hash==="#offer"&&u2.searchParams.get("exp")==="a5s_v2");
+const y2=await p.evaluate(()=>scrollY);t("נגלל לעוגן אחרי go",y2>200);
+await p.goto("https://funnel.digitalonline.co.il/nlp/go.html?v2=0&utm_source=email#offer",{waitUntil:"load"});await p.waitForTimeout(1500);
+const u3=new URL(p.url());t("go.html#offer עם v2=0 -> a5s עם העוגן ו-exp=a5s_v1",u3.pathname.endsWith("a5s.html")&&u3.hash==="#offer"&&u3.searchParams.get("exp")==="a5s_v1");
+const s3=await p.evaluate(()=>({y:scrollY,bf:!document.getElementById("bfBar").hidden}));t("a5s v1: נגלל לעוגן ומתנת BF מוצגת",s3.y>200&&s3.bf);
+t("בלי שגיאות JS",errs.length===0);if(errs.length)console.log(errs);
+await b.close();console.log(`\n${ok}/${ok+bad} passed`);process.exit(bad?1:0)})();
