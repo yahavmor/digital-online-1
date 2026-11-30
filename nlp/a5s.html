@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="he" dir="rtl" data-variant="a5s">
 <head>
-<meta charset="utf-8"><script>/* ב25: שיוך רכישות למשווקים - הקליק האחרון ב-30 יום. aff בכתובת = משווק; ערוץ של בן (מודעות עם utm_id או paid, מייל, ביו, ManyChat) = בן; ביקור ישיר או לא מזוהה לא משנה. נשמר ב-localStorage ובעוגייה. NLP_OWNER() מחזיר את קוד המשווק, או "" = בן */
+<meta charset="utf-8"><script>/* ב132 ("מאשר" מיהב 28.11, מ-1.12): גם הקישורים הישירים (W40/W45, משווקים, מיילים) נכנסים לחלוקה 50/50 מול a5s2, דביק לדפדפן (nlp_v2). רץ לפני הכול, לפני ציור הדף */
+(function(){try{var q=new URLSearchParams(location.search),fv=q.get("v2"),v=null;try{v=localStorage.getItem("nlp_v2")}catch(e){}if(fv==="0"||fv==="1")v=fv;if(v!=="0"&&v!=="1")v=Math.random()<.5?"1":"0";try{localStorage.setItem("nlp_v2",v)}catch(e){}q.delete("v2");
+var ex=q.get("exp");if(!ex||ex==="a5s_2611"||ex==="a5s_v1"||ex==="a5s_v2")q.set("exp",v==="1"?"a5s_v2":"a5s_v1");
+if(v==="1"){location.replace("a5s2.html?"+q.toString()+location.hash)}else if("?"+q.toString()!==location.search){history.replaceState(null,"",location.pathname+"?"+q.toString())}}catch(e){}})();</script><script>/* ב25: שיוך רכישות למשווקים - הקליק האחרון ב-30 יום. aff בכתובת = משווק; ערוץ של בן (מודעות עם utm_id או paid, מייל, ביו, ManyChat) = בן; ביקור ישיר או לא מזוהה לא משנה. נשמר ב-localStorage ובעוגייה. NLP_OWNER() מחזיר את קוד המשווק, או "" = בן */
 var NLP_OWNER=(function(){var K="nlp_aff",D=2592e6,now=Date.now(),cur=null;
  function rd(){var a=null,b=null;try{a=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}try{var m=document.cookie.match(/(?:^|; )nlp_aff=([^;]*)/);if(m){var v=decodeURIComponent(m[1]).split(".");b={c:v[0]||"",t:+v[1]||0}}}catch(e){}return a&&b?(a.t>=b.t?a:b):(a||b)}
  function wr(c){cur={c:c,t:now};try{localStorage.setItem(K,JSON.stringify(cur))}catch(e){}try{document.cookie=K+"="+encodeURIComponent(c+"."+now)+"; max-age=2592000; path=/; SameSite=Lax"}catch(e){}}
