@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # ב141 - הכנה בלבד, לא הופעל על main. מריצים רק אחרי "מאשר ב141" של יהב, עם הפיקסלים ומספרי ה-lm_supplier של המשווקים החדשים.
-# שימוש: python3 patch_b141.py <repo_root> <new_marketers.json>
+# שימוש: python3 patch_b141.py <repo_root> <new_marketers.json> [nlp_lead_codes]
+#   nlp_lead_codes (אופציונלי): קודים, מופרדים בפסיק, שגם שולחים Lead לפיקסל NLP - Digital Online של בן (ברירת מחדל: amir,rami,yahel,yehudit,yosef,shahar,shira).
 #   new_marketers.json: {"yahel": {"lm_supplier": 0, "fb_pixel": "..."}, "yehudit": {...}, "yosef": {...}, "shahar": {...}, "shira": {...}}
 #   (lm_supplier 0 = אין ספק בליד מנג'ר - הדף ישאיר את ספק ברירת המחדל של yahav; fb_pixel ריק = הפיקסל של yahav).
 # מה הטלאי עושה:
@@ -8,9 +9,11 @@
 #   2. landing-pages/landing_option2.html - הכינויים gal->galba, karlin->karlen חלים גם על marketer= (היום רק על aff=).
 #   3. shared/pixels.js - הפיקסל נבחר לפי marketer=, ואם אין - לפי aff= (עם אותם כינויים). היום aff= לא משפיע על הפיקסל.
 #   4. claude/b119/agg.js (ואותו קוד במודול 9 של 8745278) - MK מזהה גם rami, yahel, yehudit, yosef, shahar, shira (ושמותיהם בעברית בגיליון ההוצאה).
+#   5. landing_option2.html - אירוע Lead לפיקסל NLP (1651086743466533) לא רק ל-amir (ב124) אלא לכל הקודים ב-nlp_lead_codes, כי קמפייני הלידים של מ73 מתמטבים על NLP - Digital Online.
 # הגנת hash: הטלאי נעצר אם הקבצים החיים לא זהים לגרסה שנבדקה (ב124/ב123).
 import sys, json, hashlib, re, pathlib
 root = pathlib.Path(sys.argv[1]); newmk = json.load(open(sys.argv[2], encoding="utf-8"))
+NLP_CODES = [c.strip().lower() for c in (sys.argv[3] if len(sys.argv) > 3 else "amir,rami,yahel,yehudit,yosef,shahar,shira").split(",") if c.strip()]
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 LP = root/"landing-pages/landing_option2.html"; PX = root/"shared/pixels.js"; MJ = root/"marketers/marketers.json"; AGG = root/"claude/b119/agg.js"
 EXPECT = {LP: "497eb85dd200e25d", PX: "45c65b0a37ddd386", MJ: "59566538d950eea9"}
@@ -36,6 +39,13 @@ new = ("  /* ב141: הפיקסל לפי marketer=, ואם אין - לפי aff= (
        "  let marketer = (p.get('marketer') || p.get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');\n"
        "  marketer = ALIAS[marketer] || marketer;\n")
 assert s.count(old) == 1; PX.write_text(s.replace(old, new), encoding="utf-8")
+# 5. landing_option2: Lead to NLP pixel for all מ73 codes (not only amir)
+s = LP.read_text(encoding="utf-8")
+old = "  try { if(typeof fbq==='function' && mkCode==='amir'){ fbq('init','1651086743466533'); fbq('trackSingle','1651086743466533','Lead'); } } catch(e) {}\n"
+new = ("  /* ב141: Lead לפיקסל NLP - Digital Online לכל המשווקים שקמפיין הלידים שלהם מתמטב עליו (מ73), לא רק amir */\n"
+       "  var NLP_LEAD = " + json.dumps(NLP_CODES) + ";\n"
+       "  try { if(typeof fbq==='function' && NLP_LEAD.indexOf(mkCode)>=0){ fbq('init','1651086743466533'); fbq('trackSingle','1651086743466533','Lead'); } } catch(e) {}\n")
+assert s.count(old) == 1; LP.write_text(s.replace(old, new), encoding="utf-8")
 # 4. agg.js MK
 s = AGG.read_text(encoding="utf-8")
 old = 'if (m === "karlen" || m === "karlin" || m === "קרלין") return "karlen"; /* ב123 */ return "other"; };'

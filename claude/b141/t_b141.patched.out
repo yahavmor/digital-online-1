@@ -1,0 +1,28 @@
+qs	pixel_init	lead_to	alert_marketer	alert_supplier	ingest_marketer	lm_supplier	errs
+marketer=rami	866429945392141	track:Lead | trackSingle:1651086743466533:Lead	rami	48637	rami	48637	0
+marketer=yahel	111111111111111	track:Lead | trackSingle:1651086743466533:Lead	yahel	90001	yahel	90001	0
+marketer=yehudit	222222222222222	track:Lead | trackSingle:1651086743466533:Lead	yehudit	90002	yehudit	90002	0
+marketer=yosef	333333333333333	track:Lead | trackSingle:1651086743466533:Lead	yosef	90003	yosef	90003	0
+marketer=shahar	444444444444444	track:Lead | trackSingle:1651086743466533:Lead	shahar	90004	shahar	90004	0
+marketer=shacharca	1180750421277709	track:Lead	shacharca	49615	shacharca	49615	0
+marketer=shira	2401943686950969	track:Lead | trackSingle:1651086743466533:Lead	shira	35213	shira	35213	0
+marketer=karlin	1653243919627695	track:Lead	karlen	43121	karlen	43121	0
+marketer=karlen	1653243919627695	track:Lead	karlen	43121	karlen	43121	0
+marketer=amir	992417836756468	track:Lead | trackSingle:1651086743466533:Lead	amir	49217	amir	49217	0
+marketer=rachel	2599105640487498	track:Lead	rachel	45165	rachel	45165	0
+marketer=galba	2132624993950622	track:Lead	galba	48240	galba	48240	0
+marketer=gal	2132624993950622	track:Lead	galba	48240	galba	48240	0
+marketer=yahav	2401943686950969	track:Lead	yahav	35213	yahav	35213	0
+(none)	2401943686950969	track:Lead		35213		35213	0
+aff=rami	866429945392141	track:Lead | trackSingle:1651086743466533:Lead	rami	48637	rami	48637	0
+aff=yahel	111111111111111	track:Lead | trackSingle:1651086743466533:Lead	yahel	90001	yahel	90001	0
+aff=yehudit	222222222222222	track:Lead | trackSingle:1651086743466533:Lead	yehudit	90002	yehudit	90002	0
+aff=yosef	333333333333333	track:Lead | trackSingle:1651086743466533:Lead	yosef	90003	yosef	90003	0
+aff=shahar	444444444444444	track:Lead | trackSingle:1651086743466533:Lead	shahar	90004	shahar	90004	0
+aff=shira	2401943686950969	track:Lead | trackSingle:1651086743466533:Lead	shira	35213	shira	35213	0
+aff=karlin	1653243919627695	track:Lead	karlen	43121	karlen	43121	0
+aff=karlen	1653243919627695	track:Lead	karlen	43121	karlen	43121	0
+aff=amir	992417836756468	track:Lead | trackSingle:1651086743466533:Lead	amir	49217	amir	49217	0
+aff=rachel	2599105640487498	track:Lead	rachel	45165	rachel	45165	0
+aff=gal	2132624993950622	track:Lead	galba	48240	galba	48240	0
+aff=galba	2132624993950622	track:Lead	galba	48240	galba	48240	0
