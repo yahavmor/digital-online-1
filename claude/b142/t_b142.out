@@ -1,0 +1,35 @@
+ok   rami: page loads one pixel before submit, not NLP
+ok   rami: track:Lead once (marketer/default pixel)
+ok   rami: trackSingle NLP Lead once
+ok   rami: no other Lead calls, no JS errors
+ok   yahel: page loads one pixel before submit, not NLP
+ok   yahel: track:Lead once (marketer/default pixel)
+ok   yahel: trackSingle NLP Lead once
+ok   yahel: no other Lead calls, no JS errors
+ok   yosef: page loads one pixel before submit, not NLP
+ok   yosef: track:Lead once (marketer/default pixel)
+ok   yosef: trackSingle NLP Lead once
+ok   yosef: no other Lead calls, no JS errors
+ok   rachel: page loads one pixel before submit, not NLP
+ok   rachel: track:Lead once (marketer/default pixel)
+ok   rachel: trackSingle NLP Lead once
+ok   rachel: no other Lead calls, no JS errors
+ok   amir: page loads one pixel before submit, not NLP
+ok   amir: track:Lead once (marketer/default pixel)
+ok   amir: trackSingle NLP Lead once
+ok   amir: no other Lead calls, no JS errors
+ok   galba: page loads one pixel before submit, not NLP
+ok   galba: track:Lead once (marketer/default pixel)
+ok   galba: trackSingle NLP Lead once
+ok   galba: no other Lead calls, no JS errors
+ok   karlen: page loads one pixel before submit, not NLP
+ok   karlen: track:Lead once (marketer/default pixel)
+ok   karlen: trackSingle NLP Lead once
+ok   karlen: no other Lead calls, no JS errors
+ok   yahav: page loads one pixel before submit, not NLP
+ok   yahav: track:Lead once (marketer/default pixel)
+ok   yahav: trackSingle NLP Lead once
+ok   yahav: no other Lead calls, no JS errors
+ok   no code: default pixel only, Lead once, no NLP
+ok   aff=rami: NLP Lead too (marketer resolved from aff)
+TOTAL 34/34
