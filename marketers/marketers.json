@@ -1,4 +1,4 @@
-{  
+{
   "yahav": {
     "lm_supplier": 35213,
     "fb_pixel": "2401943686950969"
@@ -13,7 +13,7 @@
   },
   "rami": {
     "lm_supplier": 48637,
-    "fb_pixel": "866429945392141"
+    "fb_pixel": "1651086743466533"
   },
   "galba": {
     "lm_supplier": 48240,
@@ -23,20 +23,28 @@
     "lm_supplier": 45165,
     "fb_pixel": "2599105640487498"
   },
-    "karlen": {
+  "karlen": {
     "lm_supplier": 43121,
     "fb_pixel": "1653243919627695"
   },
-    "talsht": {
+  "talsht": {
     "lm_supplier": 49021,
     "fb_pixel": "2012140526087302"
   },
-    "ronitsh": {
+  "ronitsh": {
     "lm_supplier": 49505,
     "fb_pixel": "1329410785932116"
   },
-    "shacharca": {
+  "shacharca": {
     "lm_supplier": 49615,
     "fb_pixel": "1180750421277709"
+  },
+  "yahel": {
+    "lm_supplier": 49695,
+    "fb_pixel": "1651086743466533"
+  },
+  "yosef": {
+    "lm_supplier": 49786,
+    "fb_pixel": "1651086743466533"
   }
 }

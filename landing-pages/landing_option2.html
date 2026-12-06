@@ -130,6 +130,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
     const marketers = await res.json();
     const mk = (p.marketer && marketers[p.marketer]) ? p.marketer : 'yahav';
     const entry = marketers[mk];
+    try { window.lpMarketerPixel = entry ? String(entry.fb_pixel || '') : ''; } catch (e) {} /* ב141 (06.12): הפיקסל של המשווק - כדי לא לשלוח Lead כפול ל-NLP כשזה גם הפיקסל שלו */
     return entry ? entry.lm_supplier : 35213; // yahav's lm_supplier, last-resort fallback
   } catch (e) {
     return 35213; // marketers.json unreachable -- still default to yahav
@@ -185,7 +186,8 @@ window.submitForm = async function submitForm() {
   try { if(typeof fbq==='function') fbq('track','Lead'); } catch(e) {}
   /* ב124: אמיר - ה-Lead גם לפיקסל NLP - Digital Online, עד שאמיר משתף את הפיקסל שלו. רק Lead, בלי PageView */
   /* ב142 (04.12): Lead גם לפיקסל NLP - Digital Online לכל קוד משווק, לא רק amir (ב124) - קמפייני הלידים של המשווקים (מ73) מתמטבים עליו. פעם אחת לכל שליחה. */
-  try { if(typeof fbq==='function' && mkCode){ fbq('init','1651086743466533'); fbq('trackSingle','1651086743466533','Lead'); } } catch(e) {}
+  /* ב141 (06.12): כשהפיקסל של המשווק הוא עצמו NLP (רמי, יהל, יוסף) - ה-Lead כבר נשלח אליו בשורה למעלה, בלי כפילות */
+  try { if(typeof fbq==='function' && mkCode && window.lpMarketerPixel !== '1651086743466533'){ fbq('init','1651086743466533'); fbq('trackSingle','1651086743466533','Lead'); } } catch(e) {}
 
   // Fire the confirmation-email webhook and the tracking webhook in parallel
   // so a slow/failing call never delays or blocks the other — in particular,
