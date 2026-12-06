@@ -6,7 +6,7 @@
 # הגנת hash: נעצר אם הקובץ אינו אחת הגרסאות שנבדקו: main (497eb85dd200e25d), main+ב142 (ae008147ad852960) או main+ב142+ב141 (82a016414010a0e0, החי מ-06.12 14:00).
 import sys, hashlib, pathlib
 LP = pathlib.Path(sys.argv[1]); sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()[:16]
-KNOWN = {"497eb85dd200e25d": "main 25.11-06.12", "ae008147ad852960": "main + ב142", "82a016414010a0e0": "main + ב142 + ב141 (חי מ-06.12 14:00)"}
+KNOWN = {"497eb85dd200e25d": "main 25.11-06.12", "ae008147ad852960": "main + ב142", "82a016414010a0e0": "main + ב142 + ב141 (חי 06.12 14:00-15:15)"}  # נפרס 06.12 15:15 -> 48f124f41f11eb9f; אחרי עדכון marketers.json (ב141, 15:50) הדף החי הוא 91b307ea084bd756 (כבר כולל את הטלאי)
 h = sha(LP)
 if h not in KNOWN: sys.exit(f"STOP: {LP} hash {h} not in {sorted(KNOWN)}")
 s = LP.read_text(encoding="utf-8")
