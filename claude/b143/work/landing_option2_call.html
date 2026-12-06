@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<title>דיגיטל אונליין | 7 דקות שמראות איך זה עובד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Assistant:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+<script src="/shared/params.js"></script>
+<script src="/shared/pixels.js"></script>
+
+<script>
+(function(w,d,s,l,i){
+  w[l]=w[l]||[];
+  w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;
+  j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WHCW874B');
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:100svh;color:#fff;display:flex;flex-direction:column;align-items:center;position:relative;background-color:#0A0F1C;background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(212,168,67,.18) 0%,transparent 65%);}
+.page-wrap{position:relative;z-index:2;width:100%;max-width:560px;padding:0 16px 60px;display:flex;flex-direction:column;align-items:center;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 8px rgba(74,222,128,.15);}50%{box-shadow:0 0 22px rgba(74,222,128,.45);}}
+@keyframes btnPulse{0%,100%{box-shadow:0 6px 30px rgba(212,168,67,.45);}50%{box-shadow:0 8px 40px rgba(212,168,67,.75);}}
+.top-badge{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:7px 18px;margin:22px 0 14px;font-size:13px;font-weight:700;animation:fadeDown .5s ease both,badgeGlow 2.5s 1s ease-in-out infinite;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.45);color:#4ade80;}
+.headline{font-size:clamp(24px,6.5vw,32px);font-weight:900;text-align:center;line-height:1.25;margin-bottom:8px;background:linear-gradient(160deg,#fff8cc 0%,#f5c842 30%,#d4920a 60%,#fff0a0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeUp .6s .05s ease both;}
+.sub{font-size:clamp(14px,3.8vw,16px);color:rgba(255,255,255,.65);text-align:center;line-height:1.7;margin-bottom:18px;animation:fadeUp .6s .1s ease both;}
+.video-card{width:100%;border-radius:16px;padding:10px;position:relative;overflow:hidden;animation:fadeUp .6s .15s ease both;background:linear-gradient(145deg,rgba(15,12,2,.95),rgba(25,20,3,.98));border:1.5px solid rgba(212,168,67,.35);box-shadow:0 0 40px rgba(212,168,67,.12);margin-bottom:18px;}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;}
+.video-box iframe,.video-box video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+.video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:rgba(255,255,255,.55);font-size:14px;padding:16px;background:radial-gradient(ellipse at center,rgba(212,168,67,.18),rgba(0,0,0,.9));}
+.video-ph .play{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#b8860a,#f5c842,#d4920a);display:flex;align-items:center;justify-content:center;color:#000;font-size:26px;font-weight:900;padding-right:4px;}
+.video-ph strong{color:#f0c040;font-size:16px;}
+.video-note{font-size:12px;color:rgba(255,255,255,.35);text-align:center;margin-top:8px;}
+.arrow{font-size:26px;color:#f0c040;text-align:center;margin:-6px 0 6px;animation:fadeUp .6s .2s ease both;}
+.form-card{width:100%;border-radius:16px;padding:22px 18px 18px;position:relative;animation:fadeUp .6s .25s ease both;background:linear-gradient(145deg,rgba(15,12,2,.95),rgba(25,20,3,.98));border:1.5px solid rgba(212,168,67,.35);box-shadow:0 0 40px rgba(212,168,67,.12);}
+.form-title{font-size:21px;font-weight:900;text-align:center;line-height:1.3;margin-bottom:6px;color:#fff;}
+.form-sub{font-size:14px;color:rgba(255,255,255,.6);text-align:center;line-height:1.6;margin-bottom:16px;}
+.lbl{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);margin:0 2px 5px;}
+.field{width:100%;height:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-family:'Heebo',sans-serif;font-size:16px;padding:0 14px;margin-bottom:12px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;}
+.field:focus{border-color:#f5c842;background:rgba(255,255,255,.09);}
+select.field{background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.5) 50%),linear-gradient(135deg,rgba(255,255,255,.5) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:36px;}
+select.field option{color:#000;}
+.err{font-size:12px;color:#ff7070;margin:-8px 0 8px 2px;display:none;}
+.err.show{display:block;}
+.btn-call{display:flex;width:100%;height:56px;background:linear-gradient(135deg,#b8860a,#f5c842,#d4920a);color:#000;font-family:'Heebo',sans-serif;font-size:19px;font-weight:900;border:none;border-radius:10px;cursor:pointer;align-items:center;justify-content:center;gap:8px;animation:btnPulse 2.4s ease-in-out infinite;transition:transform .2s;margin:4px 0 10px;}
+.btn-call:hover{transform:translateY(-1px);}
+.btn-call:disabled{opacity:.6;cursor:not-allowed;transform:none;animation:none;}
+.reassure{font-size:11px;color:rgba(255,255,255,.3);text-align:center;line-height:1.6;}
+.success-msg{display:none;text-align:center;padding:18px 0 8px;}
+.success-msg.show{display:block;}
+.s-icon{font-size:44px;margin-bottom:10px;}
+.s-title{font-size:22px;font-weight:900;color:#4ade80;margin-bottom:6px;}
+.s-sub{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;}
+footer{position:relative;z-index:2;width:100%;border-top:1px solid rgba(255,255,255,.06);padding:14px 20px;text-align:center;font-family:'Assistant',sans-serif;font-size:11px;color:rgba(255,255,255,.18);line-height:2;}
+footer a{color:rgba(255,255,255,.22);text-decoration:none;}
+footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHCW874B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="page-wrap">
+  <div class="top-badge">✓ הפרטים נשמרו - הסרטונים בדרך אליך</div>
+  <h1 class="headline">לפני שתמשיך -<br>7 דקות שמראות איך זה עובד</h1>
+  <p class="sub">בן מסביר איך המערכת עובדת, עם תוצאות אמיתיות על המסך.<br>ואם תרצה שנדבר - הטופס מחכה לך למטה.</p>
+
+  <div class="video-card">
+    <div class="video-box" id="videoBox">
+      <div class="video-ph" id="videoPh">
+        <div class="play">▶</div>
+        <strong>הסרטון יעלה כאן</strong>
+        <span>כ-7 דקות · מומלץ לראות עד הסוף</span>
+      </div>
+    </div>
+    <div class="video-note">🔒 בלי התחייבות · אפשר לראות גם מהנייד</div>
+  </div>
+
+  <div class="arrow">⬇</div>
+
+  <div class="form-card">
+    <div id="callForm">
+      <p class="form-title">רוצה שנחזור אליך לשיחה קצרה?</p>
+      <p class="form-sub">בדקו אותך הפרטים מהטופס הקודם. רק תגיד לנו מתי נוח לדבר.</p>
+      <label class="lbl" for="cName">שם</label>
+      <input class="field" id="cName" type="text" placeholder="שם מלא" autocomplete="name"/>
+      <div class="err" id="eName">נא להזין שם</div>
+      <label class="lbl" for="cPhone">טלפון</label>
+      <input class="field" id="cPhone" type="tel" placeholder="טלפון (למשל 050-1234567)" autocomplete="tel" inputmode="numeric"/>
+      <div class="err" id="ePhone">נא להזין מספר טלפון תקין</div>
+      <label class="lbl" for="cWhen">מתי נוח לדבר?</label>
+      <select class="field" id="cWhen">
+        <option value="" disabled selected>בחר שעה שנוחה לך</option>
+        <option value="בהקדם האפשרי">בהקדם האפשרי</option>
+        <option value="היום בבוקר (9-12)">היום בבוקר (9-12)</option>
+        <option value="היום בצהריים (12-16)">היום בצהריים (12-16)</option>
+        <option value="היום בערב (16-20)">היום בערב (16-20)</option>
+        <option value="מחר">מחר</option>
+      </select>
+      <div class="err" id="eWhen">נא לבחור מתי נוח לדבר</div>
+      <button class="btn-call" id="callBtn" onclick="submitCall()">📞 תחזרו אליי</button>
+      <p class="reassure">🔒 שיחה קצרה, ללא עלות וללא התחייבות. הפרטים לא מועברים לאף גורם שלישי.</p>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <div class="s-icon">✅</div>
+      <div class="s-title">קיבלנו!</div>
+      <div class="s-sub">נחזור אליך בזמן שבחרת.<br>בינתיים - שווה לראות את הסרטון עד הסוף.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  דיגיטל אונליין מבית או די מסחר אונליין בע"מ<br>
+  <a href="../extra/privacy.html">מדיניות פרטיות</a><span class="sep">|</span><a href="../extra/terms.html">תנאי שימוש</a>
+</footer>
+
+<script>
+/* ב143 (06.12): דף אחרי הטופס של landing_option2 - גרסת "video" בניסוי חצי-חצי מול פאנל 6.
+   הסרטון (ע32) נכנס ב-VIDEO למטה. הפרטים (שם, טלפון, מייל, משווק) מגיעים מ-sessionStorage
+   שדף הלידים שמר לפני ההפניה - לא מהכתובת. בקשת שיחה -> הוק ב143 (תרחיש 9010593):
+   148094 שלב 8 (call_request, variant, call_time), 153039 (callback_requested), התראה לבן. */
+var VIDEO = { type: '', src: '' };   /* type: 'youtube' (מזהה סרטון) | 'vimeo' (מזהה) | 'mp4' (כתובת קובץ) | '' = מקום שמור */
+var CALL_HOOK = 'https://hook.eu1.make.com/ec63y3j4ti1tesk2a7yfkfxijkt56m89';
+var INGEST_HOOK = 'https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh';
+var PAGE = 'landing_option2_call';
+var VARIANT = 'video';
+
+var lead = {};
+try { lead = JSON.parse(sessionStorage.getItem('lp2_lead') || '{}') || {}; } catch(e) { lead = {}; }
+var mkCode = (function(){
+  try { var m = (new URLSearchParams(location.search).get('marketer') || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); if (m) return m; } catch(e) {}
+  return (lead.marketer || '').toLowerCase();
+})();
+
+var videoPct = 0;
+function notePct(p) { p = Math.max(0, Math.min(100, Math.round(p))); if (p > videoPct) { var crossed = [25,50,75,100].filter(function(d){ return videoPct < d && p >= d; }); videoPct = p; crossed.forEach(function(d){ try { dataLayer.push({event:'video_progress', depth:d+'%', page:PAGE}); } catch(e) {} }); } }
+
+function mountVideo() {
+  var box = document.getElementById('videoBox'), ph = document.getElementById('videoPh');
+  if (!VIDEO.src) return;                     /* מקום שמור - עד שהסרטון מאושר */
+  if (VIDEO.type === 'mp4') {
+    var v = document.createElement('video'); v.src = VIDEO.src; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    v.addEventListener('timeupdate', function(){ if (v.duration) notePct(v.currentTime / v.duration * 100); });
+    v.addEventListener('ended', function(){ notePct(100); });
+    ph.style.display = 'none'; box.appendChild(v); return;
+  }
+  if (VIDEO.type === 'vimeo') {
+    var f = document.createElement('iframe'); f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(VIDEO.src) + '?dnt=1&title=0&byline=0&portrait=0';
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; ph.style.display = 'none'; box.appendChild(f); return;
+  }
+  if (VIDEO.type === 'youtube') {
+    var d = document.createElement('div'); d.id = 'ytPlayer'; ph.style.display = 'none'; box.appendChild(d);
+    window.onYouTubeIframeAPIReady = function(){
+      var pl = new YT.Player('ytPlayer', { videoId: VIDEO.src, playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        events: { onStateChange: function(e){ if (e.data === 0) notePct(100); } } });
+      setInterval(function(){ try { var du = pl.getDuration(); if (du) notePct(pl.getCurrentTime() / du * 100); } catch(e) {} }, 2000);
+    };
+    var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }
+}
+
+function prefill() {
+  if (lead.name) document.getElementById('cName').value = lead.name;
+  if (lead.phone) document.getElementById('cPhone').value = lead.phone;
+  if (!lead.name && !lead.phone) document.querySelector('.form-sub').textContent = 'השאר שם וטלפון ותגיד לנו מתי נוח לדבר.';
+}
+
+var submitted = 0;
+window.submitCall = function submitCall() {
+  var name = document.getElementById('cName').value.trim();
+  var phone = document.getElementById('cPhone').value.trim();
+  var when = document.getElementById('cWhen').value;
+  var ok = true;
+  ['eName','ePhone','eWhen'].forEach(function(id){ document.getElementById(id).classList.remove('show'); });
+  if (!name) { document.getElementById('eName').classList.add('show'); ok = false; }
+  if (phone.replace(/\D/g, '').length < 9) { document.getElementById('ePhone').classList.add('show'); ok = false; }
+  if (!when) { document.getElementById('eWhen').classList.add('show'); ok = false; }
+  if (!ok || submitted) return;
+  submitted = 1;
+  var btn = document.getElementById('callBtn'); btn.disabled = true; btn.textContent = 'שולח…';
+  try { dataLayer.push({event:'call_requested', page:PAGE, call_time:when, video_pct:videoPct}); } catch(e) {}
+  try { if (typeof fbq === 'function') fbq('track', 'Contact'); } catch(e) {}
+  var body = { event: 'call_request', page: PAGE, name: name, phone: phone, email: lead.email || '', marketer: mkCode,
+    variant: VARIANT, call_time: when, video_pct: videoPct, panel: 'v', src: lead.src || '', timestamp: new Date().toLocaleString('he-IL') };
+  fetch(CALL_HOOK, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body), keepalive: true })
+    .catch(function(){})
+    .then(function(){
+      document.getElementById('callForm').style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+    });
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+  prefill();
+  mountVideo();
+  try { dataLayer.push({event:'page_view', page:PAGE, variant:VARIANT, marketer:mkCode}); } catch(e) {}
+  /* הגעה לדף הסרטון נרשמת ב-148094 כשלב 2 (call_video) - כדי למדוד כמה מהגרסה הזו באמת הגיעו לדף */
+  if (lead.phone) {
+    try { fetch(INGEST_HOOK, { method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ phone: lead.phone, name: lead.name || '', email: lead.email || '', stage: 2, stage_label: 'call_video', page: PAGE, panel: 'v', marketer: mkCode, variant: VARIANT }), keepalive: true }).catch(function(){}); } catch(e) {}
+  }
+});
+</script>
+</body>
+</html>
