@@ -1,0 +1,16 @@
+ok   go.html: go=1 ו-utm נשמרים, בלי v2 בכתובת
+ok   go.html: 20 דפדפנים חדשים כולם ב-a5s2 עם exp=a5s_v2
+ok   go.html: בלי שגיאות JS
+ok   go.html: דפדפן שהיה ב-v1 עובר ל-a5s2 ו-nlp_v2=1
+ok   a5s ישיר: דפדפן שהיה ב-v1 עובר ל-a5s2
+ok   a5s ישיר: 10 דפדפנים כולם ב-a5s2 עם exp=a5s_v2 ו-utm
+ok   a5s ישיר עם aff ועוגן: a5s2 עם aff ו-#offer
+ok   go.html עם עוגן: a5s2 עם #offer
+ok   go.html?v2=0: נשאר ב-a5s עם exp=a5s_v1, בלי v2 בכתובת הסופית
+ok   אחרי v2=0, ביקור רגיל חוזר ל-a5s2 (אין דביקות ל-v1)
+ok   a5s.html?v2=0: נשאר ב-a5s עם exp=a5s_v1
+ok   a5s2 ישיר: נשאר ב-a5s2, בלי שגיאות
+ok   ig_org: route=ig_org נשמר ומגיע לגרסה 2 (כמו היום דרך a5s)
+ok   exp=cold_2211 נשמר במעבר לגרסה 2
+
+14/14 passed
