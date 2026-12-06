@@ -35,3 +35,4 @@
 - **`deploy_b143.sh`:** landing_option2.html `82a016414010a0e0` → `48f124f41f11eb9f` (50/50 video/funnel6), landing_option2_call.html חדש `03ff4518134e5537`. t_b143 26/26 על הקבצים שנפרסו (`t_b143.deploy.out`).
 - **אימות חי:** ראו שורת הסטטוס במסמך ההעברה ובלוח.
 - **מכאן:** SMS (ראשי) עם `landing_option2.html?marketer=yahav&utm_source=sms&lp2v=video`; החלטת הראשי 13:43 - חצי-חצי 2-3 ימים, ואז כל התנועה לגרסה המנצחת (שינוי קטן ב-patch: lp2Variant קבוע). סיכום לפי גרסה: `report_b143.py`.
+- **תיקון 06.12 15:30 (יהב, צילום מסך):** שדה הטלפון בדף הסרטון נפתח ב-iOS משמאל לימין (type=tel; ל-.field בדף הזה לא הייתה direction:rtl, בניגוד לדף הלידים). תוקן: `.field{direction:rtl;text-align:right}`, `.field::placeholder{direction:rtl;text-align:right}`, ו-`dir="rtl"` על #cPhone. t_b143 26/26; צילום iPhone - הכיתוב "טלפון (למשל 050-1234567)" מימין לשמאל.
