@@ -3,10 +3,10 @@
 # 'video' = דף הסרטון + בקשת שיחה (landing_option2_call.html). הגרסה נשלחת לקליטה (148094, שדה variant) ולהתראה,
 # ובגרסת video הפרטים עוברים ב-sessionStorage ולא בכתובת. בדיקה/כפייה: ?lp2v=video או ?lp2v=funnel6.
 # שימוש: python3 patch_b143.py <path to landing_option2.html>
-# הגנת hash: נעצר אם הקובץ אינו אחת הגרסאות שנבדקו: main (497eb85dd200e25d) או main+ב142 (ae008147ad852960).
+# הגנת hash: נעצר אם הקובץ אינו אחת הגרסאות שנבדקו: main (497eb85dd200e25d), main+ב142 (ae008147ad852960) או main+ב142+ב141 (82a016414010a0e0, החי מ-06.12 14:00).
 import sys, hashlib, pathlib
 LP = pathlib.Path(sys.argv[1]); sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()[:16]
-KNOWN = {"497eb85dd200e25d": "main 25.11-06.12", "ae008147ad852960": "main + ב142"}
+KNOWN = {"497eb85dd200e25d": "main 25.11-06.12", "ae008147ad852960": "main + ב142", "82a016414010a0e0": "main + ב142 + ב141 (חי מ-06.12 14:00)"}
 h = sha(LP)
 if h not in KNOWN: sys.exit(f"STOP: {LP} hash {h} not in {sorted(KNOWN)}")
 s = LP.read_text(encoding="utf-8")
