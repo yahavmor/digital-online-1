@@ -155,6 +155,16 @@ window.submitForm = async function submitForm() {
   /* ב141: אותם כינויים גם כשהקישור משתמש ב-marketer= (marketer=karlin -> karlen, marketer=gal -> galba) */
   if (p.marketer && AFFMAP[String(p.marketer).toLowerCase()]) p.marketer = AFFMAP[String(p.marketer).toLowerCase()];
   var mkCode = (p.marketer || '').toLowerCase();
+  /* ב143 (06.12): ניסוי חצי-חצי אחרי הטופס - 'funnel6' (פאנל 6, כמו היום) מול 'video' (דף הסרטון + בקשת שיחה).
+     ?lp2v=video / ?lp2v=funnel6 כופה גרסה (בדיקות, SMS). הגרסה נשמרת ב-sessionStorage כדי שרענון לא יחליף אותה. */
+  var lp2Variant = (function(){
+    var f = ((new URLSearchParams(location.search).get('lp2v')) || '').toLowerCase();
+    if (f === 'video' || f === 'funnel6') return f;
+    try { var sv = sessionStorage.getItem('lp2_variant'); if (sv === 'video' || sv === 'funnel6') return sv; } catch(e) {}
+    var v = Math.random() < 0.5 ? 'video' : 'funnel6';
+    try { sessionStorage.setItem('lp2_variant', v); } catch(e) {}
+    return v;
+  })();
   const resolvedSupplier = await resolveSupplier(p);
   document.getElementById('eName').classList.remove('show');
   document.getElementById('ePhone').classList.remove('show');
@@ -197,6 +207,7 @@ window.submitForm = async function submitForm() {
         phone: phone,
         email: email,
         marketer: mkCode,
+        variant: lp2Variant,
         supplier: resolvedSupplier,
         timestamp: new Date().toLocaleString('he-IL')
       })
@@ -236,12 +247,18 @@ window.submitForm = async function submitForm() {
   try {
     fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode}),
+      body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode, variant: lp2Variant}),
       keepalive: true
     }).catch(function(){});
   } catch(e) {}
 
   var sep2 = location.search ? '&' : '?';
+  if (lp2Variant === 'video') {
+    /* ב143: הפרטים לדף הסרטון עוברים ב-sessionStorage בלבד - הכתובת נשארת בלי טלפון ומייל */
+    try { sessionStorage.setItem('lp2_lead', JSON.stringify({name: name, phone: phone, email: email, marketer: mkCode, variant: 'video', src: p.src || '', ts: Date.now()})); } catch(e) {}
+    window.location.href = 'landing_option2_call.html' + location.search;
+    return;
+  }
         var funnel_path = '../funnels/two-page-funnel/two-page-funnel-1.html'; var funnel_panel = '6';
   try { fetch(TRACK_HOOK, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ metric: 'entry', panel: funnel_panel }), keepalive: true }).catch(function(){}); } catch(e) {}
   /* Carry the lead's identity (and the LM form/key it was created under)
