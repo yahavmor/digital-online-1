@@ -1,0 +1,28 @@
+ok   video: redirected to landing_option2_call.html
+ok   video: URL carries marketer/lp2v/utm but no phone/email
+ok   video: ingest stage 1 carries variant=video
+ok   video: alert hook carries variant=video
+ok   video: call page reports stage 2 call_video to ingest
+ok   video: no 'entry panel 6' for this lead
+ok   video: name+phone prefilled from sessionStorage
+ok   video: mp4 player mounted with ע32 file + poster, placeholder hidden
+ok   video: call page loads rami's pixel only
+ok   video: submit without call_time -> error shown, nothing sent
+ok   video: one call_request to ב143 hook with name/phone/email/marketer/variant/call_time
+ok   video: success shown, form hidden
+ok   video: fbq Contact fired once
+ok   video: second submit does nothing
+ok   video: when the mp4 fails to load - placeholder is back and video_error pushed
+ok   video: 0 JS errors
+ok   funnel6: redirected to two-page-funnel-1 with panel=6 and phone/email (as today)
+ok   funnel6: ingest stage 1 carries variant=funnel6
+ok   funnel6: 'entry panel 6' tracked
+ok   funnel6: 0 JS errors
+ok   random: both variants appear in 30 leads (each >= 6)
+ok   random: variant stored in sessionStorage = variant sent
+ok   random: 0 JS errors
+ok   direct: fields empty
+ok   direct: no stage-2 ingest without a lead
+ok   direct: call_request sent with typed details, marketer from URL
+ok   direct: 0 JS errors
+TOTAL 26/26

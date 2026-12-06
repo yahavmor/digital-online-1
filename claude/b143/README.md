@@ -29,3 +29,9 @@
 - **הקבצים לא אצל הבנייה:** הם במחשב של יהב (`Videos\e32-funnel-explainer\final\web\`). לא בדרייב (שם רק "סרטון של בן" המקורי וטיוטת פתיחה 40 שנ'), לא בריפו, ובסנדבוקס רק המקור. המכונה של הבנייה לא מגיעה לדרייב ולא ל-Composio (403). לכן יהב מעלה את שני הקבצים ישירות ל-GitHub (main → `landing-pages/media/`).
 - **`deploy_b143.sh <main_worktree>`:** עוצר אם הקבצים חסרים ב-main; מעתיק את `landing_option2_call.html`, מטליא את דף הלידים (`patch_b143.py`, hash חי `82a016414010a0e0`), מריץ `t_b143.js` (חייב 26/26), דוחף ל-main. אחרי כן: אימות sha חי ודיווח בלוח.
 - **בדיקה עכשיו (`t_b143.out`): 26/26** על דף הלידים החי המטולא + הדף עם הסרטון: הנגן עולה עם הקובץ והפוסטר והמקום השמור מוסתר; כשהקובץ נכשל - המקום השמור חוזר ו-`video_error` נרשם; כל שאר הבדיקות כמו קודם.
+
+## פריסה 06.12 15:15 - בוצע (main `665626fb`)
+- **הקבצים:** הפוסטר הועלה ל-main על ידי הראשי (3e4181c4, landing-pages/e32_full_v1_poster.jpg, md5 a3dcf62b…). הסרטון (9,163,669 בייט, md5 df5b1f85ee9d235c9b9ba290fb169e71) היה בסנדבוקס המשותף של Composio; המכונה של הבנייה חסומה לדרייב ול-Composio, וה-API של GitHub דרך Composio מוגבל ל-4.7MB לבקשה - לכן הועבר ב-3 חלקים (3.05MB) לענף זמני `bld_tmp_e32` דרך contents API, הורכב בקונטיינר, md5 אומת, נוסף ל-main (`e5242130`, landing-pages/e32_full_v1_web_720p.mp4) והענף הזמני נמחק. לכן בדף: `VIDEO.src = 'e32_full_v1_web_720p.mp4'`, `poster = 'e32_full_v1_poster.jpg'` (ליד הדף, לא ב-media/).
+- **`deploy_b143.sh`:** landing_option2.html `82a016414010a0e0` → `48f124f41f11eb9f` (50/50 video/funnel6), landing_option2_call.html חדש `03ff4518134e5537`. t_b143 26/26 על הקבצים שנפרסו (`t_b143.deploy.out`).
+- **אימות חי:** ראו שורת הסטטוס במסמך ההעברה ובלוח.
+- **מכאן:** SMS (ראשי) עם `landing_option2.html?marketer=yahav&utm_source=sms&lp2v=video`; החלטת הראשי 13:43 - חצי-חצי 2-3 ימים, ואז כל התנועה לגרסה המנצחת (שינוי קטן ב-patch: lp2Variant קבוע). סיכום לפי גרסה: `report_b143.py`.

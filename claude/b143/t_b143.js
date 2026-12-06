@@ -40,7 +40,7 @@ const submitLP=async(p,qs)=>{await p.goto(LP+(qs?"?"+qs:""),{waitUntil:"load"});
  ok("video: no 'entry panel 6' for this lead",!posts.some(x=>x.body&&x.body.metric==="entry"&&x.body.panel==="6"),posts.filter(x=>x.body&&x.body.metric==="entry"));
  ok("video: name+phone prefilled from sessionStorage",await p.inputValue("#cName")==="בדיקה ב143"&&await p.inputValue("#cPhone")==="0500000143",[await p.inputValue("#cName"),await p.inputValue("#cPhone")]);
  {const vi=await p.evaluate(()=>{const v=document.querySelector("#videoBox video");return v?{src:v.getAttribute("src"),poster:v.getAttribute("poster"),controls:v.controls,ph:document.getElementById("videoPh").style.display}:null});
-  ok("video: mp4 player mounted with ע32 file + poster, placeholder hidden",vi&&vi.src==="media/e32_full_v1_web_720p.mp4"&&vi.poster==="media/e32_full_v1_poster.jpg"&&vi.controls&&vi.ph==="none",vi);}
+  ok("video: mp4 player mounted with ע32 file + poster, placeholder hidden",vi&&vi.src==="e32_full_v1_web_720p.mp4"&&vi.poster==="e32_full_v1_poster.jpg"&&vi.controls&&vi.ph==="none",vi);}
  const inits=(await fbqQ(p)).filter(x=>x.startsWith("init:"));
  ok("video: call page loads rami's pixel only",inits.length===1&&inits[0]==="init:"+MJ.rami.fb_pixel,inits);
  await p.evaluate(()=>submitCall());await p.waitForTimeout(300);
