@@ -5,13 +5,16 @@ const CALL="ec63y3j4ti1tesk2a7yfkfxijkt56m89",INGEST="9nycxwodyby36g30ezp05idn0r
 const MJ=JSON.parse(fs.readFileSync(D+"/marketers.json","utf8"));let fails=0;const ok=(n,c,x)=>{console.log((c?"ok   ":"FAIL ")+n+(c?"":"  <- "+JSON.stringify(x)));if(!c)fails++};
 const file=n=>fs.readFileSync(D+"/"+n,"utf8");
 (async()=>{const br=await chromium.launch();
-const ctx=async()=>{const c=await br.newContext({...devices["iPhone 13"]});const errs=[],posts=[];
+const mp4={fail:null};
+const ctx=async()=>{const c=await br.newContext({...devices["iPhone 13"]});const errs=[],posts=[];mp4.fail=null;
  await c.route("**/*",r=>{const u=new URL(r.request().url());
   if(u.hostname==="funnel.digitalonline.co.il"){
    if(u.pathname.endsWith("/landing_option2.html"))return r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:file("landing_option2.html")});
    if(u.pathname.endsWith("/landing_option2_call.html"))return r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:file("landing_option2_call.html")});
    if(/^\/shared\/(pixels|params)\.js$/.test(u.pathname))return r.fulfill({status:200,contentType:"text/javascript",body:file(u.pathname.split("/").pop())});
    if(u.pathname==="/marketers/marketers.json")return r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(MJ)});
+   if(/\.mp4$/.test(u.pathname)){mp4.fail=()=>r.fulfill({status:404,body:""}).catch(()=>{});return}  /* בקשת הסרטון מוחזקת; mp4.fail() מכשיל אותה - לבדיקת הנפילה למקום השמור */
+   if(/\.(jpg|png)$/.test(u.pathname))return r.fulfill({status:200,contentType:"image/jpeg",body:""});
    if(/\.js$/.test(u.pathname))return r.fulfill({status:200,contentType:"text/javascript",body:""});
    return r.fulfill({status:200,contentType:"text/html",body:"<html><body>stub "+u.pathname+"</body></html>"})}
   if(u.hostname.endsWith("make.com")){let b=null;try{b=JSON.parse(r.request().postData()||"null")}catch(e){b=r.request().postData()}posts.push({hook:u.pathname.slice(1),body:b});return r.fulfill({status:200,contentType:"application/json",body:"{}"})}
@@ -36,7 +39,8 @@ const submitLP=async(p,qs)=>{await p.goto(LP+(qs?"?"+qs:""),{waitUntil:"load"});
  ok("video: call page reports stage 2 call_video to ingest",ing.some(x=>x.body&&x.body.stage===2&&x.body.stage_label==="call_video"&&x.body.phone==="0500000143"&&x.body.variant==="video"),ing);
  ok("video: no 'entry panel 6' for this lead",!posts.some(x=>x.body&&x.body.metric==="entry"&&x.body.panel==="6"),posts.filter(x=>x.body&&x.body.metric==="entry"));
  ok("video: name+phone prefilled from sessionStorage",await p.inputValue("#cName")==="בדיקה ב143"&&await p.inputValue("#cPhone")==="0500000143",[await p.inputValue("#cName"),await p.inputValue("#cPhone")]);
- ok("video: placeholder shown (no video yet)",await p.isVisible("#videoPh"));
+ {const vi=await p.evaluate(()=>{const v=document.querySelector("#videoBox video");return v?{src:v.getAttribute("src"),poster:v.getAttribute("poster"),controls:v.controls,ph:document.getElementById("videoPh").style.display}:null});
+  ok("video: mp4 player mounted with ע32 file + poster, placeholder hidden",vi&&vi.src==="media/e32_full_v1_web_720p.mp4"&&vi.poster==="media/e32_full_v1_poster.jpg"&&vi.controls&&vi.ph==="none",vi);}
  const inits=(await fbqQ(p)).filter(x=>x.startsWith("init:"));
  ok("video: call page loads rami's pixel only",inits.length===1&&inits[0]==="init:"+MJ.rami.fb_pixel,inits);
  await p.evaluate(()=>submitCall());await p.waitForTimeout(300);
@@ -48,6 +52,8 @@ const submitLP=async(p,qs)=>{await p.goto(LP+(qs?"?"+qs:""),{waitUntil:"load"});
  const q2=await fbqQ(p);ok("video: fbq Contact fired once",q2.filter(x=>x==="track:Contact").length===1,q2);
  await p.evaluate(()=>submitCall());await p.waitForTimeout(200);
  ok("video: second submit does nothing",posts.filter(x=>x.hook===CALL).length===1);
+ if(mp4.fail)mp4.fail();await p.waitForTimeout(800);
+ ok("video: when the mp4 fails to load - placeholder is back and video_error pushed",await p.isVisible("#videoPh")&&!(await p.$("#videoBox video"))&&await p.evaluate(()=>(window.dataLayer||[]).some(x=>x&&x.event==="video_error")));
  ok("video: 0 JS errors",errs.length===0,errs);await c.close()}
 
 // 2. גרסת funnel6 כפויה - בדיוק כמו היום
@@ -77,4 +83,4 @@ const submitLP=async(p,qs)=>{await p.goto(LP+(qs?"?"+qs:""),{waitUntil:"load"});
  ok("direct: call_request sent with typed details, marketer from URL",call.length===1&&call[0].body.phone==="050-000-0143"&&call[0].body.marketer==="yahav"&&call[0].body.email==="",call);
  ok("direct: 0 JS errors",errs.length===0,errs);await c.close()}
 
-const total=25;console.log("TOTAL "+(total-fails)+"/"+total);await br.close();process.exit(fails?1:0)})();
+const total=26;console.log("TOTAL "+(total-fails)+"/"+total);await br.close();process.exit(fails?1:0)})();
