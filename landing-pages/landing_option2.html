@@ -152,6 +152,8 @@ window.submitForm = async function submitForm() {
   var AFFMAP = {gal: 'galba', karlin: 'karlen'};
   var affQ = (new URLSearchParams(location.search).get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
   if (!p.marketer && affQ) p.marketer = AFFMAP[affQ] || affQ;
+  /* ב141: אותם כינויים גם כשהקישור משתמש ב-marketer= (marketer=karlin -> karlen, marketer=gal -> galba) */
+  if (p.marketer && AFFMAP[String(p.marketer).toLowerCase()]) p.marketer = AFFMAP[String(p.marketer).toLowerCase()];
   var mkCode = (p.marketer || '').toLowerCase();
   const resolvedSupplier = await resolveSupplier(p);
   document.getElementById('eName').classList.remove('show');
