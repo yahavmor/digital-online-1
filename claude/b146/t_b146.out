@@ -1,0 +1,6 @@
+qs	pixel_init	lead_to	alert_marketer	alert_supplier	ingest_marketer	lm_supplier	errs
+marketer=ben	1651086743466533	track:Lead	ben	35213	ben	35213	0
+marketer=yahav	2401943686950969	track:Lead | trackSingle:1651086743466533:Lead	yahav	35213	yahav	35213	0
+marketer=rami	1651086743466533	track:Lead	rami	48637	rami	48637	0
+(none)	2401943686950969	track:Lead		35213		35213	0
+aff=ben	1651086743466533	track:Lead	ben	35213	ben	35213	0
