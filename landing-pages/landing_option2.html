@@ -217,6 +217,7 @@ window.submitForm = async function submitForm() {
   ]);
 
   /* LeadManager */
+  var lmReq = Promise.resolve(), ingReq = Promise.resolve();
   try {
     var lmP = new URLSearchParams();
     lmP.append('lm_form', '89937');
@@ -238,7 +239,7 @@ window.submitForm = async function submitForm() {
        is allowed to cancel an in-flight request mid-navigation, silently
        dropping the lead from LeadManager while everything else (which is
        awaited earlier) still succeeds. */
-    fetch('https://hook.eu1.make.com/j4ktylebkczp1tgvlj0h4tfbxb77q9b1', {
+    lmReq = fetch('https://hook.eu1.make.com/j4ktylebkczp1tgvlj0h4tfbxb77q9b1', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ qs: lmP.toString(), page: 'landing_option2', phone: phone, name: name, email: email }),
@@ -247,12 +248,17 @@ window.submitForm = async function submitForm() {
   } catch(e) {}
 
   try {
-    fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
+    ingReq = fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode, variant: lp2Variant}),
       keepalive: true
     }).catch(function(){});
   } catch(e) {}
+
+  /* ב147 (08.12): מחכים שהבקשות לליד מנג'ר ולמסע הליד יסתיימו (עד 6 שניות) לפני המעבר לדף הבא.
+     לפני כן הן נשלחו בלי לחכות, ובחלק מהטלפונים (בעיקר הדפדפן שבתוך אינסטגרם/פייסבוק) נחתכו במעבר -
+     הליד הגיע במייל לבן אבל לא לליד מנג'ר ולא לשיחה האוטומטית. keepalive נשאר למקרה שעוברות 6 שניות. */
+  try { await Promise.race([Promise.allSettled([lmReq, ingReq]), new Promise(function(r){ setTimeout(r, 6000); })]); } catch(e) {}
 
   var sep2 = location.search ? '&' : '?';
   if (lp2Variant === 'video') {
