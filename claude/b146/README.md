@@ -25,3 +25,8 @@
 
 ## אחרי "מאשר ב146"
 העתקת `work/marketers.json` ל-`marketers/marketers.json` ב-main (קובץ חי), אימות sha, והרצת `t_b146.js` שוב על הקבצים שנפרסו.
+
+## פריסה - בוצע 08.12 15:30 (ישראל)
+יהב אישר בצ'אט הבנייה ("מאשר ב 146", 08.12 15:2X). marketers.json עם ben הועתק ל-main בקומיט 8814f17e
+(sha256 של הקובץ: 14fcedb3…, זהה לקובץ שנבדק). אומת: raw.githubusercontent.com (main) והאתר החי funnel.digitalonline.co.il
+מגישים את הקובץ החדש (אותו sha). בדיקת t_b146.js הורצה שוב על אותם בייטים: 5/5, 0 שגיאות (ben -> פיקסל NLP, Lead אחד, 35213).
