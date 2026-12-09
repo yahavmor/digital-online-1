@@ -69,6 +69,9 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
 }
+/* ב148: מעבר לסרטון הבא אחרי בקשת שיחה */
+a.btn-call{text-decoration:none;margin-top:16px;}
+.s-next{font-size:13px;color:rgba(255,255,255,.5);margin-top:2px;}
 </style>
 </head>
 <body>
@@ -118,7 +121,9 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
     <div class="success-msg" id="successMsg">
       <div class="s-icon">✅</div>
       <div class="s-title">קיבלנו!</div>
-      <div class="s-sub">נחזור אליך בזמן שבחרת.<br>בינתיים - שווה לראות את הסרטון עד הסוף.</div>
+      <div class="s-sub">נחזור אליך בזמן שבחרת.<br>בינתיים, הכנו לך סרטון נוסף שמראה איך הכל מתחבר בפועל.</div>
+      <a class="btn-call" id="nextVideoBtn" href="../funnels/two-page-funnel/two-page-funnel-2.html?panel=call&amp;from=call">▶ לסרטון הבא</a>
+      <div class="s-next">מעבירים אותך אוטומטית בעוד <span id="nextVideoSec">4</span> שניות…</div>
     </div>
   </div>
 </div>
@@ -181,6 +186,25 @@ function prefill() {
   if (!lead.name && !lead.phone) document.querySelector('.form-sub').textContent = 'השאר שם וטלפון ותגיד לנו מתי נוח לדבר.';
 }
 
+/* ב148 (09.12, בקשת בן): אחרי בקשת שיחה ממשיכים לחמם - מעבר לסרטון 2 בפאנל 2 הסרטונים.
+   הפרטים עוברים ב-sessionStorage (lp2_lead), לא בכתובת. panel=call + from=call מסמנים את המסלול. */
+var NEXT_VIDEO = '../funnels/two-page-funnel/two-page-funnel-2.html';
+var NEXT_DELAY = 4;
+function nextVideoUrl() {
+  var q = new URLSearchParams(location.search);
+  ['name','phone','email','panel','from'].forEach(function(k){ q.delete(k); });
+  if (mkCode && !q.get('marketer')) q.set('marketer', mkCode);
+  q.set('panel', 'call'); q.set('from', 'call');
+  return NEXT_VIDEO + '?' + q.toString();
+}
+function goNextVideo(name, phone) {
+  try { var l = JSON.parse(sessionStorage.getItem('lp2_lead') || '{}') || {}; l.name = name || l.name || ''; l.phone = phone || l.phone || ''; l.call_requested = Date.now(); sessionStorage.setItem('lp2_lead', JSON.stringify(l)); } catch(e) {}
+  var url = nextVideoUrl(), btn = document.getElementById('nextVideoBtn'), sec = document.getElementById('nextVideoSec'), left = NEXT_DELAY, moved = 0;
+  function go(how) { if (moved) return; moved = 1; try { dataLayer.push({event:'call_next_video', page:PAGE, how:how}); } catch(e) {} location.href = url; }
+  if (btn) { btn.href = url; btn.addEventListener('click', function(ev){ ev.preventDefault(); go('click'); }); }
+  var iv = setInterval(function(){ left--; if (sec) sec.textContent = String(Math.max(left, 0)); if (left <= 0) { clearInterval(iv); go('auto'); } }, 1000);
+}
+
 var submitted = 0;
 window.submitCall = function submitCall() {
   var name = document.getElementById('cName').value.trim();
@@ -203,6 +227,7 @@ window.submitCall = function submitCall() {
     .then(function(){
       document.getElementById('callForm').style.display = 'none';
       document.getElementById('successMsg').classList.add('show');
+      goNextVideo(name, phone);
     });
 };
 
