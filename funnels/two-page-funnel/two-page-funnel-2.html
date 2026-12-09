@@ -145,6 +145,8 @@ footer a{color:rgba(255,255,255,.2);text-decoration:none;}
 footer a:hover{color:#f59e0b;}
 footer .sep{margin:0 6px;color:rgba(255,255,255,.07);}
 
+/* ב148: מי שמגיע מבקשת שיחה (from=call) */
+.call-ok{display:none;width:100%;text-align:center;margin-bottom:16px;font-family:'Assistant',sans-serif;font-size:14px;font-weight:700;line-height:1.6;color:#d1fae5;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:10px 14px;}
 </style>
 </head>
 <body>
@@ -153,6 +155,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.07);}
 <div class="bg-bloom"></div>
 <canvas id="particles"></canvas>
 <div class="wrap">
+  <div class="call-ok" id="callOk">✅ קיבלנו את בקשת השיחה - נחזור אליך בזמן שבחרת.<br>בינתיים, הסרטון הזה בשבילך 👇</div>
     <div class="circle-badge">
     <div class="circle-num">2</div>
     <div class="circle-label">מתוך 2 שלבים</div>
@@ -246,6 +249,10 @@ const P=new URLSearchParams(location.search);
 const variant=P.get('variant')||'',sup=P.get('lm_supplier')||P.get('supplier')||'',src=P.get('utm_source')||'';
 const phone=P.get('phone')||'',email=P.get('email')||'';
 const panel=P.get('panel')||'';
+/* ב148 (09.12): הגעה מבקשת שיחה בדף הסרטון (from=call, panel=call) - פס אישור וטופס ממולא מ-sessionStorage (lp2_lead),
+   בלי פרטים בכתובת. לא נספר במדדי הפאנל (video_2, webinar). המסלול הרגיל לא משתנה. */
+const FROM_CALL=P.get('from')==='call';
+if(FROM_CALL){(function(){function f(){try{var b=document.getElementById('callOk');if(b)b.style.display='block';var l=JSON.parse(sessionStorage.getItem('lp2_lead')||'{}')||{};[['wName',l.name],['wPhone',l.phone],['wEmail',l.email]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&!el.value&&x[1])el.value=x[1];});}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})();}
 dataLayer.push({event:'page_view',page:PAGE,source_variant:variant,supplier:sup,utm_source:src});
 /* Sequential funnel gate -- see two-page-funnel-1.html for the full
    explanation. Only counts if this browser already has a marker showing
@@ -256,9 +263,9 @@ try {
   var MAX_KEY = 'do_max_step_' + FUNNEL_PREFIX;
   var prevMax = parseInt(localStorage.getItem(MAX_KEY), 10) || 0;
   var inSequence = (STEP_NUM === 1) || (prevMax >= STEP_NUM - 1);
-  if (panel && inSequence) fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'video_2',panel:panel})}).catch(function(){});
+  if (panel && inSequence && !FROM_CALL) fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'video_2',panel:panel})}).catch(function(){});
   if (inSequence && STEP_NUM > prevMax) localStorage.setItem(MAX_KEY, String(STEP_NUM));
-} catch(e) { if(panel)fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'video_2',panel:panel})}).catch(function(){}); }
+} catch(e) { if(panel&&!FROM_CALL)fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'video_2',panel:panel})}).catch(function(){}); }
 if(typeof fbq!=='undefined')fbq('track','PageView');
 const sd={};[25,50,75,100].forEach(d=>sd[d]=0);
 window.addEventListener('scroll',()=>{
@@ -314,7 +321,7 @@ function submitFullTraining(){
      by the Two-Page Funnel vs Funnel D V2 head-to-head comparison. The
      metric id is still literally "webinar" in the sheet/Make wiring, but
      it now represents this end-of-funnel details submission. */
-  try { fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'webinar',panel:panel})}).catch(function(){}); } catch(e) {}
+  if(!FROM_CALL){ try { fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'webinar',panel:panel})}).catch(function(){}); } catch(e) {} }
 
   resolveSupplier({supplier:sup,marketer:P.get('marketer')||''}).then(function(resolvedSupplier){
     var lmP=new URLSearchParams();
