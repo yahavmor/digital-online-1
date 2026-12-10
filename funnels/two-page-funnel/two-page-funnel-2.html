@@ -243,6 +243,12 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.07);}
 
 const PAGE='two_page_funnel_video_2';
 const WARM_HOOK='https://hook.eu1.make.com/c9qhmr58danh8qs2mfd07z58w932begf'; /* ב150 */
+/* ב151 (10.12, בקשת בן): ליד חם -> אירוע WarmLead לפיקסל NLP בלבד, כדי לבנות קהל חם בלי הלידים הקרים של דף הנחיתה. */
+function warmLead(src){try{
+  if(!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');}
+  if(!window.__nlpWarmInit){fbq('init','1651086743466533');window.__nlpWarmInit=1;}
+  fbq('trackSingleCustom','1651086743466533','WarmLead',{source:src});
+}catch(e){}}
 const WEBHOOK='https://hook.eu1.make.com/ylf5uesfcqpyaxaxtvayjx08h9rrwqr2';
 const TRACK_HOOK='https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
 window.dataLayer=window.dataLayer||[];
@@ -306,6 +312,7 @@ function submitFullTraining(){
   btn.disabled=true;btn.innerHTML='שולח…';
   var secs=Math.round((Date.now()-t0)/1000);
   try{dataLayer.push({event:'next_step_click',page:PAGE,pct_watched:lastPct,seconds_on_page:secs});}catch(err){}
+  warmLead(FROM_CALL?'full_training_after_call':'full_training');
   if(navigator.sendBeacon){
     navigator.sendBeacon(WEBHOOK,JSON.stringify({event:'next_step_click',page:PAGE,phone:wphone,email:wemail,pct_watched:lastPct,seconds_on_page:secs,supplier:sup,utm_source:src,timestamp:new Date().toLocaleString('he-IL')}));
   }
