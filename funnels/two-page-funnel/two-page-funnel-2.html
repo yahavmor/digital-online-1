@@ -242,6 +242,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.07);}
 })();
 
 const PAGE='two_page_funnel_video_2';
+const WARM_HOOK='https://hook.eu1.make.com/c9qhmr58danh8qs2mfd07z58w932begf'; /* ב150 */
 const WEBHOOK='https://hook.eu1.make.com/ylf5uesfcqpyaxaxtvayjx08h9rrwqr2';
 const TRACK_HOOK='https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
 window.dataLayer=window.dataLayer||[];
@@ -317,6 +318,8 @@ function submitFullTraining(){
      milestone. (There's no webinar signup anymore; leaving your details
      here is the end goal.) */
   fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:wphone,name:name,email:wemail,stage:6,stage_label:'details_submitted',panel:panel}),keepalive:true}).catch(function(){});
+  /* ב150 (10.12, בקשת בן): ליד חם - סיים את הסרטונים והשאיר פרטים להדרכה המלאה -> מייל לבן (תרחיש 9095589). */
+  try{fetch(WARM_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:wphone,email:wemail,marketer:P.get('marketer')||'',panel:panel,from:P.get('from')||'',utm_source:src,page:PAGE}),keepalive:true}).catch(function(){});}catch(e){}
   /* Dashboard metric -- feeds the f6_webinar / f7_webinar sheet cells used
      by the Two-Page Funnel vs Funnel D V2 head-to-head comparison. The
      metric id is still literally "webinar" in the sheet/Make wiring, but
