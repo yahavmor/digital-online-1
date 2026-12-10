@@ -188,6 +188,12 @@ function prefill() {
 
 /* ב148 (09.12, בקשת בן): אחרי בקשת שיחה ממשיכים לחמם - מעבר לסרטון 2 בפאנל 2 הסרטונים.
    הפרטים עוברים ב-sessionStorage (lp2_lead), לא בכתובת. panel=call + from=call מסמנים את המסלול. */
+/* ב151 (10.12, בקשת בן): ליד חם -> אירוע WarmLead לפיקסל NLP בלבד, כדי לבנות קהל חם בלי הלידים הקרים של דף הנחיתה. */
+function warmLead(src){try{
+  if(!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');}
+  if(!window.__nlpWarmInit){fbq('init','1651086743466533');window.__nlpWarmInit=1;}
+  fbq('trackSingleCustom','1651086743466533','WarmLead',{source:src});
+}catch(e){}}
 var NEXT_VIDEO = '../funnels/two-page-funnel/two-page-funnel-2.html';
 var NEXT_DELAY = 4;
 function nextVideoUrl() {
@@ -220,6 +226,7 @@ window.submitCall = function submitCall() {
   var btn = document.getElementById('callBtn'); btn.disabled = true; btn.textContent = 'שולח…';
   try { dataLayer.push({event:'call_requested', page:PAGE, call_time:when, video_pct:videoPct}); } catch(e) {}
   try { if (typeof fbq === 'function') fbq('track', 'Contact'); } catch(e) {}
+  warmLead('call_request');
   var body = { event: 'call_request', page: PAGE, name: name, phone: phone, email: lead.email || '', marketer: mkCode,
     variant: VARIANT, call_time: when, video_pct: videoPct, panel: 'v', src: lead.src || '', timestamp: new Date().toLocaleString('he-IL') };
   fetch(CALL_HOOK, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body), keepalive: true })
