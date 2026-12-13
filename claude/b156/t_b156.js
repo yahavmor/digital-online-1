@@ -20,9 +20,11 @@ async function ctx(browser) {
     if (u.hostname === 'funnel.digitalonline.co.il') {
       const n = u.pathname.split('/').pop();
       if (/^landing_option2(_warmup|_pre|_pre_regular|_call)?\.html$/.test(n)) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: file(n) });
+      if (n === 'two-page-funnel-1.html') return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: file(n) });
       if (/^\/shared\/(pixels|params)\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: file(n) });
       if (u.pathname === '/marketers/marketers.json') return r.fulfill({ status: 200, contentType: 'application/json', body: file('marketers.json') });
       if (/\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+      if (/\.mp4$/.test(u.pathname)) return;   // קובץ וידאו: נשאר בהמתנה, אחרת הנגן נופל למקום השמור
       return r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>stub ' + u.pathname + '</body></html>' });
     }
     if (u.hostname.endsWith('make.com')) {
@@ -160,15 +162,25 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     ok(/הכנסה מהבית\s*זה אפשרי!/.test(txt) && /קבלו מדריך חינם/.test(txt) && !(await p.$('.countdown-clock')), 'REGULAR: אותם טקסטים, בלי טיימר');
     await c.close();
   }
-  // יא) קרלין: אותו דף עם marketer=karlen - הספק והפיקסל שלה מ-marketers.json
+  // יא) סגירת בדיקת הסרטון במסלול הרגיל (יהב 13.12): בשתי הזרועות הליד מקבל סרטון מיד אחרי הטופס
   {
     const { c, p, calls, errs } = await ctx(browser);
-    await submit(p, 'landing_option2_pre.html', 'marketer=karlen'); await p.waitForTimeout(600);
-    const lm = calls.find(x => x.key === 'LM'), ing = calls.find(x => x.key === 'ING');
-    ok(lm && /lm_supplier=43121/.test(lm.body.qs), 'KARLEN: ליד מנג\'ר עם הספק של קרלין (43121)');
-    ok(ing && ing.body && ing.body.marketer === 'karlen' && String(ing.body.stage) === '1', 'KARLEN: INGEST שלב 1, marketer=karlen');
-    ok(/landing_option2_warmup\.html\?marketer=karlen$/.test(p.url()), 'KARLEN: אחרי הטופס - המשפך עם marketer=karlen');
-    ok(errs.length === 0, 'KARLEN: 0 שגיאות JS');
+    await submit(p, 'landing_option2_pre_regular.html', 'marketer=rachel&lp2v=video'); await p.waitForTimeout(900);
+    ok(/landing_option2_call\.html/.test(p.url()), 'REGULAR/video: אחרי הטופס דף השיחה ' + p.url());
+    const hasVideo = await p.evaluate(() => !!document.querySelector('.video-box video, .video-box iframe') && /7 דקות/.test(document.body.innerText));
+    const vcfg = await p.evaluate(() => (typeof VIDEO === 'object' && VIDEO.type) || '');
+    ok(hasVideo && vcfg === 'mp4', 'REGULAR/video: הסרטון (ע32, mp4) מורכב בראש דף השיחה, לפני בקשת השיחה');
+    ok(errs.length === 0, 'REGULAR/video: 0 שגיאות JS ' + JSON.stringify(errs));
+    await c.close();
+  }
+  {
+    const { c, p, calls, errs } = await ctx(browser);
+    await submit(p, 'landing_option2_pre_regular.html', 'marketer=rachel&lp2v=funnel6'); await p.waitForTimeout(1200);
+    const u = new URL(p.url());
+    ok(/two-page-funnel-1\.html$/.test(u.pathname) && u.searchParams.get('panel') === '6', 'REGULAR/funnel6: אחרי הטופס משפך 6 ' + p.url());
+    const v = await p.evaluate(() => { const v = document.getElementById('vimeoPlayer'); return v ? v.tagName + '|' + (v.getAttribute('src') || '') : ''; });
+    ok(/^VIDEO\|.*two-page-funnel-video1\.mp4$/.test(v), 'REGULAR/funnel6: סרטון 1 של המשפך הקיים בראש הדף (' + v + ')');
+    ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'video_1' && String(x.body.panel) === '6'), 'REGULAR/funnel6: נרשם video_1 לפאנל 6');
     await c.close();
   }
   await browser.close();

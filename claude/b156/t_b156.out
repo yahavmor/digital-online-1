@@ -22,7 +22,7 @@ PASS PRE: בלי entry panel 6
 PASS PRE: בלי בקשת שיחה מהדף המקדים
 PASS PRE: 6 שליחות בלי lp2v - כולן למשפך החימום
 PASS PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)
-PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["funnel6","warmup","video"]
+PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["warmup","video","funnel6"]
 PASS PRE: pixels.js ו-marketers.json נטענים כמו בקיים
 PASS PRE: אין טיימר של דקה ואין countdown.js (0)
 PASS PRE בלי טיימר: 0 שגיאות JS []
@@ -31,8 +31,10 @@ PASS REGULAR: ליד מנג'ר עם הספק של רחל
 PASS REGULAR: INGEST שלב 1, marketer=rachel
 PASS REGULAR: 0 שגיאות JS
 PASS REGULAR: אותם טקסטים, בלי טיימר
-PASS KARLEN: ליד מנג'ר עם הספק של קרלין (43121)
-PASS KARLEN: INGEST שלב 1, marketer=karlen
-PASS KARLEN: אחרי הטופס - המשפך עם marketer=karlen
-PASS KARLEN: 0 שגיאות JS
-TOTAL 37/37
+PASS REGULAR/video: אחרי הטופס דף השיחה https://funnel.digitalonline.co.il/landing-pages/landing_option2_call.html?marketer=rachel&lp2v=video
+PASS REGULAR/video: הסרטון (ע32, mp4) מורכב בראש דף השיחה, לפני בקשת השיחה
+PASS REGULAR/video: 0 שגיאות JS []
+PASS REGULAR/funnel6: אחרי הטופס משפך 6 https://funnel.digitalonline.co.il/funnels/two-page-funnel/two-page-funnel-1.html?marketer=rachel&lp2v=funnel6&panel=6&phone=0500000156&email=b156%40example.com
+PASS REGULAR/funnel6: סרטון 1 של המשפך הקיים בראש הדף (VIDEO|../../extra/two-page-funnel-video1.mp4)
+PASS REGULAR/funnel6: נרשם video_1 לפאנל 6
+TOTAL 39/39
