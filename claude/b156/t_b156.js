@@ -19,7 +19,7 @@ async function ctx(browser) {
     const u = new URL(r.request().url());
     if (u.hostname === 'funnel.digitalonline.co.il') {
       const n = u.pathname.split('/').pop();
-      if (/^landing_option2(_warmup|_pre|_call)?\.html$/.test(n)) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: file(n) });
+      if (/^landing_option2(_warmup|_pre|_pre_regular|_call)?\.html$/.test(n)) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: file(n) });
       if (/^\/shared\/(pixels|params)\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: file(n) });
       if (u.pathname === '/marketers/marketers.json') return r.fulfill({ status: 200, contentType: 'application/json', body: file('marketers.json') });
       if (/\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
@@ -130,6 +130,36 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     await c.close();
   }
 
+  // ט) 13.12 (יהב): בלי טיימר בדף המקדים
+  {
+    const { c, p, errs } = await ctx(browser);
+    await p.goto(BASE + 'landing_option2_pre.html?marketer=rachel', { waitUntil: 'load' }); await p.waitForTimeout(500);
+    const n = await p.evaluate(() => document.querySelectorAll('.countdown-clock, .cd-secs, .cd-mins, script[src*="countdown"]').length);
+    ok(n === 0, 'PRE: אין טיימר של דקה ואין countdown.js (' + n + ')');
+    ok(errs.length === 0, 'PRE בלי טיימר: 0 שגיאות JS ' + JSON.stringify(errs));
+    await c.close();
+  }
+  // י) מצב רגיל (--regular): הדף המקדים בלבד, אחרי הטופס המסלול הרגיל (סרטון/משפך 6), בלי משפך החימום
+  {
+    const seen = {}; let callsLast = null, errsAll = [];
+    for (let i = 0; i < 12; i++) {
+      const { c, p, calls, errs } = await ctx(browser);
+      await submit(p, 'landing_option2_pre_regular.html', 'marketer=rachel');
+      await p.waitForTimeout(600);
+      const u = new URL(p.url()); const v = /landing_option2_call/.test(u.pathname) ? 'video' : /two-page-funnel-1/.test(u.pathname) && u.searchParams.get('panel') === '6' ? 'funnel6' : /warmup/.test(u.pathname) ? 'warmup' : 'other:' + u.pathname;
+      seen[v] = (seen[v] || 0) + 1; callsLast = calls; errsAll = errsAll.concat(errs); await c.close();
+    }
+    ok(!seen.warmup && !Object.keys(seen).some(k => k.startsWith('other')) && seen.video && seen.funnel6, 'REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup ' + JSON.stringify(seen));
+    const lm = callsLast.find(x => x.key === 'LM'), ing = callsLast.find(x => x.key === 'ING');
+    ok(lm && /lm_supplier=45165/.test(lm.path + JSON.stringify(lm.body)), 'REGULAR: ליד מנג\'ר עם הספק של רחל');
+    ok(ing && ing.body && String(ing.body.stage) === '1' && ing.body.marketer === 'rachel', 'REGULAR: INGEST שלב 1, marketer=rachel');
+    ok(errsAll.length === 0, 'REGULAR: 0 שגיאות JS');
+    const { c, p } = await ctx(browser);
+    await p.goto(BASE + 'landing_option2_pre_regular.html?marketer=rachel', { waitUntil: 'load' }); await p.waitForTimeout(400);
+    const txt = await p.evaluate(() => document.body.innerText.replace(/\n/g, ' '));
+    ok(/הכנסה מהבית\s*זה אפשרי!/.test(txt) && /קבלו מדריך חינם/.test(txt) && !(await p.$('.countdown-clock')), 'REGULAR: אותם טקסטים, בלי טיימר');
+    await c.close();
+  }
   await browser.close();
   outLines.push('TOTAL ' + pass + '/' + (pass + fail));
   fs.writeFileSync(path.join(__dirname, 't_b156.out'), outLines.join('\n') + '\n');

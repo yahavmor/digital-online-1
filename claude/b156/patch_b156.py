@@ -4,17 +4,31 @@
 עד שהבאנר בתיקייה: מקום שמור מסומן בראש הדף (#heroPh) במקום התמונה.
 הטופס, ההוקים, ליד מנג'ר והפיקסל נשארים זהים. משתנים רק: טקסטים של ההירו והפופאפ,
 הכותרת, והזרוע אחרי הטופס נכפית ל-warmup (WARMUP_SHARE=1).
-שימוש: patch_b156.py <in landing_option2.html> <out landing_option2_pre.html>
+שימוש: patch_b156.py <in landing_option2.html> <out landing_option2_pre.html> [--regular]
+--regular: אחרי הטופס המסלול הרגיל (כמו הדף הקיים) במקום משפך החימום - לבדיקה על רחל עם הבאנר והדף המקדים בלבד.
+13.12 (יהב): הטיימר של דקה הוסר מהדף המקדים.
 כל בלוק ישן חייב להופיע בדיוק פעם אחת, אחרת הסקריפט נעצר."""
 import sys, hashlib
 src, dst = sys.argv[1], sys.argv[2]
+REGULAR = '--regular' in sys.argv[3:]   # בדיקה על רחל עם הבאנר והדף המקדים בלבד: אחרי הטופס המסלול הרגיל (סרטון/משפך 6), בלי משפך החימום
 s = open(src, encoding='utf-8').read()
 print('in ', hashlib.sha256(s.encode()).hexdigest()[:16])
 REPL = [
  ('<title>דיגיטל אונליין | משהו קורה עכשיו</title>',
   '<title>דיגיטל אונליין | הכנסה מהבית זה אפשרי</title>'),
  ("var WARMUP_SHARE = 0.5;",
+  "var WARMUP_SHARE = 0; /* ב156 (מצב רגיל): דף מקדים בלבד - אחרי הטופס המסלול הרגיל כמו בדף הקיים (?lp2v= עדיין כופה לבדיקות) */" if REGULAR else
   "var WARMUP_SHARE = 1; /* ב156: דף מקדים - אחרי הטופס תמיד משפך החימום (?lp2v= עדיין כופה לבדיקות) */"),
+ # 13.12 (יהב): בלי טיימר של דקה בדף המקדים - אין מאחוריו מועד אמיתי
+ ('<script src="/shared/countdown.js"></script>\n', ''),
+ ('''    <div class="countdown-clock">
+      <div class="cc-digits">
+        <div class="cc-box"><span class="cc-num cd-secs">00</span><span class="cc-unit">שניות</span></div>
+        <div class="cc-sep">:</div>
+        <div class="cc-box"><span class="cc-num cd-mins">01</span><span class="cc-unit">דקות</span></div>
+      </div>
+    </div>
+''', ''),
  ('</style>\n<script>\n  var TRACK_HOOK =',
   '.hero-banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);}\n.hero-ph{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:1/1;max-height:300px;margin:0 auto 16px;border:2px dashed rgba(34,211,238,.7);border-radius:12px;background:rgba(34,211,238,.06);color:#9be9f5;font-size:14px;line-height:1.5;text-align:center;padding:16px;}\n.hero-ph b{font-size:16px;color:#fff;}\n</style>\n<script>\n  var TRACK_HOOK ='),
  ('<h1 class="card-headline">משהו קורה עכשיו —<br>ואנשים כבר מייצרים תוצאות.</h1>',
