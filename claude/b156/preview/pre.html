@@ -112,6 +112,8 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
 }
 .hero-banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.hero-ph{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:1/1;max-height:300px;margin:0 auto 16px;border:2px dashed rgba(34,211,238,.7);border-radius:12px;background:rgba(34,211,238,.06);color:#9be9f5;font-size:14px;line-height:1.5;text-align:center;padding:16px;}
+.hero-ph b{font-size:16px;color:#fff;}
 </style>
 <script>
   var TRACK_HOOK = 'https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
@@ -293,7 +295,8 @@ window.submitForm = async function submitForm() {
 
 <div class="page-wrap">
   <div class="card">
-    <img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="הכנסה מהבית זה אפשרי!" onerror="this.style.display='none'"/>
+    <img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="הכנסה מהבית זה אפשרי!" onerror="this.style.display='none';document.getElementById('heroPh').style.display='flex'"/>
+    <div class="hero-ph" id="heroPh"><b>מקום שמור לבאנר</b>"הכנסה מהבית זה אפשרי!"<br><small>הבאנר ייכנס כאן מתיקיית "הוכחות למשפך החימום"</small></div>
     <h1 class="card-headline">הכנסה מהבית<br>זה אפשרי!</h1>
     <div class="card-sub">לומדים, עובדים ויוצרים לעצמכם<br>עתיד כלכלי חדש</div>
     <p class="tension-line">נמאס לכם לחשב כל הוצאה? יש דרך אחרת</p>

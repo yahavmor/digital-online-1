@@ -22,6 +22,6 @@ PASS PRE: בלי entry panel 6
 PASS PRE: בלי בקשת שיחה מהדף המקדים
 PASS PRE: 6 שליחות בלי lp2v - כולן למשפך החימום
 PASS PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)
-PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["funnel6","warmup","video"]
+PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["warmup","video","funnel6"]
 PASS PRE: pixels.js ו-marketers.json נטענים כמו בקיים
 TOTAL 26/26
