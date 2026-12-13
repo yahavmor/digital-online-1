@@ -1,0 +1,39 @@
+PASS LP: הפניה למשפך החימום עם אותם פרמטרים: https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=shira&utm_source=fb&lp2v=warmup
+PASS LP: הכתובת בלי טלפון ומייל
+PASS LP: קליטה שלב 1 עם variant=warmup ו-marketer=shira
+PASS LP: ליד מנג'ר נשלח
+PASS LP: התראה לבן עם variant=warmup
+PASS LP: בלי entry panel 6
+PASS LP: lp2_lead ב-sessionStorage עם variant=warmup
+PASS WARM: שלב 1 נרשם (stage 11, warm_1, heat 10, marketer)
+PASS WARM: אירוע לגיליון w1 בלי פרטים אישיים
+PASS WARM: רק שלב 1 מוצג
+PASS WARM: מקום שמור לסרטון 1
+PASS WARM: המשך נעול לפני תשובה
+PASS WARM: המשך נפתח אחרי תשובה
+PASS WARM: שלב 2 נרשם (heat 25, תשובה q1)
+PASS WARM: שלב 2 מוצג
+PASS WARM: שלב 3 נרשם (heat 55 = 10+15+10+20)
+PASS WARM: שלב 4 נרשם אחרי דילוג (heat 80, how=skip)
+PASS WARM: שם וטלפון ממולאים מראש
+PASS WARM: "בן יתקשר אליך אישית"
+PASS WARM: שליחה בלי שעה -> שגיאה, בלי בקשה
+PASS WARM: בקשת שיחה אחת להוק ב143 עם כל השדות (heat 110, hot): {"event":"call_request","page":"landing_option2_warmup","name":"בדיקה ב155","phone":"0500000155","email":"b155@example.com","marketer":"shira","variant":"warmup","call_time":"היום בערב (16-20)","video_pct":0,"panel":"w4","src":"fb","heat":110,"heat_bucket":"hot","answers":"q1=שכיר/ה, רוצה הכנסה נוספת | q2=שעתיים | q2_heat=10","timestamp":"13.12.2026, 14:14:28"}
+PASS WARM: הודעת "בן יתקשר אליך"
+PASS WARM: שליחה כפולה חסומה
+PASS WARM: רענון חוזר לשלב 4
+PASS WARM: רענון לא רושם שלב מחדש
+PASS LP+WARM: 0 שגיאות JS []
+PASS LP: בלי lp2v - רק video/funnel6 בהגרלה: {"funnel6":14,"video":10}
+PASS LP: lp2v=video -> דף השיחה כמו היום: https://funnel.digitalonline.co.il/landing-pages/landing_option2_call.html?marketer=rami&lp2v=video
+PASS LP video: קליטה עם variant=video
+PASS LP video: 0 שגיאות JS
+PASS LP: lp2v=funnel6 -> פאנל 6 כמו היום (עם entry): https://funnel.digitalonline.co.il/funnels/two-page-funnel/two-page-funnel-1.html?marketer=rami&lp2v=funnel6&panel=6&phone=0500000155&email=b155%40example.com
+PASS LP funnel6: קליטה עם variant=funnel6
+PASS LP funnel6: 0 שגיאות JS
+PASS WARM ישיר: בלי טלפון - לא נרשם למאגר
+PASS WARM ישיר: אירוע לגיליון w1 עם marketer
+PASS WARM ישיר: טופס ריק עם הנחיה
+PASS WARM: ?ws=3 קופץ לשלב 3 (בדיקות)
+PASS WARM ישיר: 0 שגיאות JS
+TOTAL 38/38
