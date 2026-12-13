@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<title>דיגיטל אונליין | שעתיים ביום דרך הדיגיטל - איך זה עובד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Assistant:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script src="/shared/params.js"></script>
+<script src="/shared/pixels.js"></script>
+<script>
+(function(w,d,s,l,i){
+  w[l]=w[l]||[];
+  w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;
+  j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WHCW874B');
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:100svh;color:#fff;display:flex;flex-direction:column;align-items:center;position:relative;background-color:#0A0F1C;background-image:radial-gradient(ellipse at 50% 0%,rgba(212,168,67,.18),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(212,168,67,.08),transparent 60%);}
+.page-wrap{position:relative;z-index:2;width:100%;max-width:560px;padding:0 16px 60px;display:flex;flex-direction:column;align-items:center;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 8px rgba(74,222,128,.15);}50%{box-shadow:0 0 22px rgba(74,222,128,.45);}}
+@keyframes btnPulse{0%,100%{box-shadow:0 6px 30px rgba(212,168,67,.45);}50%{box-shadow:0 8px 40px rgba(212,168,67,.75);}}
+.top-badge{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:7px 18px;margin:22px 0 14px;font-size:13px;font-weight:700;animation:fadeDown .5s ease both,badgeGlow 2.5s 1s ease-in-out infinite;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);color:#4ade80;}
+.steps{display:flex;gap:6px;width:100%;margin-bottom:14px;}
+.steps span{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.12);}
+.steps span.done{background:linear-gradient(90deg,#b8860a,#f5c842);}
+.steps span.cur{background:rgba(245,200,66,.55);}
+.step-label{font-size:12px;color:rgba(255,255,255,.4);text-align:center;margin-bottom:6px;}
+.headline{font-size:clamp(23px,6.3vw,31px);font-weight:900;text-align:center;line-height:1.25;margin-bottom:8px;background:linear-gradient(160deg,#fff8cc 0%,#f5c842 30%,#d4920a 60%,#fff0a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .6s ease both;}
+.sub{font-size:clamp(14px,3.8vw,16px);color:rgba(255,255,255,.65);text-align:center;line-height:1.7;margin-bottom:18px;animation:fadeUp .6s .1s ease both;}
+.video-card{width:100%;border-radius:16px;padding:10px;position:relative;overflow:hidden;animation:fadeUp .6s .15s ease both;background:linear-gradient(145deg,rgba(15,12,2,.95),rgba(25,20,3,.98));border:1.5px solid rgba(212,168,67,.45);box-shadow:0 10px 40px rgba(0,0,0,.5);margin-bottom:14px;}
+.video-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;}
+.video-box iframe,.video-box video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+.video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:rgba(255,255,255,.55);font-size:14px;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(212,168,67,.18),transparent 60%);}
+.video-ph .play{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#b8860a,#f5c842,#d4920a);display:flex;align-items:center;justify-content:center;color:#000;font-size:26px;font-weight:900;padding-right:4px;}
+.video-ph strong{color:#f0c040;font-size:16px;}
+.video-note{font-size:12px;color:rgba(255,255,255,.35);text-align:center;margin-top:8px;}
+.q-card{width:100%;border-radius:16px;padding:18px 16px 14px;animation:fadeUp .6s .2s ease both;background:linear-gradient(145deg,rgba(15,12,2,.95),rgba(25,20,3,.98));border:1.5px solid rgba(212,168,67,.3);box-shadow:0 10px 40px rgba(0,0,0,.45);margin-bottom:14px;}
+.q-title{font-size:17px;font-weight:800;text-align:center;line-height:1.4;margin-bottom:12px;color:#fff;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{width:100%;min-height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-family:'Heebo',sans-serif;font-size:15px;font-weight:700;padding:10px 14px;cursor:pointer;text-align:right;transition:all .15s;}
+.opt:hover{border-color:rgba(245,200,66,.6);}
+.opt.sel{border-color:#f5c842;background:rgba(245,200,66,.14);color:#fff8cc;}
+.btn-next{display:flex;width:100%;height:56px;background:linear-gradient(135deg,#b8860a,#f5c842,#d4920a);color:#000;font-family:'Heebo',sans-serif;font-size:19px;font-weight:900;border:none;border-radius:10px;cursor:pointer;align-items:center;justify-content:center;gap:8px;margin-top:12px;animation:btnPulse 2.4s ease-in-out infinite;transition:transform .15s;}
+.btn-next:hover{transform:translateY(-1px);}
+.btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none;animation:none;}
+.skip{display:block;text-align:center;font-size:12px;color:rgba(255,255,255,.35);margin-top:10px;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:'Heebo',sans-serif;width:100%;}
+.form-card{width:100%;border-radius:16px;padding:22px 18px 18px;position:relative;animation:fadeUp .6s .25s ease both;background:linear-gradient(145deg,rgba(15,12,2,.95),rgba(25,20,3,.98));border:1.5px solid rgba(212,168,67,.45);box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.form-title{font-size:21px;font-weight:900;text-align:center;line-height:1.3;margin-bottom:6px;color:#fff;}
+.form-sub{font-size:14px;color:rgba(255,255,255,.6);text-align:center;line-height:1.6;margin-bottom:16px;}
+.lbl{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);margin:0 2px 5px;}
+.field{width:100%;height:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-family:'Heebo',sans-serif;font-size:16px;padding:0 14px;margin-bottom:12px;outline:none;direction:rtl;text-align:right;}
+.field::placeholder{direction:rtl;text-align:right;color:rgba(255,255,255,.35);}
+.field:focus{border-color:#f5c842;background:rgba(255,255,255,.09);}
+select.field{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.5) 50%),linear-gradient(135deg,rgba(255,255,255,.5) 50%,transparent 50%);background-position:calc(0% + 20px) 50%,calc(0% + 15px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;}
+select.field option{color:#000;}
+.err{font-size:12px;color:#ff7070;margin:-8px 0 8px 2px;display:none;}
+.err.show{display:block;}
+.btn-call{display:flex;width:100%;height:56px;background:linear-gradient(135deg,#b8860a,#f5c842,#d4920a);color:#000;font-family:'Heebo',sans-serif;font-size:19px;font-weight:900;border:none;border-radius:10px;cursor:pointer;align-items:center;justify-content:center;gap:8px;margin-top:4px;animation:btnPulse 2.4s ease-in-out infinite;transition:transform .15s;}
+.btn-call:disabled{opacity:.6;cursor:not-allowed;transform:none;animation:none;}
+.reassure{font-size:11px;color:rgba(255,255,255,.3);text-align:center;line-height:1.6;margin-top:10px;}
+.success-msg{display:none;text-align:center;padding:18px 0 8px;}
+.success-msg.show{display:block;}
+.s-icon{font-size:44px;margin-bottom:10px;}
+.s-title{font-size:22px;font-weight:900;color:#4ade80;margin-bottom:6px;}
+.s-sub{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;}
+.stage{display:none;width:100%;flex-direction:column;align-items:center;}
+.stage.on{display:flex;}
+footer{position:relative;z-index:2;width:100%;border-top:1px solid rgba(255,255,255,.06);padding:14px 20px;text-align:center;font-family:'Assistant',sans-serif;font-size:11px;color:rgba(255,255,255,.18);line-height:2;}
+footer a{color:rgba(255,255,255,.22);text-decoration:none;}
+footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHCW874B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="page-wrap">
+  <div class="top-badge" id="topBadge">✓ הפרטים נשמרו - 4 סרטונים קצרים לפניך</div>
+  <div class="steps" id="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="step-label" id="stepLabel">שלב 1 מתוך 4</div>
+
+  <!-- שלב 1 -->
+  <section class="stage" data-stage="1">
+    <h1 class="headline">הסרטון החינם שלך<br>מוכן</h1>
+    <p class="sub">השארת פרטים, הנה הסרטון שהובטח.<br>בן מראה למה אפשר לעבוד שעתיים ביום דרך הדיגיטל, ולמה זו שיטה ולא סיסמה.</p>
+    <div class="video-card"><div class="video-box" data-video="1"><div class="video-ph"><div class="play">▶</div><strong>הסרטון החינם (1) יעלה כאן</strong><span>קצר · בסגנון סרטון 7 הדקות, בלי מנחה</span></div></div><div class="video-note">🔒 בלי התחייבות · אפשר לראות גם מהנייד</div></div>
+    <div class="q-card">
+      <p class="q-title">כדי שבן ידע מה לספר לך - מה הכי מתאר אותך היום?</p>
+      <div class="opts" data-q="q1">
+        <button class="opt" data-v="שכיר/ה, רוצה הכנסה נוספת">שכיר/ה, ורוצה הכנסה נוספת</button>
+        <button class="opt" data-v="עצמאי/ת">עצמאי/ת, ורוצה לגדול</button>
+        <button class="opt" data-v="בין עבודות / מחפש/ת כיוון">בין עבודות או מחפש/ת כיוון</button>
+        <button class="opt" data-v="סטודנט/ית או בהורות">סטודנט/ית או בתקופת הורות</button>
+      </div>
+      <button class="btn-next" data-next="2" disabled>המשך לסרטון 2 ⬅</button>
+      <button class="skip" data-skip="2">להמשיך בלי לענות</button>
+    </div>
+  </section>
+
+  <!-- שלב 2 -->
+  <section class="stage" data-stage="2">
+    <h1 class="headline">איך זה עובד בפועל -<br>דוגמה מקמפיין אמיתי</h1>
+    <p class="sub">לא תיאוריה. בסרטון: צילום של קמפיין אמיתי ומה עלה כל ליד,<br>ומה החלק שלך בשעתיים האלה. העלויות משתנות בין קמפיינים.</p>
+    <div class="video-card"><div class="video-box" data-video="2"><div class="video-ph"><div class="play">▶</div><strong>סרטון 2 יעלה כאן</strong><span>60-120 שניות · מאחורי הקלעים</span></div></div><div class="video-note">🔒 נתונים אמיתיים בלבד, בלי הבטחות</div></div>
+    <div class="q-card">
+      <p class="q-title">כמה זמן ביום תוכל/י להקדיש לזה בהתחלה?</p>
+      <div class="opts" data-q="q2">
+        <button class="opt" data-v="עד שעה" data-heat="0">עד שעה</button>
+        <button class="opt" data-v="שעתיים" data-heat="10">בערך שעתיים, כמו במודעה</button>
+        <button class="opt" data-v="יותר משעתיים" data-heat="15">יותר משעתיים</button>
+      </div>
+      <button class="btn-next" data-next="3" disabled>המשך לסרטון 3 ⬅</button>
+      <button class="skip" data-skip="3">להמשיך בלי לענות</button>
+    </div>
+  </section>
+
+  <!-- שלב 3 -->
+  <section class="stage" data-stage="3">
+    <h1 class="headline">מה צריך כדי להתחיל -<br>ומה לא צריך</h1>
+    <p class="sub">בלי ניסיון קודם, בלי להשקיע הון.<br>בן מסביר מה באמת נדרש ממך, ומה הצוות עושה בשבילך.</p>
+    <div class="video-card"><div class="video-box" data-video="3"><div class="video-ph"><div class="play">▶</div><strong>סרטון 3 יעלה כאן</strong><span>60-120 שניות · מה נדרש ממך</span></div></div><div class="video-note">🔒 בלי התחייבות</div></div>
+    <div class="q-card">
+      <p class="q-title">מה הכי חשוב לך בדרך הזו?</p>
+      <div class="opts" data-q="q3">
+        <button class="opt" data-v="הכנסה נוספת מהבית">הכנסה נוספת מהבית</button>
+        <button class="opt" data-v="להחליף את העבודה">בסוף להחליף את העבודה הנוכחית</button>
+        <button class="opt" data-v="ליווי צמוד">שיהיה מישהו שמלווה אותי צמוד</button>
+        <button class="opt" data-v="להבין קודם">קודם להבין לעומק, אחר כך להחליט</button>
+      </div>
+      <button class="btn-next" data-next="4" disabled>המשך לסרטון האחרון ⬅</button>
+      <button class="skip" data-skip="4">להמשיך בלי לענות</button>
+    </div>
+  </section>
+
+  <!-- שלב 4 -->
+  <section class="stage" data-stage="4">
+    <h1 class="headline">הכוח בידיים שלך -<br>ומה קורה עכשיו</h1>
+    <p class="sub">הסרטון האחרון, עם הודעות אמיתיות משותפים.<br>אחריו בן יתקשר אליך אישית, בזמן שנוח לך.</p>
+    <div class="video-card"><div class="video-box" data-video="4"><div class="video-ph"><div class="play">▶</div><strong>סרטון 4 יעלה כאן</strong><span>60-120 שניות · כוח ועוצמה</span></div></div><div class="video-note">🔒 בלי התחייבות</div></div>
+    <div class="form-card">
+      <div id="callForm">
+        <p class="form-title">בן יתקשר אליך אישית</p>
+        <p class="form-sub">הפרטים כבר אצלנו. רק תגיד/י מתי נוח לדבר.</p>
+        <label class="lbl" for="cName">שם</label>
+        <input class="field" id="cName" type="text" placeholder="שם מלא" autocomplete="name"/>
+        <div class="err" id="eName">נא להזין שם</div>
+        <label class="lbl" for="cPhone">טלפון</label>
+        <input class="field" id="cPhone" type="tel" dir="rtl" placeholder="טלפון (למשל 050-1234567)" autocomplete="tel" inputmode="numeric"/>
+        <div class="err" id="ePhone">נא להזין מספר טלפון תקין</div>
+        <label class="lbl" for="cWhen">מתי נוח לדבר?</label>
+        <select class="field" id="cWhen">
+          <option value="" disabled selected>בחר/י שעה שנוחה לך</option>
+          <option value="בהקדם האפשרי">בהקדם האפשרי</option>
+          <option value="היום בבוקר (9-12)">היום בבוקר (9-12)</option>
+          <option value="היום בצהריים (12-16)">היום בצהריים (12-16)</option>
+          <option value="היום בערב (16-20)">היום בערב (16-20)</option>
+          <option value="מחר">מחר</option>
+        </select>
+        <div class="err" id="eWhen">נא לבחור מתי נוח לדבר</div>
+        <button class="btn-call" id="callBtn" onclick="submitCall()">📞 שבן יתקשר אליי</button>
+        <p class="reassure">🔒 שיחה קצרה, ללא עלות וללא התחייבות. הפרטים לא מועברים לאף גורם שלישי.</p>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <div class="s-icon">✅</div>
+        <div class="s-title">מעולה, בן יתקשר אליך</div>
+        <div class="s-sub">בזמן שבחרת. עד אז אפשר לחזור לסרטונים מכאן.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>
+  דיגיטל אונליין מבית או די מסחר אונליין בע"מ<br>
+  <a href="../extra/privacy.html">מדיניות פרטיות</a><span class="sep">|</span><a href="../extra/terms.html">תנאי שימוש</a>
+</footer>
+<script>
+/* ב155 (13.12, בקשת בן): משפך חימום אחרי הטופס של landing_option2 - זרוע 'warmup' לצד 'video' ו-'funnel6'.
+   4 שלבים, סרטון בכל שלב (מקומות שמורים עד ע38), שאלה אחת לשלב, ובסוף בקשת שיחה: "בן יתקשר אליך אישית".
+   הפרטים מגיעים מ-sessionStorage (lp2_lead) שדף הלידים שמר - לא מהכתובת.
+   רישום: כל שלב -> 148094 (שלבים 11-14, warm_1..warm_4, עם heat/answers/video_pct) דרך ההוק של מסע הליד;
+   אירוע לגיליון (TRACK_HOOK) בלי פרטים אישיים; בקשת שיחה -> הוק ב143 (9010593): שלב 8 call_request, 153039, התראה לבן.
+   מעבר בין שלבים לא נרשם כליד חדש (המפתח במאגר הוא טלפון+שלב). */
+var VIDEOS = { 1: {type:'', src:'', poster:''}, 2: {type:'', src:'', poster:''}, 3: {type:'', src:'', poster:''}, 4: {type:'', src:'', poster:''} };
+/* type: 'youtube' (מזהה) | 'vimeo' (מזהה) | 'mp4' (כתובת קובץ, poster אופציונלי) | '' = מקום שמור. ע38 מספק את 4 הסרטונים. */
+/* ההוכחות (צילום הקמפיין של 8 ₪ לליד בסרטון 2, הודעות הוואטסאפ בסרטון 4) הן בתוך הסרטונים, בצד העריכה. בדף אין תמונות הוכחה. */
+var CALL_HOOK = 'https://hook.eu1.make.com/ec63y3j4ti1tesk2a7yfkfxijkt56m89';
+var INGEST_HOOK = 'https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh';
+var TRACK_HOOK = 'https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
+var PAGE = 'landing_option2_warmup';
+var VARIANT = 'warmup';
+var STAGE_BASE = 10;              /* שלב N במשפך = stage 10+N במאגר 148094 (11-14), כדי לא להתנגש ב-1-8 הקיימים */
+var HEAT_STAGE = {1:10, 2:15, 3:20, 4:25};   /* ניקוד חום - טיוטה לאישור בן: הגעה לשלב */
+var HEAT_CALL = 30;               /* בקשת שיחה */
+var HEAT_VIDEO_FULL = 5;          /* צפייה של 75%+ בסרטון של שלב */
+
+var lead = {};
+try { lead = JSON.parse(sessionStorage.getItem('lp2_lead') || '{}') || {}; } catch(e) { lead = {}; }
+var mkCode = (function(){
+  try { var m = (new URLSearchParams(location.search).get('marketer') || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); if (m) return m; } catch(e) {}
+  return (lead.marketer || '').toLowerCase();
+})();
+var state = { stage: 0, heat: 0, answers: {}, pct: {1:0,2:0,3:0,4:0}, reached: {}, pctBonus: {} };
+try { var ss = JSON.parse(sessionStorage.getItem('lp2_warm') || 'null'); if (ss && ss.stage) state = ss; } catch(e) {}
+function save() { try { sessionStorage.setItem('lp2_warm', JSON.stringify(state)); } catch(e) {} }
+function heatBucket(h) { return h >= 60 ? 'hot' : (h >= 30 ? 'warm' : 'cold'); }
+function answersText() { return Object.keys(state.answers).sort().map(function(k){ return k + '=' + state.answers[k]; }).join(' | '); }
+
+function post(url, body) { try { return fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), keepalive:true }).catch(function(){}); } catch(e) { return Promise.resolve(); } }
+function reportStage(n, how) {
+  var body = { phone: lead.phone || '', name: lead.name || '', email: lead.email || '', stage: STAGE_BASE + n, stage_label: 'warm_' + n, page: PAGE, panel: 'w' + n,
+    marketer: mkCode, variant: VARIANT, heat: state.heat, heat_bucket: heatBucket(state.heat), answers: answersText(), video_pct: state.pct[n - 1] || 0, how: how || '' };
+  if (lead.phone) post(INGEST_HOOK, body);
+  post(TRACK_HOOK, { metric: 'warm_stage', panel: 'w' + n, page: PAGE, marketer: mkCode, variant: VARIANT, heat: state.heat });
+  try { dataLayer.push({event:'warm_stage', page:PAGE, stage:n, heat:state.heat, marketer:mkCode}); } catch(e) {}
+}
+
+function showStage(n, how) {
+  n = Math.max(1, Math.min(4, n));
+  document.querySelectorAll('.stage').forEach(function(s){ s.classList.toggle('on', +s.getAttribute('data-stage') === n); });
+  var bars = document.querySelectorAll('#steps span');
+  bars.forEach(function(b, i){ b.className = i < n - 1 ? 'done' : (i === n - 1 ? 'cur' : ''); });
+  document.getElementById('stepLabel').textContent = 'שלב ' + n + ' מתוך 4';
+  if (n === 4) document.getElementById('topBadge').textContent = '✓ הסרטון האחרון - ואז בן מתקשר אליך';
+  var first = !state.reached[n];
+  if (first) { state.reached[n] = Date.now(); state.heat += HEAT_STAGE[n] || 0; }
+  state.stage = n; save();
+  if (first) reportStage(n, how);
+  mountVideo(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function notePct(n, p) {
+  p = Math.max(0, Math.min(100, Math.round(p)));
+  if (p > (state.pct[n] || 0)) {
+    var crossed = [25,50,75,100].filter(function(d){ return (state.pct[n] || 0) < d && p >= d; });
+    state.pct[n] = p;
+    if (p >= 75 && !state.pctBonus[n]) { state.pctBonus[n] = 1; state.heat += HEAT_VIDEO_FULL; }
+    save();
+    crossed.forEach(function(d){ try { dataLayer.push({event:'video_progress', page:PAGE, stage:n, pct:d}); } catch(e) {} });
+  }
+}
+
+var mounted = {};
+function mountVideo(n) {
+  if (mounted[n]) return;
+  var V = VIDEOS[n] || {}; if (!V.src) return;
+  mounted[n] = 1;
+  var box = document.querySelector('.video-box[data-video="' + n + '"]'), ph = box.querySelector('.video-ph');
+  if (V.type === 'mp4') {
+    var v = document.createElement('video'); v.src = V.src; v.controls = true; v.playsInline = true; v.preload = 'metadata'; if (V.poster) v.poster = V.poster;
+    v.addEventListener('timeupdate', function(){ if (v.duration) notePct(n, v.currentTime / v.duration * 100); });
+    v.addEventListener('ended', function(){ notePct(n, 100); });
+    v.addEventListener('error', function(){ try { box.removeChild(v); } catch(e) {} ph.style.display = ''; try { dataLayer.push({event:'video_error', page:PAGE, stage:n}); } catch(e) {} });
+    ph.style.display = 'none'; box.appendChild(v); return;
+  }
+  if (V.type === 'vimeo') {
+    var f = document.createElement('iframe'); f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(V.src) + '?dnt=1&title=0&byline=0&portrait=0';
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; ph.style.display = 'none'; box.appendChild(f); return;
+  }
+  if (V.type === 'youtube') {
+    var d = document.createElement('div'); d.id = 'ytPlayer' + n; ph.style.display = 'none'; box.appendChild(d);
+    var make = function(){ var pl = new YT.Player('ytPlayer' + n, { videoId: V.src, playerVars: { rel: 0, modestbranding: 1, playsinline: 1 }, events: { onStateChange: function(e){ if (e.data === 0) notePct(n, 100); } } });
+      setInterval(function(){ try { var du = pl.getDuration(); if (du) notePct(n, pl.getCurrentTime() / du * 100); } catch(e) {} }, 2000); };
+    if (window.YT && YT.Player) make(); else { var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function(){ if (prev) prev(); make(); };
+      if (!document.getElementById('ytApi')) { var s = document.createElement('script'); s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); } }
+  }
+}
+
+
+function wireQuestions() {
+  document.querySelectorAll('.opts').forEach(function(grp){
+    var q = grp.getAttribute('data-q'), card = grp.closest('.q-card'), nextBtn = card.querySelector('.btn-next');
+    grp.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        grp.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel');
+        var prevHeat = state.answers[q + '_heat'] ? +state.answers[q + '_heat'] : 0;
+        var h = +(b.getAttribute('data-heat') || 0);
+        state.heat += h - prevHeat; if (h) state.answers[q + '_heat'] = h; else delete state.answers[q + '_heat'];
+        state.answers[q] = b.getAttribute('data-v'); save();
+        nextBtn.disabled = false;
+        try { dataLayer.push({event:'warm_answer', page:PAGE, q:q, heat:state.heat}); } catch(e) {}
+      });
+    });
+    if (state.answers[q]) { grp.querySelectorAll('.opt').forEach(function(x){ if (x.getAttribute('data-v') === state.answers[q]) x.classList.add('sel'); }); nextBtn.disabled = false; }
+  });
+  document.querySelectorAll('.btn-next').forEach(function(b){ b.addEventListener('click', function(){ showStage(+b.getAttribute('data-next'), 'next'); }); });
+  document.querySelectorAll('.skip').forEach(function(b){ b.addEventListener('click', function(){ showStage(+b.getAttribute('data-skip'), 'skip'); }); });
+}
+
+function prefill() {
+  if (lead.name) document.getElementById('cName').value = lead.name;
+  if (lead.phone) document.getElementById('cPhone').value = lead.phone;
+  if (!lead.name && !lead.phone) document.querySelector('.form-sub').textContent = 'השאר/י שם וטלפון ותגיד/י לנו מתי נוח לדבר.';
+}
+
+/* ב151: ליד חם -> WarmLead לפיקסל NLP בלבד (כמו בדף השיחה) */
+function warmLead(src){try{
+  if(!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');}
+  if(!window.__nlpWarmInit){fbq('init','1651086743466533');window.__nlpWarmInit=1;}
+  fbq('trackSingleCustom','1651086743466533','WarmLead',{source:src});
+}catch(e){}}
+
+var submitted = 0;
+window.submitCall = function submitCall() {
+  var name = document.getElementById('cName').value.trim();
+  var phone = document.getElementById('cPhone').value.trim();
+  var when = document.getElementById('cWhen').value;
+  var ok = true;
+  ['eName','ePhone','eWhen'].forEach(function(id){ document.getElementById(id).classList.remove('show'); });
+  if (!name) { document.getElementById('eName').classList.add('show'); ok = false; }
+  if (phone.replace(/\D/g, '').length < 9) { document.getElementById('ePhone').classList.add('show'); ok = false; }
+  if (!when) { document.getElementById('eWhen').classList.add('show'); ok = false; }
+  if (!ok || submitted) return;
+  submitted = 1;
+  state.heat += HEAT_CALL; save();
+  var btn = document.getElementById('callBtn'); btn.disabled = true; btn.textContent = 'שולח…';
+  try { dataLayer.push({event:'call_requested', page:PAGE, call_time:when, heat:state.heat}); } catch(e) {}
+  try { if (typeof fbq === 'function') fbq('track', 'Contact'); } catch(e) {}
+  warmLead('warmup_call_request');
+  var body = { event: 'call_request', page: PAGE, name: name, phone: phone, email: lead.email || '', marketer: mkCode,
+    variant: VARIANT, call_time: when, video_pct: state.pct[4] || 0, panel: 'w4', src: lead.src || '',
+    heat: state.heat, heat_bucket: heatBucket(state.heat), answers: answersText(), timestamp: new Date().toLocaleString('he-IL') };
+  post(CALL_HOOK, body).then(function(){
+    document.getElementById('callForm').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+    try { var l = JSON.parse(sessionStorage.getItem('lp2_lead') || '{}') || {}; l.name = name; l.phone = phone; l.call_requested = Date.now(); sessionStorage.setItem('lp2_lead', JSON.stringify(l)); } catch(e) {}
+  });
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+  wireQuestions(); prefill(); 
+  try { dataLayer.push({event:'page_view', page:PAGE, variant:VARIANT, marketer:mkCode}); } catch(e) {}
+  var forced = 0; try { forced = +(new URLSearchParams(location.search).get('ws') || 0); } catch(e) {}   /* ?ws=N - קפיצה לשלב (בדיקות בלבד) */
+  showStage(forced || state.stage || 1, forced ? 'forced' : (state.stage ? 'resume' : 'open'));
+});
+</script>
+</body>
+</html>

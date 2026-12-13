@@ -47,7 +47,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
   const browser = await chromium.launch();
   fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
 
-  // 1) דף הלידים עם lp2v=warmup -> משפך החימום, מקצה לקצה
+  // 1) דף הלידים עם lp2v=warmup -> משפך החימום, מקצה לקצה (לפי מפרט בן 13.12)
   {
     const { c, p, calls, errs } = await ctx(browser);
     await submitLP(p, 'marketer=rami&utm_source=fb&lp2v=warmup');
@@ -62,46 +62,107 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     const sl = await p.evaluate(() => sessionStorage.getItem('lp2_lead'));
     ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).phone === '0500000155', 'LP: lp2_lead ב-sessionStorage עם variant=warmup');
     await p.waitForTimeout(300);
-    const w1 = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 11);
-    ok(!!w1 && w1.body.stage_label === 'warm_1' && w1.body.variant === 'warmup' && w1.body.phone === '0500000155' && w1.body.heat === 10 && w1.body.marketer === 'rami', 'WARM: שלב 1 נרשם (stage 11, warm_1, heat 10, marketer)');
-    ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_stage' && x.body.panel === 'w1' && !x.body.phone && !x.body.name && !x.body.email), 'WARM: אירוע לגיליון w1 בלי פרטים אישיים');
+    const lid = await p.evaluate(() => JSON.parse(sessionStorage.getItem('lp2_lead')).lid);
+    ok(/^[a-f0-9]{24}$/.test(lid || ''), 'WARM: מזהה ליד מאובטח (lid) נוצר ונשמר: ' + lid);
+    const ING = s => calls.filter(x => x.key === 'ING' && x.body && x.body.stage === s);
+    const EV = (ev, f) => calls.filter(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_event' && x.body.ev === ev && (!f || f(x.body)));
+    const w1 = ING(11)[0];
+    ok(!!w1 && w1.body.stage_label === 'warm_1' && w1.body.variant === 'warmup' && w1.body.phone === '0500000155' && w1.body.heat === 10 && w1.body.heat_bucket === 'cold' && w1.body.marketer === 'rami' && w1.body.lid === lid && w1.body.last_stage === 1 && w1.body.video_pct_1 === 0 && w1.body.call_requested === 'no' && w1.body.lead_ts, 'WARM: שלב 1 נרשם למאגר עם המידע לנציג (stage 11, ניקוד 10, lid, אחוזי צפייה, זמן השארת פרטים)');
+    ok(EV('funnel_enter').length === 1 && EV('funnel_enter')[0].body.lid === lid && !EV('funnel_enter')[0].body.phone && !EV('funnel_enter')[0].body.name && !EV('funnel_enter')[0].body.email && EV('funnel_enter')[0].body.marketer === 'rami', 'WARM: אירוע "כניסה למשפך" לגיליון, בלי פרטים אישיים, עם lid ו-marketer');
     ok(await p.isVisible('.stage[data-stage="1"]') && !(await p.isVisible('.stage[data-stage="2"]')), 'WARM: רק שלב 1 מוצג');
-    ok(await p.isVisible('.video-box[data-video="1"] .video-ph'), 'WARM: מקום שמור לסרטון 1');
+    const txt1 = await p.innerText('.stage[data-stage="1"]');
+    ok(/שלב 1 מתוך 4 \| חשיפת ההזדמנות \| 75 שניות/.test(txt1) && /איך אפשר להפוך שעתיים ביום למנגנון הכנסה נוסף בעידן ה-AI\?/.test(txt1) && /העולם השתנה\. גלו מה מאפשר היום/.test(txt1), 'WARM 1: טקסט קטן, כותרת ראשית וכותרת משנה לפי המפרט');
+    ok(/גלו איך החשיפה הופכת להכנסה/.test(await p.innerText('.stage[data-stage="1"] .btn-next')) && /בסרטון הבא: המנגנון העסקי/.test(txt1) && (await p.$$('.stage[data-stage="1"] .tag')).length === 3, 'WARM 1: כפתור, טקסט מתחת לכפתור ו-3 תגי ערך');
+    ok(await p.isVisible('.video-box[data-video="1"] .video-ph') && (await p.innerText('.video-box[data-video="1"] .dur')) === '1:15', 'WARM 1: מקום שמור לסרטון עם משך 1:15');
+    const dots = await p.$$eval('#dots .dot', ds => ds.map(d => d.className + ':' + d.querySelector('i').textContent + ':' + d.textContent.replace(/^[✓0-9]/, '')));
+    ok(dots.join('|') === 'dot cur:1:ההזדמנות|dot:2:השיטה|dot:3:ההוכחות|dot:4:מתחילים' && (await p.$eval('#barFill', b => b.style.width)) === '25%', 'WARM 1: פס התקדמות 25% וארבע נקודות עם שמות השלבים: ' + dots.join('|'));
+    ok(!(await p.isDisabled('.stage[data-stage="1"] .btn-next')), 'WARM 1: אפשר להמשיך גם בלי לסיים צפייה (בלי שאלות ובלי טפסים)');
     await shot(p, 'w1');
-    ok(await p.isDisabled('.stage[data-stage="1"] .btn-next'), 'WARM: המשך נעול לפני תשובה');
-    await p.click('.stage[data-stage="1"] .opt:nth-child(1)');
-    ok(!(await p.isDisabled('.stage[data-stage="1"] .btn-next')), 'WARM: המשך נפתח אחרי תשובה');
-    await p.click('.stage[data-stage="1"] .btn-next'); await p.waitForTimeout(300);
-    const w2 = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 12);
-    ok(!!w2 && w2.body.stage_label === 'warm_2' && w2.body.heat === 25 && /q1=/.test(w2.body.answers), 'WARM: שלב 2 נרשם (heat 25, תשובה q1)');
-    ok(await p.isVisible('.stage[data-stage="2"]') && !(await p.isVisible('.stage[data-stage="1"]')), 'WARM: שלב 2 מוצג');
+    await p.click('.stage[data-stage="1"] .btn-next'); await p.waitForTimeout(350);
+    const w2 = ING(12)[0];
+    ok(!!w2 && w2.body.stage_label === 'warm_2' && w2.body.heat === 25 && w2.body.last_stage === 2 && w2.body.how === 'next', 'WARM 2: שלב 2 נרשם, ניקוד 25 (מקום שמור נחשב כצפייה משמעותית בסרטון 1)');
+    ok(EV('stage_2').length === 1 && EV('stage_2')[0].body.score === 25, 'WARM 2: אירוע "מעבר לשלב השני" לגיליון');
+    const txt2 = await p.innerText('.stage[data-stage="2"]');
+    ok(/שלב 2 מתוך 4 \| המודל העסקי \| 105 שניות/.test(txt2) && /אתם לא צריכים להמציא מוצר\. אז מאיפה מגיע הכסף\?/.test(txt2) && /תראו לי איך המנגנון עובד בפועל/.test(txt2) && /בסרטון הבא נחשוף קמפיינים/.test(txt2), 'WARM 2: טקסטים לפי המפרט');
+    ok((await p.$$('.stage[data-stage="2"] .flow .node')).length === 4 && await p.isVisible('.stage[data-stage="2"] .back'), 'WARM 2: תרשים המודל העסקי (4 צמתים) וחזרה לסרטון הקודם');
+    ok((await p.$eval('#barFill', b => b.style.width)) === '50%' && (await p.$eval('#dots .dot[data-go="1"] i', i => i.textContent)) === '✓', 'WARM 2: פס 50%, שלב 1 מסומן ב-✓');
     await shot(p, 'w2');
-    await p.click('.stage[data-stage="2"] .opt[data-heat="10"]');
-    await p.click('.stage[data-stage="2"] .btn-next'); await p.waitForTimeout(300);
-    const w3 = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 13);
-    ok(!!w3 && w3.body.heat === 55 && /q2=שעתיים/.test(w3.body.answers), 'WARM: שלב 3 נרשם (heat 55 = 10+15+10+20)');
-    await p.click('.stage[data-stage="3"] .skip'); await p.waitForTimeout(300);
-    const w4 = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 14);
-    ok(!!w4 && w4.body.heat === 80 && w4.body.how === 'skip', 'WARM: שלב 4 נרשם אחרי דילוג (heat 80, how=skip)');
+    await p.click('.stage[data-stage="2"] .back'); await p.waitForTimeout(250);
+    ok(await p.isVisible('.stage[data-stage="1"]') && ING(11).length === 1 && ING(12).length === 1, 'WARM: חזרה לשלב 1 בלי לאבד התקדמות ובלי רישום כפול');
+    await p.click('#dots .dot[data-go="2"]'); await p.waitForTimeout(250);
+    ok(await p.isVisible('.stage[data-stage="2"]') && ING(12).length === 1 && EV('stage_2').length === 1, 'WARM: חזרה קדימה דרך הנקודה, בלי רישום כפול');
+    ok((await p.isDisabled('#dots .dot[data-go="3"]')), 'WARM: אי אפשר לדלג קדימה דרך הנקודות');
+    await p.click('.stage[data-stage="2"] .btn-next'); await p.waitForTimeout(350);
+    const w3 = ING(13)[0];
+    ok(!!w3 && w3.body.heat === 45 && w3.body.heat_bucket === 'warm', 'WARM 3: שלב 3 נרשם, ניקוד 45 (פושר)');
+    const txt3 = await p.innerText('.stage[data-stage="3"]');
+    ok(/שלב 3 מתוך 4 \| מאחורי הקלעים \| 105 שניות/.test(txt3) && /למה להתחיל מאפס/.test(txt3) && /גלו איך אפשר להקים את המנגנון גם אצלכם/.test(txt3) && /הצצה נוספת לפעילות שלנו/.test(txt3), 'WARM 3: טקסטים לפי המפרט + כותרת הגלריה');
+    ok((await p.$$('#gallery3 .ph')).length === 3, 'WARM 3: 3 מקומות שמורים להוכחות (אין חומר - מסומן)');
+    const order3 = await p.$eval('.stage[data-stage="3"]', s => [...s.children].map(e => e.className).join(','));
+    ok(order3.indexOf('btn-next') < order3.indexOf('panel'), 'WARM 3: כפתור המעבר לפני הגלריה');
+    await shot(p, 'w3');
+    await p.click('.stage[data-stage="3"] .btn-next'); await p.waitForTimeout(350);
+    const w4 = ING(14)[0];
+    ok(!!w4 && w4.body.heat === 65 && w4.body.last_stage === 4, 'WARM 4: שלב 4 נרשם, ניקוד 65');
+    ok(EV('stage_4').length === 1 && (await p.$eval('#barFill', b => b.style.width)) === '100%', 'WARM 4: אירוע מעבר לשלב 4, פס 100%');
+    const txt4 = await p.innerText('.stage[data-stage="4"]');
+    ok(/שלב 4 מתוך 4 \| הדרך שלכם להתחיל \| 90 שניות/.test(txt4) && /הגעתם לשלב האחרון/.test(txt4) && /איך כל זה יכול להפוך לפעילות הדיגיטלית שלכם\?/.test(txt4) && /שיחת היכרות ובדיקת התאמה ללא התחייבות/.test(txt4), 'WARM 4: טקסטים לפי המפרט, כולל "הגעתם לשלב האחרון"');
+    ok((await p.$$('.stage[data-stage="4"] .benefit')).length === 4 && (await p.$$('.stage[data-stage="4"] .btn-next.cta')).length === 2 && (await p.$$('#gallery4 .ph')).length === 3, 'WARM 4: 4 יתרונות, 2 כפתורי בקשת שיחה, 3 מקומות שמורים להוכחות');
+    ok(!(await p.isVisible('#callPanel')) && !(await p.$('.stage[data-stage="4"] input[type="text"]')) && !(await p.$('.stage[data-stage="4"] input[type="email"]')), 'WARM 4: אין טופס שם/מייל, לוח השיחה סגור עד לחיצה');
     await shot(p, 'w4');
-    ok((await p.inputValue('#cName')) === 'בדיקה ב155' && (await p.inputValue('#cPhone')) === '0500000155', 'WARM: שם וטלפון ממולאים מראש');
-    ok((await p.textContent('.form-title')).includes('בן יתקשר אליך אישית'), 'WARM: "בן יתקשר אליך אישית"');
-    await p.click('#callBtn'); await p.waitForTimeout(200);
-    ok(await p.isVisible('#eWhen.show') && !calls.some(x => x.key === 'CALL'), 'WARM: שליחה בלי שעה -> שגיאה, בלי בקשה');
-    await p.selectOption('#cWhen', 'היום בערב (16-20)');
-    await p.click('#callBtn'); await p.waitForTimeout(500);
+    await p.click('.stage[data-stage="4"] .btn-next.cta[data-cta="bottom"]'); await p.waitForTimeout(300);
+    ok(await p.isVisible('#callPanel') && EV('call_click').length === 1 && EV('call_click')[0].body.where === 'bottom', 'WARM 4: לחיצה על בקשת שיחה פותחת בחירת זמן ונרשמת כאירוע');
+    ok(!(await p.isVisible('#cPhone')) && (await p.innerText('#callSub')).includes('בדיקה, הפרטים כבר אצלנו'), 'WARM 4: לא מבקשים שוב טלפון, פנייה בשם פרטי');
+    ok((await p.$$('#times .time')).length === 5 && (await p.innerText('#times .time.wide')).includes('בהקדם'), 'WARM 4: 5 אפשרויות זמן כולל "שיחזרו אליי בהקדם"');
+    await p.click('#confirmBtn'); await p.waitForTimeout(200);
+    ok(await p.isVisible('#eWhen.show') && !calls.some(x => x.key === 'CALL'), 'WARM 4: אישור בלי זמן -> שגיאה, בלי בקשה');
+    await p.click('#times .time[data-t="היום בערב (16-20)"]'); await p.waitForTimeout(150);
+    ok(EV('call_time').length === 1 && EV('call_time')[0].body.call_time === 'היום בערב (16-20)', 'WARM 4: בחירת זמן נרשמת כאירוע');
+    await shot(p, 'w4_call');
+    await p.click('#confirmBtn'); await p.waitForTimeout(500);
     const call = calls.filter(x => x.key === 'CALL');
     const b = call[0] && call[0].body;
-    ok(call.length === 1 && b.event === 'call_request' && b.variant === 'warmup' && b.call_time === 'היום בערב (16-20)' && b.marketer === 'rami' && b.heat === 110 && b.heat_bucket === 'hot' && b.page === 'landing_option2_warmup' && b.phone === '0500000155' && b.email === 'b155@example.com', 'WARM: בקשת שיחה אחת להוק ב143 עם כל השדות (heat 110, hot): ' + JSON.stringify(b));
-    ok(await p.isVisible('#successMsg.show'), 'WARM: הודעת "בן יתקשר אליך"');
-    await p.evaluate(() => submitCall()); await p.waitForTimeout(200);
-    ok(calls.filter(x => x.key === 'CALL').length === 1, 'WARM: שליחה כפולה חסומה');
+    ok(call.length === 1 && b.event === 'call_request' && b.variant === 'warmup' && b.call_time === 'היום בערב (16-20)' && b.marketer === 'rami' && b.heat === 100 && b.heat_bucket === 'hot' && b.page === 'landing_option2_warmup' && b.phone === '0500000155' && b.email === 'b155@example.com' && b.name === 'בדיקה ב155' && b.lid === lid && b.last_stage === 4 && 'video_pct_1' in b && b.call_requested === 'yes' && !('stage' in b), 'WARM 4: בקשת שיחה אחת להוק ב143 עם המידע לנציג (ניקוד 100, חם, lid, אחוזי צפייה): ' + JSON.stringify(b));
+    ok(EV('call_confirm').length === 1 && EV('call_confirm')[0].body.score === 100, 'WARM 4: אירוע "אישור בקשת שיחה"');
+    ok(await p.isVisible('#successMsg.on') && (await p.innerText('#sTitle')).includes('בן יתקשר אליך') && (await p.isDisabled('.btn-next.cta[data-cta="top"]')), 'WARM 4: הודעת "בן יתקשר אליך", כפתורי השיחה נסגרים');
+    const w4b = ING(14); ok(w4b.length >= 2 && w4b[w4b.length - 1].body.heat === 100 && w4b[w4b.length - 1].body.call_requested === 'yes' && w4b[w4b.length - 1].body.call_time === 'היום בערב (16-20)', 'WARM 4: רשומת הליד עודכנה אחרי השיחה (ניקוד 100, ביקש שיחה, מועד)');
+    await p.evaluate(() => confirmCall()); await p.waitForTimeout(200);
+    ok(calls.filter(x => x.key === 'CALL').length === 1, 'WARM 4: שליחה כפולה חסומה');
     await shot(p, 'w4_done');
-    const before = calls.filter(x => x.key === 'ING').length;
+    const before = calls.filter(x => x.key === 'ING').length, beforeEv = calls.filter(x => x.key === 'TRACK').length;
     await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
-    ok(await p.isVisible('.stage[data-stage="4"]'), 'WARM: רענון חוזר לשלב 4');
-    ok(calls.filter(x => x.key === 'ING').length === before, 'WARM: רענון לא רושם שלב מחדש');
+    ok(await p.isVisible('.stage[data-stage="4"]') && await p.isVisible('#successMsg.on'), 'WARM: רענון חוזר לשלב 4 עם מצב "נשלח"');
+    ok(calls.filter(x => x.key === 'ING').length === before && calls.filter(x => x.key === 'TRACK').length === beforeEv, 'WARM: רענון לא רושם שלב או אירוע מחדש');
+    ok(calls.filter(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_event').length >= 7 && !calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_event' && (x.body.phone || x.body.email || x.body.name)), 'WARM: כל אירועי המשפך לגיליון בלי פרטים אישיים');
     ok(errs.length === 0, 'LP+WARM: 0 שגיאות JS ' + JSON.stringify(errs));
+    await c.close();
+  }
+
+  // 1ב) חזרה מאוחרת (אותו מכשיר, localStorage) + סרטון mp4: מתחיל/התקדמות/שגיאה
+  {
+    const { c, p, calls, errs } = await ctx(browser);
+    await p.goto(BASE + 'landing_option2_warmup.html?marketer=rami', { waitUntil: 'load' }); await p.waitForTimeout(300);
+    await p.evaluate(() => { localStorage.setItem('lp2_lead', JSON.stringify({name:'חוזר', phone:'0500000156', email:'r@example.com', marketer:'rami', variant:'warmup', lid:'abcdefabcdefabcdefabcdef', ts: 1})); localStorage.setItem('lp2_warm', JSON.stringify({stage:3, reached:{1:1,2:1,3:1}, pct:{1:100,2:60,3:0,4:0}, started:{1:1,2:1}, ms:{1:{25:1,50:1,75:1,100:1},2:{25:1,50:1},3:{},4:{}}, sig:{1:100,2:60}, score:45, call:{clicked:0,time:'',confirmed:0}, lid:'abcdefabcdefabcdefabcdef'})); sessionStorage.clear(); });
+    const n0 = calls.length;
+    await p.goto(BASE + 'landing_option2_warmup.html?lid=abcdefabcdefabcdefabcdef', { waitUntil: 'load' }); await p.waitForTimeout(400);
+    ok(await p.isVisible('.stage[data-stage="3"]') && calls.length === n0, 'WARM: חזרה מאוחרת עם קישור אישי (אותו מכשיר) - חוזר לשלב 3 בלי רישום כפול');
+    ok((await p.$eval('#dots .dot[data-go="2"] i', i => i.textContent)) === '✓', 'WARM: ההתקדמות הקודמת מוצגת');
+    await c.close();
+  }
+  {
+    const { c, p, calls, errs } = await ctx(browser);
+    await c.route('**/landing_option2_warmup.html*', r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: file('landing_option2_warmup.html').toString().replace("1: {type:'', src:'', poster:'', vtt:'', dur:75}", "1: {type:'mp4', src:'/media/w1.mp4', poster:'/media/w1.jpg', vtt:'/media/w1.vtt', dur:75}") }));
+    await c.route('**/media/**', () => {});   /* הסרטון 'נטען' בלי להסתיים - בלי שגיאה */
+    await p.goto(BASE + 'landing_option2_warmup.html?marketer=rami', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(500);
+    ok(await p.$('.video-box[data-video="1"] video[controls]') !== null && await p.$('.video-box[data-video="1"] video track[srclang="he"]') !== null, 'WARM mp4: נגן עם פקדים וכתוביות בעברית מורכב כשיש סרטון');
+    await p.evaluate(() => { notePct(1, 30); notePct(1, 55); noteStart(1); });
+    await p.waitForTimeout(200);
+    const EV = ev => calls.filter(x => x.key === 'TRACK' && x.body && x.body.ev === ev);
+    ok(EV('video_start').length === 1 && EV('video_25').length === 1 && EV('video_50').length === 1 && EV('video_75').length === 0, 'WARM mp4: אירועי התחלה, 25% ו-50% (ולא 75%) נרשמים פעם אחת');
+    ok((await p.evaluate(() => state.score)) === 25 && (await p.evaluate(() => state.sig[1])) === 55, 'WARM mp4: צפייה ב-50%+ = חלק משמעותי -> ניקוד 25');
+    await p.evaluate(() => notePct(1, 40));
+    ok((await p.evaluate(() => state.pct[1])) === 55, 'WARM mp4: אחוז הצפייה לא יורד');
+    ok(errs.length === 0, 'WARM mp4: 0 שגיאות JS ' + JSON.stringify(errs));
     await c.close();
   }
 
@@ -136,8 +197,15 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     const { c, p, calls, errs } = await ctx(browser);
     await p.goto(BASE + 'landing_option2_warmup.html?marketer=rami', { waitUntil: 'load' }); await p.waitForTimeout(400);
     ok(!calls.some(x => x.key === 'ING'), 'WARM ישיר: בלי טלפון - לא נרשם למאגר');
-    ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.panel === 'w1' && x.body.marketer === 'rami'), 'WARM ישיר: אירוע לגיליון w1 עם marketer');
-    ok((await p.inputValue('#cName')) === '' && (await p.textContent('.form-sub')).includes('השאר/י שם וטלפון'), 'WARM ישיר: טופס ריק עם הנחיה');
+    ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.ev === 'funnel_enter' && x.body.panel === 'w1' && x.body.marketer === 'rami'), 'WARM ישיר: אירוע כניסה לגיליון עם marketer');
+    await p.goto(BASE + 'landing_option2_warmup.html?ws=4', { waitUntil: 'load' }); await p.waitForTimeout(300);
+    await p.click('.btn-next.cta[data-cta="top"]'); await p.waitForTimeout(200);
+    ok(await p.isVisible('#cPhone') && (await p.innerText('#callSub')).includes('לא זיהינו את הפרטים'), 'WARM ישיר: בלי פרטים - שדה טלפון לחזרה מופיע');
+    await p.click('#times .time[data-t="מחר"]'); await p.click('#confirmBtn'); await p.waitForTimeout(150);
+    ok(await p.isVisible('#ePhone.show') && !calls.some(x => x.key === 'CALL'), 'WARM ישיר: בלי טלפון תקין - שגיאה, בלי בקשה');
+    await p.fill('#cPhone', '0500000157'); await p.click('#confirmBtn'); await p.waitForTimeout(400);
+    const cb = (calls.find(x => x.key === 'CALL') || {}).body;
+    ok(cb && cb.phone === '0500000157' && cb.call_time === 'מחר' && cb.heat === 100, 'WARM ישיר: עם טלפון - בקשת שיחה נשלחת');
     await p.goto(BASE + 'landing_option2_warmup.html?ws=3', { waitUntil: 'load' }); await p.waitForTimeout(300);
     ok(await p.isVisible('.stage[data-stage="3"]'), 'WARM: ?ws=3 קופץ לשלב 3 (בדיקות)');
     await shot(p, 'w3');
