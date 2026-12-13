@@ -50,12 +50,12 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
   // 1) דף הלידים עם lp2v=warmup -> משפך החימום, מקצה לקצה
   {
     const { c, p, calls, errs } = await ctx(browser);
-    await submitLP(p, 'marketer=shira&utm_source=fb&lp2v=warmup');
+    await submitLP(p, 'marketer=rami&utm_source=fb&lp2v=warmup');
     const url = p.url();
-    ok(/landing_option2_warmup\.html\?marketer=shira&utm_source=fb&lp2v=warmup$/.test(url), 'LP: הפניה למשפך החימום עם אותם פרמטרים: ' + url);
+    ok(/landing_option2_warmup\.html\?marketer=rami&utm_source=fb&lp2v=warmup$/.test(url), 'LP: הפניה למשפך החימום עם אותם פרמטרים: ' + url);
     ok(!/phone=|email=/.test(url), 'LP: הכתובת בלי טלפון ומייל');
     const ing = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 1);
-    ok(!!ing && ing.body.variant === 'warmup' && ing.body.marketer === 'shira', 'LP: קליטה שלב 1 עם variant=warmup ו-marketer=shira');
+    ok(!!ing && ing.body.variant === 'warmup' && ing.body.marketer === 'rami', 'LP: קליטה שלב 1 עם variant=warmup ו-marketer=rami');
     ok(calls.some(x => x.key === 'LM'), 'LP: ליד מנג\'ר נשלח');
     ok(calls.some(x => x.key === 'ALERT' && x.body && x.body.variant === 'warmup'), 'LP: התראה לבן עם variant=warmup');
     ok(!calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'entry' && String(x.body.panel) === '6'), 'LP: בלי entry panel 6');
@@ -63,7 +63,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).phone === '0500000155', 'LP: lp2_lead ב-sessionStorage עם variant=warmup');
     await p.waitForTimeout(300);
     const w1 = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 11);
-    ok(!!w1 && w1.body.stage_label === 'warm_1' && w1.body.variant === 'warmup' && w1.body.phone === '0500000155' && w1.body.heat === 10 && w1.body.marketer === 'shira', 'WARM: שלב 1 נרשם (stage 11, warm_1, heat 10, marketer)');
+    ok(!!w1 && w1.body.stage_label === 'warm_1' && w1.body.variant === 'warmup' && w1.body.phone === '0500000155' && w1.body.heat === 10 && w1.body.marketer === 'rami', 'WARM: שלב 1 נרשם (stage 11, warm_1, heat 10, marketer)');
     ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_stage' && x.body.panel === 'w1' && !x.body.phone && !x.body.name && !x.body.email), 'WARM: אירוע לגיליון w1 בלי פרטים אישיים');
     ok(await p.isVisible('.stage[data-stage="1"]') && !(await p.isVisible('.stage[data-stage="2"]')), 'WARM: רק שלב 1 מוצג');
     ok(await p.isVisible('.video-box[data-video="1"] .video-ph'), 'WARM: מקום שמור לסרטון 1');
@@ -92,7 +92,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     await p.click('#callBtn'); await p.waitForTimeout(500);
     const call = calls.filter(x => x.key === 'CALL');
     const b = call[0] && call[0].body;
-    ok(call.length === 1 && b.event === 'call_request' && b.variant === 'warmup' && b.call_time === 'היום בערב (16-20)' && b.marketer === 'shira' && b.heat === 110 && b.heat_bucket === 'hot' && b.page === 'landing_option2_warmup' && b.phone === '0500000155' && b.email === 'b155@example.com', 'WARM: בקשת שיחה אחת להוק ב143 עם כל השדות (heat 110, hot): ' + JSON.stringify(b));
+    ok(call.length === 1 && b.event === 'call_request' && b.variant === 'warmup' && b.call_time === 'היום בערב (16-20)' && b.marketer === 'rami' && b.heat === 110 && b.heat_bucket === 'hot' && b.page === 'landing_option2_warmup' && b.phone === '0500000155' && b.email === 'b155@example.com', 'WARM: בקשת שיחה אחת להוק ב143 עם כל השדות (heat 110, hot): ' + JSON.stringify(b));
     ok(await p.isVisible('#successMsg.show'), 'WARM: הודעת "בן יתקשר אליך"');
     await p.evaluate(() => submitCall()); await p.waitForTimeout(200);
     ok(calls.filter(x => x.key === 'CALL').length === 1, 'WARM: שליחה כפולה חסומה');
@@ -105,17 +105,17 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     await c.close();
   }
 
-  // 2) בלי lp2v - ההגרלה נשארת video/funnel6 בלבד (24 הגשות)
+  // 2) בלי lp2v - חלוקה לפי ליד: warmup מול המסלול הנוכחי (video/funnel6), 40 הגשות
   {
     const seen = {};
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 40; i++) {
       const { c, p, calls } = await ctx(browser);
       await submitLP(p, 'marketer=rami', 'בדיקה');
       const ing = calls.find(x => x.key === 'ING' && x.body && x.body.stage === 1);
       if (ing) seen[ing.body.variant] = (seen[ing.body.variant] || 0) + 1;
       await c.close();
     }
-    ok(!seen.warmup && seen.video > 0 && seen.funnel6 > 0 && (seen.video + seen.funnel6) === 24, 'LP: בלי lp2v - רק video/funnel6 בהגרלה: ' + JSON.stringify(seen));
+    ok(seen.warmup >= 10 && seen.warmup <= 30 && seen.video > 0 && seen.funnel6 > 0 && (seen.warmup + seen.video + seen.funnel6) === 40, 'LP: בלי lp2v - שלוש הזרועות בהגרלה, warmup בערך מחצית: ' + JSON.stringify(seen));
   }
 
   // 3) lp2v=video ו-funnel6 - כמו היום
@@ -134,9 +134,9 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
   // 4) פתיחה ישירה של דף החימום בלי sessionStorage; ?ws=3
   {
     const { c, p, calls, errs } = await ctx(browser);
-    await p.goto(BASE + 'landing_option2_warmup.html?marketer=shira', { waitUntil: 'load' }); await p.waitForTimeout(400);
+    await p.goto(BASE + 'landing_option2_warmup.html?marketer=rami', { waitUntil: 'load' }); await p.waitForTimeout(400);
     ok(!calls.some(x => x.key === 'ING'), 'WARM ישיר: בלי טלפון - לא נרשם למאגר');
-    ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.panel === 'w1' && x.body.marketer === 'shira'), 'WARM ישיר: אירוע לגיליון w1 עם marketer');
+    ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.panel === 'w1' && x.body.marketer === 'rami'), 'WARM ישיר: אירוע לגיליון w1 עם marketer');
     ok((await p.inputValue('#cName')) === '' && (await p.textContent('.form-sub')).includes('השאר/י שם וטלפון'), 'WARM ישיר: טופס ריק עם הנחיה');
     await p.goto(BASE + 'landing_option2_warmup.html?ws=3', { waitUntil: 'load' }); await p.waitForTimeout(300);
     ok(await p.isVisible('.stage[data-stage="3"]'), 'WARM: ?ws=3 קופץ לשלב 3 (בדיקות)');

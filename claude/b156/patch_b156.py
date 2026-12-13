@@ -11,7 +11,7 @@ print('in ', hashlib.sha256(s.encode()).hexdigest()[:16])
 REPL = [
  ('<title>דיגיטל אונליין | משהו קורה עכשיו</title>',
   '<title>דיגיטל אונליין | סרטון חינם</title>'),
- ("var WARMUP_SHARE = 0;",
+ ("var WARMUP_SHARE = 0.5;",
   "var WARMUP_SHARE = 1; /* ב156: דף מקדים - אחרי הטופס תמיד משפך החימום (?lp2v= עדיין כופה לבדיקות) */"),
  ('<h1 class="card-headline">משהו קורה עכשיו —<br>ואנשים כבר מייצרים תוצאות.</h1>',
   '<h1 class="card-headline">נמאס לכם לחשב<br>כל הוצאה?</h1>'),

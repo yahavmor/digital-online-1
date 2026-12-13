@@ -1,6 +1,6 @@
-PASS LP: הפניה למשפך החימום עם אותם פרמטרים: https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=shira&utm_source=fb&lp2v=warmup
+PASS LP: הפניה למשפך החימום עם אותם פרמטרים: https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=rami&utm_source=fb&lp2v=warmup
 PASS LP: הכתובת בלי טלפון ומייל
-PASS LP: קליטה שלב 1 עם variant=warmup ו-marketer=shira
+PASS LP: קליטה שלב 1 עם variant=warmup ו-marketer=rami
 PASS LP: ליד מנג'ר נשלח
 PASS LP: התראה לבן עם variant=warmup
 PASS LP: בלי entry panel 6
@@ -18,13 +18,13 @@ PASS WARM: שלב 4 נרשם אחרי דילוג (heat 80, how=skip)
 PASS WARM: שם וטלפון ממולאים מראש
 PASS WARM: "בן יתקשר אליך אישית"
 PASS WARM: שליחה בלי שעה -> שגיאה, בלי בקשה
-PASS WARM: בקשת שיחה אחת להוק ב143 עם כל השדות (heat 110, hot): {"event":"call_request","page":"landing_option2_warmup","name":"בדיקה ב155","phone":"0500000155","email":"b155@example.com","marketer":"shira","variant":"warmup","call_time":"היום בערב (16-20)","video_pct":0,"panel":"w4","src":"fb","heat":110,"heat_bucket":"hot","answers":"q1=שכיר/ה, רוצה הכנסה נוספת | q2=שעתיים | q2_heat=10","timestamp":"13.12.2026, 14:27:52"}
+PASS WARM: בקשת שיחה אחת להוק ב143 עם כל השדות (heat 110, hot): {"event":"call_request","page":"landing_option2_warmup","name":"בדיקה ב155","phone":"0500000155","email":"b155@example.com","marketer":"rami","variant":"warmup","call_time":"היום בערב (16-20)","video_pct":0,"panel":"w4","src":"fb","heat":110,"heat_bucket":"hot","answers":"q1=שכיר/ה, רוצה הכנסה נוספת | q2=שעתיים | q2_heat=10","timestamp":"13.12.2026, 14:35:35"}
 PASS WARM: הודעת "בן יתקשר אליך"
 PASS WARM: שליחה כפולה חסומה
 PASS WARM: רענון חוזר לשלב 4
 PASS WARM: רענון לא רושם שלב מחדש
 PASS LP+WARM: 0 שגיאות JS []
-PASS LP: בלי lp2v - רק video/funnel6 בהגרלה: {"video":14,"funnel6":10}
+PASS LP: בלי lp2v - שלוש הזרועות בהגרלה, warmup בערך מחצית: {"funnel6":9,"video":12,"warmup":19}
 PASS LP: lp2v=video -> דף השיחה כמו היום: https://funnel.digitalonline.co.il/landing-pages/landing_option2_call.html?marketer=rami&lp2v=video
 PASS LP video: קליטה עם variant=video
 PASS LP video: 0 שגיאות JS

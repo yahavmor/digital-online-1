@@ -52,7 +52,7 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
   // 1) תוכן הדף המקדים
   {
     const { c, p, errs } = await ctx(browser);
-    await p.goto(BASE + 'landing_option2_pre.html?marketer=shira&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
+    await p.goto(BASE + 'landing_option2_pre.html?marketer=rami&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
     const txt = await p.evaluate(() => document.body.innerText);
     ok(/נמאס לכם לחשב/.test(txt), 'PRE: פותח בכאב של המודעה (נמאס לחשב כל הוצאה)');
     ok(/סרטון חינם/.test(txt), 'PRE: ההבטחה של המודעה - סרטון חינם');
@@ -73,18 +73,18 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
   let preCalls, baseCalls;
   {
     const a = await ctx(browser);
-    await submit(a.p, 'landing_option2_pre.html', 'marketer=shira&utm_source=fb');
+    await submit(a.p, 'landing_option2_pre.html', 'marketer=rami&utm_source=fb');
     preCalls = a.calls; const url = a.p.url();
-    ok(/landing_option2_warmup\.html\?marketer=shira&utm_source=fb$/.test(url), 'PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: ' + url);
+    ok(/landing_option2_warmup\.html\?marketer=rami&utm_source=fb$/.test(url), 'PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: ' + url);
     ok(!/phone=|email=/.test(url), 'PRE: הכתובת בלי טלפון ומייל');
     const sl = await a.p.evaluate(() => sessionStorage.getItem('lp2_lead'));
-    ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).marketer === 'shira', 'PRE: lp2_lead עם variant=warmup ו-marketer=shira');
+    ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).marketer === 'rami', 'PRE: lp2_lead עם variant=warmup ו-marketer=rami');
     await a.p.waitForTimeout(300);
     ok(a.calls.some(x => x.key === 'ING' && x.body && x.body.stage === 11 && x.body.variant === 'warmup'), 'PRE: המשפך נפתח ורושם warm_1');
     ok(a.errs.length === 0, 'PRE: 0 שגיאות JS בזרימה ' + JSON.stringify(a.errs));
     await a.c.close();
     const b = await ctx(browser);
-    await submit(b.p, 'landing_option2.html', 'marketer=shira&utm_source=fb&lp2v=video');
+    await submit(b.p, 'landing_option2.html', 'marketer=rami&utm_source=fb&lp2v=video');
     baseCalls = b.calls; await b.c.close();
   }
   {
@@ -96,7 +96,7 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
       ok(same, 'PRE=קיים: ' + label + ' - אותו הוק ואותו תוכן' + (same ? '' : ' ' + JSON.stringify([x.map(z => z.body), y.map(z => z.body)])));
     }
     const lm = pick(preCalls, 'LM')[0];
-    ok(lm && /lm_supplier=35213/.test(lm.body.qs) && /page=landing_option2/.test(lm.body.qs), 'PRE: ליד מנג\'ר עם ספק ברירת מחדל (shira עדיין לא ב-marketers.json)');
+    ok(lm && /lm_supplier=48637/.test(lm.body.qs) && /page=landing_option2/.test(lm.body.qs), 'PRE: ליד מנג\'ר עם ספק לפי marketers.json (rami)');
     ok(!preCalls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'entry' && String(x.body.panel) === '6'), 'PRE: בלי entry panel 6');
     ok(!preCalls.some(x => x.key === 'CALL'), 'PRE: בלי בקשת שיחה מהדף המקדים');
   }
@@ -114,11 +114,11 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     ok(/landing_option2_call\.html\?lp2v=video$/.test(p.url()), 'PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)');
     await c.close();
   }
-  // 4) הדף הקיים לא השתנה: בלי lp2v רק video/funnel6
+  // 4) הדף הקיים: בלי lp2v - שלוש הזרועות (ב155: warmup מול המסלול הנוכחי)
   {
     let seen = new Set();
-    for (let i = 0; i < 10; i++) { const { c, p } = await ctx(browser); await submit(p, 'landing_option2.html', ''); const u = p.url(); seen.add(/warmup/.test(u) ? 'warmup' : /call/.test(u) ? 'video' : /two-page-funnel/.test(u) ? 'funnel6' : u); await c.close(); }
-    ok(!seen.has('warmup') && [...seen].every(v => v === 'video' || v === 'funnel6'), 'LP קיים: 10 שליחות בלי lp2v - רק video/funnel6 ' + JSON.stringify([...seen]));
+    for (let i = 0; i < 20; i++) { const { c, p } = await ctx(browser); await submit(p, 'landing_option2.html', ''); const u = p.url(); seen.add(/warmup/.test(u) ? 'warmup' : /call/.test(u) ? 'video' : /two-page-funnel/.test(u) ? 'funnel6' : u); await c.close(); }
+    ok(seen.has('warmup') && seen.has('video') && seen.has('funnel6') && seen.size === 3, 'LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ' + JSON.stringify([...seen]));
   }
   // 5) פיקסל לפי marketer עדיין נטען (pixels.js) בדף המקדים
   {

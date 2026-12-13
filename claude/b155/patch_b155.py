@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ב155: טלאי לדף הלידים (landing_option2.html) - זרוע 'warmup' לצד 'video' ו-'funnel6'.
-- ?lp2v=warmup כופה את הזרוע (קישור של שירה / הדף המקדים של ב156). ההגרלה 50/50 video/funnel6 לא משתנה.
-- WARMUP_SHARE (0 כברירת מחדל) - אם ירצו לכלול את הזרוע בהגרלה: חלק מהלידים (0-1) שיופנו ל-warmup.
+- חלוקה לפי ליד לכל המשווקים: WARMUP_SHARE=0.5 - מחצית הלידים למשפך החימום, מחצית למסלול הנוכחי (שבתוכו video/funnel6 50/50).
+- ?lp2v=warmup / video / funnel6 כופה זרוע (בדיקות, הדף המקדים של ב156).
 - אחרי הטופס: גרסת warmup שומרת את הפרטים ב-sessionStorage (lp2_lead, כמו video) ומפנה ל-landing_option2_warmup.html
   עם אותם פרמטרים בכתובת (marketer, utm), בלי טלפון ומייל.
 שימוש: python3 patch_b155.py <landing_option2.html> [--out <file>]  (ברירת מחדל: כותב על הקובץ).
@@ -18,8 +18,9 @@ OLD_VAR = """  var lp2Variant = (function(){
     try { sessionStorage.setItem('lp2_variant', v); } catch(e) {}
     return v;
   })();"""
-NEW_VAR = """  /* ב155 (13.12): זרוע שלישית 'warmup' (משפך החימום, 4 שלבים). ?lp2v=warmup כופה אותה; WARMUP_SHARE=0 - לא בהגרלה. */
-  var WARMUP_SHARE = 0;
+NEW_VAR = """  /* ב155 (13.12): זרוע שלישית 'warmup' (משפך החימום, 4 שלבים), לכל המשווקים, חלוקה לפי ליד:
+     WARMUP_SHARE = חלק הלידים שמופנים למשפך החימום; השאר למסלול הנוכחי (video/funnel6 50/50). ?lp2v= כופה זרוע. */
+  var WARMUP_SHARE = 0.5;
   var lp2Variant = (function(){
     var f = ((new URLSearchParams(location.search).get('lp2v')) || '').toLowerCase();
     if (f === 'video' || f === 'funnel6' || f === 'warmup') return f;

@@ -158,8 +158,9 @@ window.submitForm = async function submitForm() {
   var mkCode = (p.marketer || '').toLowerCase();
   /* ב143 (06.12): ניסוי חצי-חצי אחרי הטופס - 'funnel6' (פאנל 6, כמו היום) מול 'video' (דף הסרטון + בקשת שיחה).
      ?lp2v=video / ?lp2v=funnel6 כופה גרסה (בדיקות, SMS). הגרסה נשמרת ב-sessionStorage כדי שרענון לא יחליף אותה. */
-  /* ב155 (13.12): זרוע שלישית 'warmup' (משפך החימום, 4 שלבים). ?lp2v=warmup כופה אותה; WARMUP_SHARE=0 - לא בהגרלה. */
-  var WARMUP_SHARE = 0;
+  /* ב155 (13.12): זרוע שלישית 'warmup' (משפך החימום, 4 שלבים), לכל המשווקים, חלוקה לפי ליד:
+     WARMUP_SHARE = חלק הלידים שמופנים למשפך החימום; השאר למסלול הנוכחי (video/funnel6 50/50). ?lp2v= כופה זרוע. */
+  var WARMUP_SHARE = 0.5;
   var lp2Variant = (function(){
     var f = ((new URLSearchParams(location.search).get('lp2v')) || '').toLowerCase();
     if (f === 'video' || f === 'funnel6' || f === 'warmup') return f;
