@@ -52,17 +52,18 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
   // 1) תוכן הדף המקדים
   {
     const { c, p, errs } = await ctx(browser);
-    await p.goto(BASE + 'landing_option2_pre.html?marketer=rami&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
+    await p.goto(BASE + 'landing_option2_pre.html?marketer=rachel&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
     const txt = await p.evaluate(() => document.body.innerText);
-    ok(/נמאס לכם לחשב/.test(txt), 'PRE: פותח בכאב של המודעה (נמאס לחשב כל הוצאה)');
-    ok(/סרטון חינם/.test(txt), 'PRE: ההבטחה של המודעה - סרטון חינם');
-    ok(/שעתיים ביום דרך הדיגיטל/.test(txt), 'PRE: "שעתיים ביום דרך הדיגיטל" כמשפט משנה');
-    ok(!/ספרות|₪|שקלים|אלפי שקלים|הכנסה של/.test(txt), 'PRE: בלי טענות הכנסה וסכומים');
-    ok(await p.title() === 'דיגיטל אונליין | סרטון חינם', 'PRE: כותרת הדפדפן');
-    ok(await p.isVisible('.btn-main') && (await p.innerText('.btn-main')).includes('שלחו לי את הסרטון'), 'PRE: כפתור ראשי');
+    ok(/הכנסה מהבית\s*זה אפשרי!/.test(txt.replace(/\n/g,' ')) && /לומדים, עובדים ויוצרים לעצמכם\s*עתיד כלכלי חדש/.test(txt.replace(/\n/g,' ')), 'PRE: כותרת ומשנה מהבאנר של בן');
+    ok(/נמאס לכם לחשב כל הוצאה\?/.test(txt), 'PRE: הכאב מהקופי כמשפט משני');
+    ok(/קבלו מדריך חינם/.test(txt) && /המדריך החינמי שלך - סרטון קצר/.test(txt), 'PRE: ההבטחה "קבלו מדריך חינם" והגישור מדריך = סרטון');
+    ok((await p.$eval('#heroBanner', i => i.getAttribute('src') + '|' + i.alt)) === 'img/b156_banner.jpg|הכנסה מהבית זה אפשרי!', 'PRE: מקום לבאנר בראש הדף (img/b156_banner.jpg)');
+    ok(!/ספרות|₪|שקלים|אלפי|הכנסה של|מובטח/.test(txt), 'PRE: בלי סכומים ובלי הבטחות');
+    ok(await p.title() === 'דיגיטל אונליין | הכנסה מהבית זה אפשרי', 'PRE: כותרת הדפדפן');
+    ok(await p.isVisible('.btn-main') && (await p.innerText('.btn-main')).includes('קבלו מדריך חינם'), 'PRE: כפתור ראשי');
     await shot(p, 'pre');
     await p.evaluate(() => openPopup()); await p.waitForTimeout(300);
-    ok((await p.innerText('.popup-title')).includes('הסרטון'), 'PRE: כותרת הפופאפ');
+    ok((await p.innerText('.popup-title')).includes('המדריך'), 'PRE: כותרת הפופאפ');
     ok(await p.isVisible('#fName') && await p.isVisible('#fPhone') && await p.isVisible('#fEmail') && await p.isVisible('#legalBox'), 'PRE: אותו טופס (שם, טלפון, מייל, אישור)');
     await shot(p, 'pre_popup');
     ok(errs.length === 0, 'PRE: 0 שגיאות JS ' + JSON.stringify(errs));
@@ -73,18 +74,18 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
   let preCalls, baseCalls;
   {
     const a = await ctx(browser);
-    await submit(a.p, 'landing_option2_pre.html', 'marketer=rami&utm_source=fb');
+    await submit(a.p, 'landing_option2_pre.html', 'marketer=rachel&utm_source=fb');
     preCalls = a.calls; const url = a.p.url();
-    ok(/landing_option2_warmup\.html\?marketer=rami&utm_source=fb$/.test(url), 'PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: ' + url);
+    ok(/landing_option2_warmup\.html\?marketer=rachel&utm_source=fb$/.test(url), 'PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: ' + url);
     ok(!/phone=|email=/.test(url), 'PRE: הכתובת בלי טלפון ומייל');
     const sl = await a.p.evaluate(() => sessionStorage.getItem('lp2_lead'));
-    ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).marketer === 'rami', 'PRE: lp2_lead עם variant=warmup ו-marketer=rami');
+    ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).marketer === 'rachel', 'PRE: lp2_lead עם variant=warmup ו-marketer=rachel');
     await a.p.waitForTimeout(300);
     ok(a.calls.some(x => x.key === 'ING' && x.body && x.body.stage === 11 && x.body.variant === 'warmup'), 'PRE: המשפך נפתח ורושם warm_1');
     ok(a.errs.length === 0, 'PRE: 0 שגיאות JS בזרימה ' + JSON.stringify(a.errs));
     await a.c.close();
     const b = await ctx(browser);
-    await submit(b.p, 'landing_option2.html', 'marketer=rami&utm_source=fb&lp2v=video');
+    await submit(b.p, 'landing_option2.html', 'marketer=rachel&utm_source=fb&lp2v=video');
     baseCalls = b.calls; await b.c.close();
   }
   {
@@ -96,7 +97,7 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
       ok(same, 'PRE=קיים: ' + label + ' - אותו הוק ואותו תוכן' + (same ? '' : ' ' + JSON.stringify([x.map(z => z.body), y.map(z => z.body)])));
     }
     const lm = pick(preCalls, 'LM')[0];
-    ok(lm && /lm_supplier=48637/.test(lm.body.qs) && /page=landing_option2/.test(lm.body.qs), 'PRE: ליד מנג\'ר עם ספק לפי marketers.json (rami)');
+    ok(lm && /lm_supplier=45165/.test(lm.body.qs) && /page=landing_option2/.test(lm.body.qs), 'PRE: ליד מנג\'ר עם ספק של רחל לפי marketers.json');
     ok(!preCalls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'entry' && String(x.body.panel) === '6'), 'PRE: בלי entry panel 6');
     ok(!preCalls.some(x => x.key === 'CALL'), 'PRE: בלי בקשת שיחה מהדף המקדים');
   }

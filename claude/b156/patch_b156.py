@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """ב156: יוצר את הדף המקדים landing_option2_pre.html מתוך landing_option2.html (אחרי פאטץ' ב155).
+גרסה 13.12 ערב (בן סגר): הבאנר "הכנסה מהבית זה אפשרי!" בראש הדף (img/b156_banner.jpg), כותרת ומשנה מהבאנר, "קבלו מדריך חינם" (המדריך = הסרטון), הכאב מהקופי כמשפט משני. בלי סכומים.
 הטופס, ההוקים, ליד מנג'ר והפיקסל נשארים זהים. משתנים רק: טקסטים של ההירו והפופאפ,
 הכותרת, והזרוע אחרי הטופס נכפית ל-warmup (WARMUP_SHARE=1).
 שימוש: patch_b156.py <in landing_option2.html> <out landing_option2_pre.html>
@@ -10,25 +11,27 @@ s = open(src, encoding='utf-8').read()
 print('in ', hashlib.sha256(s.encode()).hexdigest()[:16])
 REPL = [
  ('<title>דיגיטל אונליין | משהו קורה עכשיו</title>',
-  '<title>דיגיטל אונליין | סרטון חינם</title>'),
+  '<title>דיגיטל אונליין | הכנסה מהבית זה אפשרי</title>'),
  ("var WARMUP_SHARE = 0.5;",
   "var WARMUP_SHARE = 1; /* ב156: דף מקדים - אחרי הטופס תמיד משפך החימום (?lp2v= עדיין כופה לבדיקות) */"),
+ ('</style>\n<script>\n  var TRACK_HOOK =',
+  '.hero-banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);}\n</style>\n<script>\n  var TRACK_HOOK ='),
  ('<h1 class="card-headline">משהו קורה עכשיו —<br>ואנשים כבר מייצרים תוצאות.</h1>',
-  '<h1 class="card-headline">נמאס לכם לחשב<br>כל הוצאה?</h1>'),
+  '<img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="הכנסה מהבית זה אפשרי!" onerror="this.style.display=\'none\'"/>\n    <h1 class="card-headline">הכנסה מהבית<br>זה אפשרי!</h1>'),
  ('<div class="card-sub">זה לא כישרון<br>זה לא מזל<br>זה פשוט להבין איך זה עובד</div>',
-  '<div class="card-sub">השאירו פרטים וקבלו סרטון חינם<br>שמסביר איך מתחילים לבנות מקור הכנסה נוסף<br>עם ליווי אישי וצמוד לאורך כל הדרך</div>'),
+  '<div class="card-sub">לומדים, עובדים ויוצרים לעצמכם<br>עתיד כלכלי חדש</div>'),
  ('<p class="tension-line">ורוב האנשים… עדיין לא ראו את זה</p>',
-  '<p class="tension-line">אפשר לעבוד שעתיים ביום דרך הדיגיטל, ולומדים תוך כדי</p>'),
+  '<p class="tension-line">נמאס לכם לחשב כל הוצאה? יש דרך אחרת</p>'),
  ('<div class="icon-item"><span class="ico">⏱</span>5 דקות</div>',
   '<div class="icon-item"><span class="ico">⏱</span>סרטון קצר</div>'),
  ('<p class="tension-line" style="margin-bottom:14px;">מה שאתה עומד לראות בנוי כמו פאזל. כל סרטון מוסיף חלק נוסף, בסוף הכול מתחבר ויפול לך אסימון ענק</p>',
-  '<p class="tension-line" style="margin-bottom:14px;">אתם לא חייבים להישאר במקום. לפעמים החלטה אחת קטנה היא הצעד הראשון בדרך חדשה</p>'),
+  '<p class="tension-line" style="margin-bottom:14px;">המדריך החינמי שלך - סרטון קצר שמסביר איך מתחילים, מיד אחרי השארת הפרטים</p>'),
  ('<button class="btn-main" onclick="openPopup()">תן לי גישה עכשיו</button>\n    <p class="micro-copy">🔒 סרטונים קצרים, פרקטיים וללא התחייבות. מומלץ לראות עד הסוף.</p>',
-  '<button class="btn-main" onclick="openPopup()">שלחו לי את הסרטון</button>\n    <p class="micro-copy">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</p>'),
+  '<button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>\n    <p class="micro-copy">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</p>'),
  ('<button class="btn-main" onclick="openPopup()">תן לי גישה עכשיו</button>\n  <div class="sticky-sub">🔒 סרטונים קצרים, פרקטיים וללא התחייבות. מומלץ לראות עד הסוף.</div>',
-  '<button class="btn-main" onclick="openPopup()">שלחו לי את הסרטון</button>\n  <div class="sticky-sub">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</div>'),
+  '<button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>\n  <div class="sticky-sub">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</div>'),
  ('<p class="popup-title">לאן לשלוח לך את זה?</p>',
-  '<p class="popup-title">לאן לשלוח לך את הסרטון?</p>'),
+  '<p class="popup-title">לאן לשלוח לך את המדריך?</p>'),
 ]
 for old, new in REPL:
     n = s.count(old)

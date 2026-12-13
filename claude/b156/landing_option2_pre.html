@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-<title>דיגיטל אונליין | סרטון חינם</title>
+<title>דיגיטל אונליין | הכנסה מהבית זה אפשרי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Assistant:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -116,6 +116,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
 }
+.hero-banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);}
 </style>
 <script>
   var TRACK_HOOK = 'https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
@@ -295,9 +296,10 @@ window.submitForm = async function submitForm() {
 
 <div class="page-wrap">
   <div class="card">
-    <h1 class="card-headline">נמאס לכם לחשב<br>כל הוצאה?</h1>
-    <div class="card-sub">השאירו פרטים וקבלו סרטון חינם<br>שמסביר איך מתחילים לבנות מקור הכנסה נוסף<br>עם ליווי אישי וצמוד לאורך כל הדרך</div>
-    <p class="tension-line">אפשר לעבוד שעתיים ביום דרך הדיגיטל, ולומדים תוך כדי</p>
+    <img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="הכנסה מהבית זה אפשרי!" onerror="this.style.display='none'"/>
+    <h1 class="card-headline">הכנסה מהבית<br>זה אפשרי!</h1>
+    <div class="card-sub">לומדים, עובדים ויוצרים לעצמכם<br>עתיד כלכלי חדש</div>
+    <p class="tension-line">נמאס לכם לחשב כל הוצאה? יש דרך אחרת</p>
     <div class="proof-strip">
       <span class="proof-avatars"><span>ר</span><span>מ</span><span>א</span></span>
       <span>הצטרפו כבר <strong style="color:#f0c040">7,000+</strong> אנשים</span>
@@ -314,21 +316,21 @@ window.submitForm = async function submitForm() {
         <div class="cc-box"><span class="cc-num cd-mins">01</span><span class="cc-unit">דקות</span></div>
       </div>
     </div>
-    <p class="tension-line" style="margin-bottom:14px;">אתם לא חייבים להישאר במקום. לפעמים החלטה אחת קטנה היא הצעד הראשון בדרך חדשה</p>
-    <button class="btn-main" onclick="openPopup()">שלחו לי את הסרטון</button>
+    <p class="tension-line" style="margin-bottom:14px;">המדריך החינמי שלך - סרטון קצר שמסביר איך מתחילים, מיד אחרי השארת הפרטים</p>
+    <button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>
     <p class="micro-copy">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</p>
   </div>
 </div>
 
 <div class="sticky-cta" id="stickyCta">
-  <button class="btn-main" onclick="openPopup()">שלחו לי את הסרטון</button>
+  <button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>
   <div class="sticky-sub">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</div>
 </div>
 
 <div class="popup-overlay" id="popup">
   <div class="popup-card">
     <button class="popup-close" onclick="document.getElementById('popup').classList.remove('open')">✕</button>
-    <p class="popup-title">לאן לשלוח לך את הסרטון?</p>
+    <p class="popup-title">לאן לשלוח לך את המדריך?</p>
     <p class="popup-sub">זה כבר נשלח לאלפים</p>
     <div id="formFields">
       <input class="field" id="fName" type="text" placeholder="שם מלא" autocomplete="name"/>
