@@ -57,7 +57,7 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .btn-next:hover{transform:translateY(-1px);}
 .btn-next:disabled{opacity:.6;cursor:not-allowed;animation:none;transform:none;}
 .btn-next .ico{font-size:20px;}
-.under{font-size:13px;color:var(--mut);text-align:center;line-height:1.6;margin:10px 0 14px;}
+.under{margin:0 0 14px;font-size:13px;color:var(--mut);text-align:center;line-height:1.6;margin:10px 0 14px;}
 .tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
 .tag{font-size:12px;font-weight:700;color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);border-radius:99px;padding:6px 12px;}
 .back{background:none;border:0;color:var(--dim);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;margin:4px 0 14px;}
@@ -134,24 +134,19 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
   <section class="stage" data-stage="1" aria-labelledby="h1s1">
     <p class="kicker">שלב 1 מתוך 4 | חשיפת ההזדמנות | 75 שניות</p>
     <h1 class="headline" id="h1s1">איך אפשר להפוך שעתיים ביום למנגנון הכנסה נוסף בעידן ה-AI?</h1>
-    <p class="sub">העולם השתנה. גלו מה מאפשר היום לאנשים למנף את הטכנולוגיה והחשיפה שכבר קיימת בדיגיטל.</p>
     <div class="video-card">
       <div class="video-box" data-video="1"><div class="video-ph"><div class="play">▶</div><strong>סרטון 1 יעלה כאן</strong><span>75 שניות · בלי מנחה, בסגנון סרטון 7 הדקות</span></div><span class="dur">1:15</span></div>
-      <div class="video-meta"><span>כתוביות בעברית · מסך מלא · אפשר להמשיך גם בלי לסיים</span></div>
     </div>
-    <button class="btn-next" data-next="2">גלו איך החשיפה הופכת להכנסה <span class="ico">←</span></button>
     <p class="under">בסרטון הבא: המנגנון העסקי שמחבר בין חשיפה, לקוחות ועמלות. זמן צפייה: פחות מ־2 דקות.</p>
-    <div class="tags"><span class="tag">טכנולוגיה</span><span class="tag">מינוף</span><span class="tag">הכנסה נוספת</span></div>
+    <button class="btn-next" data-next="2">גלו איך החשיפה הופכת להכנסה <span class="ico">←</span></button>
   </section>
 
   <!-- שלב 2 -->
   <section class="stage" data-stage="2" aria-labelledby="h1s2">
     <p class="kicker">שלב 2 מתוך 4 | המודל העסקי | 105 שניות</p>
     <h1 class="headline" id="h1s2">אתם לא צריכים להמציא מוצר. אז מאיפה מגיע הכסף?</h1>
-    <p class="sub">הכירו את המנגנון שמחבר בין עסקים, לקוחות ומשווקים – ואיך הטכנולוגיה מאפשרת להפעיל אותו.</p>
     <div class="video-card">
       <div class="video-box" data-video="2"><div class="video-ph"><div class="play">▶</div><strong>סרטון 2 יעלה כאן</strong><span>105 שניות · המודל העסקי, עם צילום קמפיין אמיתי</span></div><span class="dur">1:45</span></div>
-      <div class="video-meta"><span>כתוביות בעברית · מסך מלא · אפשר להמשיך גם בלי לסיים</span></div>
     </div>
     <div class="panel" aria-label="המודל העסקי">
       <h3>כך נוצרת עמלה</h3>
@@ -166,8 +161,8 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
       </div>
       <p class="flow-note">בלי מוצר משלכם ובלי מלאי. המערכת מחברת בין הצדדים, והטכנולוגיה עושה את העבודה הכבדה.</p>
     </div>
-    <button class="btn-next" data-next="3"><span class="ico">📈</span> תראו לי איך המנגנון עובד בפועל <span class="ico">←</span></button>
     <p class="under">בסרטון הבא נחשוף קמפיינים, לידים, עמלות ואת התשתית השיווקית שלנו.</p>
+    <button class="btn-next" data-next="3"><span class="ico">📈</span> תראו לי איך המנגנון עובד בפועל <span class="ico">←</span></button>
     <button class="back" data-back="1">⟵ חזרה לסרטון הקודם (ההתקדמות נשמרת)</button>
   </section>
 
@@ -175,13 +170,11 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
   <section class="stage" data-stage="3" aria-labelledby="h1s3">
     <p class="kicker">שלב 3 מתוך 4 | מאחורי הקלעים | 105 שניות</p>
     <h1 class="headline" id="h1s3">למה להתחיל מאפס כשאפשר להתחיל עם מנגנונים שכבר נבדקו בשטח?</h1>
-    <p class="sub">הצצה אמיתית לקמפיינים, למערכת השותפים, לעמלות ולמנגנוני השיווק שלנו.</p>
     <div class="video-card">
       <div class="video-box" data-video="3"><div class="video-ph"><div class="play">▶</div><strong>סרטון 3 יעלה כאן</strong><span>105 שניות · מאחורי הקלעים</span></div><span class="dur">1:45</span></div>
-      <div class="video-meta"><span>כתוביות בעברית · מסך מלא · אפשר להמשיך גם בלי לסיים</span></div>
     </div>
-    <button class="btn-next" data-next="4">גלו איך אפשר להקים את המנגנון גם אצלכם <span class="ico">←</span></button>
     <p class="under">השלב האחרון: מה מקבלים, איך מתחילים ומה נדרש מכם בפועל.</p>
+    <button class="btn-next" data-next="4">גלו איך אפשר להקים את המנגנון גם אצלכם <span class="ico">←</span></button>
     <div class="panel">
       <h3>הצצה נוספת לפעילות שלנו</h3>
       <div class="gallery" id="gallery3"></div>
@@ -195,10 +188,8 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
     <p class="kicker">שלב 4 מתוך 4 | הדרך שלכם להתחיל | 90 שניות</p>
     <p class="last-note">✓ הגעתם לשלב האחרון</p>
     <h1 class="headline" id="h1s4">איך כל זה יכול להפוך לפעילות הדיגיטלית שלכם?</h1>
-    <p class="sub">כך נראה תהליך ההקמה, הליווי האישי והחיבור למערכת השותפים – מהצעד הראשון ועד להפעלת הקמפיינים.</p>
     <div class="video-card">
       <div class="video-box" data-video="4"><div class="video-ph"><div class="play">▶</div><strong>סרטון 4 יעלה כאן</strong><span>90 שניות · איך מתחילים, עם הודעות אמיתיות משותפים</span></div><span class="dur">1:30</span></div>
-      <div class="video-meta"><span>כתוביות בעברית · מסך מלא</span></div>
     </div>
     <button class="btn-next cta" data-cta="top">אני רוצה לבדוק איך אפשר להתחיל</button>
     <p class="under">שיחת היכרות ובדיקת התאמה ללא התחייבות.</p>

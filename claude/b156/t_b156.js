@@ -55,15 +55,15 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     await p.goto(BASE + 'landing_option2_pre.html?marketer=rachel&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
     const txt = await p.evaluate(() => document.body.innerText);
     ok(/הכנסה מהבית\s*זה אפשרי!/.test(txt.replace(/\n/g,' ')) && /לומדים, עובדים ויוצרים לעצמכם\s*עתיד כלכלי חדש/.test(txt.replace(/\n/g,' ')), 'PRE: כותרת ומשנה מהבאנר של בן');
-    ok(/נמאס לכם לחשב כל הוצאה\?/.test(txt), 'PRE: הכאב מהקופי כמשפט משני');
-    ok(/קבלו מדריך חינם/.test(txt) && /המדריך החינמי שלך - סרטון קצר/.test(txt), 'PRE: ההבטחה "קבלו מדריך חינם" והגישור מדריך = סרטון');
+    ok(!/נמאס לכם לחשב/.test(txt) && !/7,000/.test(txt) && !/הסבר ברור|גישה מאובטחת/.test(txt) && !/המדריך החינמי שלך/.test(txt) && !(await p.$('.icon-row')) && !(await p.$('.proof-strip')) && !(await p.$('.micro-copy')), 'PRE גרסה 2: בלי הכאב, בלי +7,000, בלי אייקונים, בלי שורות נוספות');
+    ok(/קבלו מדריך חינם/.test(txt) && (await p.$$eval('.card > *', els => els.filter(e => getComputedStyle(e).display !== 'none').map(e => e.tagName + '.' + e.className).join(','))) === 'DIV.hero-ph,H1.card-headline,DIV.card-sub,BUTTON.btn-main', 'PRE גרסה 2: בכרטיס רק באנר (מקום שמור), כותרת, שורה אחת וכפתור');
     ok((await p.$eval('#heroBanner', i => i.getAttribute('src') + '|' + i.alt)) === 'img/b156_banner.jpg|הכנסה מהבית זה אפשרי!', 'PRE: מקום לבאנר בראש הדף (img/b156_banner.jpg)');
     ok(!/ספרות|₪|שקלים|אלפי|הכנסה של|מובטח/.test(txt), 'PRE: בלי סכומים ובלי הבטחות');
     ok(await p.title() === 'דיגיטל אונליין | הכנסה מהבית זה אפשרי', 'PRE: כותרת הדפדפן');
     ok(await p.isVisible('.btn-main') && (await p.innerText('.btn-main')).includes('קבלו מדריך חינם'), 'PRE: כפתור ראשי');
     await shot(p, 'pre');
     await p.evaluate(() => openPopup()); await p.waitForTimeout(300);
-    ok((await p.innerText('.popup-title')).includes('המדריך'), 'PRE: כותרת הפופאפ');
+    ok((await p.innerText('.popup-title')).includes('המדריך (סרטון קצר)'), 'PRE: כותרת הפופאפ עם הגישור מדריך = סרטון');
     ok(await p.isVisible('#fName') && await p.isVisible('#fPhone') && await p.isVisible('#fEmail') && await p.isVisible('#legalBox'), 'PRE: אותו טופס (שם, טלפון, מייל, אישור)');
     await shot(p, 'pre_popup');
     ok(errs.length === 0, 'PRE: 0 שגיאות JS ' + JSON.stringify(errs));
@@ -158,6 +158,17 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     await p.goto(BASE + 'landing_option2_pre_regular.html?marketer=rachel', { waitUntil: 'load' }); await p.waitForTimeout(400);
     const txt = await p.evaluate(() => document.body.innerText.replace(/\n/g, ' '));
     ok(/הכנסה מהבית\s*זה אפשרי!/.test(txt) && /קבלו מדריך חינם/.test(txt) && !(await p.$('.countdown-clock')), 'REGULAR: אותם טקסטים, בלי טיימר');
+    await c.close();
+  }
+  // יא) קרלין: אותו דף עם marketer=karlen - הספק והפיקסל שלה מ-marketers.json
+  {
+    const { c, p, calls, errs } = await ctx(browser);
+    await submit(p, 'landing_option2_pre.html', 'marketer=karlen'); await p.waitForTimeout(600);
+    const lm = calls.find(x => x.key === 'LM'), ing = calls.find(x => x.key === 'ING');
+    ok(lm && /lm_supplier=43121/.test(lm.body.qs), 'KARLEN: ליד מנג\'ר עם הספק של קרלין (43121)');
+    ok(ing && ing.body && ing.body.marketer === 'karlen' && String(ing.body.stage) === '1', 'KARLEN: INGEST שלב 1, marketer=karlen');
+    ok(/landing_option2_warmup\.html\?marketer=karlen$/.test(p.url()), 'KARLEN: אחרי הטופס - המשפך עם marketer=karlen');
+    ok(errs.length === 0, 'KARLEN: 0 שגיאות JS');
     await c.close();
   }
   await browser.close();

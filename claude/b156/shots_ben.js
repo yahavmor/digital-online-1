@@ -2,7 +2,7 @@
    שימוש: node shots_ben.js  -> shots_ben/*.png */
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
-const dir = path.join(__dirname, 'work'), out = path.join(__dirname, 'shots_ben');
+const dir = path.join(__dirname, 'work'), out = path.join(__dirname, process.env.OUT || 'shots_ben'); const SUF = process.env.SUF || '';
 const file = n => fs.readFileSync(path.join(dir, n));
 const BASE = 'https://funnel.digitalonline.co.il/landing-pages/';
 (async () => {
@@ -24,7 +24,7 @@ const BASE = 'https://funnel.digitalonline.co.il/landing-pages/';
     if (/fonts\.(googleapis|gstatic)\.com/.test(u.hostname)) return r.continue();
     return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
   });
-  const shot = async (n) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(out, n + '.png'), fullPage: true }); console.log('shot', n); };
+  const shot = async (n) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(out, n + SUF + '.png'), fullPage: true }); console.log('shot', n); };
   // דף מקדים
   await p.goto(BASE + 'landing_option2_pre.html?marketer=rachel', { waitUntil: 'load' }); await p.waitForTimeout(800);
   await p.evaluate(() => { const b = document.getElementById('cookieBanner'); if (b) { const btn = b.querySelector('button'); btn ? btn.click() : (b.style.display = 'none'); } });

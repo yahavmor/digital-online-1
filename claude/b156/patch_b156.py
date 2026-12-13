@@ -7,6 +7,7 @@
 שימוש: patch_b156.py <in landing_option2.html> <out landing_option2_pre.html> [--regular]
 --regular: אחרי הטופס המסלול הרגיל (כמו הדף הקיים) במקום משפך החימום - לבדיקה על רחל עם הבאנר והדף המקדים בלבד.
 13.12 (יהב): הטיימר של דקה הוסר מהדף המקדים.
+13.12 ערב (בן): גרסה 2 - באנר, כותרת, שורה אחת וכפתור. בלי הכאב, בלי אייקונים, בלי "+7,000", בלי שורות נוספות. הגישור מדריך = סרטון עבר לכותרת הפופאפ.
 כל בלוק ישן חייב להופיע בדיוק פעם אחת, אחרת הסקריפט נעצר."""
 import sys, hashlib
 src, dst = sys.argv[1], sys.argv[2]
@@ -35,18 +36,26 @@ REPL = [
   '<img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="הכנסה מהבית זה אפשרי!" onerror="this.style.display=\'none\';document.getElementById(\'heroPh\').style.display=\'flex\'"/>\n    <div class="hero-ph" id="heroPh"><b>מקום שמור לבאנר</b>"הכנסה מהבית זה אפשרי!"<br><small>הבאנר ייכנס כאן מתיקיית "הוכחות למשפך החימום"</small></div>\n    <h1 class="card-headline">הכנסה מהבית<br>זה אפשרי!</h1>'),
  ('<div class="card-sub">זה לא כישרון<br>זה לא מזל<br>זה פשוט להבין איך זה עובד</div>',
   '<div class="card-sub">לומדים, עובדים ויוצרים לעצמכם<br>עתיד כלכלי חדש</div>'),
- ('<p class="tension-line">ורוב האנשים… עדיין לא ראו את זה</p>',
-  '<p class="tension-line">נמאס לכם לחשב כל הוצאה? יש דרך אחרת</p>'),
- ('<div class="icon-item"><span class="ico">⏱</span>5 דקות</div>',
-  '<div class="icon-item"><span class="ico">⏱</span>סרטון קצר</div>'),
- ('<p class="tension-line" style="margin-bottom:14px;">מה שאתה עומד לראות בנוי כמו פאזל. כל סרטון מוסיף חלק נוסף, בסוף הכול מתחבר ויפול לך אסימון ענק</p>',
-  '<p class="tension-line" style="margin-bottom:14px;">המדריך החינמי שלך - סרטון קצר שמסביר איך מתחילים, מיד אחרי השארת הפרטים</p>'),
+ # 13.12 ערב (בן): "באנר וקופי שעובדים, בלי הרבה מידע" - בלי הכאב, בלי אייקונים, בלי "+7,000", בלי שורות נוספות
+ ('<p class="tension-line">ורוב האנשים… עדיין לא ראו את זה</p>\n', ''),
+ ('''    <div class="proof-strip">
+      <span class="proof-avatars"><span>ר</span><span>מ</span><span>א</span></span>
+      <span>הצטרפו כבר <strong style="color:#f0c040">7,000+</strong> אנשים</span>
+    </div>
+''', ''),
+ ('''    <div class="icon-row">
+      <div class="icon-item"><span class="ico">⏱</span>5 דקות</div>
+      <div class="icon-item"><span class="ico">▶️</span>הסבר ברור</div>
+      <div class="icon-item"><span class="ico">🔒</span>גישה מאובטחת</div>
+    </div>
+''', ''),
+ ('    <p class="tension-line" style="margin-bottom:14px;">מה שאתה עומד לראות בנוי כמו פאזל. כל סרטון מוסיף חלק נוסף, בסוף הכול מתחבר ויפול לך אסימון ענק</p>\n', ''),
  ('<button class="btn-main" onclick="openPopup()">תן לי גישה עכשיו</button>\n    <p class="micro-copy">🔒 סרטונים קצרים, פרקטיים וללא התחייבות. מומלץ לראות עד הסוף.</p>',
-  '<button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>\n    <p class="micro-copy">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</p>'),
+  '<button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>'),
  ('<button class="btn-main" onclick="openPopup()">תן לי גישה עכשיו</button>\n  <div class="sticky-sub">🔒 סרטונים קצרים, פרקטיים וללא התחייבות. מומלץ לראות עד הסוף.</div>',
-  '<button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>\n  <div class="sticky-sub">🔒 סרטון קצר, פרקטי וללא התחייבות. מומלץ לראות עד הסוף.</div>'),
+  '<button class="btn-main" onclick="openPopup()">קבלו מדריך חינם</button>'),
  ('<p class="popup-title">לאן לשלוח לך את זה?</p>',
-  '<p class="popup-title">לאן לשלוח לך את המדריך?</p>'),
+  '<p class="popup-title">לאן לשלוח לך את המדריך (סרטון קצר)?</p>'),
 ]
 for old, new in REPL:
     n = s.count(old)

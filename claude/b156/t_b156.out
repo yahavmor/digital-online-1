@@ -1,11 +1,11 @@
 PASS PRE: כותרת ומשנה מהבאנר של בן
-PASS PRE: הכאב מהקופי כמשפט משני
-PASS PRE: ההבטחה "קבלו מדריך חינם" והגישור מדריך = סרטון
+PASS PRE גרסה 2: בלי הכאב, בלי +7,000, בלי אייקונים, בלי שורות נוספות
+PASS PRE גרסה 2: בכרטיס רק באנר (מקום שמור), כותרת, שורה אחת וכפתור
 PASS PRE: מקום לבאנר בראש הדף (img/b156_banner.jpg)
 PASS PRE: בלי סכומים ובלי הבטחות
 PASS PRE: כותרת הדפדפן
 PASS PRE: כפתור ראשי
-PASS PRE: כותרת הפופאפ
+PASS PRE: כותרת הפופאפ עם הגישור מדריך = סרטון
 PASS PRE: אותו טופס (שם, טלפון, מייל, אישור)
 PASS PRE: 0 שגיאות JS []
 PASS PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=rachel&utm_source=fb
@@ -26,9 +26,13 @@ PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["funne
 PASS PRE: pixels.js ו-marketers.json נטענים כמו בקיים
 PASS PRE: אין טיימר של דקה ואין countdown.js (0)
 PASS PRE בלי טיימר: 0 שגיאות JS []
-PASS REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup {"funnel6":7,"video":5}
+PASS REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup {"video":7,"funnel6":5}
 PASS REGULAR: ליד מנג'ר עם הספק של רחל
 PASS REGULAR: INGEST שלב 1, marketer=rachel
 PASS REGULAR: 0 שגיאות JS
 PASS REGULAR: אותם טקסטים, בלי טיימר
-TOTAL 33/33
+PASS KARLEN: ליד מנג'ר עם הספק של קרלין (43121)
+PASS KARLEN: INGEST שלב 1, marketer=karlen
+PASS KARLEN: אחרי הטופס - המשפך עם marketer=karlen
+PASS KARLEN: 0 שגיאות JS
+TOTAL 37/37
