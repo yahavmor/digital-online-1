@@ -1,0 +1,136 @@
+/* ב156 - בדיקת Playwright לדף המקדים (הכול מדומה: הדפים מוגשים מהתיקייה, כל הוק של Make נתפס, שום בקשה לא יוצאת).
+   שימוש: node t_b156.js <dir> - dir מכיל landing_option2.html (מטולא ב155), landing_option2_pre.html, landing_option2_warmup.html, pixels.js, params.js, marketers.json
+   כותב t_b156.out ו-shots/*.png */
+const { chromium, devices } = require('playwright');
+const fs = require('fs'), path = require('path');
+const dir = path.resolve(process.argv[2] || '.');
+const file = n => fs.readFileSync(path.join(dir, n));
+const outLines = []; let pass = 0, fail = 0;
+function ok(cond, msg) { (cond ? pass++ : fail++); const l = (cond ? 'PASS ' : 'FAIL ') + msg; outLines.push(l); console.log(l); }
+const BASE = 'https://funnel.digitalonline.co.il/landing-pages/';
+const HOOKS = { ING: '9nycxw', LM: 'j4ktyl', TRACK: '4l5p9w', ALERT: '78f809', CALL: 'ec63y3' };
+
+async function ctx(browser) {
+  const calls = [], errs = [];
+  const c = await browser.newContext({ ...devices['iPhone 13'], locale: 'he-IL' });
+  const p = await c.newPage();
+  p.on('pageerror', e => errs.push(String(e)));
+  await c.route('**/*', r => {
+    const u = new URL(r.request().url());
+    if (u.hostname === 'funnel.digitalonline.co.il') {
+      const n = u.pathname.split('/').pop();
+      if (/^landing_option2(_warmup|_pre|_call)?\.html$/.test(n)) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: file(n) });
+      if (/^\/shared\/(pixels|params)\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: file(n) });
+      if (u.pathname === '/marketers/marketers.json') return r.fulfill({ status: 200, contentType: 'application/json', body: file('marketers.json') });
+      if (/\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+      return r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>stub ' + u.pathname + '</body></html>' });
+    }
+    if (u.hostname.endsWith('make.com')) {
+      let b = null; try { b = JSON.parse(r.request().postData() || 'null'); } catch (e) { b = r.request().postData(); }
+      const key = Object.keys(HOOKS).find(k => u.pathname.includes(HOOKS[k])) || 'OTHER';
+      calls.push({ key, body: b, path: u.pathname });
+      return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+    }
+    return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+  });
+  return { c, p, calls, errs };
+}
+const submit = async (p, page, qs) => {
+  await p.goto(BASE + page + (qs ? '?' + qs : ''), { waitUntil: 'load' }); await p.waitForTimeout(400);
+  await p.evaluate(() => openPopup());
+  await p.fill('#fName', 'בדיקה ב156'); await p.fill('#fPhone', '0500000156'); await p.fill('#fEmail', 'b156@example.com'); await p.check('#legalBox');
+  await p.click('#popupBtn'); await p.waitForTimeout(900);
+};
+const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.png'), fullPage: true });
+const strip = b => { const o = {}; Object.keys(b || {}).sort().forEach(k => { if (k !== 'variant' && k !== 'qs' && k !== 'timestamp') o[k] = b[k]; }); return JSON.stringify(o); };
+const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()].filter(([k]) => k !== 'variant').sort().map(e => e.join('=')).join('&'); };
+
+(async () => {
+  const browser = await chromium.launch();
+  fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
+
+  // 1) תוכן הדף המקדים
+  {
+    const { c, p, errs } = await ctx(browser);
+    await p.goto(BASE + 'landing_option2_pre.html?marketer=shira&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
+    const txt = await p.evaluate(() => document.body.innerText);
+    ok(/נמאס לכם לחשב/.test(txt), 'PRE: פותח בכאב של המודעה (נמאס לחשב כל הוצאה)');
+    ok(/סרטון חינם/.test(txt), 'PRE: ההבטחה של המודעה - סרטון חינם');
+    ok(/שעתיים ביום דרך הדיגיטל/.test(txt), 'PRE: "שעתיים ביום דרך הדיגיטל" כמשפט משנה');
+    ok(!/ספרות|₪|שקלים|אלפי שקלים|הכנסה של/.test(txt), 'PRE: בלי טענות הכנסה וסכומים');
+    ok(await p.title() === 'דיגיטל אונליין | סרטון חינם', 'PRE: כותרת הדפדפן');
+    ok(await p.isVisible('.btn-main') && (await p.innerText('.btn-main')).includes('שלחו לי את הסרטון'), 'PRE: כפתור ראשי');
+    await shot(p, 'pre');
+    await p.evaluate(() => openPopup()); await p.waitForTimeout(300);
+    ok((await p.innerText('.popup-title')).includes('הסרטון'), 'PRE: כותרת הפופאפ');
+    ok(await p.isVisible('#fName') && await p.isVisible('#fPhone') && await p.isVisible('#fEmail') && await p.isVisible('#legalBox'), 'PRE: אותו טופס (שם, טלפון, מייל, אישור)');
+    await shot(p, 'pre_popup');
+    ok(errs.length === 0, 'PRE: 0 שגיאות JS ' + JSON.stringify(errs));
+    await c.close();
+  }
+
+  // 2) טופס בדף המקדים מול הטופס בדף הקיים - אותם הוקים ואותו תוכן (חוץ מ-variant)
+  let preCalls, baseCalls;
+  {
+    const a = await ctx(browser);
+    await submit(a.p, 'landing_option2_pre.html', 'marketer=shira&utm_source=fb');
+    preCalls = a.calls; const url = a.p.url();
+    ok(/landing_option2_warmup\.html\?marketer=shira&utm_source=fb$/.test(url), 'PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: ' + url);
+    ok(!/phone=|email=/.test(url), 'PRE: הכתובת בלי טלפון ומייל');
+    const sl = await a.p.evaluate(() => sessionStorage.getItem('lp2_lead'));
+    ok(sl && JSON.parse(sl).variant === 'warmup' && JSON.parse(sl).marketer === 'shira', 'PRE: lp2_lead עם variant=warmup ו-marketer=shira');
+    await a.p.waitForTimeout(300);
+    ok(a.calls.some(x => x.key === 'ING' && x.body && x.body.stage === 11 && x.body.variant === 'warmup'), 'PRE: המשפך נפתח ורושם warm_1');
+    ok(a.errs.length === 0, 'PRE: 0 שגיאות JS בזרימה ' + JSON.stringify(a.errs));
+    await a.c.close();
+    const b = await ctx(browser);
+    await submit(b.p, 'landing_option2.html', 'marketer=shira&utm_source=fb&lp2v=video');
+    baseCalls = b.calls; await b.c.close();
+  }
+  {
+    const pick = (calls, key, f) => calls.filter(x => x.key === key && (!f || f(x.body)));
+    for (const [key, f, label] of [['ING', b => b && b.stage === 1, 'קליטה שלב 1'], ['LM', null, 'ליד מנג\'ר'], ['ALERT', null, 'התראה לבן'], ['TRACK', b => b && b.metric === 'landing', 'גיליון אירועים (landing)']]) {
+      const x = pick(preCalls, key, f), y = pick(baseCalls, key, f);
+      const same = x.length === 1 && y.length === 1 && x[0].path === y[0].path && strip(x[0].body) === strip(y[0].body) &&
+        (key !== 'LM' || stripQs(x[0].body.qs) === stripQs(y[0].body.qs));
+      ok(same, 'PRE=קיים: ' + label + ' - אותו הוק ואותו תוכן' + (same ? '' : ' ' + JSON.stringify([x.map(z => z.body), y.map(z => z.body)])));
+    }
+    const lm = pick(preCalls, 'LM')[0];
+    ok(lm && /lm_supplier=35213/.test(lm.body.qs) && /page=landing_option2/.test(lm.body.qs), 'PRE: ליד מנג\'ר עם ספק ברירת מחדל (shira עדיין לא ב-marketers.json)');
+    ok(!preCalls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'entry' && String(x.body.panel) === '6'), 'PRE: בלי entry panel 6');
+    ok(!preCalls.some(x => x.key === 'CALL'), 'PRE: בלי בקשת שיחה מהדף המקדים');
+  }
+
+  // 3) בלי פרמטרים ובלי lp2v - עדיין משפך החימום (הכפייה), ו-?lp2v=video עוקף
+  for (let i = 0; i < 6; i++) {
+    const { c, p } = await ctx(browser);
+    await submit(p, 'landing_option2_pre.html', '');
+    if (!/landing_option2_warmup\.html$/.test(p.url())) { ok(false, 'PRE: בלי lp2v - לא הגיע למשפך: ' + p.url()); await c.close(); break; }
+    await c.close(); if (i === 5) ok(true, 'PRE: 6 שליחות בלי lp2v - כולן למשפך החימום');
+  }
+  {
+    const { c, p } = await ctx(browser);
+    await submit(p, 'landing_option2_pre.html', 'lp2v=video');
+    ok(/landing_option2_call\.html\?lp2v=video$/.test(p.url()), 'PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)');
+    await c.close();
+  }
+  // 4) הדף הקיים לא השתנה: בלי lp2v רק video/funnel6
+  {
+    let seen = new Set();
+    for (let i = 0; i < 10; i++) { const { c, p } = await ctx(browser); await submit(p, 'landing_option2.html', ''); const u = p.url(); seen.add(/warmup/.test(u) ? 'warmup' : /call/.test(u) ? 'video' : /two-page-funnel/.test(u) ? 'funnel6' : u); await c.close(); }
+    ok(!seen.has('warmup') && [...seen].every(v => v === 'video' || v === 'funnel6'), 'LP קיים: 10 שליחות בלי lp2v - רק video/funnel6 ' + JSON.stringify([...seen]));
+  }
+  // 5) פיקסל לפי marketer עדיין נטען (pixels.js) בדף המקדים
+  {
+    const { c, p } = await ctx(browser);
+    const reqs = []; p.on('request', r => reqs.push(r.url()));
+    await p.goto(BASE + 'landing_option2_pre.html?marketer=yahav', { waitUntil: 'load' }); await p.waitForTimeout(600);
+    ok(reqs.some(u => /\/shared\/pixels\.js/.test(u)) && reqs.some(u => /marketers\.json/.test(u)), 'PRE: pixels.js ו-marketers.json נטענים כמו בקיים');
+    await c.close();
+  }
+
+  await browser.close();
+  outLines.push('TOTAL ' + pass + '/' + (pass + fail));
+  fs.writeFileSync(path.join(__dirname, 't_b156.out'), outLines.join('\n') + '\n');
+  console.log('TOTAL ' + pass + '/' + (pass + fail));
+})().catch(e => { console.error(e); process.exit(1); });

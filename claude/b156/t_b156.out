@@ -1,0 +1,26 @@
+PASS PRE: פותח בכאב של המודעה (נמאס לחשב כל הוצאה)
+PASS PRE: ההבטחה של המודעה - סרטון חינם
+PASS PRE: "שעתיים ביום דרך הדיגיטל" כמשפט משנה
+PASS PRE: בלי טענות הכנסה וסכומים
+PASS PRE: כותרת הדפדפן
+PASS PRE: כפתור ראשי
+PASS PRE: כותרת הפופאפ
+PASS PRE: אותו טופס (שם, טלפון, מייל, אישור)
+PASS PRE: 0 שגיאות JS []
+PASS PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=shira&utm_source=fb
+PASS PRE: הכתובת בלי טלפון ומייל
+PASS PRE: lp2_lead עם variant=warmup ו-marketer=shira
+PASS PRE: המשפך נפתח ורושם warm_1
+PASS PRE: 0 שגיאות JS בזרימה []
+PASS PRE=קיים: קליטה שלב 1 - אותו הוק ואותו תוכן
+PASS PRE=קיים: ליד מנג'ר - אותו הוק ואותו תוכן
+PASS PRE=קיים: התראה לבן - אותו הוק ואותו תוכן
+PASS PRE=קיים: גיליון אירועים (landing) - אותו הוק ואותו תוכן
+PASS PRE: ליד מנג'ר עם ספק ברירת מחדל (shira עדיין לא ב-marketers.json)
+PASS PRE: בלי entry panel 6
+PASS PRE: בלי בקשת שיחה מהדף המקדים
+PASS PRE: 6 שליחות בלי lp2v - כולן למשפך החימום
+PASS PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)
+PASS LP קיים: 10 שליחות בלי lp2v - רק video/funnel6 ["video","funnel6"]
+PASS PRE: pixels.js ו-marketers.json נטענים כמו בקיים
+TOTAL 25/25
