@@ -166,7 +166,7 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
   {
     const { c, p, calls, errs } = await ctx(browser);
     await submit(p, 'landing_option2_pre_regular.html', 'marketer=rachel&lp2v=video'); await p.waitForTimeout(900);
-    ok(/landing_option2_call\.html/.test(p.url()), 'REGULAR/video: אחרי הטופס דף השיחה ' + p.url());
+    ok(/landing_option2_call\.html/.test(p.url()) && new URL(p.url()).searchParams.get('marketer') === 'rachel', 'REGULAR/video: אחרי הטופס דף השיחה, קוד המשווקת נשמר בקישור הסופי ' + p.url());
     const hasVideo = await p.evaluate(() => !!document.querySelector('.video-box video, .video-box iframe') && /7 דקות/.test(document.body.innerText));
     const vcfg = await p.evaluate(() => (typeof VIDEO === 'object' && VIDEO.type) || '');
     ok(hasVideo && vcfg === 'mp4', 'REGULAR/video: הסרטון (ע32, mp4) מורכב בראש דף השיחה, לפני בקשת השיחה');
@@ -177,7 +177,7 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     const { c, p, calls, errs } = await ctx(browser);
     await submit(p, 'landing_option2_pre_regular.html', 'marketer=rachel&lp2v=funnel6'); await p.waitForTimeout(1200);
     const u = new URL(p.url());
-    ok(/two-page-funnel-1\.html$/.test(u.pathname) && u.searchParams.get('panel') === '6', 'REGULAR/funnel6: אחרי הטופס משפך 6 ' + p.url());
+    ok(/two-page-funnel-1\.html$/.test(u.pathname) && u.searchParams.get('panel') === '6' && u.searchParams.get('marketer') === 'rachel', 'REGULAR/funnel6: אחרי הטופס משפך 6, קוד המשווקת נשמר בקישור הסופי');
     const v = await p.evaluate(() => { const v = document.getElementById('vimeoPlayer'); return v ? v.tagName + '|' + (v.getAttribute('src') || '') : ''; });
     ok(/^VIDEO\|.*two-page-funnel-video1\.mp4$/.test(v), 'REGULAR/funnel6: סרטון 1 של המשפך הקיים בראש הדף (' + v + ')');
     ok(calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'video_1' && String(x.body.panel) === '6'), 'REGULAR/funnel6: נרשם video_1 לפאנל 6');
