@@ -9,6 +9,7 @@ PASS PRE: בלי סכומים ובלי הבטחות
 PASS PRE: כותרת הדפדפן
 PASS PRE: כפתור ראשי
 PASS PRE: כותרת הפופאפ עם הגישור מדריך = סרטון
+PASS PRE 14.12: בלי "זה כבר נשלח לאלפים" בפופאפ
 PASS PRE: אותו טופס (שם, טלפון, מייל, אישור)
 PASS PRE: 0 שגיאות JS []
 PASS PRE נפילה: בלי באנר - כותרת ושורה על המסך, סימון תקלה
@@ -27,11 +28,11 @@ PASS PRE: בלי entry panel 6
 PASS PRE: בלי בקשת שיחה מהדף המקדים
 PASS PRE: 6 שליחות בלי lp2v - כולן למשפך החימום
 PASS PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)
-PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["warmup","video","funnel6"]
+PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["warmup","funnel6","video"]
 PASS PRE: pixels.js ו-marketers.json נטענים כמו בקיים
 PASS PRE: אין טיימר של דקה ואין countdown.js (0)
 PASS PRE בלי טיימר: 0 שגיאות JS []
-PASS REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup {"video":8,"funnel6":4}
+PASS REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup {"funnel6":10,"video":2}
 PASS REGULAR: ליד מנג'ר עם הספק של רחל
 PASS REGULAR: INGEST שלב 1, marketer=rachel
 PASS REGULAR: 0 שגיאות JS
@@ -42,4 +43,4 @@ PASS REGULAR/video: 0 שגיאות JS []
 PASS REGULAR/funnel6: אחרי הטופס משפך 6, קוד המשווקת נשמר בקישור הסופי
 PASS REGULAR/funnel6: סרטון 1 של המשפך הקיים בראש הדף (VIDEO|../../extra/two-page-funnel-video1.mp4)
 PASS REGULAR/funnel6: נרשם video_1 לפאנל 6
-TOTAL 44/44
+TOTAL 45/45

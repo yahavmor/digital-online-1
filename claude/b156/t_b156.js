@@ -74,6 +74,7 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     await shot(p, 'pre');
     await p.evaluate(() => openPopup()); await p.waitForTimeout(300);
     ok((await p.innerText('.popup-title')).includes('המדריך (סרטון קצר)'), 'PRE: כותרת הפופאפ עם הגישור מדריך = סרטון');
+    ok(!(await p.$('.popup-sub')) && !/נשלח לאלפים/.test(await p.evaluate(() => document.body.innerText)), 'PRE 14.12: בלי "זה כבר נשלח לאלפים" בפופאפ');
     ok(await p.isVisible('#fName') && await p.isVisible('#fPhone') && await p.isVisible('#fEmail') && await p.isVisible('#legalBox'), 'PRE: אותו טופס (שם, טלפון, מייל, אישור)');
     await shot(p, 'pre_popup');
     ok(errs.length === 0, 'PRE: 0 שגיאות JS ' + JSON.stringify(errs));
