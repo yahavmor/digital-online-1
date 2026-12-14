@@ -91,7 +91,7 @@ footer a{color:inherit}
     <aside class="card" id="card">
       <form id="f" novalidate data-clarity-mask="True">
         <h2>לאן לשלוח את השיעור?</h2>
-        <p class="lead">השיעור נפתח כאן מיד אחרי ההרשמה, וקישור אליו נשלח גם למייל.</p>
+        <p class="lead" id="formLead" data-mail="השיעור נפתח כאן מיד אחרי ההרשמה, וקישור אליו נשלח גם למייל." data-nomail="השיעור נפתח כאן מיד אחרי ההרשמה.">השיעור נפתח כאן מיד אחרי ההרשמה, וקישור אליו נשלח גם למייל.</p>
         <label class="f" for="n">שם</label>
         <input id="n" name="name" type="text" autocomplete="name" required>
         <label class="f" for="e">מייל</label>
@@ -105,7 +105,7 @@ footer a{color:inherit}
       </form>
       <div class="ok" id="ok" aria-live="polite">
         <h2>השיעור פתוח</h2>
-        <p class="lead" id="okLead">הנגן למעלה. קישור לשיעור נשלח גם למייל, כדי שתוכלו לחזור אליו.</p>
+        <p class="lead" id="okLead" data-mail="הנגן למעלה. קישור לשיעור נשלח גם למייל, כדי שתוכלו לחזור אליו." data-nomail="הנגן למעלה. אפשר לחזור לדף הזה בכל זמן.">הנגן למעלה. קישור לשיעור נשלח גם למייל, כדי שתוכלו לחזור אליו.</p>
         <a class="btn" id="toVideo" href="#player">לצפייה בשיעור ←</a>
         <a class="more" href="go.html?utm_source=lesson&amp;utm_medium=site&amp;utm_content=lesson_thanks">ואם בא לכם את כל התהליך: השיטה ←</a>
       </div>
@@ -128,7 +128,7 @@ footer a{color:inherit}
       <li><b>3</b>משל חדר הכושר: למה ידע לבד לא מספיק</li>
       <li><b>4</b>מה עושים עם זה כבר היום</li>
     </ol>
-    <p class="about"><b>בן נחום</b> · 15 שנה בעולם ה-NLP, שינוי דפוסי חשיבה והטמעת אמונות.</p>
+    <p class="about" id="about"><b>בן נחום</b> · 15 שנה בעולם ה-NLP, שינוי דפוסי חשיבה והטמעת אמונות.</p> <!-- ב134: השורה על 15 שנה ממתינה לאישור בן -->
   </section>
 
   <footer><span>© בן נחום</span><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון</a></footer>
@@ -139,6 +139,7 @@ footer a{color:inherit}
   const TRACK = "https://hook.eu1.make.com/axjt5wu2oh5vf4zz9uut24s1m79ot6jc";
   const VIDEO_MP4 = "assets/lesson/lesson_720p.mp4";            /* הסרטון באתר (עדיף) */
   const DRIVE_ID = "1nkxKJhAP9gfrqaPOw_t8V8iQdPUuPKgq";          /* גיבוי: הקובץ בדרייב, אם שותף בקישור */
+  const EMAIL_LINK = true; /* ב134: true רק כשהמייל הראשון ברצף (אורגני) פעיל ושולח את הקישור לשיעור; אחרת false והמשפט על המייל יורד */
   const q = new URLSearchParams(location.search);
   const $ = id => document.getElementById(id);
   const uid = () => (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2));
@@ -153,6 +154,7 @@ footer a{color:inherit}
   const app = /Instagram/.test(ua)?"ig":/FBAN|FBAV|FB_IAB/.test(ua)?"fb":"web";
   const dev = (/Mobi|Android|iPhone/.test(ua)?"m":"d")+"-"+os+"-"+app;
   function clId(){ try{ const g=n=>{ const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)")); return m?decodeURIComponent(m[1]).split(/[|^]/)[0]:""; }; const u=g("_clck"), s=g("_clsk"); return u&&s?u+"."+s:""; }catch(e){ return ""; } }
+  try{ ["formLead","okLead"].forEach(function(id){ var el=$(id); el.textContent = el.getAttribute(EMAIL_LINK?"data-mail":"data-nomail"); }); }catch(e){}
   const sent = {};
   function track(ev, extra){
     try{

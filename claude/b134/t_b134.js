@@ -1,11 +1,13 @@
 // ב134: בדיקות מקומיות לדף השיעור החינמי. node t_b134.js  (NOMP4=1 -> בלי קובץ וידאו, בודק את הגיבוי מדרייב)
 const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
 const DIR=__dirname, NOMP4=!!process.env.NOMP4; let hooks=[]; let pass=0,fail=0;
+const TESTMP4=path.join(DIR,'test/assets/lesson/lesson_720p.mp4');
+if(!fs.existsSync(TESTMP4)){ fs.mkdirSync(path.dirname(TESTMP4),{recursive:true}); require('child_process').execSync(`ffmpeg -loglevel error -y -f lavfi -i testsrc=size=320x180:rate=10 -f lavfi -i sine=frequency=440 -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac "${TESTMP4}"`); }
 function ok(c,m){ if(c){pass++;console.log('PASS',m);} else {fail++;console.log('FAIL',m);} }
 const srv=http.createServer((req,res)=>{
   const u=req.url.split('?')[0];
   if(u==='/nlp/lesson.html'){res.writeHead(200,{'content-type':'text/html; charset=utf-8'});return fs.createReadStream(path.join(DIR,'lesson.html')).pipe(res);}
-  if(u==='/nlp/assets/lesson/lesson_720p.mp4'){ if(NOMP4){res.writeHead(404);return res.end();} const f=path.join(DIR,'test/assets/lesson/lesson_720p.mp4'); const st=fs.statSync(f); res.writeHead(200,{'content-type':'video/mp4','content-length':st.size,'accept-ranges':'bytes'}); if(req.method==='HEAD') return res.end(); return fs.createReadStream(f).pipe(res);}
+  if(u==='/nlp/assets/lesson/lesson_720p.mp4'){ if(NOMP4){res.writeHead(404);return res.end();} const f=TESTMP4; const st=fs.statSync(f); res.writeHead(200,{'content-type':'video/mp4','content-length':st.size,'accept-ranges':'bytes'}); if(req.method==='HEAD') return res.end(); return fs.createReadStream(f).pipe(res);}
   if(u==='/nlp/assets/ben.webp'){res.writeHead(200,{'content-type':'image/webp'});return res.end();}
   res.writeHead(200,{'content-type':'text/html'});res.end('<html><body>stub '+u+'</body></html>');
 });
@@ -62,6 +64,8 @@ const srv=http.createServer((req,res)=>{
   const lead=fb3.find(c=>c[0]==='track'&&c[1]==='Lead');
   ok(!!lead&&lead[2]&&lead[2].content_name==='nlp_lesson'&&lead[3]&&lead[3].eventID,'ביקור רגיל: Lead לפיקסל עם content_name ו-eventID');
   ok(fb3.filter(c=>c[0]==='init').length===2,'שני הפיקסלים של בן מאותחלים');
+  const html=fs.readFileSync(path.join(DIR,'lesson.html'),'utf8'); const emailOn=/const EMAIL_LINK = true;/.test(html);
+  const okLead=await p3.textContent('#okLead'); ok(emailOn? /למייל/.test(okLead) : !/למייל/.test(okLead),'משפט המייל תואם ל-EMAIL_LINK='+emailOn);
   ok(errors.length===0,'בלי שגיאות JS: '+JSON.stringify(errors));
   await br.close(); srv.close(); console.log(`\n${pass}/${pass+fail} PASS`); process.exit(fail?1:0);
 })();
