@@ -139,7 +139,7 @@ footer a{color:inherit}
   const TRACK = "https://hook.eu1.make.com/axjt5wu2oh5vf4zz9uut24s1m79ot6jc";
   const VIDEO_MP4 = "assets/lesson/lesson_720p.mp4";            /* הסרטון באתר (עדיף) */
   const DRIVE_ID = "1nkxKJhAP9gfrqaPOw_t8V8iQdPUuPKgq";          /* גיבוי: הקובץ בדרייב, אם שותף בקישור */
-  const EMAIL_LINK = true; /* ב134: true רק כשהמייל הראשון ברצף (אורגני) פעיל ושולח את הקישור לשיעור; אחרת false והמשפט על המייל יורד */
+  const EMAIL_LINK = false; /* ב134 (החלטת הראשי 14.12 12:13): כבוי עד שיש גישה לרב מסר והמסר האוטומטי פעיל; true רק כשהמייל הראשון ברצף (אורגני) פעיל ושולח את הקישור לשיעור; אחרת false והמשפט על המייל יורד */
   const q = new URLSearchParams(location.search);
   const WATCH = q.get("watch")==="1"; /* ב134: קישור מהמייל - פותח את הסרטון ישר, בלי טופס. במייל: lesson.html?watch=1&utm_source=mail&utm_medium=email&utm_campaign=lesson_seq&utm_content=mail1 */
   const $ = id => document.getElementById(id);
