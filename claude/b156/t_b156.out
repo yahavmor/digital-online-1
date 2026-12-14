@@ -1,13 +1,18 @@
-PASS PRE: כותרת ומשנה מהבאנר של בן
+PASS PRE 14.12: הכותרת והשורה לא על המסך (כתובות בבאנר); h1 נסתר לנגישות
+PASS PRE 14.12: הבאנר נטען (1254px) ומוצג ריבועי ברוחב הכרטיס
 PASS PRE גרסה 2: בלי הכאב, בלי +7,000, בלי אייקונים, בלי שורות נוספות
-PASS PRE גרסה 2: בכרטיס רק באנר (מקום שמור), כותרת, שורה אחת וכפתור
-PASS PRE: מקום לבאנר בראש הדף (img/b156_banner.jpg)
+PASS PRE גרסה 2 + באנר: על המסך רק הבאנר והכפתור (כותרת ושורה נסתרות)
+PASS PRE: הבאנר בתוך כפתור שפותח את הטופס, עם תווית נגישות
+PASS PRE: הטופס סגור לפני הלחיצה
+PASS PRE 14.12: לחיצה על הבאנר פותחת את הטופס
 PASS PRE: בלי סכומים ובלי הבטחות
 PASS PRE: כותרת הדפדפן
 PASS PRE: כפתור ראשי
 PASS PRE: כותרת הפופאפ עם הגישור מדריך = סרטון
 PASS PRE: אותו טופס (שם, טלפון, מייל, אישור)
 PASS PRE: 0 שגיאות JS []
+PASS PRE נפילה: בלי באנר - כותרת ושורה על המסך, סימון תקלה
+PASS PRE נפילה: 0 שגיאות JS
 PASS PRE: אחרי הטופס - משפך החימום עם אותם פרמטרים: https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=rachel&utm_source=fb
 PASS PRE: הכתובת בלי טלפון ומייל
 PASS PRE: lp2_lead עם variant=warmup ו-marketer=rachel
@@ -22,11 +27,11 @@ PASS PRE: בלי entry panel 6
 PASS PRE: בלי בקשת שיחה מהדף המקדים
 PASS PRE: 6 שליחות בלי lp2v - כולן למשפך החימום
 PASS PRE: ?lp2v=video עוקף לדף השיחה (בדיקות)
-PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["video","funnel6","warmup"]
+PASS LP קיים: 20 שליחות בלי lp2v - warmup, video ו-funnel6 ["warmup","video","funnel6"]
 PASS PRE: pixels.js ו-marketers.json נטענים כמו בקיים
 PASS PRE: אין טיימר של דקה ואין countdown.js (0)
 PASS PRE בלי טיימר: 0 שגיאות JS []
-PASS REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup {"video":4,"funnel6":8}
+PASS REGULAR: 12 שליחות - רק סרטון/משפך 6 כמו בדף הקיים, בלי warmup {"video":8,"funnel6":4}
 PASS REGULAR: ליד מנג'ר עם הספק של רחל
 PASS REGULAR: INGEST שלב 1, marketer=rachel
 PASS REGULAR: 0 שגיאות JS
@@ -37,4 +42,4 @@ PASS REGULAR/video: 0 שגיאות JS []
 PASS REGULAR/funnel6: אחרי הטופס משפך 6, קוד המשווקת נשמר בקישור הסופי
 PASS REGULAR/funnel6: סרטון 1 של המשפך הקיים בראש הדף (VIDEO|../../extra/two-page-funnel-video1.mp4)
 PASS REGULAR/funnel6: נרשם video_1 לפאנל 6
-TOTAL 39/39
+TOTAL 44/44

@@ -8,6 +8,7 @@ const file = n => fs.readFileSync(path.join(dir, n));
 const outLines = []; let pass = 0, fail = 0;
 function ok(cond, msg) { (cond ? pass++ : fail++); const l = (cond ? 'PASS ' : 'FAIL ') + msg; outLines.push(l); console.log(l); }
 const BASE = 'https://funnel.digitalonline.co.il/landing-pages/';
+let NOIMG = false;   // כשאמת: הבאנר מחזיר 404 (בדיקת המסך בלי באנר)
 const HOOKS = { ING: '9nycxw', LM: 'j4ktyl', TRACK: '4l5p9w', ALERT: '78f809', CALL: 'ec63y3' };
 
 async function ctx(browser) {
@@ -24,6 +25,7 @@ async function ctx(browser) {
       if (/^\/shared\/(pixels|params)\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: file(n) });
       if (u.pathname === '/marketers/marketers.json') return r.fulfill({ status: 200, contentType: 'application/json', body: file('marketers.json') });
       if (/\.js$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+      if (u.pathname === '/landing-pages/img/b156_banner.jpg') return NOIMG ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ status: 200, contentType: 'image/jpeg', body: file('img/b156_banner.jpg') });   // הבאנר (NOIMG: בדיקת הנפילה)
       if (/\.mp4$/.test(u.pathname)) return;   // קובץ וידאו: נשאר בהמתנה, אחרת הנגן נופל למקום השמור
       return r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>stub ' + u.pathname + '</body></html>' });
     }
@@ -56,10 +58,16 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     const { c, p, errs } = await ctx(browser);
     await p.goto(BASE + 'landing_option2_pre.html?marketer=rachel&utm_source=fb', { waitUntil: 'load' }); await p.waitForTimeout(500);
     const txt = await p.evaluate(() => document.body.innerText);
-    ok(/הכנסה מהבית\s*זה אפשרי!/.test(txt.replace(/\n/g,' ')) && /לומדים, עובדים ויוצרים לעצמכם\s*עתיד כלכלי חדש/.test(txt.replace(/\n/g,' ')), 'PRE: כותרת ומשנה מהבאנר של בן');
+    const cardVis = await p.$eval('.card', c => { const k = c.cloneNode(true); k.querySelectorAll('.sr-only').forEach(e => e.remove()); document.body.appendChild(k); const t = k.innerText; k.remove(); return t; });
+    ok(!/הכנסה מהבית/.test(cardVis) && !/לומדים, עובדים/.test(cardVis) && (await p.$eval('#heroH1', h => h.tagName + '|' + h.textContent.trim() + '|' + (h.offsetWidth <= 1 && h.offsetHeight <= 1))) === 'H1|הכנסה מהבית זה אפשרי!|true' && (await p.$eval('#heroSub', h => h.offsetWidth <= 1)), 'PRE 14.12: הכותרת והשורה לא על המסך (כתובות בבאנר); h1 נסתר לנגישות');
+    ok((await p.$eval('#heroBanner', i => i.complete && i.naturalWidth)) === 1254 && (await p.$eval('#heroBanner', i => Math.round(i.getBoundingClientRect().width) > 250 && Math.abs(i.getBoundingClientRect().width - i.getBoundingClientRect().height) < 2)), 'PRE 14.12: הבאנר נטען (1254px) ומוצג ריבועי ברוחב הכרטיס');
     ok(!/נמאס לכם לחשב/.test(txt) && !/7,000/.test(txt) && !/הסבר ברור|גישה מאובטחת/.test(txt) && !/המדריך החינמי שלך/.test(txt) && !(await p.$('.icon-row')) && !(await p.$('.proof-strip')) && !(await p.$('.micro-copy')), 'PRE גרסה 2: בלי הכאב, בלי +7,000, בלי אייקונים, בלי שורות נוספות');
-    ok(/קבלו מדריך חינם/.test(txt) && (await p.$$eval('.card > *', els => els.filter(e => getComputedStyle(e).display !== 'none').map(e => e.tagName + '.' + e.className).join(','))) === 'DIV.hero-ph,H1.card-headline,DIV.card-sub,BUTTON.btn-main', 'PRE גרסה 2: בכרטיס רק באנר (מקום שמור), כותרת, שורה אחת וכפתור');
-    ok((await p.$eval('#heroBanner', i => i.getAttribute('src') + '|' + i.alt)) === 'img/b156_banner.jpg|הכנסה מהבית זה אפשרי!', 'PRE: מקום לבאנר בראש הדף (img/b156_banner.jpg)');
+    ok(/קבלו מדריך חינם/.test(txt) && (await p.$$eval('.card > *', els => els.filter(e => getComputedStyle(e).display !== 'none').map(e => e.tagName + '.' + e.className).join(','))) === 'BUTTON.hero-banner-btn,H1.card-headline sr-only,DIV.card-sub sr-only,BUTTON.btn-main', 'PRE גרסה 2 + באנר: על המסך רק הבאנר והכפתור (כותרת ושורה נסתרות)');
+    ok((await p.$eval('#heroBanner', i => i.getAttribute('src'))) === 'img/b156_banner.jpg' && (await p.$eval('#heroBannerBtn', b => b.getAttribute('onclick') + '|' + b.getAttribute('aria-label'))) === 'openPopup()|הכנסה מהבית זה אפשרי! קבלו מדריך חינם', 'PRE: הבאנר בתוך כפתור שפותח את הטופס, עם תווית נגישות');
+    ok(!(await p.$eval('#popup', e => e.classList.contains('open'))), 'PRE: הטופס סגור לפני הלחיצה');
+    await p.click('#heroBanner'); await p.waitForTimeout(300);
+    ok(await p.isVisible('#fName') && await p.isVisible('#fPhone'), 'PRE 14.12: לחיצה על הבאנר פותחת את הטופס');
+    await p.evaluate(() => document.getElementById('popup').classList.remove('open')); await p.waitForTimeout(200);
     ok(!/ספרות|₪|שקלים|אלפי|הכנסה של|מובטח/.test(txt), 'PRE: בלי סכומים ובלי הבטחות');
     ok(await p.title() === 'דיגיטל אונליין | הכנסה מהבית זה אפשרי', 'PRE: כותרת הדפדפן');
     ok(await p.isVisible('.btn-main') && (await p.innerText('.btn-main')).includes('קבלו מדריך חינם'), 'PRE: כפתור ראשי');
@@ -70,6 +78,17 @@ const stripQs = q => { const u = new URLSearchParams(q); return [...u.entries()]
     await shot(p, 'pre_popup');
     ok(errs.length === 0, 'PRE: 0 שגיאות JS ' + JSON.stringify(errs));
     await c.close();
+  }
+
+  // 1ב) אם הבאנר לא נטען: הכותרת והשורה חוזרות למסך (לא נשאר כרטיס ריק)
+  {
+    NOIMG = true;
+    const { c, p, errs } = await ctx(browser);
+    await p.goto(BASE + 'landing_option2_pre.html?marketer=rachel', { waitUntil: 'load' }); await p.waitForTimeout(500);
+    const txt = await p.evaluate(() => document.body.innerText);
+    ok(/הכנסה מהבית זה אפשרי!/.test(txt) && /לומדים, עובדים ויוצרים לעצמכם עתיד כלכלי חדש/.test(txt) && (await p.$eval('#heroH1', h => h.offsetWidth > 100)) && !(await p.isVisible('#heroBannerBtn')) && (await p.isVisible('#heroPh')), 'PRE נפילה: בלי באנר - כותרת ושורה על המסך, סימון תקלה');
+    ok(errs.length === 0, 'PRE נפילה: 0 שגיאות JS');
+    await c.close(); NOIMG = false;
   }
 
   // 2) טופס בדף המקדים מול הטופס בדף הקיים - אותם הוקים ואותו תוכן (חוץ מ-variant)

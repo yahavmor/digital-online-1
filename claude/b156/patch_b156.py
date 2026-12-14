@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """ב156: יוצר את הדף המקדים landing_option2_pre.html מתוך landing_option2.html (אחרי פאטץ' ב155).
 גרסה 13.12 ערב (בן סגר): הבאנר "הכנסה מהבית זה אפשרי!" בראש הדף (img/b156_banner.jpg), כותרת ומשנה מהבאנר, "קבלו מדריך חינם" (המדריך = הסרטון), הכאב מהקופי כמשפט משני. בלי סכומים.
-עד שהבאנר בתיקייה: מקום שמור מסומן בראש הדף (#heroPh) במקום התמונה.
+14.12 (יהב): הבאנר נכנס (1254x1254). הוא לחיץ ופותח את הטופס כמו הכפתור; הכותרת והשורה שמתחתיה ירדו מהמסך (הן כבר כתובות בבאנר)
+ונשארו נסתרות לנגישות (sr-only). על המסך: הבאנר והכפתור "קבלו מדריך חינם". אם הבאנר לא נטען: הכותרת והשורה חוזרות למסך (#heroPh מסמן את התקלה).
 הטופס, ההוקים, ליד מנג'ר והפיקסל נשארים זהים. משתנים רק: טקסטים של ההירו והפופאפ,
 הכותרת, והזרוע אחרי הטופס נכפית ל-warmup (WARMUP_SHARE=1).
 שימוש: patch_b156.py <in landing_option2.html> <out landing_option2_pre.html> [--regular]
@@ -31,11 +32,11 @@ REPL = [
     </div>
 ''', ''),
  ('</style>\n<script>\n  var TRACK_HOOK =',
-  '.hero-banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);}\n.hero-ph{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:1/1;max-height:300px;margin:0 auto 16px;border:2px dashed rgba(34,211,238,.7);border-radius:12px;background:rgba(34,211,238,.06);color:#9be9f5;font-size:14px;line-height:1.5;text-align:center;padding:16px;}\n.hero-ph b{font-size:16px;color:#fff;}\n</style>\n<script>\n  var TRACK_HOOK ='),
+  '.hero-banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);}\n.hero-ph{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:1/1;max-height:300px;margin:0 auto 16px;border:2px dashed rgba(34,211,238,.7);border-radius:12px;background:rgba(34,211,238,.06);color:#9be9f5;font-size:14px;line-height:1.5;text-align:center;padding:16px;}\n.hero-ph b{font-size:16px;color:#fff;}\n.hero-banner-btn{display:block;width:100%;padding:0;margin:0 auto 18px;border:0;background:none;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent;}\n.hero-banner-btn:focus-visible{outline:3px solid #f5c842;outline-offset:3px;}\n.hero-banner-btn .hero-banner{margin:0;}\n.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}\n</style>\n<script>\n  var TRACK_HOOK ='),
  ('<h1 class="card-headline">משהו קורה עכשיו —<br>ואנשים כבר מייצרים תוצאות.</h1>',
-  '<img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="הכנסה מהבית זה אפשרי!" onerror="this.style.display=\'none\';document.getElementById(\'heroPh\').style.display=\'flex\'"/>\n    <div class="hero-ph" id="heroPh"><b>מקום שמור לבאנר</b>"הכנסה מהבית זה אפשרי!"<br><small>הבאנר ייכנס כאן מתיקיית "הוכחות למשפך החימום"</small></div>\n    <h1 class="card-headline">הכנסה מהבית<br>זה אפשרי!</h1>'),
+  '<button type="button" class="hero-banner-btn" id="heroBannerBtn" onclick="openPopup()" aria-label="הכנסה מהבית זה אפשרי! קבלו מדריך חינם"><img class="hero-banner" id="heroBanner" src="img/b156_banner.jpg" alt="" onerror="document.getElementById(\'heroBannerBtn\').style.display=\'none\';document.getElementById(\'heroPh\').style.display=\'flex\';document.getElementById(\'heroH1\').classList.remove(\'sr-only\');document.getElementById(\'heroSub\').classList.remove(\'sr-only\')"/></button>\n    <div class="hero-ph" id="heroPh"><b>הבאנר לא נטען</b><small>img/b156_banner.jpg</small></div>\n    <h1 class="card-headline sr-only" id="heroH1">הכנסה מהבית זה אפשרי!</h1>'),
  ('<div class="card-sub">זה לא כישרון<br>זה לא מזל<br>זה פשוט להבין איך זה עובד</div>',
-  '<div class="card-sub">לומדים, עובדים ויוצרים לעצמכם<br>עתיד כלכלי חדש</div>'),
+  '<div class="card-sub sr-only" id="heroSub">לומדים, עובדים ויוצרים לעצמכם עתיד כלכלי חדש</div>'),
  # 13.12 ערב (בן): "באנר וקופי שעובדים, בלי הרבה מידע" - בלי הכאב, בלי אייקונים, בלי "+7,000", בלי שורות נוספות
  ('<p class="tension-line">ורוב האנשים… עדיין לא ראו את זה</p>\n', ''),
  ('''    <div class="proof-strip">
