@@ -23,4 +23,6 @@ print('(ח) שיעור חינם (ב134), אתמול: מבקרים %d, נרשמו
 print('(ח) שיעור חינם, מצטבר: מבקרים %d, נרשמו %d, הפעילו %d, חצי %d, סיימו %d' % tuple(agg(L)))
 S=collections.defaultdict(list)
 for r in L: S[src(r)].append(r)
+M=[r for r in L if re.search(r'(^|;)watch=1(;|$)',r['x'] or '')]
+if M: print('(ח) מהמייל (watch=1), מצטבר: פתחו %d, הפעילו %d, חצי %d, סיימו %d' % (agg(M)[0],agg(M)[2],agg(M)[3],agg(M)[4]))
 print('(ח) לפי מקור (מצטבר): '+'; '.join('%s %d/%d' % (k,agg(v)[0],agg(v)[1]) for k,v in sorted(S.items(),key=lambda kv:-len(kv[1]))))

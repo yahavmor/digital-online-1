@@ -66,6 +66,18 @@ const srv=http.createServer((req,res)=>{
   ok(fb3.filter(c=>c[0]==='init').length===2,'שני הפיקסלים של בן מאותחלים');
   const html=fs.readFileSync(path.join(DIR,'lesson.html'),'utf8'); const emailOn=/const EMAIL_LINK = true;/.test(html);
   const okLead=await p3.textContent('#okLead'); ok(emailOn? /למייל/.test(okLead) : !/למייל/.test(okLead),'משפט המייל תואם ל-EMAIL_LINK='+emailOn);
+  // קישור מהמייל: watch=1 פותח את הנגן בלי טופס, מסומן בגיליון, בלי Lead ובלי הוק הרשמה
+  const ctx4=await br.newContext(); let hooks4=[]; await ctx4.route(/hook\.eu1\.make\.com|connect\.facebook\.net|clarity\.ms|fonts\.g|drive\.google\.com/,route=>{ const r=route.request(),u=r.url(); if(/hook\.eu1/.test(u)){ hooks4.push({u:u.split('/').pop(),body:r.postData()||''}); } if(/fbevents/.test(u)) return route.fulfill({status:200,contentType:'application/javascript',body:'window.__fbqCalls=((window.fbq&&window.fbq.queue)||[]).map(function(a){return [].slice.call(a)});window.fbq=function(){window.__fbqCalls.push([].slice.call(arguments))};'}); if(/drive\.google/.test(u)) return route.fulfill({status:200,contentType:'text/html',body:'<html></html>'}); return route.fulfill({status:200,body:'{}',headers:{'access-control-allow-origin':'*'}}); });
+  const p4=await ctx4.newPage(); p4.on('pageerror',e=>errors.push('watch: '+String(e)));
+  await p4.goto(base+'/nlp/lesson.html?watch=1&utm_source=mail&utm_medium=email&utm_campaign=lesson_seq&utm_content=mail1'); await p4.waitForTimeout(1000);
+  ok(!(await p4.locator('#f').isVisible())&&(await p4.locator('#ok').isVisible())&&(await p4.locator('#player').isVisible()),'watch=1: בלי טופס, הנגן פתוח');
+  ok(/מהמייל/.test(await p4.textContent('#okLead')),'watch=1: טקסט "הגעתם מהמייל"');
+  const v4=hooks4.find(h=>/axjt5wu2/.test(h.u)&&/ev=lesson_view/.test(h.body));
+  ok(!!v4&&/utm_source%3Dmail|utm_source=mail/.test(v4.body)&&/watch%3D1|watch=1/.test(new URLSearchParams(v4.body).get('x')||''),'watch=1: lesson_view עם utm_source=mail ו-watch=1 ב-x');
+  ok(!hooks4.some(h=>/bxex3ks8/.test(h.u)),'watch=1: בלי הוק הרשמה');
+  const fb4=await p4.evaluate(()=>window.__fbqCalls||[]); ok(!fb4.some(c=>c[0]==='track'&&c[1]==='Lead')&&fb4.some(c=>c[0]==='track'&&c[1]==='PageView'),'watch=1: PageView כן, Lead לא');
+  const p4b=await ctx4.newPage(); await p4b.goto(base+'/nlp/lesson.html'); await p4b.waitForTimeout(900);
+  ok(!(await p4b.locator('#f').isVisible())&&(await p4b.locator('#player').isVisible()),'אחרי watch=1: ביקור חוזר בלי פרמטר רואה את הנגן ישר');
   ok(errors.length===0,'בלי שגיאות JS: '+JSON.stringify(errors));
   await br.close(); srv.close(); console.log(`\n${pass}/${pass+fail} PASS`); process.exit(fail?1:0);
 })();

@@ -141,6 +141,7 @@ footer a{color:inherit}
   const DRIVE_ID = "1nkxKJhAP9gfrqaPOw_t8V8iQdPUuPKgq";          /* גיבוי: הקובץ בדרייב, אם שותף בקישור */
   const EMAIL_LINK = true; /* ב134: true רק כשהמייל הראשון ברצף (אורגני) פעיל ושולח את הקישור לשיעור; אחרת false והמשפט על המייל יורד */
   const q = new URLSearchParams(location.search);
+  const WATCH = q.get("watch")==="1"; /* ב134: קישור מהמייל - פותח את הסרטון ישר, בלי טופס. במייל: lesson.html?watch=1&utm_source=mail&utm_medium=email&utm_campaign=lesson_seq&utm_content=mail1 */
   const $ = id => document.getElementById(id);
   const uid = () => (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2));
   const sid = uid(), t0 = Date.now();
@@ -159,7 +160,7 @@ footer a{color:inherit}
   function track(ev, extra){
     try{
       if(sent[ev]) return; sent[ev]=1;
-      const x=[]; const cl=clId(); if(cl) x.push("cl="+cl); if(INT) x.push("int=1"); if(extra) x.push(extra);
+      const x=[]; const cl=clId(); if(cl) x.push("cl="+cl); if(INT) x.push("int=1"); if(WATCH) x.push("watch=1"); if(extra) x.push(extra);
       const f=new URLSearchParams({ev, variant:"lesson", sid, qs:location.search.slice(1), vid, dev, sec_on_page:String(Math.round((Date.now()-t0)/1000)), x:x.join(";")});
       if(!(navigator.sendBeacon && navigator.sendBeacon(TRACK,f))) fetch(TRACK,{method:"POST",body:f,mode:"no-cors",keepalive:true});
     }catch(e){}
@@ -190,8 +191,11 @@ footer a{color:inherit}
   }
 
   const form=$("f"), err=$("err"), btn=$("b");
-  if(seen){ /* מי שכבר נרשם רואה את השיעור ישר */
-    form.style.display="none"; $("ok").classList.add("on"); $("okLead").textContent="כבר נרשמתם, השיעור פתוח למעלה."; showPlayer();
+  if(WATCH||seen){ /* מהמייל (watch=1) או מי שכבר נרשם: השיעור נפתח ישר, בלי טופס */
+    form.style.display="none"; $("ok").classList.add("on");
+    $("okLead").textContent = WATCH ? "הגעתם מהמייל, הנגן למעלה. אפשר לחזור לדף הזה בכל זמן." : "כבר נרשמתם, השיעור פתוח למעלה.";
+    if(WATCH){ try{ localStorage.setItem("nlp_lesson","1"); }catch(e){} }
+    showPlayer();
   }
   form.addEventListener("submit", async function(e){
     e.preventDefault();
