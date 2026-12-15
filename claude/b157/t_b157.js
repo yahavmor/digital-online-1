@@ -30,15 +30,15 @@ async function page(qs){const c=await br.newContext({...devices["iPhone 13"]});c
 // 2. אפשרויות ב ו-ג (לבחירת בן) דרך b157=
 for(const k of ["b","c"]){const X=await page("b157="+k);ok("אפשרות "+k+" מוצגת",X.st.key===k&&X.st.hero===k&&X.st.h1.length>10,X.st);if(SHOTS)await X.p.screenshot({path:SHOTS+"/default_"+k+".png"});await X.c.close()}
 // 3. לפי שם המודעה
-const ADS={m79_old1:/זה לא אתה\. זה האוטומט/,m79_old2:/מי באמת מחליט/,m79_old3:/אין לך כוח לפעול/,m79_01:/הפחד מוכר לך תירוצים/,m79_02:/הטמעה כן/,m79_03:/רק הרגש השתנה/,m79_04:/הגישה באה לפני הכישרון/};
+const ADS={m79_old1:/זה לא אתה\. זה האוטומט/,m79_old2:/מי באמת מחליט/,m79_old3:/אין לך כוח לפעול/,m79_01:/הפחד מוכר לך תירוצים/,m79_02:/הטמעה כן/,m79_03:/רק הרגש השתנה/,m79_04:/הגישה באה לפני הכישרון/,m79_07:/מהישרדות לחזון/,m79_08:/כל הצדקה עולה לך/};
 for(const [k,re] of Object.entries(ADS)){const X=await page("utm_source=instagram&utm_medium=paid&utm_campaign=m79_sales_lab&utm_content="+k);
  ok(k+": כותרת ממשיכה את הרילס",re.test(X.st.h1)&&X.st.key===k,X.st.h1);
  ok(k+": פתיחה וכפתור כמו ברירת המחדל",X.st.ident.length===4&&/לנצח את האוטומט/.test(X.st.cta));
  ok(k+": hero="+k+" ב-view",X.track.some(t=>t.ev==="view"&&t.x.includes("hero="+k)));
  ok(k+": בלי שגיאות JS ובלי גלילה",X.errs.length===0&&!X.st.ov,X.errs);
  if(SHOTS)await X.p.screenshot({path:SHOTS+"/"+k+".png"});await X.c.close()}
-// 4. מודעה שעוד אין לה טקסט (m79_07), ערך זבל, ומודעה ישנה (w2_ben) -> ברירת מחדל
-for(const q of ["utm_content=m79_07","utm_content=%3Cb%3Ex","utm_content=w2_ben"]){const X=await page(q);
+// 4. מודעה שעוד אין לה טקסט (m79_09), ערך זבל, ומודעה ישנה (w2_ben) -> ברירת מחדל
+for(const q of ["utm_content=m79_09","utm_content=%3Cb%3Ex","utm_content=w2_ben"]){const X=await page(q);
  ok(q+" -> ברירת מחדל",X.st.key===null&&X.st.hero==="a"&&/זה לא אתה שמחליט/.test(X.st.h1),[X.st.key,X.st.h1]);ok(q+": בלי שגיאות",X.errs.length===0,X.errs);await X.c.close()}
 // 5. אותיות גדולות בשם המודעה
 {const X=await page("utm_content=M79_02");ok("M79_02 (אותיות גדולות) -> m79_02",X.st.key==="m79_02",X.st.key);await X.c.close()}
