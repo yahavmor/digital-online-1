@@ -22,7 +22,7 @@ async function page(qs){const c=await br.newContext({...devices["iPhone 13"]});c
  ok("שאר הדף זהה למקור (מחוץ להדר)",strip(ORIG)===strip(fs.readFileSync(P,"utf8")));}
 // 1. ברירת מחדל (בלי utm_content)
 {const X=await page("");ok("ברירת מחדל: כותרת א",/זה לא אתה שמחליט/.test(X.st.h1)&&/האוטומט/.test(X.st.h1),X.st.h1);
- ok("4 שורות פתיחה, האחרונה מודגשת",X.st.ident.length===4&&/זה האוטומט/.test(X.st.ident[3]),X.st.ident);
+ ok("4 שורות פתיחה, האחרונה מודגשת",X.st.ident.length===4&&/אותו אוטומט/.test(X.st.ident[3]),X.st.ident);
  ok("כפתור ראשון: נוסח חדש + מחיר",/לנצח את האוטומט/.test(X.st.cta)&&/297/.test(X.st.cta),X.st.cta);
  ok("hero=a באירוע view",X.track.some(t=>t.ev==="view"&&/hero=a/.test(t.x)),X.track.filter(t=>t.ev==="view").map(t=>t.x));
  ok("בלי גלילה אופקית",!X.st.ov);ok("בלי שגיאות JS",X.errs.length===0,X.errs);
