@@ -166,7 +166,9 @@ window.submitForm = async function submitForm() {
      ?lp2v=video / ?lp2v=funnel6 כופה גרסה (בדיקות, SMS). הגרסה נשמרת ב-sessionStorage כדי שרענון לא יחליף אותה. */
   /* ב155 (13.12): זרוע שלישית 'warmup' (משפך החימום, 4 שלבים), לכל המשווקים, חלוקה לפי ליד:
      WARMUP_SHARE = חלק הלידים שמופנים למשפך החימום; השאר למסלול הנוכחי (video/funnel6 50/50). ?lp2v= כופה זרוע. */
-  var WARMUP_SHARE = 0; /* ב156 (מצב רגיל): דף מקדים בלבד - אחרי הטופס המסלול הרגיל כמו בדף הקיים (?lp2v= עדיין כופה לבדיקות) */
+  /* ב155.1 (15.12, בן 12:21): אחרי הדף המקדים כל הלידים - קרלין, רחל וגם לידי הסמס (yahav) - עוברים למשפך 4 הסרטונים (ב155).
+     ?lp2v=video / funnel6 עדיין כופה את המסלול הרגיל (בדיקות). הדף הישן landing_option2.html לא משתנה. */
+  var WARMUP_SHARE = 1;
   var lp2Variant = (function(){
     var f = ((new URLSearchParams(location.search).get('lp2v')) || '').toLowerCase();
     if (f === 'video' || f === 'funnel6' || f === 'warmup') return f;
