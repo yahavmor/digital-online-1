@@ -291,7 +291,9 @@ if (!lead.ts) lead.ts = Date.now();
 function saveLead() { try { sessionStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} try { localStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} }
 saveLead();
 var mkCode = (function(){
-  var m = (qs.get('marketer') || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); if (m) return m;
+  /* ב155.1: אותם כינויים כמו בדף הלידים (ב141): karlin -> karlen, gal -> galba, גם ב-aff= - כדי שהמשווק במאגר ובאירועים יהיה אחיד */
+  var AFFMAP = {gal: 'galba', karlin: 'karlen'};
+  var m = (qs.get('marketer') || qs.get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); if (m) return AFFMAP[m] || m;
   return (lead.marketer || '').toLowerCase();
 })();
 

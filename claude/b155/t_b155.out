@@ -5,7 +5,7 @@ PASS LP: ליד מנג'ר נשלח
 PASS LP: התראה לבן עם variant=warmup
 PASS LP: בלי entry panel 6
 PASS LP: lp2_lead ב-sessionStorage עם variant=warmup
-PASS WARM: מזהה ליד מאובטח (lid) נוצר ונשמר: a5405d6a96c1c59c3367974b
+PASS WARM: מזהה ליד מאובטח (lid) נוצר ונשמר: aa12a24f186bf9d054931db9
 PASS WARM: שלב 1 נרשם למאגר עם המידע לנציג (stage 11, ניקוד 10, lid, אחוזי צפייה, זמן השארת פרטים)
 PASS WARM: אירוע "כניסה למשפך" לגיליון, בלי פרטים אישיים, עם lid ו-marketer
 PASS WARM: רק שלב 1 מוצג
@@ -36,7 +36,7 @@ PASS WARM 4: לא מבקשים שוב טלפון, פנייה בשם פרטי
 PASS WARM 4: 5 אפשרויות זמן כולל "שיחזרו אליי בהקדם"
 PASS WARM 4: אישור בלי זמן -> שגיאה, בלי בקשה
 PASS WARM 4: בחירת זמן נרשמת כאירוע
-PASS WARM 4: בקשת שיחה אחת להוק ב143 עם המידע לנציג (ניקוד 100, חם, lid, אחוזי צפייה): {"phone":"0500000155","name":"בדיקה ב155","email":"b155@example.com","page":"landing_option2_warmup","panel":"w4","marketer":"rami","variant":"warmup","lid":"a5405d6a96c1c59c3367974b","lead_ts":1797187162963,"last_stage":4,"last_stage_name":"מתחילים","video_pct_1":0,"video_pct_2":0,"video_pct_3":0,"video_pct_4":0,"heat":100,"heat_bucket":"hot","call_requested":"yes","call_time":"היום בערב (16-20)","event":"call_request","video_pct":0,"src":"fb","timestamp":"13.12.2026, 18:39:30"}
+PASS WARM 4: בקשת שיחה אחת להוק ב143 עם המידע לנציג (ניקוד 100, חם, lid, אחוזי צפייה): {"phone":"0500000155","name":"בדיקה ב155","email":"b155@example.com","page":"landing_option2_warmup","panel":"w4","marketer":"rami","variant":"warmup","lid":"aa12a24f186bf9d054931db9","lead_ts":1797327331641,"last_stage":4,"last_stage_name":"מתחילים","video_pct_1":0,"video_pct_2":0,"video_pct_3":0,"video_pct_4":0,"heat":100,"heat_bucket":"hot","call_requested":"yes","call_time":"היום בערב (16-20)","event":"call_request","video_pct":0,"src":"fb","timestamp":"15.12.2026, 9:35:38"}
 PASS WARM 4: אירוע "אישור בקשת שיחה"
 PASS WARM 4: הודעת "בן יתקשר אליך", כפתורי השיחה נסגרים
 PASS WARM 4: רשומת הליד עודכנה אחרי השיחה (ניקוד 100, ביקש שיחה, מועד)
@@ -52,7 +52,7 @@ PASS WARM mp4: אירועי התחלה, 25% ו-50% (ולא 75%) נרשמים פ�
 PASS WARM mp4: צפייה ב-50%+ = חלק משמעותי -> ניקוד 25
 PASS WARM mp4: אחוז הצפייה לא יורד
 PASS WARM mp4: 0 שגיאות JS []
-PASS LP: בלי lp2v - שלוש הזרועות בהגרלה, warmup בערך מחצית: {"funnel6":13,"warmup":22,"video":5}
+PASS LP: בלי lp2v - שלוש הזרועות בהגרלה, warmup בערך מחצית: {"video":9,"warmup":24,"funnel6":7}
 PASS LP: lp2v=video -> דף השיחה כמו היום: https://funnel.digitalonline.co.il/landing-pages/landing_option2_call.html?marketer=rami&lp2v=video
 PASS LP video: קליטה עם variant=video
 PASS LP video: 0 שגיאות JS
