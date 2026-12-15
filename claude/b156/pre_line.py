@@ -7,7 +7,7 @@
 שימוש: python3 pre_line.py <lf.json: GET LeadFunnel!A1:Z6 מה-proxy, או טקסט של תא B2> "<עכשיו YYYY-MM-DD HH:MM>" [ev.json: גיליון האירועים כ-JSON עם content TSV, 21 עמודות]"""
 import json, sys, datetime, re
 START = datetime.date(2026, 12, 14)
-TRACK_FROM = datetime.datetime(2026, 12, 15, 9, 30)  # שעת הפריסה של ב156.1 ל-main (15.12 09:30 שעון ישראל)
+TRACK_FROM = datetime.datetime(2026, 12, 15, 9, 25)  # שעת הפריסה של ב156.1 ל-main (15.12 09:22 push, באוויר עד 09:25 שעון ישראל)
 raw = open(sys.argv[1], encoding='utf-8').read()
 try:
     j = json.loads(raw)
