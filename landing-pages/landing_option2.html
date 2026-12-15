@@ -130,6 +130,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.08);}
     const marketers = await res.json();
     const mk = (p.marketer && marketers[p.marketer]) ? p.marketer : 'yahav';
     const entry = marketers[mk];
+    try { window.lpMarketerPixel = entry ? String(entry.fb_pixel || '') : ''; } catch (e) {} /* ב141 (06.12): הפיקסל של המשווק - כדי לא לשלוח Lead כפול ל-NLP כשזה גם הפיקסל שלו */
     return entry ? entry.lm_supplier : 35213; // yahav's lm_supplier, last-resort fallback
   } catch (e) {
     return 35213; // marketers.json unreachable -- still default to yahav
@@ -152,7 +153,19 @@ window.submitForm = async function submitForm() {
   var AFFMAP = {gal: 'galba', karlin: 'karlen'};
   var affQ = (new URLSearchParams(location.search).get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
   if (!p.marketer && affQ) p.marketer = AFFMAP[affQ] || affQ;
+  /* ב141: אותם כינויים גם כשהקישור משתמש ב-marketer= (marketer=karlin -> karlen, marketer=gal -> galba) */
+  if (p.marketer && AFFMAP[String(p.marketer).toLowerCase()]) p.marketer = AFFMAP[String(p.marketer).toLowerCase()];
   var mkCode = (p.marketer || '').toLowerCase();
+  /* ב143 (06.12): ניסוי חצי-חצי אחרי הטופס - 'funnel6' (פאנל 6, כמו היום) מול 'video' (דף הסרטון + בקשת שיחה).
+     ?lp2v=video / ?lp2v=funnel6 כופה גרסה (בדיקות, SMS). הגרסה נשמרת ב-sessionStorage כדי שרענון לא יחליף אותה. */
+  var lp2Variant = (function(){
+    var f = ((new URLSearchParams(location.search).get('lp2v')) || '').toLowerCase();
+    if (f === 'video' || f === 'funnel6') return f;
+    try { var sv = sessionStorage.getItem('lp2_variant'); if (sv === 'video' || sv === 'funnel6') return sv; } catch(e) {}
+    var v = Math.random() < 0.5 ? 'video' : 'funnel6';
+    try { sessionStorage.setItem('lp2_variant', v); } catch(e) {}
+    return v;
+  })();
   const resolvedSupplier = await resolveSupplier(p);
   document.getElementById('eName').classList.remove('show');
   document.getElementById('ePhone').classList.remove('show');
@@ -171,6 +184,11 @@ window.submitForm = async function submitForm() {
 
   try { dataLayer.push({event:'form_submitted', name:name, phone:phone, email:email, page:'landing_option2'}); } catch(e) {}
   try { if(typeof fbq==='function') fbq('track','Lead'); } catch(e) {}
+  /* ב124: אמיר - ה-Lead גם לפיקסל NLP - Digital Online, עד שאמיר משתף את הפיקסל שלו. רק Lead, בלי PageView */
+  /* ב142 (04.12): Lead גם לפיקסל NLP - Digital Online לכל קוד משווק, לא רק amir (ב124) - קמפייני הלידים של המשווקים (מ73) מתמטבים עליו. פעם אחת לכל שליחה. */
+  /* ב141 (06.12): כשהפיקסל של המשווק הוא עצמו NLP (רמי, יהל, יוסף) - ה-Lead כבר נשלח אליו בשורה למעלה, בלי כפילות */
+  /* ב152 (10.12, בקשת בן): בוטלה שליחת Lead מהדף הקר לפיקסל NLP (ב142), כדי שלידים קרים לא ייכנסו לקהלי האתר של בן. הקהל החם נבנה מ-WarmLead (ב151). השורה המקורית: */
+  // try { if(typeof fbq==='function' && mkCode && window.lpMarketerPixel !== '1651086743466533'){ fbq('init','1651086743466533'); fbq('trackSingle','1651086743466533','Lead'); } } catch(e) {}
 
   // Fire the confirmation-email webhook and the tracking webhook in parallel
   // so a slow/failing call never delays or blocks the other — in particular,
@@ -192,6 +210,7 @@ window.submitForm = async function submitForm() {
         phone: phone,
         email: email,
         marketer: mkCode,
+        variant: lp2Variant,
         supplier: resolvedSupplier,
         timestamp: new Date().toLocaleString('he-IL')
       })
@@ -199,6 +218,7 @@ window.submitForm = async function submitForm() {
   ]);
 
   /* LeadManager */
+  var lmReq = Promise.resolve(), ingReq = Promise.resolve();
   try {
     var lmP = new URLSearchParams();
     lmP.append('lm_form', '89937');
@@ -220,7 +240,7 @@ window.submitForm = async function submitForm() {
        is allowed to cancel an in-flight request mid-navigation, silently
        dropping the lead from LeadManager while everything else (which is
        awaited earlier) still succeeds. */
-    fetch('https://hook.eu1.make.com/j4ktylebkczp1tgvlj0h4tfbxb77q9b1', {
+    lmReq = fetch('https://hook.eu1.make.com/j4ktylebkczp1tgvlj0h4tfbxb77q9b1', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ qs: lmP.toString(), page: 'landing_option2', phone: phone, name: name, email: email }),
@@ -229,14 +249,25 @@ window.submitForm = async function submitForm() {
   } catch(e) {}
 
   try {
-    fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
+    ingReq = fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode}),
+      body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode, variant: lp2Variant}),
       keepalive: true
     }).catch(function(){});
   } catch(e) {}
 
+  /* ב147 (08.12): מחכים שהבקשות לליד מנג'ר ולמסע הליד יסתיימו (עד 6 שניות) לפני המעבר לדף הבא.
+     לפני כן הן נשלחו בלי לחכות, ובחלק מהטלפונים (בעיקר הדפדפן שבתוך אינסטגרם/פייסבוק) נחתכו במעבר -
+     הליד הגיע במייל לבן אבל לא לליד מנג'ר ולא לשיחה האוטומטית. keepalive נשאר למקרה שעוברות 6 שניות. */
+  try { await Promise.race([Promise.allSettled([lmReq, ingReq]), new Promise(function(r){ setTimeout(r, 6000); })]); } catch(e) {}
+
   var sep2 = location.search ? '&' : '?';
+  if (lp2Variant === 'video') {
+    /* ב143: הפרטים לדף הסרטון עוברים ב-sessionStorage בלבד - הכתובת נשארת בלי טלפון ומייל */
+    try { sessionStorage.setItem('lp2_lead', JSON.stringify({name: name, phone: phone, email: email, marketer: mkCode, variant: 'video', src: p.src || '', ts: Date.now()})); } catch(e) {}
+    window.location.href = 'landing_option2_call.html' + location.search;
+    return;
+  }
         var funnel_path = '../funnels/two-page-funnel/two-page-funnel-1.html'; var funnel_panel = '6';
   try { fetch(TRACK_HOOK, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ metric: 'entry', panel: funnel_panel }), keepalive: true }).catch(function(){}); } catch(e) {}
   /* Carry the lead's identity (and the LM form/key it was created under)

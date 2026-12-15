@@ -1,6 +1,9 @@
 async function loadFacebookPixel() {
   const p = new URLSearchParams(location.search);
-  const marketer = p.get('marketer') || '';
+  /* ב141: הפיקסל לפי marketer=, ואם אין - לפי aff= (קישורי המשפך הנמכר). gal/karlin הם galba/karlen ב-marketers.json */
+  const ALIAS = {gal: 'galba', karlin: 'karlen'};
+  let marketer = (p.get('marketer') || p.get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  marketer = ALIAS[marketer] || marketer;
 
   try {
     const res = await fetch('/marketers/marketers.json');

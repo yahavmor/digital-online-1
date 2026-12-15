@@ -30,10 +30,20 @@ jobs:
         run: |
           # Retry transient API errors before failing the run.
           for i in 1 2 3; do
-            python dashboard.py && exit 0
+            if python dashboard.py > run.log 2>&1; then cat run.log; rm -f run.log; exit 0; fi
+            cat run.log
             echo "Dashboard generation failed (attempt $i), retrying in 30s..."
             sleep 30
           done
+          # Meta sometimes rejects the token for a few minutes ("Malformed access token", code 190)
+          # and the next scheduled run succeeds. Skip this run quietly instead of failing, so no failure email is sent.
+          if grep -qE 'Malformed access token|"code": ?190' run.log; then
+            echo "::warning::Meta API token error (code 190) - skipping this run, the next scheduled run will retry."
+            rm -f run.log
+            git checkout -- performance_dashboard.html 2>/dev/null || true
+            exit 0
+          fi
+          rm -f run.log
           exit 1
 
       - name: Commit and push if changed

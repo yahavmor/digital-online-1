@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="he" dir="rtl" data-variant="a5s">
 <head>
-<meta charset="utf-8"><script>/* ב25: שיוך רכישות למשווקים - הקליק האחרון ב-30 יום. aff בכתובת = משווק; ערוץ של בן (מודעות עם utm_id או paid, מייל, ביו, ManyChat) = בן; ביקור ישיר או לא מזוהה לא משנה. נשמר ב-localStorage ובעוגייה. NLP_OWNER() מחזיר את קוד המשווק, או "" = בן */
+<meta charset="utf-8"><script>/* ב140 (אישור יהב 03.12): ניסוי ב132 נסגר - כל הקישורים הישירים (W40/W45, משווקים, מיילים) עוברים לגרסה 2 (a5s2), גם מי ששובץ קודם ל-v1. v2=0 בכתובת משאיר בגרסה 1 (לבדיקות בלבד). רץ לפני הכול, לפני ציור הדף */
+(function(){try{var q=new URLSearchParams(location.search),fv=q.get("v2"),v=(fv==="0")?"0":"1";try{localStorage.setItem("nlp_v2",v)}catch(e){}q.delete("v2");
+var ex=q.get("exp");if(!ex||ex==="a5s_2611"||ex==="a5s_v1"||ex==="a5s_v2")q.set("exp",v==="1"?"a5s_v2":"a5s_v1");
+if(v==="1"){location.replace("a5s2.html?"+q.toString()+location.hash)}else if("?"+q.toString()!==location.search){history.replaceState(null,"",location.pathname+"?"+q.toString())}}catch(e){}})();</script><script>/* ב25: שיוך רכישות למשווקים - הקליק האחרון ב-30 יום. aff בכתובת = משווק; ערוץ של בן (מודעות עם utm_id או paid, מייל, ביו, ManyChat) = בן; ביקור ישיר או לא מזוהה לא משנה. נשמר ב-localStorage ובעוגייה. NLP_OWNER() מחזיר את קוד המשווק, או "" = בן */
 var NLP_OWNER=(function(){var K="nlp_aff",D=2592e6,now=Date.now(),cur=null;
  function rd(){var a=null,b=null;try{a=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}try{var m=document.cookie.match(/(?:^|; )nlp_aff=([^;]*)/);if(m){var v=decodeURIComponent(m[1]).split(".");b={c:v[0]||"",t:+v[1]||0}}}catch(e){}return a&&b?(a.t>=b.t?a:b):(a||b)}
  function wr(c){cur={c:c,t:now};try{localStorage.setItem(K,JSON.stringify(cur))}catch(e){}try{document.cookie=K+"="+encodeURIComponent(c+"."+now)+"; max-age=2592000; path=/; SameSite=Lax"}catch(e){}}
@@ -847,6 +850,8 @@ body a.cta.v6shk{animation:v6shk .72s cubic-bezier(.36,.07,.19,.97) 1}
 </style>
 <style>/* ב89: שורת אמצעי תשלום. גבהים שווים, Apple Pay ראשון (מימין), רווח של 8px לפחות סביב כל סימן */
 .paylogos{margin:10px auto 0;text-align:center;max-width:420px}
+/* ב127.2: בלאק פריידיי */.bf-bar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;padding:8px 12px;background:#111;color:#fff;border-bottom:2px solid var(--gold2,#e7b94c);font-size:14px;line-height:1.35;text-align:center}.bf-bar[hidden]{display:none}.bf-bar b{color:var(--gold2,#e7b94c);font-weight:900;letter-spacing:.02em}.bf-cd{font-variant-numeric:tabular-nums;font-weight:800;background:rgba(255,255,255,.1);border-radius:8px;padding:2px 8px}
+.bf-gift{margin:10px 0 2px;padding:12px 14px;border:1.5px dashed var(--gold2,#e7b94c);border-radius:14px;background:rgba(231,185,76,.08);text-align:right}.bf-gift[hidden]{display:none}.bf-gift b{display:block;font-size:17px;margin-bottom:4px}.bf-gift p{margin:0;font-size:14.5px;line-height:1.5}.bf-gift ol{margin:4px 0 0;padding:0 18px 0 0;font-size:14.5px;line-height:1.5}.bf-gift li{margin:0 0 4px}.bf-gift .bf-until{margin-top:6px;font-size:13px;opacity:.75}
 .paylogos .pl-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;direction:rtl}
 .paylogos .pl-row li{display:block;line-height:0}
 .paylogos .pl-row li[hidden]{display:none}
@@ -906,6 +911,7 @@ html.lpf-in #sticky{opacity:0!important;pointer-events:none!important;transform:
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"><span id="progLbl"></span><i id="progFill"></i></div>
+<div class="bf-bar" id="bfBar" hidden role="status"><b>בלאק פריידיי עד שני 30.11 בחצות</b><span class="bf-txt">מצטרפים ומקבלים במתנה את האפליקציה "האוטומט החדש שלי" (שווי 97 ₪).</span><span class="bf-cd" id="bfCd"></span></div>
 <header class="hero9" data-sec="1" data-name="פתיחה" data-stage="hook">
 <figure class="portrait"><picture><source media="(min-width:960px)" srcset="assets/ben.webp"><img src="assets/ben-m.webp" alt="בן נחום" width="739" height="1600" fetchpriority="high"></picture></figure>
 <div class="brand"><b>בן נחום</b><span>NLP · רגש · תודעה</span></div>
@@ -942,7 +948,7 @@ html.lpf-in #sticky{opacity:0!important;pointer-events:none!important;transform:
 </div></div></section>
 <section id="offer" data-sec="3" data-name="ההצעה" data-buyzone data-stage="offer"><div class="wrap stack">
 <h2>כל מה שאתה צריך כדי שהשנה הבאה שלך תיראה אחרת.</h2>
-<div class="v4-ko"><ul class="v4-ko-list"><li><span>קורס הליבה "לנצח את האוטומט"</span><b>1,290 ₪</b></li><li><span>קורס מוקלט "ממחשבה לביצוע"</span><b>397 ₪</b></li><li><span>קורס מוקלט "כוחה של השפעה"</span><b>497 ₪</b></li><li><span>מחברת העבודה "אתגר 30 הימים"</span><b>79 ₪</b></li><li><span>ערכת התבניות "היום המנצח שלי"</span><b>59 ₪</b></li><li><span>המדריך "לדבר בביטחון ולהשפיע באמת"</span><b>89 ₪</b></li></ul><div class="v4-ko-price"><p class="v4-ko-reg">מחיר הקורס <s>1,290 ₪</s></p><p class="v4-ko-now"><span>מחיר השקה לזמן מוגבל</span> <b>297 ₪</b></p></div><p class="lpf-pay3">או 3 תשלומים של 99 ₪</p><form class="lpf" id="lpForm1" data-form="1" novalidate><p class="lpf-how">ממלאים שם ומייל, עוברים לתשלום מאובטח, והגישה לקורס מגיעה למייל תוך כמה דקות.</p><label class="lpf-f"><b>שם מלא</b><input id="lfName1" name="name" autocomplete="name" maxlength="50" required></label><label class="lpf-f"><b>מייל</b><input id="lfEmail1" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label><input class="lpf-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="lpf-c" data-box="one"><input type="checkbox" id="lfBox1" name="box" value="1" required><span>קראתי ואני מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">התקנון</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>, ומסכים/ה לקבל מבן נחום מיילים עם תוכן והצעות. אפשר להסיר בכל רגע.</span></label><p class="lpf-legal">מדיניות ביטול לעסקה זו הינה לפי חוק שירותי תשלום בישראל (<a href="terms.html" target="_blank" rel="noopener">תנאי ופרטי העסקה</a>).</p><p class="lpf-err" id="lfErr1" role="alert"></p><button class="cta" type="submit" data-cta="form1"><span class="ct-t">בן, אני רוצה להתחיל עכשיו</span> <span>←</span><span class="v4-pay"><svg class="v4-li" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח</span></button></form>
+<div class="v4-ko"><ul class="v4-ko-list"><li><span>קורס הליבה "לנצח את האוטומט"</span><b>1,290 ₪</b></li><li><span>קורס מוקלט "ממחשבה לביצוע"</span><b>397 ₪</b></li><li><span>קורס מוקלט "כוחה של השפעה"</span><b>497 ₪</b></li><li><span>מחברת העבודה "אתגר 30 הימים"</span><b>79 ₪</b></li><li><span>ערכת התבניות "היום המנצח שלי"</span><b>59 ₪</b></li><li><span>המדריך "לדבר בביטחון ולהשפיע באמת"</span><b>89 ₪</b></li></ul><div class="v4-ko-price"><p class="v4-ko-reg">מחיר הקורס <s>1,290 ₪</s></p><p class="v4-ko-now"><span>מחיר השקה לזמן מוגבל</span> <b>297 ₪</b></p></div><div class="bf-gift" id="bfGift" hidden><b>🎁 מתנה למצטרפים עד שני 30.11 בחצות:</b><p>האפליקציה "האוטומט החדש שלי" - אימון יומי אישי ו-SOS לרגעים הקשים. 12 חודשי גישה. שווי 97 ₪.</p><p class="bf-until">המחיר נשאר 297 ₪. 7 ימי אחריות עם החזר מלא. אפשר לשלם ב-<bdi>Apple Pay</bdi>, <bdi>Google Pay</bdi>, ביט או אשראי.</p></div><p class="lpf-pay3">או 3 תשלומים של 99 ₪</p><form class="lpf" id="lpForm1" data-form="1" novalidate><p class="lpf-how">ממלאים שם ומייל, עוברים לתשלום מאובטח, והגישה לקורס מגיעה למייל תוך כמה דקות.</p><label class="lpf-f"><b>שם מלא</b><input id="lfName1" name="name" autocomplete="name" maxlength="50" required></label><label class="lpf-f"><b>מייל</b><input id="lfEmail1" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label><input class="lpf-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="lpf-c" data-box="one"><input type="checkbox" id="lfBox1" name="box" value="1" required><span>קראתי ואני מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">התקנון</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>, ומסכים/ה לקבל מבן נחום מיילים עם תוכן והצעות. אפשר להסיר בכל רגע.</span></label><p class="lpf-legal">מדיניות ביטול לעסקה זו הינה לפי חוק שירותי תשלום בישראל (<a href="terms.html" target="_blank" rel="noopener">תנאי ופרטי העסקה</a>).</p><p class="lpf-err" id="lfErr1" role="alert"></p><button class="cta" type="submit" data-cta="form1"><span class="ct-t">בן, אני רוצה להתחיל עכשיו</span> <span>←</span><span class="v4-pay"><svg class="v4-li" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח</span></button></form>
 <div class="paylogos" data-paylogos="offer"><ul class="pl-row" aria-hidden="true"><li data-pl="apple"><img src="assets/pay/apple-pay-mark.svg" alt="" width="41" height="26" loading="lazy" decoding="async"></li><li data-pl="google"><img src="assets/pay/google-pay-mark.svg" alt="" width="49" height="26" loading="lazy" decoding="async"></li><li data-pl="bit" hidden><img src="assets/pay/bit-mark.svg" alt="" width="41" height="26" loading="lazy" decoding="async"></li><li data-pl="card"><img src="assets/pay/card.svg" alt="" width="41" height="26" loading="lazy" decoding="async"></li></ul><p class="pl-t">אפשר לשלם ב-<bdi>Apple Pay</bdi>, <bdi>Google Pay</bdi> או אשראי</p><p class="pl-h" hidden></p></div>
 <p class="cta-micro">גישה מיידית לקורס ולבונוסים · החזר מלא תוך 7 ימים</p>
 <p class="cheap">פחות ממחיר של יציאה בערב. בשביל תהליך פרקטי שיכול לשנות את הדרך שבה אתה חי בכל יום. כי ערב אחד נגמר אחרי כמה שעות. אבל הכלים שתטמיע כאן נשארים איתך ומשפיעים לך על חוויה של חיים שלמים.</p></div>
@@ -1163,12 +1169,12 @@ const TRACK_ENDPOINT = "https://hook.eu1.make.com/axjt5wu2oh5vf4zz9uut24s1m79ot6
     const cl=clId(); if(cl) p.x=(p.x?p.x+";":"")+"cl="+cl; if(INT) p.x=(p.x?p.x+";":"")+"int=1"; const ow=window.NLP_OWNER?NLP_OWNER():""; if(ow) p.x=(p.x?p.x+";":"")+"aff="+ow;
     try{ if(window.clarity&&CLE[ev]){ clarity("event",ev); if(ev==="cta_click") clarity("upgrade",ev); } }catch(e){}
     (window.dataLayer = window.dataLayer || []).push(Object.assign({event:"lp_"+ev}, p));
-    try{ if(window.fbq) fbq("trackCustom","LP_"+ev,{variant:V}); }catch(e){}
+    try{ if(window.fbq&&ev!=="js_error") fbq("trackCustom","LP_"+ev,{variant:V}); }catch(e){} /* ב126: שגיאות JS רק לגיליון, לא ל-Meta */
     if(TRACK_ENDPOINT){ try{ const f=new URLSearchParams(); for(const k in p) f.append(k, p[k]); if(!(navigator.sendBeacon && navigator.sendBeacon(TRACK_ENDPOINT, f))) fetch(TRACK_ENDPOINT,{method:"POST",body:f,mode:"no-cors",keepalive:true}); }catch(e){} }
   }
   window.__lpSend = send; window.__lpSid = sid; send("view");
   /* js errors (max 3 per visit) */
-  let errs=0; addEventListener("error",e=>{ if(errs++>=3) return; send("js_error",{name:String(e.message||"error").slice(0,90)}); });
+  let errs=0; addEventListener("error",e=>{ if(errs++>=3) return; let f=""; try{ f=String(e.filename||"").split("?")[0].split("/").pop(); }catch(x){} send("js_error",{name:(String(e.message||"error")+(f||e.lineno?" @"+f+":"+(e.lineno||0)+":"+(e.colno||0):"")).slice(0,150)}); }); /* ב126: הודעה + קובץ + שורה:עמודה, עד 150 תווים */
   try{const ls=localStorage;if(!ls.getItem("nlp_ft"))ls.setItem("nlp_ft",JSON.stringify({v:V,qs:location.search.slice(1),ts:Date.now()}));}catch(e){}
   // checkout links (keeps UTMs + variant)
   const qs = new URLSearchParams(location.search); if(!qs.has("utm_content")) qs.set("utm_content","lp_"+V); qs.set("v",V); qs.set("sid",sid);
@@ -1334,7 +1340,15 @@ document.querySelectorAll("a.cta").forEach(function(b){io.observe(b);});})();</s
   if(best)shake(best);
   if(st&&sa&&st.classList.contains("on"))shake(sa);},2500);
 })();</script><script>/* ב89: שורת אמצעי תשלום - ביט רק אחרי אימות, ובדפדפן פנימי של אינסטגרם/פייסבוק בלי Apple Pay ו-Google Pay */
-(function(){var PAYLOGO_BIT=false;
+(function(){ var BF_START=Date.parse("2026-11-26T00:00:00+02:00"), BF_END=Date.parse("2026-11-30T23:59:59+02:00"); /* ב127.2: חלון בלאק פריידיי, שעון ישראל */
+function bfOn(){ var n=Date.now(); return n>=BF_START&&n<=BF_END; }
+  var bar=document.getElementById("bfBar"), gift=document.getElementById("bfGift"), cd=document.getElementById("bfCd");
+  function pad(x){ return (x<10?"0":"")+x; }
+  function tick(){ var on=bfOn(); if(bar) bar.hidden=!on; if(gift) gift.hidden=!on; if(!on){ clearInterval(iv); return; }
+    var ms=BF_END-Date.now(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4), sec=Math.floor(ms%6e4/1e3);
+    if(cd){ cd.textContent=""; if(d>0){ cd.appendChild(document.createTextNode(d+(d===1?" יום ו-":" ימים ו-"))); } var t=document.createElement("bdi"); t.textContent=pad(h)+":"+pad(m)+":"+pad(sec); cd.appendChild(t); } }
+  var iv=setInterval(tick,1000); tick(); })();
+(function(){var PAYLOGO_BIT=true; /* ב127.1 (26.11): ביט פעיל בקארדקום, אומת ב-ב114 */
 var ua=navigator.userAgent||"",inapp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|FBAN\/Messenger/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
 var els=document.querySelectorAll("[data-paylogos]");for(var i=0;i<els.length;i++){var el=els[i],p=[];
  function show(k,on){var li=el.querySelector('[data-pl="'+k+'"]');if(li)li.hidden=!on}
