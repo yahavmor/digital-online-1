@@ -675,6 +675,9 @@ const VIDEO_NAMES={p24:"ידע לא משנה, הטמעה כן",p25:"למה המ�
 function crName(c){return VIDEO_NAMES[String(c||"").trim().toLowerCase()]||""}
 function crLabel(c,bold){const n=crName(c);return n?'<b>'+esc(n)+'</b> <small>'+esc(c)+'</small>':(bold?'<b>'+esc(c)+'</b>':esc(c))}
 function crText(c){const n=crName(c);return n?n+" ("+c+")":c}
+/* מ79 (15.12, ראשי): קמפיין הרילס של בן - שמות המודעות בטופס ההוצאה עוד לפני שיש כניסות, כדי שהממומן יוכל להזין הוצאה לכל רילס (מפתח <תאריך>|<שם>). הכותרות של m79_05-12 יתווספו אחרי העריכה. */
+const M79_ADS=["m79_old1","m79_old2","m79_old3","m79_01","m79_02","m79_03","m79_04","m79_05","m79_06","m79_07","m79_08","m79_09","m79_10","m79_11","m79_12"];
+Object.assign(VIDEO_NAMES,{m79_old1:"מ79 - זה לא אתה, זה האוטומט",m79_old2:"מ79 - מי באמת מחליט בשבילך",m79_old3:"מ79 - למה אין לך כוח לפעול",m79_01:"מ79 - הפחד מוכר לך תירוצים",m79_02:"מ79 - ידע מול הטמעה",m79_03:"מ79 - אותו בן אדם, רק הרגש השתנה",m79_04:"מ79 - הגישה באה לפני הכישרון",m79_05:"מ79 - רילס 05",m79_06:"מ79 - רילס 06",m79_07:"מ79 - רילס 07",m79_08:"מ79 - רילס 08",m79_09:"מ79 - רילס 09",m79_10:"מ79 - רילס 10",m79_11:"מ79 - רילס 11",m79_12:"מ79 - רילס 12"});
 const CAMP_NAMES={lenatzeach_hot:"חם מאוד",lenatzeach_warm:"חם",lenatzeach_cold:"קר"},CAMP_ORDER=["lenatzeach_hot","lenatzeach_warm","lenatzeach_cold"];
 function videoStats(M){const m={};M.sess.forEach(s=>{if(!s.p.get("utm_id")||s.ev.some(r=>isTest(r)))return;const cr=(s.p.get("utm_content")||"").trim().toLowerCase()||"(ללא utm_content)",cmp=(s.p.get("utm_campaign")||"").trim().toLowerCase();
  const o=m[cr]||(m[cr]={cr,v:0,cta:0,chk:0,buy:0,t:[],cmps:{}});o.v++;o.t.push(s.time);o.cmps[cmp]=(o.cmps[cmp]||0)+1;if(s.cta)o.cta++;if(s.chk)o.chk++;if(s.buy)o.buy++;});
@@ -1631,7 +1634,7 @@ function renderDQ(M){const now=Date.now(),last=ev=>{for(let i=rows.length-1;i>=0
   '<tr><td>כפילויות רכישה שסוננו (כל הזמנים)</td><td>'+Math.max(0,rows.filter(r=>r.ev==="purchase").length-M.allBuys.length)+'</td></tr>']);
  const ks2=Object.keys(spend).concat(Object.keys(cspend)).sort().reverse().slice(0,20);
  table($("spendList"),["תאריך","קריאייטיב","הוצאה"],ks2.map(k=>{const [d,c]=k.split("|");return '<tr><td>'+d.split("-").reverse().join(".")+'</td><td>'+(c?esc(c):"סה\"כ יומי")+'</td><td>'+ils(c?cspend[k]:spend[k])+'</td></tr>'}),"עוד לא הוזנה הוצאה");
- const crs=[...new Set(rows.map(r=>(qsObj(r.qs).get("utm_content")||"")).filter(c=>c&&!/^lp_/.test(c)))];const sel=$("spCr");const have=new Set([...sel.options].map(o=>o.value));crs.forEach(c=>{if(!have.has(c)){const o=document.createElement("option");o.value=c;o.textContent=crText(c);sel.appendChild(o)}});}
+ const crs=[...new Set(M79_ADS.concat(rows.map(r=>(qsObj(r.qs).get("utm_content")||""))).filter(c=>c&&!/^lp_/.test(c)))];const sel=$("spCr");const have=new Set([...sel.options].map(o=>o.value));crs.forEach(c=>{if(!have.has(c)){const o=document.createElement("option");o.value=c;o.textContent=crText(c);sel.appendChild(o)}});}
 
 /* ================= render + controls ================= */
 function activeVars(B){const s=new Set();rows.forEach(r=>{if(r.t>=B.pa&&r.t<B.b&&(showTests||!isTest(r)))s.add(r.variant)});const v=ALLV.filter(x=>s.has(x));return v.length?v:ALLV.slice(0,3)}
