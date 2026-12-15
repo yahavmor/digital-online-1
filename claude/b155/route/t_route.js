@@ -46,27 +46,25 @@ async function lead(browser, qs) {
   const built = fs.readFileSync(path.join(dir, 'landing_option2_pre.html'), 'utf8');
   const a = live.split('\n'), b = built.split('\n'); let i = 0; while (i < a.length && a[i] === b[i]) i++;
   let ja = a.length - 1, jb = b.length - 1; while (ja > i && jb > i && a[ja] === b[jb]) { ja--; jb--; }
-  ok(ja - i === 0 && jb - i === 3 && /WARMUP_SHARE = 0;/.test(a[i]) && /WARMUP_MARKETERS/.test(b.slice(i, jb + 1).join('\n')), 'הדף הבנוי שונה מהדף החי רק בבלוק הניתוב (שורה אחת -> 4 שורות)');
-  // 2. קרלין -> משפך הסרטונים
-  for (const q of ['marketer=karlen&utm_source=fb&utm_medium=affiliate_leads', 'marketer=karlin', 'marketer=KARLEN', 'aff=karlin']) {
-    const r = await lead(browser, q);
-    ok(r.final === 'landing_option2_warmup.html', `${q}: אחרי הטופס -> משפך הסרטונים (${r.final})`);
-    ok(r.ing.length && r.ing[0].body.variant === 'warmup' && r.ing[0].body.marketer === 'karlen' && r.ing[0].body.stage === 1, `${q}: קליטה שלב 1 variant=warmup marketer=karlen`);
-    ok(r.alert && r.alert.body.variant === 'warmup' && r.alert.body.marketer === 'karlen', `${q}: התראה variant=warmup marketer=karlen`);
-    ok(r.pre && /mk=karl(en|in)/.test(r.pre.body.x) && /v=warmup/.test(r.pre.body.x), `${q}: pre_lead x=${r.pre && r.pre.body.x} (mk כמו בקישור - התנהגות ב156.1 הקיימת)`);
-    ok(!/phone=|email=/.test(r.url) && /(marketer|aff)=/i.test(r.url), `${q}: הכתובת של המשפך בלי טלפון/מייל, עם הפרמטרים`);
-    ok(r.errs.length === 0, `${q}: בלי שגיאות JS (${r.errs.join('; ')})`);
-    if (q === 'marketer=karlin' || q === 'aff=karlin') ok(r.ing.some(x => x.body.stage_label === 'warm_1' && x.body.variant === 'warmup' && x.body.marketer === 'karlen'), `${q}: משפך הסרטונים נטען ושלח שלב warm_1 למאגר (h1: ${r.h1.slice(0, 40)})`);
+  ok(ja - i === 0 && jb - i === 2 && /WARMUP_SHARE = 0;/.test(a[i]) && /WARMUP_SHARE = 1;/.test(b.slice(i, jb + 1).join('\n')), 'הדף הבנוי שונה מהדף החי רק בבלוק הניתוב (שורה אחת -> 3 שורות)');
+  // 2. כל הלידים מהדף המקדים -> משפך הסרטונים (קרלין, הכינוי, רחל, סמס של יהב, בלי משווק)
+  for (const q of ['marketer=karlen&utm_source=fb&utm_medium=affiliate_leads', 'marketer=karlin', 'marketer=rachel&utm_source=fb', 'marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre', '']) {
+    const r = await lead(browser, q); const mk = /karl/.test(q) ? 'karlen' : /rachel/.test(q) ? 'rachel' : /yahav/.test(q) ? 'yahav' : '';
+    const lbl = q || '(בלי משווק)';
+    ok(r.final === 'landing_option2_warmup.html', `${lbl}: אחרי הטופס -> משפך הסרטונים (${r.final})`);
+    ok(r.ing.length && r.ing[0].body.variant === 'warmup' && (r.ing[0].body.marketer || '') === mk && r.ing[0].body.stage === 1, `${lbl}: קליטה שלב 1 variant=warmup marketer=${mk || '(ריק)'}`);
+    ok(r.alert && r.alert.body.variant === 'warmup' && (r.alert.body.marketer || '') === mk, `${lbl}: התראה variant=warmup marketer=${mk || '(ריק)'}`);
+    ok(r.pre && /v=warmup/.test(r.pre.body.x) && (!mk || /mk=/.test(r.pre.body.x)), `${lbl}: pre_lead x=${r.pre && r.pre.body.x}`);
+    ok(!/phone=|email=/.test(r.url), `${lbl}: הכתובת של המשפך בלי טלפון/מייל`);
+    ok(r.errs.length === 0, `${lbl}: בלי שגיאות JS (${r.errs.join('; ')})`);
+    ok(r.ing.some(x => x.body.stage_label === 'warm_1' && x.body.variant === 'warmup' && (x.body.marketer || '') === mk), `${lbl}: משפך הסרטונים נטען ושלח warm_1 עם marketer=${mk || '(ריק)'} (h1: ${r.h1.slice(0, 30)})`);
   }
-  // 3. רחל וכל השאר -> המסלול הרגיל (סרטון/משפך 6), אף פעם לא warmup
-  const seen = {};
-  for (let k = 0; k < 10; k++) { const r = await lead(browser, 'marketer=rachel&utm_source=fb'); seen[r.final] = (seen[r.final] || 0) + 1;
-    if (k === 0) { ok(r.ing[0] && r.ing[0].body.marketer === 'rachel' && r.ing[0].body.variant !== 'warmup', `rachel: קליטה marketer=rachel variant=${r.ing[0] && r.ing[0].body.variant}`); ok(r.errs.length === 0, 'rachel: בלי שגיאות JS'); } }
-  ok(!seen['landing_option2_warmup.html'] && seen['landing_option2_call.html'] && seen['two-page-funnel-1.html'], 'rachel x10: רק סרטון/משפך 6, שניהם מופיעים, בלי warmup: ' + JSON.stringify(seen));
-  for (const q of ['marketer=amir', 'marketer=yahav&utm_source=sms', '']) { const r = await lead(browser, q); ok(r.final !== 'landing_option2_warmup.html' && r.errs.length === 0, `${q || '(בלי משווק)'}: מסלול רגיל (${r.final})`); }
-  // 4. lp2v= עדיין כופה
-  let r = await lead(browser, 'marketer=karlen&lp2v=video'); ok(r.final === 'landing_option2_call.html' && r.ing[0].body.variant === 'video', 'karlen&lp2v=video: נכפה סרטון');
-  r = await lead(browser, 'marketer=rachel&lp2v=warmup'); ok(r.final === 'landing_option2_warmup.html' && r.ing[0].body.variant === 'warmup', 'rachel&lp2v=warmup: נכפה משפך הסרטונים (בדיקות)');
+  // 3. רענון/חזרה: הזרוע נשמרת; 5 לידים של רחל - תמיד warmup
+  const seen = {}; for (let k = 0; k < 5; k++) { const r = await lead(browser, 'marketer=rachel'); seen[r.final] = (seen[r.final] || 0) + 1; }
+  ok(Object.keys(seen).join() === 'landing_option2_warmup.html', 'rachel x5: תמיד משפך הסרטונים: ' + JSON.stringify(seen));
+  // 4. lp2v= עדיין כופה את המסלול הרגיל (בדיקות)
+  let r = await lead(browser, 'marketer=karlen&lp2v=video'); ok(r.final === 'landing_option2_call.html' && r.ing[0].body.variant === 'video', 'karlen&lp2v=video: נכפה דף הסרטון');
+  r = await lead(browser, 'marketer=rachel&lp2v=funnel6'); ok(r.final === 'two-page-funnel-1.html' && r.ing[0].body.variant === 'funnel6', 'rachel&lp2v=funnel6: נכפה משפך 6');
   await browser.close();
   console.log(`\n${pass}/${pass + fail}`); process.exit(fail ? 1 : 0);
 })();

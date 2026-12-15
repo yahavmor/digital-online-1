@@ -1,37 +1,41 @@
-PASS הדף הבנוי שונה מהדף החי רק בבלוק הניתוב (שורה אחת -> 4 שורות)
+PASS הדף הבנוי שונה מהדף החי רק בבלוק הניתוב (שורה אחת -> 3 שורות)
 PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
 PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: קליטה שלב 1 variant=warmup marketer=karlen
 PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: התראה variant=warmup marketer=karlen
-PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: pre_lead x=mk=karlen;v=warmup (mk כמו בקישור - התנהגות ב156.1 הקיימת)
-PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: הכתובת של המשפך בלי טלפון/מייל, עם הפרמטרים
+PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: pre_lead x=mk=karlen;v=warmup
+PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: הכתובת של המשפך בלי טלפון/מייל
 PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: בלי שגיאות JS ()
+PASS marketer=karlen&utm_source=fb&utm_medium=affiliate_leads: משפך הסרטונים נטען ושלח warm_1 עם marketer=karlen (h1: איך אפשר להפוך שעתיים ביום למנ)
 PASS marketer=karlin: אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
 PASS marketer=karlin: קליטה שלב 1 variant=warmup marketer=karlen
 PASS marketer=karlin: התראה variant=warmup marketer=karlen
-PASS marketer=karlin: pre_lead x=mk=karlin;v=warmup (mk כמו בקישור - התנהגות ב156.1 הקיימת)
-PASS marketer=karlin: הכתובת של המשפך בלי טלפון/מייל, עם הפרמטרים
+PASS marketer=karlin: pre_lead x=mk=karlin;v=warmup
+PASS marketer=karlin: הכתובת של המשפך בלי טלפון/מייל
 PASS marketer=karlin: בלי שגיאות JS ()
-PASS marketer=karlin: משפך הסרטונים נטען ושלח שלב warm_1 למאגר (h1: איך אפשר להפוך שעתיים ביום למנגנון הכנסה)
-PASS marketer=KARLEN: אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
-PASS marketer=KARLEN: קליטה שלב 1 variant=warmup marketer=karlen
-PASS marketer=KARLEN: התראה variant=warmup marketer=karlen
-PASS marketer=KARLEN: pre_lead x=mk=karlen;v=warmup (mk כמו בקישור - התנהגות ב156.1 הקיימת)
-PASS marketer=KARLEN: הכתובת של המשפך בלי טלפון/מייל, עם הפרמטרים
-PASS marketer=KARLEN: בלי שגיאות JS ()
-PASS aff=karlin: אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
-PASS aff=karlin: קליטה שלב 1 variant=warmup marketer=karlen
-PASS aff=karlin: התראה variant=warmup marketer=karlen
-PASS aff=karlin: pre_lead x=mk=karlin;v=warmup (mk כמו בקישור - התנהגות ב156.1 הקיימת)
-PASS aff=karlin: הכתובת של המשפך בלי טלפון/מייל, עם הפרמטרים
-PASS aff=karlin: בלי שגיאות JS ()
-PASS aff=karlin: משפך הסרטונים נטען ושלח שלב warm_1 למאגר (h1: איך אפשר להפוך שעתיים ביום למנגנון הכנסה)
-PASS rachel: קליטה marketer=rachel variant=video
-PASS rachel: בלי שגיאות JS
-PASS rachel x10: רק סרטון/משפך 6, שניהם מופיעים, בלי warmup: {"landing_option2_call.html":9,"two-page-funnel-1.html":1}
-PASS marketer=amir: מסלול רגיל (landing_option2_call.html)
-PASS marketer=yahav&utm_source=sms: מסלול רגיל (two-page-funnel-1.html)
-PASS (בלי משווק): מסלול רגיל (two-page-funnel-1.html)
-PASS karlen&lp2v=video: נכפה סרטון
-PASS rachel&lp2v=warmup: נכפה משפך הסרטונים (בדיקות)
+PASS marketer=karlin: משפך הסרטונים נטען ושלח warm_1 עם marketer=karlen (h1: איך אפשר להפוך שעתיים ביום למנ)
+PASS marketer=rachel&utm_source=fb: אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
+PASS marketer=rachel&utm_source=fb: קליטה שלב 1 variant=warmup marketer=rachel
+PASS marketer=rachel&utm_source=fb: התראה variant=warmup marketer=rachel
+PASS marketer=rachel&utm_source=fb: pre_lead x=mk=rachel;v=warmup
+PASS marketer=rachel&utm_source=fb: הכתובת של המשפך בלי טלפון/מייל
+PASS marketer=rachel&utm_source=fb: בלי שגיאות JS ()
+PASS marketer=rachel&utm_source=fb: משפך הסרטונים נטען ושלח warm_1 עם marketer=rachel (h1: איך אפשר להפוך שעתיים ביום למנ)
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: קליטה שלב 1 variant=warmup marketer=yahav
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: התראה variant=warmup marketer=yahav
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: pre_lead x=mk=yahav;v=warmup
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: הכתובת של המשפך בלי טלפון/מייל
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: בלי שגיאות JS ()
+PASS marketer=yahav&utm_source=sms&utm_medium=sms&utm_campaign=closed_deals&utm_content=1512_pre: משפך הסרטונים נטען ושלח warm_1 עם marketer=yahav (h1: איך אפשר להפוך שעתיים ביום למנ)
+PASS (בלי משווק): אחרי הטופס -> משפך הסרטונים (landing_option2_warmup.html)
+PASS (בלי משווק): קליטה שלב 1 variant=warmup marketer=(ריק)
+PASS (בלי משווק): התראה variant=warmup marketer=(ריק)
+PASS (בלי משווק): pre_lead x=v=warmup
+PASS (בלי משווק): הכתובת של המשפך בלי טלפון/מייל
+PASS (בלי משווק): בלי שגיאות JS ()
+PASS (בלי משווק): משפך הסרטונים נטען ושלח warm_1 עם marketer=(ריק) (h1: איך אפשר להפוך שעתיים ביום למנ)
+PASS rachel x5: תמיד משפך הסרטונים: {"landing_option2_warmup.html":5}
+PASS karlen&lp2v=video: נכפה דף הסרטון
+PASS rachel&lp2v=funnel6: נכפה משפך 6
 
-35/35
+39/39

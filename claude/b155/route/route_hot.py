@@ -36,6 +36,26 @@ def route_hot(a, b, since, marketers=None):
         lines.append(f'{mk} | {NAMES.get(v, v)}: {n} לידים, {h} חמים (בקשת שיחה) = {pct(h)}, {dd} השאירו פרטים = {pct(dd)}')
     return rows, '\n'.join(lines) if lines else f'אין לידים מאז {since}'
 
+def before_after(a, b, deploy, since_before, marketers=None):
+    """אחוז חמים מהדף המקדים לפני ואחרי העלייה של משפך הסרטונים (בן 15.12).
+    לפני = לידים מ-since_before עד deploy במסלול הרגיל (video/funnel6) של משווקי הדף המקדים; אחרי = לידים מ-deploy במסלול warmup.
+    הגבלה: במאגר הדף המקדים והדף הישן מדווחים אותו page, לכן 'לפני' כולל גם לידים מהדף הישן של אותם משווקים (רחל - הישן כבוי מ-15.12 12:00;
+    קרלין - הישן עדיין רץ). אחרי העלייה ההבחנה מלאה: warmup = רק הדף המקדים."""
+    rows_b, _ = route_hot(a, b, since_before, marketers)
+    rows_a, _ = route_hot(a, b, deploy, marketers)
+    def tot(rows, routes, until=None):
+        n = h = d = 0
+        for (mk, v), (nn, hh, dd) in rows:
+            if mk == 'הכול' and v in routes: n += nn; h += hh; d += dd
+        return n, h, d
+    # 'לפני' = מ-since_before, פחות מה שאחרי deploy באותם מסלולים
+    nb, hb, db = tot(rows_b, ('video', 'funnel6')); na2, ha2, da2 = tot(rows_a, ('video', 'funnel6'))
+    nb, hb, db = nb - na2, hb - ha2, db - da2
+    na, ha, da = tot(rows_a, ('warmup',))
+    pct = lambda k, n: f'{100*k/n:.0f}%' if n else '-'
+    return (f'לפני (מסלול רגיל, {since_before} עד {deploy}): {nb} לידים, {hb} חמים = {pct(hb, nb)}, {db} השאירו פרטים = {pct(db, nb)}\n'
+            f'אחרי (משפך 4 הסרטונים, מ-{deploy}): {na} לידים, {ha} חמים = {pct(ha, na)}, {da} השאירו פרטים = {pct(da, na)}')
+
 if __name__ == '__main__':
     import json, sys
     a = json.load(open(sys.argv[1])); b = json.load(open(sys.argv[2])); since = sys.argv[3] if len(sys.argv) > 3 else '2026-12-15'
