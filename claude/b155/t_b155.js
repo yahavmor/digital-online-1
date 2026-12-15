@@ -130,27 +130,42 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     const w4b = ING(14); ok(w4b.length >= 2 && w4b[w4b.length - 1].body.heat === 100 && w4b[w4b.length - 1].body.call_requested === 'yes' && w4b[w4b.length - 1].body.call_time === 'היום בערב (16-20)', 'WARM 4: רשומת הליד עודכנה אחרי השיחה (ניקוד 100, ביקש שיחה, מועד)');
     await p.evaluate(() => confirmCall()); await p.waitForTimeout(200);
     ok(calls.filter(x => x.key === 'CALL').length === 1, 'WARM 4: שליחה כפולה חסומה');
-    // ב155.2: שאלון 4 שאלות אחרי בקשת השיחה, ואחריו המשך חימום (וואטסאפ)
-    ok(await p.isVisible('#quizOpenBtn') && (await p.innerText('#quizOpenBtn')).includes('4 שאלות') && !(await p.isVisible('#quizPanel')) && !(await p.$('.stage[data-stage="4"] a[href^="http"]')), 'QUIZ: אחרי האישור מוצע שאלון בלחיצה, בלי קישור החוצה לפני שעונים');
+    // ב155.2: שאלון אפיון וחימום (מפרט יהב, 6 שאלות) אחרי בקשת השיחה, ואחריו המשך חימום (וואטסאפ)
+    const QI = () => calls.filter(x => x.key === 'ING' && x.body && x.body.stage === 15);
+    ok(await p.isVisible('#quizIntro.on') && (await p.innerText('#quizIntro')).includes('תודה שהשארת פרטים!') && (await p.innerText('#quizIntro')).includes('6 שאלות קצרות') && (await p.innerText('#quizIntro')).includes('כדקה') && await p.isVisible('#quizStartBtn') && await p.isVisible('#quizSkipBtn'), 'QUIZ: מסך הפתיחה מופיע מיד אחרי האישור (נוסח המפרט, "בואו נתחיל", דילוג)');
+    ok(!(await p.$('.stage[data-stage="4"] a[href^="http"]')) && !(await p.isVisible('#quizQ')) && EV('quiz_intro').length === 1, 'QUIZ: בלי קישור החוצה לפני השאלון, אירוע quiz_intro');
     const outBefore = calls.filter(x => x.key === 'ALERT' || x.key === 'LM' || x.key === 'CALL').length;
-    await p.click('#quizOpenBtn'); await p.waitForTimeout(250);
-    ok(await p.isVisible('#quizPanel.on') && (await p.innerText('#qKicker')) === 'שאלה 1 מתוך 4' && (await p.$$('#qOpts .opt')).length === 4 && !(await p.isVisible('#qBack')) && EV('quiz_open').length === 1, 'QUIZ: שאלה 1 מתוך 4, 4 תשובות בלחיצה, בלי "הקודמת"');
-    const qa = ['שכיר/ה ומחפש/ת הכנסה נוספת', 'הכנסה נוספת של כמה אלפים בחודש', 'שעה עד שעתיים', 'חשש מהבטחות והונאות'];
-    await p.click(`#qOpts .opt:text-is("${qa[0]}")`); await p.waitForTimeout(150);
-    ok((await p.innerText('#qKicker')) === 'שאלה 2 מתוך 4' && (await p.$eval('#qBar', b => b.style.width)) === '25%' && await p.isVisible('#qBack'), 'QUIZ: תשובה מעבירה לשאלה 2, פס 25%');
+    await p.click('#quizStartBtn'); await p.waitForTimeout(250);
+    ok(await p.isVisible('#quizQ') && (await p.innerText('#qKicker')) === 'שאלה 1 מתוך 6' && (await p.innerText('#qPct')) === '0%' && (await p.$$('#qOpts .opt')).length === 4 && !(await p.isVisible('#qBack')) && EV('quiz_start').length === 1 && (await p.innerText('#qTitle')) === 'מה מתאר בצורה הטובה ביותר את העיסוק שלך כיום?', 'QUIZ: שאלה 1 מתוך 6, 0%, 4 תשובות (כולל "אחר"), בלי "הקודמת", אירוע התחלה');
+    ok(!/מצב מקצועי|מודעות לשינויים/.test(await p.innerText('#quizQ')), 'QUIZ: הכותרות הפנימיות לא מוצגות');
+    await p.click('#qOpts .opt:text-is("שכיר/ה.")'); await p.waitForTimeout(450);
+    ok((await p.innerText('#qKicker')) === 'שאלה 2 מתוך 6' && (await p.innerText('#qPct')) === '17%' && (await p.$eval('#qBar', b => b.style.width)) === '17%' && await p.isVisible('#qBack'), 'QUIZ: בחירה -> מעבר אוטומטי לשאלה 2, 17%');
+    ok(QI().length === 1 && QI()[0].body.q1 === 'שכיר/ה.' && QI()[0].body.quiz_pct === 17 && QI()[0].body.quiz_last_q === 1 && QI()[0].body.quiz_done === 'no' && QI()[0].body.phone === '0500000155' && QI()[0].body.stage_label === 'questionnaire', 'QUIZ: התשובה נשמרה מיד לליד (רשומת שלב 15: q1, 17%, לא הושלם)');
     await p.click('#qBack'); await p.waitForTimeout(150);
-    ok((await p.innerText('#qKicker')) === 'שאלה 1 מתוך 4' && (await p.$$('#qOpts .opt.sel')).length === 1, 'QUIZ: חזרה לשאלה 1 מציגה את התשובה שנבחרה');
-    await p.click(`#qOpts .opt:text-is("${qa[0]}")`); await p.waitForTimeout(100);
+    ok((await p.innerText('#qKicker')) === 'שאלה 1 מתוך 6' && (await p.$$('#qOpts .opt.sel')).length === 1, 'QUIZ: חזרה לשאלה 1 מציגה את התשובה שנבחרה');
+    await p.click('#qOpts .opt:text-is("שכיר/ה.")'); await p.waitForTimeout(450);
+    ok(QI().length === 1, 'QUIZ: בחירה חוזרת של אותה תשובה לא שולחת שוב');
     await shot(p, 'w4_quiz');
-    await p.click(`#qOpts .opt:text-is("${qa[1]}")`); await p.waitForTimeout(100);
-    await p.click(`#qOpts .opt:text-is("${qa[2]}")`); await p.waitForTimeout(100);
-    ok(!calls.some(x => x.key === 'ING' && x.body && x.body.stage === 15), 'QUIZ: לפני השאלה האחרונה אין רשומת שאלון');
-    await p.click(`#qOpts .opt:text-is("${qa[3]}")`); await p.waitForTimeout(400);
-    const qr = calls.filter(x => x.key === 'ING' && x.body && x.body.stage === 15);
-    const qb = qr[0] && qr[0].body;
-    ok(qr.length === 1 && qb.stage_label === 'questionnaire' && qb.q1 === qa[0] && qb.q2 === qa[1] && qb.q3 === qa[2] && qb.q4 === qa[3] && qb.quiz_done === 'yes' && qb.phone === '0500000155' && qb.marketer === 'rami' && qb.call_time === 'היום בערב (16-20)' && qb.heat === 100 && qb.lid, 'QUIZ: רשומת שאלון אחת במאגר (שלב 15) עם 4 התשובות, הטלפון, המשווק, מועד השיחה והניקוד');
-    ok(EV('quiz_answer').length === 5 && EV('quiz_answer').every(e => !e.body.a && [1,2,3,4].includes(e.body.q)) && EV('quiz_done').length === 1, 'QUIZ: אירועי תשובה לגיליון רק עם מספר השאלה, אירוע סיום אחד');
-    ok(await p.isVisible('#quizDone.on') && (await p.innerText('#qdTitle')).includes('התשובות נשמרו') && !(await p.isVisible('#quizQ')), 'QUIZ: סיום - "התשובות נשמרו"');
+    // שאלה 2: "אחר" פותח שדה טקסט וכפתור המשך, בלי מעבר אוטומטי
+    await p.click('#qOpts .opt:text-is("אחר")'); await p.waitForTimeout(300);
+    ok((await p.innerText('#qKicker')) === 'שאלה 2 מתוך 6' && await p.isVisible('#qFree.on') && await p.isVisible('#qFreeGo') && QI().length === 1, 'QUIZ: "אחר" פותח שדה כתיבה וכפתור המשך, בלי מעבר ובלי שמירה עד ההמשך');
+    await p.click('#qFreeGo'); await p.waitForTimeout(150);
+    ok((await p.innerText('#qKicker')) === 'שאלה 2 מתוך 6', 'QUIZ: "אחר" ריק לא ממשיך');
+    await p.fill('#qFreeIn', 'עוקב בעיקר ביוטיוב'); await p.click('#qFreeGo'); await p.waitForTimeout(300);
+    ok((await p.innerText('#qKicker')) === 'שאלה 3 מתוך 6' && QI().length === 2 && QI()[1].body.q2 === 'אחר: עוקב בעיקר ביוטיוב', 'QUIZ: "אחר" עם טקסט נשמר לליד וממשיך לשאלה 3');
+    // שאלה 3: קורס/ליווי פותח שדה פירוט אופציונלי
+    await p.click('#qOpts .opt:text-is("עברתי בעבר תהליך של ליווי אישי.")'); await p.waitForTimeout(300);
+    ok((await p.innerText('#qKicker')) === 'שאלה 3 מתוך 6' && await p.isVisible('#qFree.on') && (await p.innerText('#qFreeLabel')).includes('באיזה תחום עסקת') && QI().length === 3 && QI()[2].body.q3 === 'עברתי בעבר תהליך של ליווי אישי.', 'QUIZ: שאלה 3 - ליווי אישי נשמר מיד ונפתח שדה פירוט אופציונלי');
+    await p.fill('#qFreeIn', 'שיווק שותפים, חצי שנה'); await p.click('#qFreeGo'); await p.waitForTimeout(300);
+    ok((await p.innerText('#qKicker')) === 'שאלה 4 מתוך 6' && QI().length === 4 && QI()[3].body.q3_detail === 'שיווק שותפים, חצי שנה' && (await p.innerText('#qPct')) === '50%', 'QUIZ: הפירוט נשמר לליד, שאלה 4, 50%');
+    await p.click('#qOpts .opt:text-is("שיטה מסודרת ותוכנית עבודה ברורה שאוכל ליישם.")'); await p.waitForTimeout(450);
+    await p.click('#qOpts .opt:text-is("לייצר יותר גמישות, עצמאות ושליטה בזמן שלי.")'); await p.waitForTimeout(450);
+    ok((await p.innerText('#qKicker')) === 'שאלה 6 מתוך 6' && (await p.innerText('#qPct')) === '83%' && !(await p.isVisible('#quizDone')), 'QUIZ: שאלה 6 מתוך 6, 83%, עוד לא סיום');
+    await p.click('#qOpts .opt:text-is("בין שעה לשעתיים ביום.")'); await p.waitForTimeout(500);
+    const qf = QI()[QI().length - 1].body;
+    ok(QI().length === 8 && qf.how === 'done' && qf.quiz_done === 'yes' && qf.quiz_pct === 100 && qf.quiz_last_q === 6 && qf.q1 === 'שכיר/ה.' && qf.q4 === 'שיטה מסודרת ותוכנית עבודה ברורה שאוכל ליישם.' && qf.q5 === 'לייצר יותר גמישות, עצמאות ושליטה בזמן שלי.' && qf.q6 === 'בין שעה לשעתיים ביום.' && qf.marketer === 'rami' && qf.call_time === 'היום בערב (16-20)' && qf.heat === 100 && qf.lid, 'QUIZ: רשומת הסיום עם כל 6 התשובות, הפירוט, 100%, המשווק, מועד השיחה והניקוד');
+    ok(EV('quiz_answer').length === 6 && EV('quiz_answer').every(e => !e.body.a && e.body.q >= 1 && e.body.q <= 6 && typeof e.body.pct === 'number') && EV('quiz_done').length === 1 && EV('quiz_done')[0].body.pct === 100, 'QUIZ: אירועי תשובה לגיליון רק עם מספר השאלה ואחוז, אירוע סיום אחד');
+    ok(await p.isVisible('#quizDone.on') && (await p.innerText('#qdTitle')) === 'תודה על השיתוף!' && (await p.innerText('#quizDone')).includes('מצפים להכיר אותך!') && !(await p.isVisible('#quizQ')), 'QUIZ: מסך הסיום בנוסח המפרט');
     const wa = await p.$('#waBtn');
     ok(!!wa && (await wa.getAttribute('href')) === 'https://chat.whatsapp.com/K7XPJIokm9sHvjk6d89JBI?mode=gi_t' && (await wa.getAttribute('target')) === '_blank' && (await p.innerText('.stage[data-stage="4"]')).includes('הקבוצה השקטה'), 'QUIZ: ממשיכים לחמם - כפתור הקבוצה השקטה בוואטסאפ (אותו קישור כמו היום)');
     await p.evaluate(() => { document.getElementById('waBtn').removeAttribute('target'); document.getElementById('waBtn').addEventListener('click', e => e.preventDefault()); });
@@ -158,13 +173,36 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     const wj = calls.filter(x => x.key === 'ING' && x.body && x.body.stage === 7);
     ok(wj.length === 1 && wj[0].body.stage_label === 'whatsapp_join' && wj[0].body.phone === '0500000155' && wj[0].body.marketer === 'rami' && wj[0].body.panel === 'w4' && EV('whatsapp_click').length === 1, 'QUIZ: לחיצה על וואטסאפ נרשמת כשלב 7 whatsapp_join (כמו היום) ואירוע');
     ok(calls.filter(x => x.key === 'ALERT' || x.key === 'LM' || x.key === 'CALL').length === outBefore, 'QUIZ: השאלון והוואטסאפ לא שולחים ליד חדש להתראה, לליד מנג\'ר או לבקשת שיחה');
+    ok(EV('quiz_abandon').length === 0, 'QUIZ: בלי אירוע נטישה כשהשאלון הושלם');
     await shot(p, 'w4_done');
     const before = calls.filter(x => x.key === 'ING').length, beforeEv = calls.filter(x => x.key === 'TRACK').length;
     await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
-    ok(await p.isVisible('.stage[data-stage="4"]') && await p.isVisible('#successMsg.on') && await p.isVisible('#quizDone.on') && !(await p.isVisible('#quizOpenBtn')), 'WARM: רענון חוזר לשלב 4 עם מצב "נשלח" והשאלון שהושלם');
+    ok(await p.isVisible('.stage[data-stage="4"]') && await p.isVisible('#successMsg.on') && await p.isVisible('#quizDone.on') && !(await p.isVisible('#quizIntro')) && !(await p.isVisible('#quizQ')), 'WARM: רענון חוזר לשלב 4 עם מצב "נשלח" והשאלון שהושלם');
     ok(calls.filter(x => x.key === 'ING').length === before && calls.filter(x => x.key === 'TRACK').length === beforeEv, 'WARM: רענון לא רושם שלב או אירוע מחדש');
     ok(calls.filter(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_event').length >= 7 && !calls.some(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_event' && (x.body.phone || x.body.email || x.body.name)), 'WARM: כל אירועי המשפך לגיליון בלי פרטים אישיים');
     ok(errs.length === 0, 'LP+WARM: 0 שגיאות JS ' + JSON.stringify(errs));
+    await c.close();
+  }
+
+  // 1ב) שאלון: דילוג באמצע ונטישה (התשובות שנענו נשמרות, הליד לא מתבטל)
+  {
+    const { c, p, calls, errs } = await ctx(browser);
+    await p.goto(BASE + 'landing_option2_warmup.html?marketer=rami&ws=4', { waitUntil: 'load' }); await p.waitForTimeout(300);
+    await p.evaluate(() => { lead.phone = '0500000157'; lead.name = 'דילוג'; saveLead(); state.call.time = 'מחר'; save(); });
+    await p.evaluate(() => confirmCall()); await p.waitForTimeout(400);
+    const EV = (ev) => calls.filter(x => x.key === 'TRACK' && x.body && x.body.metric === 'warm_event' && x.body.ev === ev);
+    ok(await p.isVisible('#quizIntro.on'), 'QUIZ-ב: מסך פתיחה אחרי אישור (בלי פרטי טופס, עם טלפון מהמכשיר)');
+    await p.click('#quizStartBtn'); await p.waitForTimeout(200);
+    await p.click('#qOpts .opt:text-is("עצמאי/ת או בעל/ת עסק.")'); await p.waitForTimeout(450);
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); 
+    await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(200);
+    ok(EV('quiz_abandon').length === 1 && EV('quiz_abandon')[0].body.q === 2 && EV('quiz_abandon')[0].body.pct === 17, 'QUIZ-ב: עזיבת הדף באמצע -> אירוע נטישה עם נקודת הנטישה (שאלה 2, 17%)');
+    await p.click('#quizSkipBtn2'); await p.waitForTimeout(300);
+    const qs15 = calls.filter(x => x.key === 'ING' && x.body && x.body.stage === 15);
+    ok(await p.isVisible('#quizDone.on') && (await p.innerText('#qdTitle')).includes('אין בעיה') && await p.$('#waBtn') && EV('quiz_skip').length === 1 && EV('quiz_skip')[0].body.q === 2, 'QUIZ-ב: דילוג -> מסך המשך עם וואטסאפ, אירוע דילוג בשאלה 2');
+    ok(qs15.length === 2 && qs15[1].body.how === 'skip' && qs15[1].body.q1 === 'עצמאי/ת או בעל/ת עסק.' && qs15[1].body.quiz_skipped === 'yes' && qs15[1].body.quiz_done === 'no' && qs15[1].body.quiz_pct === 17, 'QUIZ-ב: התשובה שנענתה נשמרה לליד גם אחרי דילוג (17%, skipped)');
+    ok(!calls.some(x => x.key === 'ALERT' || x.key === 'LM'), 'QUIZ-ב: בלי ליד חדש');
+    ok(errs.length === 0, 'QUIZ-ב: 0 שגיאות JS ' + JSON.stringify(errs));
     await c.close();
   }
 

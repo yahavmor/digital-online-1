@@ -26,10 +26,10 @@ const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') 
   await p.click('.stage[data-stage="4"] .btn-next.cta[data-cta="bottom"]'); await p.waitForTimeout(250);
   ok(await p.isVisible('#cPhone') && (await p.innerText('.call-title')) === 'שיחת היכרות קצרה איתנו', 'דף בדיקה: בלי פרטי ליד - מבקשים טלפון, כותרת "שיחת היכרות קצרה איתנו"');
   await p.click('#times .time.wide'); await p.fill('#cPhone', '0500000000'); await p.click('#confirmBtn'); await p.waitForTimeout(500);
-  ok(await p.isVisible('#successMsg.on') && await p.isVisible('#quizOpenBtn'), 'דף בדיקה: אישור -> הודעה + כפתור השאלון');
-  await p.click('#quizOpenBtn'); await p.waitForTimeout(200);
-  for (let i = 0; i < 4; i++) { await p.click('#qOpts .opt >> nth=0'); await p.waitForTimeout(150); }
-  ok(await p.isVisible('#quizDone.on') && await p.isVisible('#waBtn'), 'דף בדיקה: 4 תשובות -> תודה + כפתור הקבוצה השקטה');
+  ok(await p.isVisible('#successMsg.on') && await p.isVisible('#quizIntro.on'), 'דף בדיקה: אישור -> הודעה + מסך הפתיחה של השאלון');
+  await p.click('#quizStartBtn'); await p.waitForTimeout(200);
+  for (let i = 0; i < 6; i++) { await p.click('#qOpts .opt >> nth=0'); await p.waitForTimeout(450); }
+  ok(await p.isVisible('#quizDone.on') && await p.isVisible('#waBtn'), 'דף בדיקה: 6 תשובות -> תודה על השיתוף + כפתור הקבוצה השקטה');
   ok(ext.length === 0, 'דף בדיקה: שום בקשה החוצה (Make, GTM, פיקסל): ' + JSON.stringify(ext.slice(0, 5)));
   ok(errs.length === 0, 'דף בדיקה: 0 שגיאות JS ' + JSON.stringify(errs));
   await p.screenshot({ path: path.join(__dirname, 'shots', 'testpage_done.png'), fullPage: true });
