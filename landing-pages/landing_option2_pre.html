@@ -269,6 +269,7 @@ window.submitForm = async function submitForm() {
   /* ב147 (08.12): מחכים שהבקשות לליד מנג'ר ולמסע הליד יסתיימו (עד 6 שניות) לפני המעבר לדף הבא.
      לפני כן הן נשלחו בלי לחכות, ובחלק מהטלפונים (בעיקר הדפדפן שבתוך אינסטגרם/פייסבוק) נחתכו במעבר -
      הליד הגיע במייל לבן אבל לא לליד מנג'ר ולא לשיחה האוטומטית. keepalive נשאר למקרה שעוברות 6 שניות. */
+  try { if (window.__preTrack) window.__preTrack('pre_lead', 'v=' + lp2Variant); } catch(e) {} /* ב156.1: ליד מהדף המקדים לגיליון האירועים (בלי פרטים אישיים) */
   try { await Promise.race([Promise.allSettled([lmReq, ingReq]), new Promise(function(r){ setTimeout(r, 6000); })]); } catch(e) {}
 
   var sep2 = location.search ? '&' : '?';
@@ -432,6 +433,34 @@ try {
 try {
   fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'entry',panel:PANEL})}).catch(function(){});
 } catch(e) {}
+/* ב156.1 (15.12, מאשר יהב): מדידת מבקרים אמיתיים בדף המקדים - אירוע pre_view לגיליון האירועים של דפי NLP (variant=pre),
+   לפי מבקר (vid ב-localStorage nlp_vid, משותף עם דפי NLP), עם סימון בדיקות (int=1) והמשווק מהקישור (mk=). pre_lead בשליחת הטופס.
+   המונה המצטבר f2_entry למעלה נשאר כמו שהוא. בלי פרטים אישיים: רק מזהים אקראיים, מכשיר ומחרוזת הכתובת. */
+(function(){
+  try {
+    var TRK = 'https://hook.eu1.make.com/axjt5wu2oh5vf4zz9uut24s1m79ot6jc';
+    var uid = function(){ return (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2)); };
+    var sid = uid(), t0 = Date.now(), vid = '', INT = false;
+    try { var ls = localStorage; vid = ls.getItem('nlp_vid') || ''; if (!vid) { vid = uid(); ls.setItem('nlp_vid', vid); }
+          if (/test|claude|internal/i.test(location.search)) ls.setItem('nlp_int', '1'); INT = ls.getItem('nlp_int') === '1'; } catch(e) {}
+    var ua = navigator.userAgent || '';
+    var os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /Mac OS X/.test(ua) ? 'mac' : 'other';
+    var app = /Instagram/.test(ua) ? 'ig' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'fb' : 'web';
+    var dev = (/Mobi|Android|iPhone/.test(ua) ? 'm' : 'd') + '-' + os + '-' + app;
+    var qq = new URLSearchParams(location.search);
+    var mk = (qq.get('marketer') || qq.get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+    var sent = {};
+    window.__preTrack = function(ev, extra){
+      try {
+        if (sent[ev]) return; sent[ev] = 1;
+        var x = []; if (INT) x.push('int=1'); if (mk) x.push('mk=' + mk); if (extra) x.push(extra);
+        var f = new URLSearchParams({ ev: ev, variant: 'pre', sid: sid, qs: location.search.slice(1), vid: vid, dev: dev, sec_on_page: String(Math.round((Date.now()-t0)/1000)), x: x.join(';') });
+        if (!(navigator.sendBeacon && navigator.sendBeacon(TRK, f))) fetch(TRK, { method: 'POST', body: f, mode: 'no-cors', keepalive: true });
+      } catch(e) {}
+    };
+    window.__preTrack('pre_view');
+  } catch(e) {}
+})();
 
 var sd = {};
 [25,50,75,100].forEach(function(d) { sd[d]=0; });

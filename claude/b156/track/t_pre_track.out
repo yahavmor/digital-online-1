@@ -1,0 +1,26 @@
+PASS rest of page identical to origin (only the two b156.1 blocks differ)
+PASS only new long token is the NLP tracking hook id: axjt5wu2oh5vf4zz9uut24s1m79ot6jc
+PASS one pre_view sent: ["pre_view"]
+PASS fields: {"variant":"pre","dev":"m-ios-web","qs":"marketer=rachel&utm_source=fb&utm_campaign=x","vidlen":36}
+PASS x=mk=rachel (no int): mk=rachel
+PASS no personal data in track body
+PASS old f2_entry counter still sent
+PASS second visit: same vid, new sid
+PASS no JS errors: 
+PASS test link: x=int=1;mk=rachel
+PASS int sticks via localStorage: x=int=1;mk=rachel
+PASS no marketer: x empty, dev=m-android-ig
+PASS aff= lowercased and cleaned: x=mk=karlin
+PASS funnel6: pre_lead sent: ["pre_view|mk=rachel","pre_lead|mk=rachel;v=funnel6"]
+PASS funnel6: no personal data in track bodies
+PASS funnel6: lead manager + journey hooks still called
+PASS funnel6: navigated to two-page-funnel-1.html
+PASS funnel6: no JS errors: 
+PASS video: pre_lead sent: ["pre_view|mk=rachel","pre_lead|mk=rachel;v=video"]
+PASS video: no personal data in track bodies
+PASS video: lead manager + journey hooks still called
+PASS video: navigated to landing_option2_call.html
+PASS video: no JS errors: 
+PASS invalid form: no pre_lead
+PASS no horizontal overflow
+RESULT 25/25 passed
