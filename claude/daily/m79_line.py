@@ -3,6 +3,7 @@
 # אנשים (מכשירים), הגיעו לסליקה (שלחו טופס), רכישות מאומתות, עלות להגעה לסליקה ועלות למכירה מול היעד של בן (450 ₪).
 # אותם כללים כמו w40_line.py: בלי בדיקות פנימיות, בלי סריקות של Meta, בלי סורק המייל, עסקה אחת פעם אחת.
 # שימוש: python3 m79_line.py <json של הגיליון> <spend.tsv> "<עכשיו YYYY-MM-DD HH:MM>"
+# הוצאה לפי מודעה: טופס ההוצאה בדשבורד (קריאייטיב = שם המודעה m79_old1-3 / m79_01-12, מופיעים בטופס מ-15.12), מפתח <תאריך>|<שם>. "הגיעו לסליקה" = שלחו טופס = התחלת תשלום.
 def _noscan(c):
     L=c.split("\n"); H={k:i for i,k in enumerate(L[0].split("\t"))}
     iv,isd,isec,isc=H.get("variant"),H.get("sid"),H.get("sec_on_page"),H.get("max_scroll_pct")
@@ -79,7 +80,8 @@ for l in open(sys.argv[2], encoding="utf-8").read().split("\n")[1:]:
     try: dd = datetime.strptime(d, "%Y-%m-%d").date(); amt = float(a[1])
     except Exception: continue
     if dd >= START.date(): SP[(dd, k)] += amt
-ads = sorted({s["uc"] for s in S.values()})
+# מודעה שיש לה הוצאה במאגר (m79_*) אבל עוד אין לה כניסות מופיעה גם היא (ראשי 15.12: עלות לכל רילס)
+ads = sorted({s["uc"] for s in S.values()} | {k for (_, k) in SP if re.match(r"m79_", k)})
 def agg(uc, only_y):
     ss = [s for s in S.values() if (uc is None or s["uc"] == uc) and (not only_y or s["t"].date() == Y)]
     ppl = len({s["vid"] or s["t"].isoformat() for s in ss}); chk = len({s["vid"] or s["t"].isoformat() for s in ss if s["chk"]})
