@@ -6,7 +6,7 @@ pre, warm, params, out = sys.argv[1:5]
 os.makedirs(os.path.join(out, 'shared'), exist_ok=True); os.makedirs(os.path.join(out, 'marketers'), exist_ok=True)
 STUB = ("<script>/* תצוגה מקדימה: בלי שליחות */window.__PREVIEW=1;(function(){var f=window.fetch;window.fetch=function(u,o){"
         "if(/make\\.com|facebook|google/.test(String(u)))return Promise.resolve(new Response('{}',{status:200,headers:{'Content-Type':'application/json'}}));"
-        "return f.apply(this,arguments);};window.fbq=function(){};window.loadFacebookPixel=function(){};window.dataLayer=window.dataLayer||[];})();</script>\n"
+        "return f.apply(this,arguments);};navigator.sendBeacon=function(){return true;};window.fbq=function(){};window.loadFacebookPixel=function(){};window.dataLayer=window.dataLayer||[];})();</script>\n"
         "<style>.pv-badge{position:fixed;top:0;left:0;z-index:99;background:#f59e0b;color:#000;font:700 11px/1 Heebo,sans-serif;padding:6px 10px;border-radius:0 0 8px 0;}</style>\n")
 BADGE = '<div class="pv-badge">תצוגה מקדימה · לא נשלח כלום</div>\n'
 def conv(src, dst):

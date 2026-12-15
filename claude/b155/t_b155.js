@@ -4,7 +4,9 @@
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
 const dir = path.resolve(process.argv[2] || '.');
-const file = n => fs.readFileSync(path.join(dir, n));
+const PH = "var VIDEOS = {\n  1: {type:'', src:'', poster:'', vtt:'', dur:75},\n  2: {type:'', src:'', poster:'', vtt:'', dur:105},\n  3: {type:'', src:'', poster:'', vtt:'', dur:105},\n  4: {type:'', src:'', poster:'', vtt:'', dur:90}\n};";
+/* 15.12: הסוויטה בודקת את הלוגיקה עם מקומות שמורים (ניקוד PLACEHOLDER_COUNTS); הסרטונים האמיתיים של ע38 נבדקים ב-route/t_exp.js */
+const file = n => n === 'landing_option2_warmup.html' ? Buffer.from(fs.readFileSync(path.join(dir, n), 'utf8').replace(/var VIDEOS = \{[\s\S]*?\n\};/, PH)) : fs.readFileSync(path.join(dir, n));
 const outLines = []; let pass = 0, fail = 0;
 function ok(cond, msg) { (cond ? pass++ : fail++); const l = (cond ? 'PASS ' : 'FAIL ') + msg; outLines.push(l); console.log(l); }
 const BASE = 'https://funnel.digitalonline.co.il/landing-pages/';
@@ -71,7 +73,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     ok(EV('funnel_enter').length === 1 && EV('funnel_enter')[0].body.lid === lid && !EV('funnel_enter')[0].body.phone && !EV('funnel_enter')[0].body.name && !EV('funnel_enter')[0].body.email && EV('funnel_enter')[0].body.marketer === 'rami', 'WARM: אירוע "כניסה למשפך" לגיליון, בלי פרטים אישיים, עם lid ו-marketer');
     ok(await p.isVisible('.stage[data-stage="1"]') && !(await p.isVisible('.stage[data-stage="2"]')), 'WARM: רק שלב 1 מוצג');
     const txt1 = await p.innerText('.stage[data-stage="1"]');
-    ok(/שלב 1 מתוך 4 \| חשיפת ההזדמנות \| 75 שניות/.test(txt1) && /איך אפשר להפוך שעתיים ביום למנגנון הכנסה נוסף בעידן ה-AI\?/.test(txt1) && !/העולם השתנה\. גלו מה מאפשר היום/.test(txt1) && !/כתוביות בעברית · מסך מלא/.test(txt1), 'WARM 1: טקסט קטן וכותרת ראשית; בלי שורת הסבר ובלי שורת כתוביות (בן 13.12)');
+    ok(/שלב 1 מתוך 4 \| חשיפת ההזדמנות \| \d+ שניות/.test(txt1) && /איך אפשר להפוך שעתיים ביום למנגנון הכנסה נוסף בעידן ה-AI\?/.test(txt1) && !/העולם השתנה\. גלו מה מאפשר היום/.test(txt1) && !/כתוביות בעברית · מסך מלא/.test(txt1), 'WARM 1: טקסט קטן וכותרת ראשית; בלי שורת הסבר ובלי שורת כתוביות (בן 13.12)');
     ok(/גלו איך החשיפה הופכת להכנסה/.test(await p.innerText('.stage[data-stage="1"] .btn-next')) && /בסרטון הבא: המנגנון העסקי/.test(txt1) && (await p.$$('.stage[data-stage="1"] .tag')).length === 0 && (await p.evaluate(() => { const st = document.querySelector('.stage[data-stage="1"]'); const u = st.querySelector('.under'), b = st.querySelector('.btn-next'); return !!(u && b && (u.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)); })), 'WARM 1: כפתור, משפט סקרנות מתחת לסרטון (לפני הכפתור), בלי תגיות');
     ok(await p.isVisible('.video-box[data-video="1"] .video-ph') && (await p.innerText('.video-box[data-video="1"] .dur')) === '1:15', 'WARM 1: מקום שמור לסרטון עם משך 1:15');
     const dots = await p.$$eval('#dots .dot', ds => ds.map(d => d.className + ':' + d.querySelector('i').textContent + ':' + d.textContent.replace(/^[✓0-9]/, '')));
@@ -83,7 +85,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     ok(!!w2 && w2.body.stage_label === 'warm_2' && w2.body.heat === 25 && w2.body.last_stage === 2 && w2.body.how === 'next', 'WARM 2: שלב 2 נרשם, ניקוד 25 (מקום שמור נחשב כצפייה משמעותית בסרטון 1)');
     ok(EV('stage_2').length === 1 && EV('stage_2')[0].body.score === 25, 'WARM 2: אירוע "מעבר לשלב השני" לגיליון');
     const txt2 = await p.innerText('.stage[data-stage="2"]');
-    ok(/שלב 2 מתוך 4 \| המודל העסקי \| 105 שניות/.test(txt2) && /אתם לא צריכים להמציא מוצר\. אז מאיפה מגיע הכסף\?/.test(txt2) && /תראו לי איך המנגנון עובד בפועל/.test(txt2) && /בסרטון הבא נחשוף קמפיינים/.test(txt2), 'WARM 2: טקסטים לפי המפרט');
+    ok(/שלב 2 מתוך 4 \| המודל העסקי \| \d+ שניות/.test(txt2) && /אתם לא צריכים להמציא מוצר\. אז מאיפה מגיע הכסף\?/.test(txt2) && /תראו לי איך המנגנון עובד בפועל/.test(txt2) && /בסרטון הבא נחשוף קמפיינים/.test(txt2), 'WARM 2: טקסטים לפי המפרט');
     ok((await p.$$('.stage[data-stage="2"] .flow .node')).length === 4 && await p.isVisible('.stage[data-stage="2"] .back'), 'WARM 2: תרשים המודל העסקי (4 צמתים) וחזרה לסרטון הקודם');
     ok((await p.$eval('#barFill', b => b.style.width)) === '50%' && (await p.$eval('#dots .dot[data-go="1"] i', i => i.textContent)) === '✓', 'WARM 2: פס 50%, שלב 1 מסומן ב-✓');
     await shot(p, 'w2');
@@ -96,7 +98,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     const w3 = ING(13)[0];
     ok(!!w3 && w3.body.heat === 45 && w3.body.heat_bucket === 'warm', 'WARM 3: שלב 3 נרשם, ניקוד 45 (פושר)');
     const txt3 = await p.innerText('.stage[data-stage="3"]');
-    ok(/שלב 3 מתוך 4 \| מאחורי הקלעים \| 105 שניות/.test(txt3) && /למה להתחיל מאפס/.test(txt3) && /גלו איך אפשר להקים את המנגנון גם אצלכם/.test(txt3) && /הצצה נוספת לפעילות שלנו/.test(txt3), 'WARM 3: טקסטים לפי המפרט + כותרת הגלריה');
+    ok(/שלב 3 מתוך 4 \| מאחורי הקלעים \| \d+ שניות/.test(txt3) && /למה להתחיל מאפס/.test(txt3) && /גלו איך אפשר להקים את המנגנון גם אצלכם/.test(txt3) && /הצצה נוספת לפעילות שלנו/.test(txt3), 'WARM 3: טקסטים לפי המפרט + כותרת הגלריה');
     ok((await p.$$('#gallery3 .ph')).length === 3, 'WARM 3: 3 מקומות שמורים להוכחות (אין חומר - מסומן)');
     const order3 = await p.$eval('.stage[data-stage="3"]', s => [...s.children].map(e => e.className).join(','));
     ok(order3.indexOf('btn-next') < order3.indexOf('panel'), 'WARM 3: כפתור המעבר לפני הגלריה');
@@ -106,7 +108,7 @@ const shot = (p, n) => p.screenshot({ path: path.join(__dirname, 'shots', n + '.
     ok(!!w4 && w4.body.heat === 65 && w4.body.last_stage === 4, 'WARM 4: שלב 4 נרשם, ניקוד 65');
     ok(EV('stage_4').length === 1 && (await p.$eval('#barFill', b => b.style.width)) === '100%', 'WARM 4: אירוע מעבר לשלב 4, פס 100%');
     const txt4 = await p.innerText('.stage[data-stage="4"]');
-    ok(/שלב 4 מתוך 4 \| הדרך שלכם להתחיל \| 90 שניות/.test(txt4) && /הגעתם לשלב האחרון/.test(txt4) && /איך כל זה יכול להפוך לפעילות הדיגיטלית שלכם\?/.test(txt4) && /שיחת היכרות ובדיקת התאמה ללא התחייבות/.test(txt4), 'WARM 4: טקסטים לפי המפרט, כולל "הגעתם לשלב האחרון"');
+    ok(/שלב 4 מתוך 4 \| הדרך שלכם להתחיל \| \d+ שניות/.test(txt4) && /הגעתם לשלב האחרון/.test(txt4) && /איך כל זה יכול להפוך לפעילות הדיגיטלית שלכם\?/.test(txt4) && /שיחת היכרות ובדיקת התאמה ללא התחייבות/.test(txt4), 'WARM 4: טקסטים לפי המפרט, כולל "הגעתם לשלב האחרון"');
     ok((await p.$$('.stage[data-stage="4"] .benefit')).length === 4 && (await p.$$('.stage[data-stage="4"] .btn-next.cta')).length === 2 && (await p.$$('#gallery4 .ph')).length === 3, 'WARM 4: 4 יתרונות, 2 כפתורי בקשת שיחה, 3 מקומות שמורים להוכחות');
     ok(!(await p.isVisible('#callPanel')) && !(await p.$('.stage[data-stage="4"] input[type="text"]')) && !(await p.$('.stage[data-stage="4"] input[type="email"]')), 'WARM 4: אין טופס שם/מייל, לוח השיחה סגור עד לחיצה');
     await shot(p, 'w4');

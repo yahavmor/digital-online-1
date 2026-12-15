@@ -52,6 +52,8 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .last-note{font-size:13px;font-weight:800;color:var(--green);text-align:center;margin-bottom:4px;}
 .video-card{width:100%;border-radius:18px;padding:8px;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(34,211,238,.28);box-shadow:0 14px 50px rgba(0,0,0,.55);margin-bottom:14px;}
 .video-box{position:relative;width:100%;aspect-ratio:16/9;background:#02060f;border-radius:12px;overflow:hidden;}
+/* ע38 גרסה 1: הסרטונים אנכיים (9:16, 720x1280) - הקופסה מתהפכת ל-9:16 ומוגבלת בגובה כדי שהכותרת, הסרטון והכפתור ייכנסו למסך טלפון */
+.video-box.vert{aspect-ratio:9/16;width:auto;height:min(62vh,calc((100vw - 48px)*16/9));max-width:100%;margin:0 auto;}
 .video-box iframe,.video-box video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;}
 .video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--mut);font-size:13px;padding:16px;background:radial-gradient(circle at 50% 45%,rgba(34,211,238,.18),transparent 62%);background-size:cover;background-position:center;}
 .video-ph .play{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--cyan2));display:flex;align-items:center;justify-content:center;color:#04131c;font-size:28px;font-weight:900;padding-right:5px;box-shadow:0 10px 30px rgba(34,211,238,.45);}
@@ -135,7 +137,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
 
   <!-- שלב 1 -->
   <section class="stage" data-stage="1" aria-labelledby="h1s1">
-    <p class="kicker">שלב 1 מתוך 4 | חשיפת ההזדמנות | 75 שניות</p>
+    <p class="kicker">שלב 1 מתוך 4 | חשיפת ההזדמנות | 102 שניות</p>
     <h1 class="headline" id="h1s1">איך אפשר להפוך שעתיים ביום למנגנון הכנסה נוסף בעידן ה-AI?</h1>
     <div class="video-card">
       <div class="video-box" data-video="1"><div class="video-ph"><div class="play">▶</div><strong>סרטון 1 יעלה כאן</strong><span>75 שניות · בלי מנחה, בסגנון סרטון 7 הדקות</span></div><span class="dur">1:15</span></div>
@@ -146,7 +148,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
 
   <!-- שלב 2 -->
   <section class="stage" data-stage="2" aria-labelledby="h1s2">
-    <p class="kicker">שלב 2 מתוך 4 | המודל העסקי | 105 שניות</p>
+    <p class="kicker">שלב 2 מתוך 4 | המודל העסקי | 122 שניות</p>
     <h1 class="headline" id="h1s2">אתם לא צריכים להמציא מוצר. אז מאיפה מגיע הכסף?</h1>
     <div class="video-card">
       <div class="video-box" data-video="2"><div class="video-ph"><div class="play">▶</div><strong>סרטון 2 יעלה כאן</strong><span>105 שניות · המודל העסקי, עם צילום קמפיין אמיתי</span></div><span class="dur">1:45</span></div>
@@ -171,7 +173,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
 
   <!-- שלב 3 -->
   <section class="stage" data-stage="3" aria-labelledby="h1s3">
-    <p class="kicker">שלב 3 מתוך 4 | מאחורי הקלעים | 105 שניות</p>
+    <p class="kicker">שלב 3 מתוך 4 | מאחורי הקלעים | 65 שניות</p>
     <h1 class="headline" id="h1s3">למה להתחיל מאפס כשאפשר להתחיל עם מנגנונים שכבר נבדקו בשטח?</h1>
     <div class="video-card">
       <div class="video-box" data-video="3"><div class="video-ph"><div class="play">▶</div><strong>סרטון 3 יעלה כאן</strong><span>105 שניות · מאחורי הקלעים</span></div><span class="dur">1:45</span></div>
@@ -188,7 +190,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
 
   <!-- שלב 4 -->
   <section class="stage" data-stage="4" aria-labelledby="h1s4">
-    <p class="kicker">שלב 4 מתוך 4 | הדרך שלכם להתחיל | 90 שניות</p>
+    <p class="kicker">שלב 4 מתוך 4 | הדרך שלכם להתחיל | 75 שניות</p>
     <p class="last-note">✓ הגעתם לשלב האחרון</p>
     <h1 class="headline" id="h1s4">איך כל זה יכול להפוך לפעילות הדיגיטלית שלכם?</h1>
     <div class="video-card">
@@ -252,12 +254,12 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
 
 /* ---- תוכן שאפשר להחליף בלי לגעת בשאר הקוד ---- */
 var VIDEOS = {
-  1: {type:'', src:'', poster:'', vtt:'', dur:75},
-  2: {type:'', src:'', poster:'', vtt:'', dur:105},
-  3: {type:'', src:'', poster:'', vtt:'', dur:105},
-  4: {type:'', src:'', poster:'', vtt:'', dur:90}
+  1: {type:'mp4', src:'w38_1_v1_720p.mp4', poster:'w38_1_v1_poster.jpg', vtt:'', dur:102, vert:1},
+  2: {type:'mp4', src:'w38_2_v1_720p.mp4', poster:'w38_2_v1_poster.jpg', vtt:'', dur:122, vert:1},
+  3: {type:'mp4', src:'w38_3_v1_720p.mp4', poster:'w38_3_v1_poster.jpg', vtt:'', dur:65, vert:1},
+  4: {type:'mp4', src:'w38_4_v1_720p.mp4', poster:'w38_4_v1_poster.jpg', vtt:'', dur:75, vert:1}
 };
-/* type: 'mp4' (כתובת קובץ; poster = תמונת שער; vtt = כתוביות בעברית) | 'youtube' (מזהה) | 'vimeo' (מזהה) | '' = מקום שמור.
+/* type: 'mp4' (כתובת קובץ; poster = תמונת שער; vtt = כתוביות בעברית; vert: 1 = סרטון אנכי 9:16) | 'youtube' (מזהה) | 'vimeo' (מזהה) | '' = מקום שמור.
    הסרטונים בסגנון סרטון 7 הדקות, בלי מנחה. ההוכחות שבתוך הסרטונים (צילום הקמפיין של 8 ₪ לליד בסרטון 2, הודעות וואטסאפ בסרטון 4) - צד העריכה. */
 var PROOFS = {
   3: { images: [], quotes: [] },   /* שלב 3: גלריה של צילומי מערכת אמיתיים (אפשר להגדיל) + עדויות קצרות של משווקים. ריק = מקומות שמורים מסומנים */
@@ -384,7 +386,8 @@ function mountVideo(n) {
   if (V.type === 'mp4') {
     var v = document.createElement('video'); v.src = V.src; v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.setAttribute('controlsList', 'nodownload'); if (V.poster) v.poster = V.poster;
     if (V.vtt) { var t = document.createElement('track'); t.kind = 'subtitles'; t.srclang = 'he'; t.label = 'עברית'; t.src = V.vtt; t.default = true; v.appendChild(t); }
-    v.addEventListener('loadedmetadata', function(){ try { var p = +localStorage.getItem(posKey(n)) || 0; if (p > 3 && p < v.duration - 3) v.currentTime = p; } catch(e) {} });
+    if (V.vert) box.classList.add('vert');   /* ע38: סרטון אנכי - הקופסה 9:16 עוד לפני הטעינה (בלי קפיצה) */
+    v.addEventListener('loadedmetadata', function(){ if (v.videoHeight > v.videoWidth) box.classList.add('vert'); else box.classList.remove('vert'); try { var p = +localStorage.getItem(posKey(n)) || 0; if (p > 3 && p < v.duration - 3) v.currentTime = p; } catch(e) {} });
     v.addEventListener('play', function(){ noteStart(n); });
     v.addEventListener('timeupdate', function(){ if (v.duration) { notePct(n, v.currentTime / v.duration * 100); try { localStorage.setItem(posKey(n), String(Math.floor(v.currentTime))); } catch(e) {} } });
     v.addEventListener('ended', function(){ notePct(n, 100); try { localStorage.removeItem(posKey(n)); } catch(e) {} });
