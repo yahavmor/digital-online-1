@@ -67,7 +67,7 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .under{margin:0 0 14px;font-size:13px;color:var(--mut);text-align:center;line-height:1.6;margin:10px 0 14px;}
 .tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
 .tag{font-size:12px;font-weight:700;color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);border-radius:99px;padding:6px 12px;}
-.back{background:none;border:0;color:var(--dim);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;margin:4px 0 14px;}
+.back,.qback{background:none;border:0;color:var(--dim);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;margin:4px 0 14px;}
 .panel{width:100%;border-radius:16px;padding:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:16px;}
 .panel h3{font-size:15px;font-weight:800;color:#fff;text-align:center;margin-bottom:12px;}
 .flow{display:flex;align-items:stretch;justify-content:center;gap:6px;}
@@ -109,6 +109,23 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .s-icon{font-size:44px;margin-bottom:8px;}
 .s-title{font-size:22px;font-weight:900;color:var(--green);margin-bottom:6px;}
 .s-sub{font-size:14px;color:var(--mut);line-height:1.7;}
+.quiz-cta{margin-top:16px;}
+.quiz-cta.off{display:none;}
+.link-btn{background:none;border:0;color:var(--cyan);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;padding:0;}
+.quiz{display:none;width:100%;border-radius:18px;padding:18px 16px 14px;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(34,211,238,.35);box-shadow:0 14px 50px rgba(0,0,0,.5);margin-bottom:16px;}
+.quiz.on{display:block;animation:fadeUp .4s ease both;}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.q-kicker{font-size:12px;font-weight:800;color:var(--cyan);}
+.q-note{font-size:11px;color:var(--dim);}
+.q-bar{width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px;}
+.q-bar b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan2),var(--cyan));transition:width .4s ease;}
+.q-title{font-size:19px;font-weight:900;text-align:center;line-height:1.35;margin-bottom:14px;color:#fff;}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:6px;}
+.opt{min-height:50px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:10px 14px;cursor:pointer;text-align:right;transition:all .15s;}
+.opt.sel{border-color:var(--cyan);background:rgba(34,211,238,.14);}
+.q-done{display:none;text-align:center;padding:6px 0 2px;}
+.q-done.on{display:block;}
+.btn-wa{display:flex;width:100%;min-height:56px;margin-top:14px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-family:inherit;font-size:17px;font-weight:900;border:none;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;gap:8px;text-decoration:none;}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;}
 .lightbox.on{display:flex;}
 .lightbox img{max-width:100%;max-height:100%;border-radius:10px;}
@@ -201,7 +218,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
 
     <div class="call-panel" id="callPanel" aria-live="polite">
       <div id="callForm">
-        <p class="call-title">בן יתקשר אליך אישית</p>
+        <p class="call-title">שיחת היכרות קצרה איתנו</p>
         <p class="call-sub" id="callSub">הפרטים כבר אצלנו, לא צריך למלא שוב. רק תבחרו מתי נוח לדבר.</p>
         <div class="times" id="times">
           <button class="time wide" data-t="בהקדם האפשרי">שיחזרו אליי בהקדם</button>
@@ -213,13 +230,35 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
         <div class="err" id="eWhen">נא לבחור מתי נוח לדבר</div>
         <input class="field" id="cPhone" type="tel" dir="rtl" placeholder="טלפון לחזרה (למשל 050-1234567)" autocomplete="tel" inputmode="numeric"/>
         <div class="err" id="ePhone">נא להזין מספר טלפון תקין</div>
-        <button class="btn-confirm" id="confirmBtn">📞 אישור - שבן יתקשר אליי</button>
+        <button class="btn-confirm" id="confirmBtn">📞 אישור - שיחזרו אליי לשיחת היכרות</button>
         <p class="reassure">🔒 שיחה קצרה, ללא עלות וללא התחייבות. הפרטים לא מועברים לאף גורם שלישי.</p>
       </div>
       <div class="success" id="successMsg">
         <div class="s-icon">✅</div>
-        <div class="s-title" id="sTitle">מעולה, בן יתקשר אליך</div>
+        <div class="s-title" id="sTitle">מעולה, נחזור אליך לשיחת היכרות קצרה</div>
         <div class="s-sub" id="sSub">בזמן שבחרת. עד אז אפשר לחזור לסרטונים מכאן.</div>
+        <div class="quiz-cta" id="quizCta">
+          <button class="btn-confirm" id="quizOpenBtn">✍️ לפני השיחה: 4 שאלות קצרות (חצי דקה)</button>
+          <p class="reassure">כך השיחה תהיה ממוקדת במה שחשוב לך. <button class="link-btn" id="quizSkipBtn">אולי אחר כך</button></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ב155.2: שאלון קצר אחרי בקשת השיחה (4 שאלות, התשובות נשמרות לליד), ואחריו ממשיכים לחמם - הקבוצה השקטה בוואטסאפ כמו היום -->
+    <div class="quiz" id="quizPanel" aria-live="polite">
+      <div id="quizQ">
+        <div class="q-head"><span class="q-kicker" id="qKicker">שאלה 1 מתוך 4</span><span class="q-note">בלחיצה אחת, בלי להקליד</span></div>
+        <div class="q-bar"><b id="qBar"></b></div>
+        <p class="q-title" id="qTitle"></p>
+        <div class="opts" id="qOpts"></div>
+        <button class="qback" id="qBack" type="button">⟵ לשאלה הקודמת</button>
+      </div>
+      <div class="q-done" id="quizDone">
+        <div class="s-icon" id="qdIcon">🙏</div>
+        <div class="s-title" id="qdTitle">תודה, התשובות נשמרו</div>
+        <div class="s-sub" id="qdSub">נדבר עליהן בשיחה. בינתיים, הדרך הכי טובה להמשיך: הקבוצה השקטה בוואטסאפ - עדכונים קצרים ותכנים, בלי ספאם.</div>
+        <div id="waWrap"></div>
+        <p class="reassure">אפשר גם לחזור לסרטונים מכאן, ההתקדמות נשמרת.</p>
       </div>
     </div>
 
@@ -281,6 +320,15 @@ var PAGE = 'landing_option2_warmup';
 var VARIANT = 'warmup';
 var STAGE_BASE = 10;              /* שלב N במשפך = stage 10+N במאגר 148094 (11-14), כדי לא להתנגש ב-1-8 הקיימים */
 var STAGE_NAMES = {1:'ההזדמנות', 2:'השיטה', 3:'ההוכחות', 4:'מתחילים'};
+var QUIZ_STAGE = STAGE_BASE + 5;   /* 15 = questionnaire: רשומה נפרדת במאגר 148094 עם התשובות q1-q4, כדי שמי שמתקשר יראה אותן */
+var WA_GROUP = 'https://chat.whatsapp.com/K7XPJIokm9sHvjk6d89JBI?mode=gi_t';   /* הקבוצה השקטה - אותו קישור כמו היום (extra/signup-video.html) */
+/* ב155.2: 4 שאלות אחרי בקשת השיחה. הנוסחים כאן הם טיוטה לאישור בן - להחליף רק את המערך הזה (הטיוטה של הראשי בלוח מחליפה אותה כשתגיע). */
+var QUESTIONS = [
+  { id: 'q1', t: 'מה המצב שלך היום?', o: ['שכיר/ה ומחפש/ת הכנסה נוספת', 'עצמאי/ת', 'בין עבודות', 'בפנסיה או לא עובד/ת כרגע'] },
+  { id: 'q2', t: 'מה הכי חשוב לך להשיג מזה?', o: ['הכנסה נוספת של כמה אלפים בחודש', 'להחליף את העבודה הנוכחית', 'חופש בזמן ובמקום', 'מקצוע חדש לעתיד'] },
+  { id: 'q3', t: 'כמה זמן ביום תוכל/י להקדיש בהתחלה?', o: ['עד שעה', 'שעה עד שעתיים', 'יותר משעתיים', 'עדיין לא יודע/ת'] },
+  { id: 'q4', t: 'מה עצר אותך עד היום?', o: ['לא ידעתי מאיפה להתחיל', 'חשש מהבטחות והונאות', 'חוסר ידע טכני', 'זמן או כסף', 'שום דבר, רק עכשיו זה נהיה רלוונטי'] }
+];
 
 /* ---- זיהוי הליד ---- */
 var qs = new URLSearchParams(location.search);
@@ -300,12 +348,13 @@ var mkCode = (function(){
 })();
 
 /* ---- מצב המשפך (נשמר מקומית: רענון, חזרה אחורה, חזרה מאוחרת מאותו מכשיר) ---- */
-var state = { stage: 0, reached: {}, pct: {1:0,2:0,3:0,4:0}, started: {}, ms: {1:{},2:{},3:{},4:{}}, sig: {}, score: SCORE.lead, call: { clicked: 0, time: '', confirmed: 0 }, lid: lead.lid };
+var state = { stage: 0, reached: {}, pct: {1:0,2:0,3:0,4:0}, started: {}, ms: {1:{},2:{},3:{},4:{}}, sig: {}, score: SCORE.lead, call: { clicked: 0, time: '', confirmed: 0 }, quiz: { a: {}, i: 0, opened: 0, done: 0, skipped: 0, wa: 0 }, lid: lead.lid };
 (function restore(){
   var s = null;
   try { s = JSON.parse(localStorage.getItem('lp2_warm') || 'null'); } catch(e) {}
   if (!s) { try { s = JSON.parse(sessionStorage.getItem('lp2_warm') || 'null'); } catch(e) {} }
   if (s && s.stage && (!s.lid || s.lid === lead.lid)) state = s;
+  if (!state.quiz) state.quiz = { a: {}, i: 0, opened: 0, done: 0, skipped: 0, wa: 0 };
 })();
 function save() { try { localStorage.setItem('lp2_warm', JSON.stringify(state)); } catch(e) {} try { sessionStorage.setItem('lp2_warm', JSON.stringify(state)); } catch(e) {} }
 function recalcScore() {
@@ -328,7 +377,8 @@ function leadRecord(extra) {  /* המידע לנציג (מפרט סעיף 5) - �
   var b = { phone: lead.phone || '', name: lead.name || '', email: lead.email || '', stage: STAGE_BASE + n, stage_label: 'warm_' + n, page: PAGE, panel: 'w' + n,
     marketer: mkCode, variant: VARIANT, lid: lead.lid, lead_ts: lead.ts || '', last_stage: n, last_stage_name: STAGE_NAMES[n],
     video_pct_1: state.pct[1] || 0, video_pct_2: state.pct[2] || 0, video_pct_3: state.pct[3] || 0, video_pct_4: state.pct[4] || 0,
-    heat: state.score, heat_bucket: bucket(state.score), call_requested: state.call.confirmed ? 'yes' : 'no', call_time: state.call.time || '' };
+    heat: state.score, heat_bucket: bucket(state.score), call_requested: state.call.confirmed ? 'yes' : 'no', call_time: state.call.time || '',
+    q1: state.quiz.a.q1 || '', q2: state.quiz.a.q2 || '', q3: state.quiz.a.q3 || '', q4: state.quiz.a.q4 || '', quiz_done: state.quiz.done ? 'yes' : 'no' };
   if (extra) for (var k in extra) b[k] = extra[k];
   return b;
 }
@@ -470,12 +520,74 @@ function showSuccess() {
   document.getElementById('callPanel').classList.add('on');
   document.getElementById('callForm').style.display = 'none';
   document.getElementById('successMsg').classList.add('on');
-  document.getElementById('sTitle').textContent = 'מעולה' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + ', בן יתקשר אליך';
+  document.getElementById('sTitle').textContent = 'מעולה' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + ', נחזור אליך לשיחת היכרות קצרה';
+  renderAfterCall();
   document.getElementById('sSub').textContent = (state.call.time === 'בהקדם האפשרי' ? 'בהקדם האפשרי.' : 'בזמן שבחרת: ' + state.call.time + '.') + ' עד אז אפשר לחזור לסרטונים מכאן.';
   document.querySelectorAll('.btn-next.cta').forEach(function(b){ b.disabled = true; b.textContent = '✓ בקשת השיחה נשלחה'; });
 }
 
+/* ---- ב155.2: שאלון אחרי בקשת השיחה, ואחריו המשך חימום (וואטסאפ) ---- */
+function renderAfterCall() {
+  var cta = document.getElementById('quizCta');
+  if (state.quiz.done || state.quiz.skipped) { cta.classList.add('off'); showContinue(); }
+  else if (state.quiz.opened) { cta.classList.add('off'); openQuiz('resume'); }
+  else cta.classList.remove('off');
+}
+function openQuiz(how) {
+  document.getElementById('quizCta').classList.add('off');
+  var q = document.getElementById('quizPanel'); q.classList.add('on');
+  document.getElementById('quizQ').style.display = ''; document.getElementById('quizDone').classList.remove('on');
+  if (!state.quiz.opened) { state.quiz.opened = Date.now(); save(); track('quiz_open', { how: how || '' }); }
+  renderQuestion(state.quiz.i || 0);
+  if (how !== 'resume') setTimeout(function(){ q.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+}
+function renderQuestion(i) {
+  i = Math.max(0, Math.min(QUESTIONS.length - 1, i)); state.quiz.i = i; save();
+  var Q = QUESTIONS[i];
+  document.getElementById('qKicker').textContent = 'שאלה ' + (i + 1) + ' מתוך ' + QUESTIONS.length;
+  document.getElementById('qBar').style.width = Math.round((i / QUESTIONS.length) * 100) + '%';
+  document.getElementById('qTitle').textContent = Q.t;
+  var box = document.getElementById('qOpts'); box.innerHTML = '';
+  Q.o.forEach(function(t){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (state.quiz.a[Q.id] === t ? ' sel' : ''); b.textContent = t;
+    b.addEventListener('click', function(){ answer(Q, t, i); }); box.appendChild(b);
+  });
+  document.getElementById('qBack').style.display = i ? '' : 'none';
+}
+function answer(Q, t, i) {
+  state.quiz.a[Q.id] = t; save();
+  track('quiz_answer', { q: i + 1 });   /* לגיליון רק מספר השאלה; התשובה עצמה נשמרת לליד במאגר */
+  if (i + 1 < QUESTIONS.length) renderQuestion(i + 1); else finishQuiz();
+}
+function finishQuiz() {
+  if (!state.quiz.done) {
+    state.quiz.done = Date.now(); save(); track('quiz_done');
+    if (lead.phone) post(INGEST_HOOK, leadRecord({ stage: QUIZ_STAGE, stage_label: 'questionnaire', panel: 'w4', event: 'questionnaire', call_time: state.call.time || '', timestamp: new Date().toLocaleString('he-IL') }));
+  }
+  showContinue();
+}
+function skipQuiz() { if (!state.quiz.skipped) { state.quiz.skipped = Date.now(); save(); track('quiz_skip'); } document.getElementById('quizCta').classList.add('off'); showContinue(); }
+function showContinue() {   /* ממשיכים לחמם: לא מוציאים את הליד החוצה, רק מציעים את הקבוצה השקטה (כמו היום) */
+  var q = document.getElementById('quizPanel'); q.classList.add('on');
+  document.getElementById('quizQ').style.display = 'none'; document.getElementById('quizDone').classList.add('on');
+  if (!state.quiz.done) { document.getElementById('qdIcon').textContent = '👌'; document.getElementById('qdTitle').textContent = 'אין בעיה, נדבר בשיחה'; document.getElementById('qdSub').textContent = 'עד אז, הדרך הכי טובה להמשיך: הקבוצה השקטה בוואטסאפ - עדכונים קצרים ותכנים, בלי ספאם.'; }
+  var w = document.getElementById('waWrap');
+  if (!w.firstChild) {
+    var a = document.createElement('a'); a.className = 'btn-wa'; a.id = 'waBtn'; a.href = WA_GROUP; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💬 להצטרפות לקבוצה השקטה בוואטסאפ';
+    a.addEventListener('click', trackWaJoin); w.appendChild(a);
+  }
+}
+function trackWaJoin() {   /* כמו היום ב-extra/signup-video.html: שלב 7 whatsapp_join במאגר + CompleteRegistration */
+  if (!state.quiz.wa) { state.quiz.wa = Date.now(); save(); }
+  track('whatsapp_click');
+  try { if (typeof fbq === 'function') fbq('track', 'CompleteRegistration'); } catch(e) {}
+  if (lead.phone) post(INGEST_HOOK, { phone: lead.phone, name: lead.name || '', email: lead.email || '', stage: 7, stage_label: 'whatsapp_join', panel: 'w4', page: PAGE, marketer: mkCode, variant: VARIANT, lid: lead.lid });
+}
+
 function wire() {
+  document.getElementById('quizOpenBtn').addEventListener('click', function(){ openQuiz('button'); });
+  document.getElementById('quizSkipBtn').addEventListener('click', skipQuiz);
+  document.getElementById('qBack').addEventListener('click', function(){ renderQuestion((state.quiz.i || 1) - 1); });
   document.querySelectorAll('.btn-next[data-next]').forEach(function(b){ b.addEventListener('click', function(){ showStage(+b.getAttribute('data-next'), 'next'); }); });
   document.querySelectorAll('.back').forEach(function(b){ b.addEventListener('click', function(){ showStage(+b.getAttribute('data-back'), 'back'); }); });
   document.querySelectorAll('#dots .dot').forEach(function(d){ d.addEventListener('click', function(){ var i = +d.getAttribute('data-go'); if (state.reached[i]) showStage(i, 'dot'); }); });

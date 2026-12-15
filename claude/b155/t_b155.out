@@ -5,7 +5,7 @@ PASS LP: ליד מנג'ר נשלח
 PASS LP: התראה לבן עם variant=warmup
 PASS LP: בלי entry panel 6
 PASS LP: lp2_lead ב-sessionStorage עם variant=warmup
-PASS WARM: מזהה ליד מאובטח (lid) נוצר ונשמר: db21835b62898b1b44085215
+PASS WARM: מזהה ליד מאובטח (lid) נוצר ונשמר: 9cd8a196bf869731e4242252
 PASS WARM: שלב 1 נרשם למאגר עם המידע לנציג (stage 11, ניקוד 10, lid, אחוזי צפייה, זמן השארת פרטים)
 PASS WARM: אירוע "כניסה למשפך" לגיליון, בלי פרטים אישיים, עם lid ו-marketer
 PASS WARM: רק שלב 1 מוצג
@@ -36,12 +36,23 @@ PASS WARM 4: לא מבקשים שוב טלפון, פנייה בשם פרטי
 PASS WARM 4: 5 אפשרויות זמן כולל "שיחזרו אליי בהקדם"
 PASS WARM 4: אישור בלי זמן -> שגיאה, בלי בקשה
 PASS WARM 4: בחירת זמן נרשמת כאירוע
-PASS WARM 4: בקשת שיחה אחת להוק ב143 עם המידע לנציג (ניקוד 100, חם, lid, אחוזי צפייה): {"phone":"0500000155","name":"בדיקה ב155","email":"b155@example.com","page":"landing_option2_warmup","panel":"w4","marketer":"rami","variant":"warmup","lid":"db21835b62898b1b44085215","lead_ts":1797333480395,"last_stage":4,"last_stage_name":"מתחילים","video_pct_1":0,"video_pct_2":0,"video_pct_3":0,"video_pct_4":0,"heat":100,"heat_bucket":"hot","call_requested":"yes","call_time":"היום בערב (16-20)","event":"call_request","video_pct":0,"src":"fb","timestamp":"15.12.2026, 11:18:07"}
+PASS WARM 4: בקשת שיחה אחת להוק ב143 עם המידע לנציג (ניקוד 100, חם, lid, אחוזי צפייה): {"phone":"0500000155","name":"בדיקה ב155","email":"b155@example.com","page":"landing_option2_warmup","panel":"w4","marketer":"rami","variant":"warmup","lid":"9cd8a196bf869731e4242252","lead_ts":1797336524242,"last_stage":4,"last_stage_name":"מתחילים","video_pct_1":0,"video_pct_2":0,"video_pct_3":0,"video_pct_4":0,"heat":100,"heat_bucket":"hot","call_requested":"yes","call_time":"היום בערב (16-20)","q1":"","q2":"","q3":"","q4":"","quiz_done":"no","event":"call_request","video_pct":0,"src":"fb","timestamp":"15.12.2026, 12:08:50"}
 PASS WARM 4: אירוע "אישור בקשת שיחה"
-PASS WARM 4: הודעת "בן יתקשר אליך", כפתורי השיחה נסגרים
+PASS WARM 4: הודעת "נחזור אליך לשיחת היכרות" בלי השם של בן, כפתורי השיחה נסגרים
 PASS WARM 4: רשומת הליד עודכנה אחרי השיחה (ניקוד 100, ביקש שיחה, מועד)
 PASS WARM 4: שליחה כפולה חסומה
-PASS WARM: רענון חוזר לשלב 4 עם מצב "נשלח"
+PASS QUIZ: אחרי האישור מוצע שאלון בלחיצה, בלי קישור החוצה לפני שעונים
+PASS QUIZ: שאלה 1 מתוך 4, 4 תשובות בלחיצה, בלי "הקודמת"
+PASS QUIZ: תשובה מעבירה לשאלה 2, פס 25%
+PASS QUIZ: חזרה לשאלה 1 מציגה את התשובה שנבחרה
+PASS QUIZ: לפני השאלה האחרונה אין רשומת שאלון
+PASS QUIZ: רשומת שאלון אחת במאגר (שלב 15) עם 4 התשובות, הטלפון, המשווק, מועד השיחה והניקוד
+PASS QUIZ: אירועי תשובה לגיליון רק עם מספר השאלה, אירוע סיום אחד
+PASS QUIZ: סיום - "התשובות נשמרו"
+PASS QUIZ: ממשיכים לחמם - כפתור הקבוצה השקטה בוואטסאפ (אותו קישור כמו היום)
+PASS QUIZ: לחיצה על וואטסאפ נרשמת כשלב 7 whatsapp_join (כמו היום) ואירוע
+PASS QUIZ: השאלון והוואטסאפ לא שולחים ליד חדש להתראה, לליד מנג'ר או לבקשת שיחה
+PASS WARM: רענון חוזר לשלב 4 עם מצב "נשלח" והשאלון שהושלם
 PASS WARM: רענון לא רושם שלב או אירוע מחדש
 PASS WARM: כל אירועי המשפך לגיליון בלי פרטים אישיים
 PASS LP+WARM: 0 שגיאות JS []
@@ -52,7 +63,7 @@ PASS WARM mp4: אירועי התחלה, 25% ו-50% (ולא 75%) נרשמים פ�
 PASS WARM mp4: צפייה ב-50%+ = חלק משמעותי -> ניקוד 25
 PASS WARM mp4: אחוז הצפייה לא יורד
 PASS WARM mp4: 0 שגיאות JS []
-PASS LP: בלי lp2v - שלוש הזרועות בהגרלה, warmup בערך מחצית: {"warmup":15,"video":14,"funnel6":11}
+PASS LP: בלי lp2v - שלוש הזרועות בהגרלה, warmup בערך מחצית: {"funnel6":11,"warmup":20,"video":9}
 PASS LP: lp2v=video -> דף השיחה כמו היום: https://funnel.digitalonline.co.il/landing-pages/landing_option2_call.html?marketer=rami&lp2v=video
 PASS LP video: קליטה עם variant=video
 PASS LP video: 0 שגיאות JS
@@ -66,4 +77,4 @@ PASS WARM ישיר: בלי טלפון תקין - שגיאה, בלי בקשה
 PASS WARM ישיר: עם טלפון - בקשת שיחה נשלחת
 PASS WARM: ?ws=3 קופץ לשלב 3 (בדיקות)
 PASS WARM ישיר: 0 שגיאות JS
-TOTAL 68/68
+TOTAL 79/79
