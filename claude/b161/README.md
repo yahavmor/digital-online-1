@@ -20,3 +20,9 @@ git show claude/kind-mayer-iyil3m:claude/b161/dashboard.html > dashboard.html
 git commit -am "ב161: ליד חם מאוד בכרטיס השאלון" && git push -q origin HEAD:main && git checkout -q claude/kind-mayer-iyil3m
 ```
 ואז mk_subject.py ב-workbench, ועדכון הוראות הסיכום היומי. אימות: md5 של dashboard.html באוויר = f7073502, כותרת מודול 5 ב-GET של הבלופרינט.
+
+## פריסה בפועל - 16.12 ~12:15 ("מאשר ב161" של יהב)
+- dashboard.html ב-main: קומיט 9d24de57, באוויר md5 f7073502 (אומת ב-workbench: הטקסט החדש קיים, "ענו עד הסוף" נעלם).
+- Make 6589166 מודול 5: הכותרת החדשה, lastEdit 2026-12-16T10:15:33Z, התרחיש פעיל, 4 מודולים ופילטר ללא שינוי. הערה: ה-SmartDict של ה-workbench
+  מחזיר עותק בכל גישה - חובה json.loads(json.dumps(...)) לפני שינוי; PATCH בלי השדה scheduling (עם 'immediately' מתקבל 400).
+- הוראות הסיכום היומי (trig_01UqEFmoo9GUMag2bN8HRi9f): שורה (יא), הורדת quiz_line.py, GET Quiz!A1:B2 -> quiz.json.
