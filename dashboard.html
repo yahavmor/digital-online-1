@@ -12,6 +12,7 @@
      הנתונים: לשונית LeadFunnel בגיליון dashboard_metrics - רק סיכומים לפי יום ומשווק (בלי פרטים אישיים),
      נכתבים כל 30 דקות ע"י תרחיש Make 8745278 מתוך 148094 (לידים, וואטסאפ), 153039 (ביקשו שיחה),
      גיליון "הוצאה יומית - משפך הלידים (ב119)" (הממומן) ולשונית "מכירות" בגיליון הפרטי (יהב).
+     ב161 (16.12): מי שמילא את כל השאלון מסומן "ליד חם מאוד" באריח השני.
      ב155.2 (15.12): כרטיס "שאלון לפני השיחה" מלשונית Quiz באותו גיליון - ספירות תשובות לפי יום ומשווק, בלי טקסט חופשי ובלי פרטים אישיים. -->
 <style>
   :root{--bg:#f4f5f8;--card:#fff;--line:#e6e8ef;--text:#1c2033;--sub:#5f6577;--muted:#8a90a0;--accent:#1e6b3a;
@@ -72,7 +73,7 @@
     <b><span class="dot y"></span>צהוב</b> - ליד עולה 20-30 ₪, או 450 ₪ בלי אף ליד חם.<br>
     <b><span class="dot r"></span>אדום</b> - ליד עולה יותר מ-30 ₪, או 1,000 ₪ בלי מכירה.<br>
     לידים חמים = ביקשו שיחה או הצטרפו לוואטסאפ. המספרים מתעדכנים כל חצי שעה.<br>
-    שאלון לפני השיחה = 6 השאלות שעונים עליהן אחרי בקשת שיחה במשפך הסרטונים (מ-15.12).
+    שאלון לפני השיחה = 6 השאלות שעונים עליהן אחרי בקשת שיחה במשפך הסרטונים (מ-15.12). ליד חם מאוד = ענה על כל השאלון (ב161).
   </div>
 </main>
 <script>
@@ -128,12 +129,12 @@
   function qsum(){var r=range(),o={s:0,d:0,k:0,q:QS.map(function(x){return new Array(x[1].length+1).join(',').split(',').map(function(){return 0})})};
     (Q||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1])return;o.s+=x.s;o.d+=x.dn;o.k+=x.k;x.q.forEach(function(c,i){c.forEach(function(v,j){if(o.q[i][j]!=null)o.q[i][j]+=v})})});return o}
   function quizCard(){
-    var h='<section class="card qz" id="quiz"><div class="head"><h2>שאלון לפני השיחה</h2></div><p class="why">מי שביקש שיחת היכרות במשפך הסרטונים עונה על 6 שאלות. כאן הספירות; התשובות של כל אחד - במייל "תשובות לפני השיחה".</p>';
+    var h='<section class="card qz" id="quiz"><div class="head"><h2>שאלון לפני השיחה</h2></div><p class="why">מי שביקש שיחת היכרות במשפך הסרטונים עונה על 6 שאלות. כאן הספירות; התשובות של כל אחד - במייל "תשובות לפני השיחה". מי שענה על כל 6 השאלות = ליד חם מאוד 🔥 (מסומן גם בכותרת המייל).</p>';
     if(qFailed&&!Q)return h+'<div class="empty">לא הצלחנו לטעון את תשובות השאלון.</div></section>';
     if(!Q)return h+'<div class="empty">טוען...</div></section>';
     var o=qsum();if(!o.s)return h+'<div class="empty">עוד אין תשובות בתקופה הזו.</div></section>';
     var part=o.s-o.d-o.k;
-    h+='<div class="grid">'+tile("פתחו את השאלון",nf(o.s))+tile("ענו עד הסוף",nf(o.d),o.s?Math.round(o.d/o.s*100)+"% ממי שפתחו":"")+tile("דילגו",nf(o.k),part?"ועוד "+nf(part)+" עצרו באמצע":"")+'</div>';
+    h+='<div class="grid">'+tile("פתחו את השאלון",nf(o.s))+tile("🔥 ליד חם מאוד - מילאו את כל השאלון",nf(o.d),o.s?Math.round(o.d/o.s*100)+"% ממי שפתחו":"",o.d?"good":"")+tile("דילגו",nf(o.k),part?"ועוד "+nf(part)+" עצרו באמצע":"")+'</div>';
     QS.forEach(function(qs,i){var c=o.q[i],tot=c.reduce(function(a,b){return a+b},0);if(!tot)return;h+='<h3>'+(i+1)+'. '+esc(qs[0])+'</h3>';
       qs[1].concat(["אחר"]).forEach(function(lab,j){var v=c[j]||0;if(!v&&j===qs[1].length)return;var p=Math.round(v/tot*100);
         h+='<div class="row"><span>'+esc(lab)+'</span><span class="n">'+nf(v)+' <small>('+p+'%)</small></span><span class="bar"><i style="width:'+p+'%"></i></span></div>'})});
