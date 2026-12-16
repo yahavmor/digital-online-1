@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>משפך הלידים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<!-- ב119 (23.11): דשבורד פשוט למשפך הלידים, בשביל בן. הדף הקודם נשמר כמו שהוא ב-dashboard-full.html.
+     הנתונים: לשונית LeadFunnel בגיליון dashboard_metrics - רק סיכומים לפי יום ומשווק (בלי פרטים אישיים),
+     נכתבים כל 30 דקות ע"י תרחיש Make 8745278 מתוך 148094 (לידים, וואטסאפ), 153039 (ביקשו שיחה),
+     גיליון "הוצאה יומית - משפך הלידים (ב119)" (הממומן) ולשונית "מכירות" בגיליון הפרטי (יהב).
+     ב161 (16.12): מי שמילא את כל השאלון מסומן "ליד חם מאוד" באריח השני.
+     ב155.2 (15.12): כרטיס "שאלון לפני השיחה" מלשונית Quiz באותו גיליון - ספירות תשובות לפי יום ומשווק, בלי טקסט חופשי ובלי פרטים אישיים. -->
+<style>
+  :root{--bg:#f4f5f8;--card:#fff;--line:#e6e8ef;--text:#1c2033;--sub:#5f6577;--muted:#8a90a0;--accent:#1e6b3a;
+    --grey:#9aa0ad;--green:#1f9d55;--yellow:#e0a100;--red:#d93636}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  h1{font-size:24px;font-weight:800;margin:4px 0 2px}
+  .upd{font-size:15px;color:var(--sub);margin:0 0 14px}
+  .upd.old{color:var(--red);font-weight:700}
+  .seg{display:flex;background:#e9ebf1;border-radius:14px;padding:4px;gap:4px;margin:0 0 16px}
+  .seg button{flex:1;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--sub);padding:12px 4px;border-radius:11px;cursor:pointer;min-height:48px}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+  .card.sum{border:2px solid var(--accent)}
+  .head{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+  .head h2{font-size:21px;font-weight:800;margin:0}
+  .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--grey)}
+  .dot.g{background:var(--green)}.dot.y{background:var(--yellow)}.dot.r{background:var(--red)}.dot.n{background:var(--grey)}
+  .why{font-size:15px;color:var(--sub);margin:0 0 12px;line-height:1.4}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:560px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .t{background:#f7f8fb;border-radius:12px;padding:10px 12px;min-height:86px}
+  .t .k{font-size:14px;color:var(--sub);font-weight:500}
+  .t .v{font-size:30px;font-weight:800;line-height:1.15;margin-top:4px;direction:rtl}
+  .t .v.na{font-size:17px;font-weight:700;color:var(--muted);line-height:1.3;margin-top:8px}
+  .t .s{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .t .v.bad{color:var(--red)}.t .v.good{color:var(--green)}
+  .legend{font-size:14px;color:var(--sub);line-height:1.7;padding:4px 2px}
+  .legend b{display:inline-flex;align-items:center;gap:6px}
+  .legend .dot{width:12px;height:12px;display:inline-block}
+  .err{background:#fff3f3;border:1px solid #f3c6c6;color:#8a1f1f;border-radius:12px;padding:12px;font-size:16px;margin:0 0 14px}
+  .load{color:var(--muted);font-size:16px;padding:20px 0;text-align:center}
+  /* ב155.2: כרטיס השאלון */
+  .qz .grid{margin-bottom:12px}
+  .qz h3{font-size:16px;font-weight:700;margin:14px 0 6px;line-height:1.35}
+  .qz .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14.5px;padding:4px 0}
+  .qz .row .n{color:var(--sub);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .qz .bar{grid-column:1/-1;height:7px;background:#eceef4;border-radius:4px;overflow:hidden}
+  .qz .bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+  .qz .note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}
+  .qz .empty{font-size:16px;color:var(--muted);padding:6px 0 2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>משפך הלידים</h1>
+  <p class="upd" id="upd">טוען...</p>
+  <div class="seg" role="group" aria-label="תקופה">
+    <button type="button" data-p="today" aria-pressed="false">היום</button>
+    <button type="button" data-p="7" aria-pressed="false">7 ימים</button>
+    <button type="button" data-p="all" aria-pressed="true">מאז ההתחלה (22.11)</button>
+  </div>
+  <div id="out"><div class="load">טוען את המספרים...</div></div>
+  <div class="legend" id="legend" hidden>
+    <b><span class="dot n"></span>אפור</b> - פחות מ-60 ₪ הוצאה, מוקדם לדעת.<br>
+    <b><span class="dot g"></span>ירוק</b> - ליד עולה עד 20 ₪.<br>
+    <b><span class="dot y"></span>צהוב</b> - ליד עולה 20-30 ₪, או 450 ₪ בלי אף ליד חם.<br>
+    <b><span class="dot r"></span>אדום</b> - ליד עולה יותר מ-30 ₪, או 1,000 ₪ בלי מכירה.<br>
+    לידים חמים = ביקשו שיחה או הצטרפו לוואטסאפ. המספרים מתעדכנים כל חצי שעה.<br>
+    שאלון לפני השיחה = 6 השאלות שעונים עליהן אחרי בקשת שיחה במשפך הסרטונים (מ-15.12). ליד חם מאוד = ענה על כל השאלון (ב161).
+  </div>
+</main>
+<script>
+(function(){
+  var SHEET="1BH9ek3TUQYyeTqPfxuW6Sio1dkt-Jari688owyiSRtM", TAB="LeadFunnel", START="2026-11-22", QTAB="Quiz"; /* ב155.2 */
+  var QS=[["העיסוק כיום",["שכיר/ה","עצמאי/ת או בעל/ת עסק","בתקופת מעבר / מחפש כיוון"]],
+    ["חשיפה לשינויים (טכנולוגיה, אוטומציה, AI)",["מודע, עוד לא יודע למנף","עוקב ומחפש להשתלב","כבר משתמש בכלים","עדיין לא חשוף"]],
+    ["הכשרה או ליווי בעבר",["עדיין לא","למד/ה באופן עצמאי","קורס או הכשרה","ליווי אישי"]],
+    ["מה חסר כדי לבנות הכנסה דיגיטלית",["ידע וכלים","שיטה ותוכנית עבודה","ליווי מקצועי"]],
+    ["המטרה המרכזית",["הכנסה נוספת לצד העיסוק","גמישות ושליטה בזמן","מקור הכנסה מרכזי"]],
+    ["זמן ביום ללמידה ולבנייה",["חצי שעה עד שעה","שעה עד שעתיים","יותר משעתיים","עדיין לא בטוח"]]];
+  var Q=null, qFailed=false;
+  var MK=[["rachel","רחל"],["amir","אמיר"],["gal","גל"],["karlen","קרלין"],["rami","רמי"],["yahel","יהל"],["yehudit","יהודית"],["yosef","יוסף"],["shahar","שחר"],["shira","שירה"]]; /* ב123: קרלין; ב141: משווקי מ73 */
+  var period="all", D=null, updated="", spendRows=0, salesRows=0, failed=false;
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function ilDate(off){var d=new Date(Date.now()-(off||0)*864e5);return d.toLocaleString("sv-SE",{timeZone:"Asia/Jerusalem"}).slice(0,10)}
+  function nf(n){return Math.round(n).toLocaleString("he-IL")}
+  function ils(n){return nf(n)+" ₪"}
+  function range(){var to=ilDate(0);return period==="today"?[to,to]:period==="7"?[ilDate(6),to]:[START,to]}
+  function sum(mk){var r=range(),o={l:0,h:0,s:null,n:0};
+    D.forEach(function(x){if(x.d<r[0]||x.d>r[1])return;if(mk&&x.m!==mk)return;o.l+=x.l;o.h+=x.h;if(x.s!=null)o.s=(o.s||0)+x.s;o.n+=x.n});
+    if(!salesRows)o.n=null;return o}
+  function dot(o){
+    if(o.s==null)return ["n","מוקדם לדעת - עוד אין נתון על ההוצאה."];
+    if(o.s<60)return ["n","מוקדם לדעת - הוצאנו פחות מ-60 ₪."];
+    var cpl=o.l?o.s/o.l:Infinity;
+    if(cpl>30)return ["r",o.l?"ליד עולה "+ils(cpl)+" - יותר מ-30 ₪.":"הוצאנו "+ils(o.s)+" ועוד אין אף ליד."];
+    if(o.n===0&&o.s>=1000)return ["r","הוצאנו "+ils(o.s)+" ועוד אין מכירה."];
+    if(cpl>20)return ["y","ליד עולה "+ils(cpl)+" - בין 20 ל-30 ₪."];
+    if(o.s>=450&&!o.h)return ["y","הוצאנו "+ils(o.s)+" ועוד אין אף ליד חם."];
+    return ["g","ליד עולה "+ils(cpl)+" - עד 20 ₪, טוב."]}
+  function tile(k,v,s,cls){var na=v==null;return '<div class="t"><div class="k">'+k+'</div><div class="v'+(na?" na":"")+(cls?" "+cls:"")+'">'+(na?"עוד אין נתון":v)+'</div>'+(s?'<div class="s">'+s+'</div>':"")+'</div>'}
+  function tiles(o){
+    var cpl=o.s==null?null:o.l?ils(o.s/o.l):"<span style='font-size:17px'>עוד אין לידים</span>";
+    var cps=o.s==null||o.n==null?null:o.n?ils(o.s/o.n):"<span style='font-size:17px'>עוד אין מכירה</span>";
+    var cpsCls=o.s!=null&&o.n?(o.s/o.n<=1000?"good":"bad"):"";
+    return '<div class="grid">'+tile("הוצאנו",o.s==null?null:ils(o.s))+tile("לידים",nf(o.l))+tile("עלות לליד",cpl)
+      +tile("לידים חמים",nf(o.h),"ביקשו שיחה או הצטרפו לוואטסאפ")+tile("מכירות",o.n==null?null:nf(o.n))+tile("עלות למכירה",cps,"יעד: עד 1,000 ₪",cpsCls)+'</div>'}
+  function render(){
+    document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===period))});
+    if(failed&&!D){$("out").innerHTML='<div class="err">לא הצלחנו לטעון את המספרים. נסו לרענן את הדף בעוד דקה.</div>';return}
+    if(!D)return;
+    var h='<section class="card sum"><div class="head"><h2>כל הקמפיינים</h2></div>'+tiles(sum(null))+'</section>'+quizCard();
+    MK.forEach(function(m){var o=sum(m[0]),dt=dot(o);
+      h+='<section class="card" data-mk="'+m[0]+'"><div class="head"><span class="dot '+dt[0]+'" role="img" aria-label="'+esc(dt[1])+'"></span><h2>'+m[1]+'</h2></div><p class="why">'+esc(dt[1])+'</p>'+tiles(o)+'</section>'});
+    $("out").innerHTML=h;$("legend").hidden=false;
+    var u=$("upd");if(updated){var day=updated.slice(0,10),t=updated.slice(11,16);
+      u.textContent="עודכן לאחרונה: "+(day===ilDate(0)?"היום":day===ilDate(1)?"אתמול":day.split("-").reverse().slice(0,2).join("."))+" ב-"+t;
+      var nowIL=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Jerusalem"}).slice(0,16),age=(Date.parse(nowIL.replace(" ","T")+":00Z")-Date.parse(updated.replace(" ","T")+":00Z"))/36e5;u.className="upd"+(age>2?" old":"");if(age>2)u.textContent+=" (לא מעודכן - כדאי לבדוק)"}
+    else{u.textContent="עודכן לאחרונה: עוד אין נתון"}}
+  /* ב155.2: שאלון לפני השיחה - ספירות בלבד */
+  function qsum(){var r=range(),o={s:0,d:0,k:0,q:QS.map(function(x){return new Array(x[1].length+1).join(',').split(',').map(function(){return 0})})};
+    (Q||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1])return;o.s+=x.s;o.d+=x.dn;o.k+=x.k;x.q.forEach(function(c,i){c.forEach(function(v,j){if(o.q[i][j]!=null)o.q[i][j]+=v})})});return o}
+  function quizCard(){
+    var h='<section class="card qz" id="quiz"><div class="head"><h2>שאלון לפני השיחה</h2></div><p class="why">מי שביקש שיחת היכרות במשפך הסרטונים עונה על 6 שאלות. כאן הספירות; התשובות של כל אחד - במייל "תשובות לפני השיחה". מי שענה על כל 6 השאלות = ליד חם מאוד 🔥 (מסומן גם בכותרת המייל).</p>';
+    if(qFailed&&!Q)return h+'<div class="empty">לא הצלחנו לטעון את תשובות השאלון.</div></section>';
+    if(!Q)return h+'<div class="empty">טוען...</div></section>';
+    var o=qsum();if(!o.s)return h+'<div class="empty">עוד אין תשובות בתקופה הזו.</div></section>';
+    var part=o.s-o.d-o.k;
+    h+='<div class="grid">'+tile("פתחו את השאלון",nf(o.s))+tile("🔥 ליד חם מאוד - מילאו את כל השאלון",nf(o.d),o.s?Math.round(o.d/o.s*100)+"% ממי שפתחו":"",o.d?"good":"")+tile("דילגו",nf(o.k),part?"ועוד "+nf(part)+" עצרו באמצע":"")+'</div>';
+    QS.forEach(function(qs,i){var c=o.q[i],tot=c.reduce(function(a,b){return a+b},0);if(!tot)return;h+='<h3>'+(i+1)+'. '+esc(qs[0])+'</h3>';
+      qs[1].concat(["אחר"]).forEach(function(lab,j){var v=c[j]||0;if(!v&&j===qs[1].length)return;var p=Math.round(v/tot*100);
+        h+='<div class="row"><span>'+esc(lab)+'</span><span class="n">'+nf(v)+' <small>('+p+'%)</small></span><span class="bar"><i style="width:'+p+'%"></i></span></div>'})});
+    return h+'<p class="note">האחוזים - מתוך מי שענו על אותה שאלה. מי שבחר "אחר" כתב תשובה חופשית שמופיעה רק במייל.</p></section>'}
+  function qparse(txt){
+    var j=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)),rows=(j.table&&j.table.rows)||[],cell=function(r){var c=rows[r]&&rows[r].c&&rows[r].c[1];return c&&c.v!=null?String(c.v):""};
+    var out=[];cell(1).split("\n").forEach(function(l){var a=l.split("\t");if(!/^\d{4}-\d{2}-\d{2}$/.test(a[0]))return;
+      out.push({d:a[0],m:a[1],s:+a[2]||0,dn:+a[3]||0,k:+a[4]||0,q:a.slice(5,11).map(function(x){return String(x||"").split(",").map(function(v){return +v||0})})})});Q=out}
+  function qload(){
+    fetch("https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json&headers=0&range=A1:B2&sheet="+encodeURIComponent(QTAB)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){qparse(t);qFailed=false;render()})
+      .catch(function(){qFailed=true;render()})}
+  function parse(txt){
+    var j=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)),rows=(j.table&&j.table.rows)||[],cell=function(r){var c=rows[r]&&rows[r].c&&rows[r].c[1];return c&&c.v!=null?String(c.v):""};
+    updated=cell(0);var data=cell(1),out=[];spendRows=0;salesRows=0;
+    data.split("\n").forEach(function(l){var a=l.split("\t");
+      if(a[0]==="spend_rows")spendRows=+a[1]||0;else if(a[0]==="sales_rows")salesRows=+a[1]||0;
+      else if(/^\d{4}-\d{2}-\d{2}$/.test(a[0]))out.push({d:a[0],m:a[1],l:+a[2]||0,h:+a[3]||0,s:a[4]===""||a[4]==null?null:+a[4],n:+a[5]||0})});
+    D=out}
+  function load(){
+    fetch("https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json&headers=0&range=A1:B2&sheet="+encodeURIComponent(TAB)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){parse(t);failed=false;render()})
+      .catch(function(){failed=true;render()})}
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){period=b.dataset.p;render()})});
+  load();qload();setInterval(load,5*60*1000);setInterval(qload,5*60*1000);
+})();
+</script>
+</body>
+</html>
