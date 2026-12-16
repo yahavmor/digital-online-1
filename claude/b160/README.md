@@ -26,3 +26,6 @@ git checkout claude/kind-mayer-iyil3m -- landing-pages/lp2w-test-c5a112.html lan
 git commit -m "ב160: לוגו דיגיטל אונליין בדף המשפך + דף בדיקה לדף המקדים" && git push origin HEAD:main
 ```
 אימות באוויר: md5 של warmup d27ef8bc, lp2w-test 0c69aed3, lp2p-test f53a9882, הלוגו 200 image/png.
+
+## פריסה בפועל - 16.12 ~10:20, "מאשר ב160" (יהב)
+main 8e3398fb. אומת באוויר: warmup d27ef8bc (הלוגו בקובץ, לוגו הטקסט הוסר), lp2w-test 0c69aed3, lp2p-test f53a9882 (בלי GTM, __TESTPAGE, noindex, מעבר ל-lp2w-test), img/logo_digitalonline.png 20ee3981 (200, image/png).
