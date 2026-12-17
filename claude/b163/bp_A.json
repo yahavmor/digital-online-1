@@ -1,0 +1,136 @@
+{
+ "name": "ב163 - שיעור DM: אירוע מהדף → תגית במניצ'אט (טיוטה, לא פעיל)",
+ "flow": [
+  {
+   "id": 1,
+   "module": "gateway:CustomWebHook",
+   "version": 1,
+   "parameters": {
+    "hook": 4313698,
+    "maxResults": 1
+   },
+   "mapper": {},
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0,
+     "name": "lesson_dm: ev, mc, sid, vid, int, page"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "module": "util:SetVariables",
+   "version": 1,
+   "parameters": {},
+   "mapper": {
+    "scope": "roundtrip",
+    "variables": [
+     {
+      "name": "mc_key",
+      "value": ""
+     },
+     {
+      "name": "tag",
+      "value": "{{switch(1.ev; \"ldm_view\"; \"שיעור-כניסה\"; \"ldm_play\"; \"שיעור-הפעלה\"; \"ldm_50\"; \"שיעור-50\"; \"ldm_90\"; \"שיעור-90\"; \"ldm_offer\"; \"שיעור-הצעה\"; \"\")}}"
+     }
+    ]
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0,
+     "name": "מפתח API של מניצ'אט - להדביק ב-mc_key (לא במסמכים). שמות התגיות לפי האירוע"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "module": "http:ActionSendData",
+   "version": 3,
+   "parameters": {
+    "handleErrors": true,
+    "useNewZLibDeCompress": true
+   },
+   "filter": {
+    "name": "יש מזהה מנוי, תגית ומפתח",
+    "conditions": [
+     [
+      {
+       "a": "{{1.mc}}",
+       "b": "",
+       "o": "text:notequal"
+      },
+      {
+       "a": "{{2.tag}}",
+       "b": "",
+       "o": "text:notequal"
+      },
+      {
+       "a": "{{2.mc_key}}",
+       "b": "",
+       "o": "text:notequal"
+      }
+     ]
+    ]
+   },
+   "mapper": {
+    "ca": "",
+    "qs": [],
+    "url": "https://api.manychat.com/fb/subscriber/addTagByName",
+    "data": "{\"subscriber_id\": {{1.mc}}, \"tag_name\": \"{{2.tag}}\"}",
+    "gzip": true,
+    "method": "post",
+    "headers": [
+     {
+      "name": "Authorization",
+      "value": "Bearer {{trim(2.mc_key)}}"
+     },
+     {
+      "name": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "timeout": "20",
+    "useMtls": false,
+    "authPass": "",
+    "authUser": "",
+    "bodyType": "raw",
+    "contentType": "application/json",
+    "serializeUrl": false,
+    "shareCookies": false,
+    "parseResponse": true,
+    "followRedirect": true,
+    "useQuerystring": false,
+    "followAllRedirects": false,
+    "rejectUnauthorized": true
+   },
+   "metadata": {
+    "designer": {
+     "x": 900,
+     "y": 0,
+     "name": "הוספת תגית למנוי (addTagByName)"
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "autoCommitTriggerLast": true,
+   "sequential": false,
+   "slots": null,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": false,
+   "freshVariables": false
+  },
+  "designer": {
+   "orphans": []
+  },
+  "instant": true
+ }
+}
