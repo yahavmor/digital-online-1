@@ -1,5 +1,5 @@
 {
- "name": "ב163 - רכישה → תגית 'רכש' במניצ'אט (טיוטה, לא פעיל)",
+ "name": "ב163 - רכישה → תגית b163_buyer במניצ'אט (טיוטה, לא פעיל)",
  "flow": [
   {
    "id": 1,
@@ -152,7 +152,7 @@
     "ca": "",
     "qs": [],
     "url": "https://api.manychat.com/fb/subscriber/addTagByName",
-    "data": "{\"subscriber_id\": {{4.mc}}, \"tag_name\": \"רכש\"}",
+    "data": "{\"subscriber_id\": {{4.mc}}, \"tag_name\": \"b163_buyer\"}",
     "gzip": true,
     "method": "post",
     "headers": [
@@ -183,7 +183,7 @@
     "designer": {
      "x": 1800,
      "y": 0,
-     "name": "תגית 'רכש' למנוי"
+     "name": "תגית b163_buyer (רכש) למנוי"
     }
    }
   },

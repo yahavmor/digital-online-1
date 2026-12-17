@@ -71,7 +71,7 @@ h1 span{color:var(--gold)}
 .lessons ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media(min-width:700px){.lessons ol{grid-template-columns:1fr 1fr}}
 .lessons li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:600;min-width:0}
-.lessons li .n{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold-a);color:var(--gold2);border:1px solid var(--gold-b);font-size:15px}
+.lessons li .n{flex:0 0 32px;font-size:13px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold-a);color:var(--gold2);border:1px solid var(--gold-b);font-size:15px}
 .lessons li .t{flex:1;min-width:0}
 .lessons li .t small{display:block;color:var(--dim);font-weight:500;font-size:13px}
 .lessons li.open{border-color:var(--gold-b);background:linear-gradient(180deg,rgba(211,183,122,.12),rgba(211,183,122,.04))}
@@ -122,25 +122,23 @@ footer a{color:inherit}
   <section class="lessons" id="lessons">
     <h3>שיעורי הקורס</h3>
     <p>השיעור הראשון פתוח לכם עכשיו. שאר השיעורים נפתחים עם ההצטרפות.</p>
-    <!-- ב163: שמות השיעורים 2-90 ממתינים לבן (לא קיימים ברפו, רק בסקולר). עד אז: מספרי שיעורים וחלקים. -->
+    <!-- ב163 (ראשי 17.12): שמות השיעורים 2-90 לא ממציאים. אם יהב מוציא רשימה מסקולר - מחליפים כאן. עד אז: "עוד 89 שיעורים" ונושאים מדף המכירה. -->
     <div class="part">
       <h4>חלק 1: פתיחה</h4>
       <ol>
         <li class="open"><span class="n">1</span><span class="t">העוגן הראשון<small>פתוח · אתם כאן</small></span></li>
-        <li class="lock" tabindex="0" data-l="2"><span class="n">2</span><span class="t">שיעור 2<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="3"><span class="n">3</span><span class="t">שיעור 3<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="4"><span class="n">4</span><span class="t">שיעור 4<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="more"><span class="n">+89</span><span class="t">עוד 89 שיעורים<small>5-10 דקות כל אחד, כלי אחד בכל שיעור · נפתחים עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
       </ol>
     </div>
     <div class="part">
-      <h4>חלקים 2-9: ספריית הכלים של השיטה</h4>
+      <h4>מה עוד בפנים: הנושאים של הקורס</h4>
       <ol>
-        <li class="lock" tabindex="0" data-l="5"><span class="n">5</span><span class="t">שיעור 5<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="6"><span class="n">6</span><span class="t">שיעור 6<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="7"><span class="n">7</span><span class="t">שיעור 7<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="8"><span class="n">8</span><span class="t">שיעור 8<small>נפתח עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="90"><span class="n">…</span><span class="t">שיעורים 9-90<small>82 שיעורים נוספים, נפתחים עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
-        <li class="lock" tabindex="0" data-l="bonus"><span class="n">+</span><span class="t">5 הבונוסים<small>נפתחים עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="t1"><span class="n">🔒</span><span class="t">ביטחון שלא נעלם<small>גם כשמישהו אומר לך לא, מבקר או לא מסכים</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="t2"><span class="n">🔒</span><span class="t">לצאת מהתקיעות<small>השיחה, ההחלטה או הצעד שדוחים שוב ושוב</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="t3"><span class="n">🔒</span><span class="t">מערכת מחשבה שמשרתת אותך<small>לזהות את המשפטים שרצים בראש ולבנות אחרים במקומם</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="t4"><span class="n">🔒</span><span class="t">מפת דרכים ברורה<small>לדעת מה הצעד הבא, במקום "מיום ראשון מתחילים"</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="t5"><span class="n">🔒</span><span class="t">תקשורת שמשפיעה<small>להעביר את מה שאתה באמת חושב, בלי להתכווץ ובלי להתפרץ</small></span><span class="ic" aria-hidden="true">🔒</span></li>
+        <li class="lock" tabindex="0" data-l="bonus"><span class="n">+</span><span class="t">5 הבונוסים<small>2 קורסים מוקלטים ו-3 ערכות עבודה · נפתחים עם ההצטרפות</small></span><span class="ic" aria-hidden="true">🔒</span></li>
       </ol>
     </div>
     <p class="more">רוצים את כל השיעורים? <a href="#offer" id="toOffer">ההצעה כאן ←</a></p>

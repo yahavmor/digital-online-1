@@ -32,7 +32,7 @@
      },
      {
       "name": "tag",
-      "value": "{{switch(1.ev; \"ldm_view\"; \"שיעור-כניסה\"; \"ldm_play\"; \"שיעור-הפעלה\"; \"ldm_50\"; \"שיעור-50\"; \"ldm_90\"; \"שיעור-90\"; \"ldm_offer\"; \"שיעור-הצעה\"; \"\")}}"
+      "value": "{{switch(1.ev; \"ldm_view\"; \"b163_enter\"; \"ldm_play\"; \"b163_play\"; \"ldm_50\"; \"b163_50\"; \"ldm_90\"; \"b163_90\"; \"ldm_offer\"; \"b163_offer_click\"; \"\")}}"
      }
     ]
    },
