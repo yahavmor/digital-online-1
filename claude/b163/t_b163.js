@@ -16,7 +16,7 @@ async function ctx(browser, dev) {
   await c.route('**/*', async route => {
     const u = route.request().url(), m = route.request().method();
     if (u.startsWith(BASE + 'lesson_dm.html')) return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: HTML });
-    if (u.includes('/nlp/assets/lesson/lesson_720p.mp4')) return route.fulfill({ status: 200, contentType: 'video/mp4', body: m === 'HEAD' ? '' : Buffer.alloc(16) });
+    if (u.includes('/nlp/assets/lesson/intro_720p.mp4')) return route.fulfill({ status: 200, contentType: 'video/mp4', body: m === 'HEAD' ? '' : Buffer.alloc(16) });
     if (u.includes('/nlp/assets/')) { const p = path.join(ROOT, 'nlp', u.split('/nlp/')[1].split('?')[0]); return fs.existsSync(p) ? route.fulfill({ path: p }) : route.fulfill({ status: 404, body: '' }); }
     if (u.includes('hook.eu1.make.com/TESTMC')) { log.mc.push(qs(route.request().postData())); return route.fulfill({ status: 200, body: 'Accepted' }); }
     if (u.includes('hook.eu1.make.com/')) { log.track.push(qs(route.request().postData())); return route.fulfill({ status: 200, body: 'Accepted' }); }
