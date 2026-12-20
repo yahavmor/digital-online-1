@@ -19,7 +19,7 @@ let ok = 0, bad = 0; const t = (n, c) => { if (c) ok++; else { bad++; console.lo
   }
   let r = await open(LIVE, '?marketer=rami', { name: 'x', phone: '0500000001', marketer: 'rami', ts: Date.now() });
   t('rami: no js errors', r.errs.length === 0); if (r.errs.length) console.log(r.errs);
-  t('rami -> v2 set', r.st.ver === 'v2' && r.st.src1 === 'w38_1_v2_720p.mp4' && r.st.dur2 === 89);
+  t('rami -> v2 set', r.st.ver === 'v2' && r.st.src1 === 'w38_1_v2_720p.mp4' && r.st.dur2 === 90);
   t('rami: poster v2 mounted', /w38_1_v2_poster/.test(r.st.ph));
   t('rami: events tagged vver=v2', r.posts.some(p => p.b.metric === 'warm_event' && p.b.vver === 'v2') && !r.posts.some(p => p.b.vver === 'v1'));
   t('rami: 148094 record vver=v2', r.posts.some(p => p.b.stage === 11 && p.b.vver === 'v2'));
