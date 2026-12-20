@@ -13,7 +13,9 @@
      נכתבים כל 30 דקות ע"י תרחיש Make 8745278 מתוך 148094 (לידים, וואטסאפ), 153039 (ביקשו שיחה),
      גיליון "הוצאה יומית - משפך הלידים (ב119)" (הממומן) ולשונית "מכירות" בגיליון הפרטי (יהב).
      ב161 (16.12): מי שמילא את כל השאלון מסומן "ליד חם מאוד" באריח השני.
-     ב155.2 (15.12): כרטיס "שאלון לפני השיחה" מלשונית Quiz באותו גיליון - ספירות תשובות לפי יום ומשווק, בלי טקסט חופשי ובלי פרטים אישיים. -->
+     ב155.2 (15.12): כרטיס "שאלון לפני השיחה" מלשונית Quiz באותו גיליון - ספירות תשובות לפי יום ומשווק, בלי טקסט חופשי ובלי פרטים אישיים.
+     ב167 (20.12): כרטיס "הסרטונים במשפך" מלשונית Video באותו גיליון - לכל סרטון: הגיעו, התחילו, 3/10/30 שניות, עד הסוף; ובקשות שיחה ושאלון. לפי יום כניסה וגרסת סרטונים (v1 = הנוכחיים).
+     הוצאות (20.12): "בן" נוסף לרשימת המשווקים. -->
 <style>
   :root{--bg:#f4f5f8;--card:#fff;--line:#e6e8ef;--text:#1c2033;--sub:#5f6577;--muted:#8a90a0;--accent:#1e6b3a;
     --grey:#9aa0ad;--green:#1f9d55;--yellow:#e0a100;--red:#d93636}
@@ -55,6 +57,18 @@
   .qz .bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
   .qz .note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}
   .qz .empty{font-size:16px;color:var(--muted);padding:6px 0 2px}
+  /* ב167: כרטיס הסרטונים */
+  .vd .grid{margin-bottom:12px}
+  .vd h3{font-size:16px;font-weight:700;margin:14px 0 6px;line-height:1.35}
+  .vd .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+  .vd table{border-collapse:collapse;width:100%;min-width:430px;font-size:14px;font-variant-numeric:tabular-nums}
+  .vd th,.vd td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  .vd th{font-size:12.5px;color:var(--sub);font-weight:700;background:#f7f8fb}
+  .vd td:first-child,.vd th:first-child{text-align:right;font-weight:700}
+  .vd td b{display:block;font-size:16px;font-weight:800}
+  .vd td small{color:var(--muted);font-size:12px}
+  .vd .note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}
+  .vd .empty{font-size:16px;color:var(--muted);padding:6px 0 2px}
 </style>
 </head>
 <body>
@@ -73,20 +87,21 @@
     <b><span class="dot y"></span>צהוב</b> - ליד עולה 20-30 ₪, או 450 ₪ בלי אף ליד חם.<br>
     <b><span class="dot r"></span>אדום</b> - ליד עולה יותר מ-30 ₪, או 1,000 ₪ בלי מכירה.<br>
     לידים חמים = ביקשו שיחה או הצטרפו לוואטסאפ. המספרים מתעדכנים כל חצי שעה.<br>
-    שאלון לפני השיחה = 6 השאלות שעונים עליהן אחרי בקשת שיחה במשפך הסרטונים (מ-15.12). ליד חם מאוד = ענה על כל השאלון (ב161).
+    שאלון לפני השיחה = 6 השאלות שעונים עליהן אחרי בקשת שיחה במשפך הסרטונים (מ-15.12). ליד חם מאוד = ענה על כל השאלון (ב161).<br>
+    הסרטונים במשפך = כמה הגיעו לכל סרטון, כמה התחילו, כמה צפו 3 / 10 / 30 שניות ועד הסוף (מ-10.12; שניות מדויקות מ-20.12).
   </div>
 </main>
 <script>
 (function(){
-  var SHEET="1BH9ek3TUQYyeTqPfxuW6Sio1dkt-Jari688owyiSRtM", TAB="LeadFunnel", START="2026-11-22", QTAB="Quiz"; /* ב155.2 */
+  var SHEET="1BH9ek3TUQYyeTqPfxuW6Sio1dkt-Jari688owyiSRtM", TAB="LeadFunnel", START="2026-11-22", QTAB="Quiz", VTAB="Video"; /* ב155.2, ב167 */
   var QS=[["העיסוק כיום",["שכיר/ה","עצמאי/ת או בעל/ת עסק","בתקופת מעבר / מחפש כיוון"]],
     ["חשיפה לשינויים (טכנולוגיה, אוטומציה, AI)",["מודע, עוד לא יודע למנף","עוקב ומחפש להשתלב","כבר משתמש בכלים","עדיין לא חשוף"]],
     ["הכשרה או ליווי בעבר",["עדיין לא","למד/ה באופן עצמאי","קורס או הכשרה","ליווי אישי"]],
     ["מה חסר כדי לבנות הכנסה דיגיטלית",["ידע וכלים","שיטה ותוכנית עבודה","ליווי מקצועי"]],
     ["המטרה המרכזית",["הכנסה נוספת לצד העיסוק","גמישות ושליטה בזמן","מקור הכנסה מרכזי"]],
     ["זמן ביום ללמידה ולבנייה",["חצי שעה עד שעה","שעה עד שעתיים","יותר משעתיים","עדיין לא בטוח"]]];
-  var Q=null, qFailed=false;
-  var MK=[["rachel","רחל"],["amir","אמיר"],["gal","גל"],["karlen","קרלין"],["rami","רמי"],["yahel","יהל"],["yehudit","יהודית"],["yosef","יוסף"],["shahar","שחר"],["shira","שירה"]]; /* ב123: קרלין; ב141: משווקי מ73 */
+  var Q=null, qFailed=false, V=null, vFailed=false; /* ב167 */
+  var MK=[["rachel","רחל"],["amir","אמיר"],["gal","גל"],["karlen","קרלין"],["rami","רמי"],["yahel","יהל"],["yehudit","יהודית"],["yosef","יוסף"],["shahar","שחר"],["shira","שירה"],["ben","בן"]]; /* ב123: קרלין; ב141: משווקי מ73; 20.12: בן */
   var period="all", D=null, updated="", spendRows=0, salesRows=0, failed=false;
   var $=function(id){return document.getElementById(id)};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -117,7 +132,7 @@
     document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===period))});
     if(failed&&!D){$("out").innerHTML='<div class="err">לא הצלחנו לטעון את המספרים. נסו לרענן את הדף בעוד דקה.</div>';return}
     if(!D)return;
-    var h='<section class="card sum"><div class="head"><h2>כל הקמפיינים</h2></div>'+tiles(sum(null))+'</section>'+quizCard();
+    var h='<section class="card sum"><div class="head"><h2>כל הקמפיינים</h2></div>'+tiles(sum(null))+'</section>'+quizCard()+videoCard();
     MK.forEach(function(m){var o=sum(m[0]),dt=dot(o);
       h+='<section class="card" data-mk="'+m[0]+'"><div class="head"><span class="dot '+dt[0]+'" role="img" aria-label="'+esc(dt[1])+'"></span><h2>'+m[1]+'</h2></div><p class="why">'+esc(dt[1])+'</p>'+tiles(o)+'</section>'});
     $("out").innerHTML=h;$("legend").hidden=false;
@@ -139,6 +154,34 @@
       qs[1].concat(["אחר"]).forEach(function(lab,j){var v=c[j]||0;if(!v&&j===qs[1].length)return;var p=Math.round(v/tot*100);
         h+='<div class="row"><span>'+esc(lab)+'</span><span class="n">'+nf(v)+' <small>('+p+'%)</small></span><span class="bar"><i style="width:'+p+'%"></i></span></div>'})});
     return h+'<p class="note">האחוזים - מתוך מי שענו על אותה שאלה. מי שבחר "אחר" כתב תשובה חופשית שמופיעה רק במייל.</p></section>'}
+  /* ב167: הסרטונים במשפך - סיכומים לפי יום כניסה וגרסת סרטונים, מלשונית Video */
+  var VN=["הגיעו","התחילו","3 שנ'","10 שנ'","30 שנ'","עד הסוף"];
+  function vsum(){var r=range(),G={};
+    (V||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1])return;var o=G[x.ver]||(G[x.ver]={l:0,c:0,qs:0,qd:0,v:[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]});
+      o.l+=x.l;o.c+=x.c;o.qs+=x.qs;o.qd+=x.qd;x.v.forEach(function(a,i){a.forEach(function(n,j){o.v[i][j]+=n})})});return G}
+  function pct(a,b){return b?'<small>'+Math.round(a/b*100)+'%</small>':''}
+  function videoCard(){
+    var h='<section class="card vd" id="video"><div class="head"><h2>הסרטונים במשפך</h2></div><p class="why">לכל סרטון: כמה הגיעו אליו, כמה התחילו לצפות, כמה צפו 3, 10 ו-30 שניות וכמה עד הסוף. האחוזים - מתוך מי שהגיעו לאותו סרטון. לפי יום הכניסה למשפך.</p>';
+    if(vFailed&&!V)return h+'<div class="empty">לא הצלחנו לטעון את נתוני הסרטונים.</div></section>';
+    if(!V)return h+'<div class="empty">טוען...</div></section>';
+    var G=vsum(),ks=Object.keys(G).sort();if(!ks.length)return h+'<div class="empty">עוד אין נתונים בתקופה הזו.</div></section>';
+    var T={l:0,c:0,qs:0,qd:0};ks.forEach(function(k){T.l+=G[k].l;T.c+=G[k].c;T.qs+=G[k].qs;T.qd+=G[k].qd});
+    h+='<div class="grid">'+tile("נכנסו למשפך הסרטונים",nf(T.l))+tile("ביקשו שיחה",nf(T.c),T.l?Math.round(T.c/T.l*100)+"% מהנכנסים":"",T.c?"good":"")
+      +tile("פתחו את השאלון",nf(T.qs))+tile("סיימו את השאלון",nf(T.qd),T.qs?Math.round(T.qd/T.qs*100)+"% ממי שפתחו":"")+'</div>';
+    ks.forEach(function(k){var o=G[k];if(ks.length>1)h+='<h3>גרסה '+esc(k)+' - '+nf(o.l)+' נכנסו, '+nf(o.c)+' ביקשו שיחה</h3>';
+      h+='<div class="tw"><table><thead><tr><th>סרטון</th>';VN.forEach(function(n){h+='<th>'+n+'</th>'});h+='</tr></thead><tbody>';
+      o.v.forEach(function(a,i){h+='<tr><td>סרטון '+(i+1)+'</td>';a.forEach(function(n,j){h+='<td><b>'+nf(n)+'</b>'+(j?pct(n,a[0]):'')+'</td>'});h+='</tr>'});
+      h+='</tbody></table></div>'});
+    return h+'<p class="note">"הגיעו" לסרטון 2-4 = עברו שלב במשפך. 3 / 10 / 30 שניות נמדדות מ-20.12; לפני כן - לפי אחוז הצפייה. רכישות לפי סרטון - עדיין לא מחובר (בגיליון המכירות אין קישור לליד).</p></section>'}
+  function vparse(txt){
+    var j=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)),rows=(j.table&&j.table.rows)||[],cell=function(r){var c=rows[r]&&rows[r].c&&rows[r].c[1];return c&&c.v!=null?String(c.v):""};
+    var out=[];cell(1).split("\n").forEach(function(l){var a=l.split("\t");if(!/^\d{4}-\d{2}-\d{2}$/.test(a[0])||a.length<30)return;
+      var v=[];for(var i=0;i<4;i++)v.push(a.slice(3+i*6,9+i*6).map(function(x){return +x||0}));
+      out.push({d:a[0],ver:a[1]||"v1",l:+a[2]||0,v:v,c:+a[27]||0,qs:+a[28]||0,qd:+a[29]||0})});V=out}
+  function vload(){
+    fetch("https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json&headers=0&range=A1:B2&sheet="+encodeURIComponent(VTAB)+"&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){vparse(t);vFailed=false;render()})
+      .catch(function(){vFailed=true;render()})}
   function qparse(txt){
     var j=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)),rows=(j.table&&j.table.rows)||[],cell=function(r){var c=rows[r]&&rows[r].c&&rows[r].c[1];return c&&c.v!=null?String(c.v):""};
     var out=[];cell(1).split("\n").forEach(function(l){var a=l.split("\t");if(!/^\d{4}-\d{2}-\d{2}$/.test(a[0]))return;
@@ -159,7 +202,7 @@
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){parse(t);failed=false;render()})
       .catch(function(){failed=true;render()})}
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){period=b.dataset.p;render()})});
-  load();qload();setInterval(load,5*60*1000);setInterval(qload,5*60*1000);
+  load();qload();vload();setInterval(load,5*60*1000);setInterval(qload,5*60*1000);setInterval(vload,5*60*1000);
 })();
 </script>
 </body>

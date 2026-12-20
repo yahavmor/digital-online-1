@@ -313,15 +313,27 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
    הפרטים מגיעים מ-sessionStorage (lp2_lead) שדף הלידים שמר אחרי קליטה מוצלחת - לא מהכתובת.
    רישום: כל שלב -> 148094 (שלבים 11-14, warm_1..warm_4) דרך הוק מסע הליד, עם ניקוד ואחוזי צפייה (המידע לנציג);
    כל אירוע התקדמות -> גיליון האירועים (TRACK_HOOK) כאירוע נפרד בלי פרטים אישיים; בקשת שיחה -> הוק ב143 (9010593).
-   מעבר בין שלבים לא נרשם כליד חדש (המפתח במאגר הוא טלפון+שלב). */
+   מעבר בין שלבים לא נרשם כליד חדש (המפתח במאגר הוא טלפון+שלב).
+   ב167 (20.12): מדידה לכל סרטון - 3/10/30 שניות (video_s3/s10/s30 לגיליון, vt_N ברשומת המאגר) + תיוג גרסת סרטונים (vver) בכל אירוע ורשומה.
+   ב168 (20.12): כניסה מהמייל "המדריך שביקשת" (?lid=) - השלמת פרטי הליד מ-Make לפי ה-lid, כדי שההמשך יירשם על אותו ליד.
+   ב167 (עדכון 20.12 12:17): שני סטים של סרטונים - v2 (ע48, לפי ההנחיות של בן) רק ללידים של רמי, v1 לכל השאר. */
 
 /* ---- תוכן שאפשר להחליף בלי לגעת בשאר הקוד ---- */
-var VIDEOS = {
-  1: {type:'mp4', src:'w38_1_v1_720p.mp4', poster:'w38_1_v1_poster.jpg', vtt:'', dur:102, vert:1},
-  2: {type:'mp4', src:'w38_2_v1_720p.mp4', poster:'w38_2_v1_poster.jpg', vtt:'', dur:122, vert:1},
-  3: {type:'mp4', src:'w38_3_v1_720p.mp4', poster:'w38_3_v1_poster.jpg', vtt:'', dur:65, vert:1},
-  4: {type:'mp4', src:'w38_4_v11_720p.mp4', poster:'w38_4_v11_poster.jpg', vtt:'', dur:75, vert:1}
+var VIDEO_SETS = {
+  v1: {   /* הסט הקיים (ע38) */
+    1: {type:'mp4', src:'w38_1_v1_720p.mp4', poster:'w38_1_v1_poster.jpg', vtt:'', dur:102, vert:1},
+    2: {type:'mp4', src:'w38_2_v1_720p.mp4', poster:'w38_2_v1_poster.jpg', vtt:'', dur:122, vert:1},
+    3: {type:'mp4', src:'w38_3_v1_720p.mp4', poster:'w38_3_v1_poster.jpg', vtt:'', dur:65, vert:1},
+    4: {type:'mp4', src:'w38_4_v11_720p.mp4', poster:'w38_4_v11_poster.jpg', vtt:'', dur:75, vert:1}
+  },
+  v2: {   /* הסט החדש לפי ההנחיות של בן (ע48, 20.12; סרטון 2 = גרסה 4) - כרגע רק ללידים של רמי */
+    1: {type:'mp4', src:'w38_1_v2_720p.mp4', poster:'w38_1_v2_poster.jpg', vtt:'', dur:87, vert:1},
+    2: {type:'mp4', src:'w38_2_v2_720p.mp4', poster:'w38_2_v2_poster.jpg', vtt:'', dur:90, vert:1},
+    3: {type:'mp4', src:'w38_3_v2_720p.mp4', poster:'w38_3_v2_poster.jpg', vtt:'', dur:67, vert:1},
+    4: {type:'mp4', src:'w38_4_v2_720p.mp4', poster:'w38_4_v2_poster.jpg', vtt:'', dur:74, vert:1}
+  }
 };
+var VIDEOS = VIDEO_SETS.v1;   /* נקבע סופית אחרי זיהוי המשווק (למטה) */
 /* type: 'mp4' (כתובת קובץ; poster = תמונת שער; vtt = כתוביות בעברית; vert: 1 = סרטון אנכי 9:16) | 'youtube' (מזהה) | 'vimeo' (מזהה) | '' = מקום שמור.
    הסרטונים בסגנון סרטון 7 הדקות, בלי מנחה. ההוכחות שבתוך הסרטונים (צילום הקמפיין של 8 ₪ לליד בסרטון 2, הודעות וואטסאפ בסרטון 4) - צד העריכה. */
 var PROOFS = {
@@ -333,6 +345,10 @@ var PH_COUNT = {3: 3, 4: 3};      /* כמה מקומות שמורים להציג
 
 /* ---- ניקוד (מפרט בן, סעיף 5): השלב הגבוה ביותר שהושג, לא מצטבר ---- */
 var SCORE = { lead: 10, v1: 25, v2: 45, v3: 65, v4: 85, call: 100 };
+/* ב167: מדידה לכל סרטון - שניות צפייה (3/10/30) ותיוג גרסת הסרטונים (vver) בכל אירוע ורשומה, בשני הסטים. */
+var VIDEO_VER = 'v1';             /* גרסת הסרטונים שמוצגת. נקבע לפי המשווק אחרי mkCode (למטה) */
+var V2_MARKETERS = ['rami'];      /* החלטת בן 20.12: הסט החדש (v2) רק ללידים של רמי; כל שאר הקודים על v1. להוסיף קוד = להרחיב את v2 */
+var SEC_MARKS = [3, 10, 30];      /* שניות צפייה שנמדדות לכל סרטון, בנוסף ל-25/50/75/100 אחוז */
 var SIGNIFICANT_PCT = 50;         /* "חלק משמעותי" מסרטון = 50% ומעלה. ניתן לשינוי לפי נתוני הסגירה */
 var PLACEHOLDER_COUNTS = true;    /* כל עוד אין סרטון בשלב (מקום שמור): מעבר לשלב הבא נחשב כצפייה משמעותית, כדי שהניקוד יעבוד כבר בגרסה 0 */
 function bucket(s) { return s >= SCORE.v4 ? 'hot' : (s >= SCORE.v2 ? 'warm' : 'cold'); }   /* טיוטה: חם מ-85, פושר מ-45 */
@@ -340,6 +356,7 @@ function bucket(s) { return s >= SCORE.v4 ? 'hot' : (s >= SCORE.v2 ? 'warm' : 'c
 var CALL_HOOK = 'https://hook.eu1.make.com/ec63y3j4ti1tesk2a7yfkfxijkt56m89';
 var INGEST_HOOK = 'https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh';
 var TRACK_HOOK = 'https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
+var RESOLVE_HOOK = 'https://hook.eu1.make.com/9x64jvj7qv3zl6qqy3qapk83kwoazh5y';   /* ב168: lid מהקישור במייל -> פרטי הליד (תרחיש 9306393) */
 var PAGE = 'landing_option2_warmup_test';
 var VARIANT = 'warmup';
 var STAGE_BASE = 10;              /* שלב N במשפך = stage 10+N במאגר 148094 (11-14), כדי לא להתנגש ב-1-8 הקיימים */
@@ -374,21 +391,42 @@ if (!lead.lid) { lead.lid = (qs.get('lid') || '').replace(/[^a-f0-9]/g, '').slic
 if (!lead.ts) lead.ts = Date.now();
 function saveLead() { try { sessionStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} try { localStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} }
 saveLead();
+/* ב168: מי שהגיע מהמייל "המדריך שביקשת" במכשיר אחר - אין פרטים מקומיים, רק lid בכתובת. משלימים מ-Make לפי ה-lid (מזהה אקראי, בלי פרטים אישיים בכתובת). */
+(function resolveFromMail(){
+  var k = (qs.get('lid') || '').replace(/[^a-f0-9]/g, '').slice(0, 24);
+  if (lead.phone || k.length !== 24) return;
+  try {
+    fetch(RESOLVE_HOOK, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ lid: k }) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (!j || !j.ok || !j.phone) return;
+        lead.phone = j.phone; lead.name = j.name || ''; lead.email = j.email || ''; if (!lead.marketer) lead.marketer = j.marketer || ''; lead.src = lead.src || 'guide_mail';
+        saveLead(); track('mail_resolved'); syncLead('mail_open'); })
+      .catch(function(){});
+  } catch(e) {}
+})();
 var mkCode = (function(){
   /* ב155.1: אותם כינויים כמו בדף הלידים (ב141): karlin -> karlen, gal -> galba, גם ב-aff= - כדי שהמשווק במאגר ובאירועים יהיה אחיד */
   var AFFMAP = {gal: 'galba', karlin: 'karlen'};
   var m = (qs.get('marketer') || qs.get('aff') || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); if (m) return AFFMAP[m] || m;
   return (lead.marketer || '').toLowerCase();
 })();
+/* ב167 (החלטת בן 20.12 12:17): איזה סט מוצג - v2 רק למשווקים ב-V2_MARKETERS (רמי); ?vver=v1/v2 מכריח (לבדיקות); דף הבדיקה מציג v2. ההשוואה בלשונית הסרטונים כיוונית בלבד (קהלים ומודעות שונים). */
+(function(){
+  var f = (qs.get('vver') || '').toLowerCase();
+  if (VIDEO_SETS[f]) VIDEO_VER = f;
+  else if (V2_MARKETERS.indexOf(mkCode) >= 0 || window.__TESTPAGE) VIDEO_VER = 'v2';
+  VIDEOS = VIDEO_SETS[VIDEO_VER] || VIDEO_SETS.v1;
+})();
 
 /* ---- מצב המשפך (נשמר מקומית: רענון, חזרה אחורה, חזרה מאוחרת מאותו מכשיר) ---- */
-var state = { stage: 0, reached: {}, pct: {1:0,2:0,3:0,4:0}, started: {}, ms: {1:{},2:{},3:{},4:{}}, sig: {}, score: SCORE.lead, call: { clicked: 0, time: '', confirmed: 0 }, quiz: { a: {}, i: 0, opened: 0, started: 0, done: 0, skipped: 0, skip_q: 0, wa: 0 }, lid: lead.lid };
+var state = { stage: 0, reached: {}, pct: {1:0,2:0,3:0,4:0}, started: {}, ms: {1:{},2:{},3:{},4:{}}, sec: {1:{},2:{},3:{},4:{}}, sig: {}, score: SCORE.lead, call: { clicked: 0, time: '', confirmed: 0 }, quiz: { a: {}, i: 0, opened: 0, started: 0, done: 0, skipped: 0, skip_q: 0, wa: 0 }, lid: lead.lid };
 (function restore(){
   var s = null;
   try { s = JSON.parse(localStorage.getItem('lp2_warm') || 'null'); } catch(e) {}
   if (!s) { try { s = JSON.parse(sessionStorage.getItem('lp2_warm') || 'null'); } catch(e) {} }
   if (s && s.stage && (!s.lid || s.lid === lead.lid)) state = s;
   if (!state.quiz) state.quiz = { a: {}, i: 0, opened: 0, started: 0, done: 0, skipped: 0, skip_q: 0, wa: 0 };
+  if (!state.sec) state.sec = {1:{},2:{},3:{},4:{}};   /* ב167: מצב שנשמר לפני המדידה בשניות */
 })();
 function save() { try { localStorage.setItem('lp2_warm', JSON.stringify(state)); } catch(e) {} try { sessionStorage.setItem('lp2_warm', JSON.stringify(state)); } catch(e) {} }
 function recalcScore() {
@@ -401,7 +439,7 @@ function recalcScore() {
 /* ---- שליחות ---- */
 function post(url, body) { try { return fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), keepalive:true }).catch(function(){}); } catch(e) { return Promise.resolve(); } }
 function track(ev, extra) {   /* אירוע נפרד לגיליון, בלי פרטים אישיים */
-  var b = { metric: 'warm_event', ev: ev, panel: 'w' + (state.stage || 1), stage: state.stage || 1, page: PAGE, marketer: mkCode, variant: VARIANT, score: state.score, lid: lead.lid };
+  var b = { metric: 'warm_event', ev: ev, panel: 'w' + (state.stage || 1), stage: state.stage || 1, page: PAGE, marketer: mkCode, variant: VARIANT, score: state.score, lid: lead.lid, vver: VIDEO_VER };
   if (extra) for (var k in extra) b[k] = extra[k];
   post(TRACK_HOOK, b);
   try { dataLayer.push(Object.assign({ event: 'warm_' + ev, page: PAGE, stage: state.stage, score: state.score, marketer: mkCode }, extra || {})); } catch(e) {}
@@ -413,10 +451,12 @@ function leadRecord(extra) {  /* המידע לנציג (מפרט סעיף 5) - �
     video_pct_1: state.pct[1] || 0, video_pct_2: state.pct[2] || 0, video_pct_3: state.pct[3] || 0, video_pct_4: state.pct[4] || 0,
     heat: state.score, heat_bucket: bucket(state.score), call_requested: state.call.confirmed ? 'yes' : 'no', call_time: state.call.time || '',
     q1: state.quiz.a.q1 || '', q2: state.quiz.a.q2 || '', q3: state.quiz.a.q3 || '', q3_detail: state.quiz.a.q3_detail || '', q4: state.quiz.a.q4 || '', q5: state.quiz.a.q5 || '', q6: state.quiz.a.q6 || '',
-    quiz_pct: quizPct(), quiz_last_q: quizAnswered(), quiz_done: state.quiz.done ? 'yes' : 'no', quiz_skipped: state.quiz.skipped ? 'yes' : 'no' };
+    quiz_pct: quizPct(), quiz_last_q: quizAnswered(), quiz_done: state.quiz.done ? 'yes' : 'no', quiz_skipped: state.quiz.skipped ? 'yes' : 'no',
+    vver: VIDEO_VER, vt_1: vt(1), vt_2: vt(2), vt_3: vt(3), vt_4: vt(4) };   /* ב167: גרסת הסרטונים + סימני הצפייה לכל סרטון ("3,10,30,end") */
   if (extra) for (var k in extra) b[k] = extra[k];
   return b;
 }
+function vt(n) { var a = []; SEC_MARKS.forEach(function(s){ if (state.sec[n] && state.sec[n][s]) a.push(String(s)); }); if (state.ms[n] && state.ms[n][100]) a.push('end'); return a.join(','); }
 function syncLead(how) { if (!lead.phone) return; post(INGEST_HOOK, leadRecord({ how: how || '' })); }
 
 /* ---- מעבר בין שלבים ---- */
@@ -459,7 +499,16 @@ function notePct(n, p) {
   var becameSig = !state.sig[n] && p >= SIGNIFICANT_PCT; if (becameSig) state.sig[n] = p;
   var scoreChanged = recalcScore(); save();
   crossed.forEach(function(d){ track('video_' + d, { video: n, pct: d }); });
-  if (becameSig || scoreChanged) syncLead('video_' + n + '_' + p);
+  if (becameSig || scoreChanged || crossed.indexOf(100) >= 0) syncLead('video_' + n + '_' + p);   /* ב167: גם סוף הסרטון נשמר במאגר */
+}
+/* ב167: שניות צפייה - 3 / 10 / 30. כל סף נרשם פעם אחת לסרטון (גם אחרי רענון), כאירוע לגיליון וברשומת המאגר */
+function noteSec(n, sec) {
+  if (!state.sec[n]) state.sec[n] = {};
+  var crossed = SEC_MARKS.filter(function(s){ return !state.sec[n][s] && sec >= s; });
+  if (!crossed.length) return;
+  crossed.forEach(function(s){ state.sec[n][s] = 1; }); save();
+  crossed.forEach(function(s){ track('video_s' + s, { video: n, sec: s }); });
+  syncLead('video_' + n + '_s' + crossed[crossed.length - 1]);
 }
 function posKey(n) { return 'lp2_vpos_' + n; }
 var mounted = {};
@@ -474,7 +523,7 @@ function mountVideo(n) {
     if (V.vert) box.classList.add('vert');   /* ע38: סרטון אנכי - הקופסה 9:16 עוד לפני הטעינה (בלי קפיצה) */
     v.addEventListener('loadedmetadata', function(){ if (v.videoHeight > v.videoWidth) box.classList.add('vert'); else box.classList.remove('vert'); try { var p = +localStorage.getItem(posKey(n)) || 0; if (p > 3 && p < v.duration - 3) v.currentTime = p; } catch(e) {} });
     v.addEventListener('play', function(){ noteStart(n); });
-    v.addEventListener('timeupdate', function(){ if (v.duration) { notePct(n, v.currentTime / v.duration * 100); try { localStorage.setItem(posKey(n), String(Math.floor(v.currentTime))); } catch(e) {} } });
+    v.addEventListener('timeupdate', function(){ if (v.duration) { notePct(n, v.currentTime / v.duration * 100); noteSec(n, v.currentTime); try { localStorage.setItem(posKey(n), String(Math.floor(v.currentTime))); } catch(e) {} } });
     v.addEventListener('ended', function(){ notePct(n, 100); try { localStorage.removeItem(posKey(n)); } catch(e) {} });
     v.addEventListener('error', function(){ try { box.removeChild(v); } catch(e) {} ph.style.display = ''; mounted[n] = 0; track('video_error', { video: n }); });
     ph.style.display = 'none'; box.insertBefore(v, box.firstChild); return;
@@ -482,7 +531,7 @@ function mountVideo(n) {
   if (V.type === 'vimeo') {
     var f = document.createElement('iframe'); f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(V.src) + '?dnt=1&title=0&byline=0&portrait=0&texttrack=he';
     f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; ph.style.display = 'none'; box.insertBefore(f, box.firstChild);
-    var wire = function(){ try { var pl = new Vimeo.Player(f); pl.on('play', function(){ noteStart(n); }); pl.on('timeupdate', function(d){ notePct(n, d.percent * 100); }); pl.on('ended', function(){ notePct(n, 100); }); } catch(e) {} };
+    var wire = function(){ try { var pl = new Vimeo.Player(f); pl.on('play', function(){ noteStart(n); }); pl.on('timeupdate', function(d){ notePct(n, d.percent * 100); noteSec(n, d.seconds || 0); }); pl.on('ended', function(){ notePct(n, 100); }); } catch(e) {} };
     if (window.Vimeo && Vimeo.Player) wire(); else { var s = document.createElement('script'); s.src = 'https://player.vimeo.com/api/player.js'; s.onload = wire; document.head.appendChild(s); }
     return;
   }
@@ -490,7 +539,7 @@ function mountVideo(n) {
     var d = document.createElement('div'); d.id = 'ytPlayer' + n; ph.style.display = 'none'; box.insertBefore(d, box.firstChild);
     var make = function(){ var pl = new YT.Player('ytPlayer' + n, { videoId: V.src, playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'he', cc_lang_pref: 'he', cc_load_policy: 1 },
         events: { onStateChange: function(e){ if (e.data === 1) noteStart(n); if (e.data === 0) notePct(n, 100); } } });
-      setInterval(function(){ try { var du = pl.getDuration(); if (du) notePct(n, pl.getCurrentTime() / du * 100); } catch(e) {} }, 2000); };
+      setInterval(function(){ try { var du = pl.getDuration(); if (du) { notePct(n, pl.getCurrentTime() / du * 100); noteSec(n, pl.getCurrentTime()); } } catch(e) {} }, 2000); };
     if (window.YT && YT.Player) make(); else { var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function(){ if (prev) prev(); make(); };
       if (!document.getElementById('ytApi')) { var s2 = document.createElement('script'); s2.id = 'ytApi'; s2.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s2); } }
   }
