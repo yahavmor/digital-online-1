@@ -10,6 +10,8 @@ FILES = {
     "sinai_engagement.html": "engagement.html",
     "sinai_engagement_price.html": "engagement-price.html",
     "sinai_wedding.html": "wedding.html",
+    "sinai_selfgift.html": "self-gift.html",
+    "sinai_gift.html": "gift.html",
     "privacy.html": "privacy.html",
 }
 os.makedirs(OUT, exist_ok=True)
