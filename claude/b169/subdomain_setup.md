@@ -1,30 +1,59 @@
-# ב169 - הוראה למנהל/ת הדומיין של sinai-jewelry.com (טיוטה, יהב מעביר אחרי הפגישה)
+# ב169 - תת-דומיין לדפי סיני: go.sinai-jewelry.com
 
-## מה מבקשים
-להוסיף תת-דומיין אחד לדפי הנחיתה של הקמפיין בגוגל. האתר הראשי (sinai-jewelry.com ו-www) לא משתנה.
+מצב הדומיין (נבדק 21.12 10:05): ה-DNS של sinai-jewelry.com מנוהל ב-GoDaddy
+(ns61/ns62.domaincontrol.com). האתר עצמו יושב ב-Vercel (76.76.21.21). הרשומה go עדיין לא קיימת.
+תת-הדומיין החדש לא נוגע באתר הקיים - רק רשומה אחת נוספת.
 
-**תת-הדומיין (ראשי 21.12 09:50, שם כללי - גם לדפים עתידיים):** `go.sinai-jewelry.com`
+## א. רשומות DNS - למנהל הדומיין (להעתקה, שורה לכל רשומה)
 
-## איזו רשומה להוסיף
-בניהול ה-DNS של הדומיין (אצל הרשם או אצל ספק ה-DNS, למשל GoDaddy / Namecheap / Cloudflare / ספק האחסון של האתר):
+ב-GoDaddy: My Products → Domain → DNS → Add New Record.
 
-| סוג | שם (Host) | ערך (Points to) | TTL |
-|---|---|---|---|
-| CNAME | `go` | `yahavmor.github.io` | ברירת מחדל (או 3600) |
+| סוג  | שם (Name/Host)                       | יעד (Value/Points to)            | TTL          |
+|------|--------------------------------------|----------------------------------|--------------|
+| CNAME | go                                   | yahavmor.github.io               | 1 Hour (ברירת מחדל) |
+| TXT   | _github-pages-challenge-yahavmor     | קוד האימות מ-GitHub (ראו ב')     | 1 Hour       |
 
-- רשומת CNAME אחת בלבד. לא להוסיף רשומות A לתת-הדומיין הזה.
-- ב-Cloudflare: מצב "DNS only" (ענן אפור), לא Proxied, כדי שגוגל-פייג'ס ינפיק תעודת HTTPS.
-- אין צורך לשנות NS, MX או כל רשומה אחרת של הדומיין.
+שורות להעתקה:
 
-## מה קורה אחרי זה (בצד שלנו, לא של מנהל הדומיין)
-1. הדפים מתפרסמים ב-GitHub Pages בריפו נפרד (כמו האתר שלנו ב-funnel.digitalonline.co.il, שגם הוא GitHub Pages עם CNAME ל-yahavmor.github.io). ריפו אחד של GitHub Pages תומך בדומיין מותאם אחד, לכן הדפים של סיני יושבים בריפו משלהם. יהב אישר ריפו חדש (21.12 09:50).
-   **הריפו ליצירה (יהב, בחשבון yahavmor):** שם `sinai-pages`, פרטי (private) או ציבורי - שניהם עובדים עם Pages, ברירת מחדל ציבורי; ענף `main`; בלי תבנית. אחרי היצירה: Settings → Pages → Source: Deploy from a branch, Branch: main, folder: / (root); Custom domain: `go.sinai-jewelry.com`; Enforce HTTPS. בשורש הריפו צריך קובץ `CNAME` עם השורה `go.sinai-jewelry.com` (הבנייה מוסיפה אותו עם הדפים).
-2. בהגדרות ה-Pages של הריפו מזינים `go.sinai-jewelry.com` כ-Custom domain ומסמנים Enforce HTTPS (התעודה מונפקת אוטומטית, עד שעה אחרי שה-DNS מתעדכן).
-3. בדיקה: `https://go.sinai-jewelry.com/engagement.html` נפתח עם מנעול.
+    CNAME   go                                   yahavmor.github.io
+    TXT     _github-pages-challenge-yahavmor     <קוד אימות - יהב מעביר בזום>
 
-## זמנים
-עדכון DNS בדרך כלל תוך דקות, לעיתים עד 24 שעות. אפשר לבקש ממנהל הדומיין לשלוח צילום מסך של הרשומה אחרי ההוספה.
+הערות:
+- ה-CNAME הוא הרשומה היחידה שחובה. בלי Proxy/CDN (ב-GoDaddy אין כזה, פשוט רשומה רגילה).
+- אם GoDaddy כבר מציג רשומה בשם go (לא אמור) - לערוך אותה במקום להוסיף.
+- ה-TXT הוא אימות בעלות של GitHub Pages על הדומיין (מומלץ, לא חובה): מונע ממישהו אחר
+  "לתפוס" תתי-דומיין של sinai-jewelry.com ב-GitHub Pages. את הקוד רואה רק יהב:
+  github.com → Settings → Pages → Add a domain → sinai-jewelry.com → GitHub מציג שם רשומה וקוד.
+  אם לא עושים אימות - פשוט לדלג על שורת ה-TXT.
+- הפצה: בדרך כלל דקות, עד שעה.
 
-## הערות
-- הקבצים שיעלו: engagement.html, engagement-price.html, wedding.html, privacy.html (שמות סופיים ייקבעו עם בן). דפים עתידיים (מתנות, לעצמן) ייכנסו לאותו ריפו ולאותה רשומה.
-- עד שהדפים עולים לתת-הדומיין, הטיוטות נבדקות רק בקישורי התצוגה הפרטיים.
+## ב. הריפו ב-GitHub (יהב) - מה ליצור
+
+חשבון: yahavmor (אותו חשבון של funnel.digitalonline.co.il, כי היעד הוא yahavmor.github.io).
+
+1. ריפו חדש: שם **sinai-pages**, Public (GitHub Pages בחינם דורש Public בחשבון אישי),
+   בלי README/.gitignore/License (נדחוף תוכן מוכן).
+2. אחרי היצירה: לחבר אותו לסשן (add_repo) או לכתוב לי שנוצר - אני דוחף את תוכן
+   claude/b169/sinai-pages/ לענף main (כולל קובץ CNAME עם go.sinai-jewelry.com).
+3. Settings → Pages: Source = Deploy from a branch, Branch = main, Folder = / (root).
+4. באותו מסך: Custom domain = go.sinai-jewelry.com → Save. (אפשר לפני שהרשומה קיימת;
+   GitHub יראה "DNS check" עד שה-CNAME מתפשט.)
+5. כשהבדיקה ירוקה: לסמן Enforce HTTPS (התעודה מגיעה תוך דקות עד שעה).
+6. אופציונלי (לאימות ה-TXT): Settings (של החשבון) → Pages → Add a domain → sinai-jewelry.com.
+
+## ג. תוכן הריפו (מוכן ב-claude/b169/sinai-pages/, נבנה ע"י mk_repo.py)
+
+    engagement.html         https://go.sinai-jewelry.com/engagement.html
+    engagement-price.html   https://go.sinai-jewelry.com/engagement-price.html
+    wedding.html            https://go.sinai-jewelry.com/wedding.html
+    privacy.html            מדיניות פרטיות (טיוטה - לאישור מלי)
+    index.html              מפנה ל-engagement.html
+    CNAME                   go.sinai-jewelry.com (לא למחוק - בלעדיו הדומיין מתנתק)
+    .nojekyll
+
+הדפים כרגע טיוטה (noindex, מקומות שמורים לתמונות, לטלפון ולתנאי ההטבה). דפים עתידיים
+(מתנות, לעצמן) נכנסים לאותו ריפו ולאותה רשומה, בלי שינוי DNS.
+
+## ד. בדיקה אחרי הזום
+
+    curl -sI https://go.sinai-jewelry.com/engagement.html | head -1   → HTTP/2 200

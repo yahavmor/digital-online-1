@@ -31,6 +31,7 @@
 - mk_pages.py - המחולל (python3 claude/b169/mk_pages.py). mk_art.py - עותקי התצוגה לארטיפקטים.
 - privacy.html - טיוטת מדיניות פרטיות (נוצרת מאותו מחולל).
 - subdomain_setup.md - הוראה למנהל/ת הדומיין של sinai-jewelry.com: go.sinai-jewelry.com (ראשי 09:50), רשומת CNAME ל-yahavmor.github.io, ריפו Pages חדש sinai-pages (יהב אישר).
+- mk_repo.py - בונה את sinai-pages/ (תוכן הריפו החדש: engagement/engagement-price/wedding/privacy, index, CNAME, .nojekyll). עודכן 21.12 10:05 יחד עם ההוראה (DNS ב-GoDaddy, שורות להעתקה, TXT אימות אופציונלי).
 - shot_*_mobile.png - צילומי מסך במובייל (390x780, פי 2).
 
 ## בדיקה (21.12, Playwright 390x780)
