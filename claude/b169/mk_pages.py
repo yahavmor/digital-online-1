@@ -7,7 +7,8 @@
 #  מדידה לכל פעולה (track): form_submit, wa_click, call_click - בטיוטה רק dataLayer/console; TRACK_HOOK ריק עד "מאשר".
 #  המספר לוואטסאפ ולחיוג: PHONE ריק = מקום שמור (הכפתורים מודיעים "המספר יתווסף").
 # הכותרות לפי הראשי 21.12 09:20 (התדריך עצמו בפרויקט של הראשי, לא בגיט).
-# הרצה: python3 claude/b169/mk_pages.py  -> כותב את שלושת הקבצים לתיקייה הזו.
+# ראשי 21.12 09:50: בתחתית כל דף שורה אחת - שם העסק, כתובת (מקום שמור עד שמלי מאשרת) וקישור למדיניות פרטיות (privacy.html - טיוטה שלנו, "לאישור מלי").
+# הרצה: python3 claude/b169/mk_pages.py  -> כותב את שלושת הדפים ואת privacy.html לתיקייה הזו.
 import os, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +50,8 @@ PAGES = {
 CTA = "אני רוצה לקבל את ההטבה ולצפות בטבעות"
 NO_COMMIT = "ללא התחייבות לרכישה. נחזור אליכם להתאמה אישית."
 APPROVE = "לאישור מלי"
+BIZ = "תכשיטי סיני"
+ADDRESS = "בורסת היהלומים, רמת גן (כתובת מלאה - לאישור מלי)"
 TERMS_PLACEHOLDER = "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 
 # 3 שורות אמון קצרות. בלי ותק, תעודות או ביקורות עד שהם מאומתים.
@@ -112,6 +115,7 @@ input{{width:100%;border:1px solid var(--line);border-radius:12px;background:#ff
 .bar a{{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 8px;text-decoration:none;font-weight:700;font-size:16px}}
 .bar .w{{background:var(--wa);color:#fff}} .bar .c{{background:var(--ink);color:#fff}}
 footer{{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}}
+footer a{{color:var(--muted)}}
 @media (min-width:600px){{ .draft{{margin:0 0 8px;border-radius:0 0 10px 10px}} .bar{{display:none}} body{{padding-bottom:24px}} }}
 @media (prefers-reduced-motion:reduce){{ .toast,.btn{{transition:none}} }}
 </style>
@@ -170,7 +174,7 @@ footer{{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}}
     </div>
   </section>
 
-  <footer>תכשיטי סיני · בורסת היהלומים · פגישות בתיאום מראש</footer>
+  <footer>{biz} · {address} · <a href="privacy.html" id="privacyLink">מדיניות פרטיות</a></footer>
 </div>
 
 <!-- פס תחתון קבוע במובייל -->
@@ -233,7 +237,7 @@ def build(name, p):
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
         offer=html.escape(p["offer"]), img=html.escape(p["img"]), approve=html.escape(APPROVE),
         terms=html.escape(TERMS_PLACEHOLDER), cta=html.escape(CTA), nocommit=html.escape(NO_COMMIT),
-        trust_html=trust_html, phone=PHONE, hook=TRACK_HOOK, slug=p["slug"],
+        trust_html=trust_html, biz=html.escape(BIZ), address=html.escape(ADDRESS), phone=PHONE, hook=TRACK_HOOK, slug=p["slug"],
         wa_msg=WA_MSG.format(what=p["what"]).replace("'", "\\'"),
     )
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
@@ -241,6 +245,48 @@ def build(name, p):
     print("wrote", name, len(out), "bytes")
 
 
+PRIVACY = """<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מדיניות פרטיות | {biz}</title>
+<style>
+body{{margin:0;background:#f7f3ee;color:#1f1b17;font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6;padding:16px}}
+main{{max-width:560px;margin:0 auto}} h1{{font-size:24px;margin:8px 0 4px}} h2{{font-size:17px;margin:18px 0 4px}} p{{margin:6px 0}}
+.badge{{display:inline-block;font-size:12px;background:#fff;border:1px solid #d9b96f;color:#7d5f2a;border-radius:999px;padding:2px 10px;margin-bottom:10px}}
+a{{color:#7d5f2a}}
+</style>
+</head>
+<body><main>
+<span class="badge">⏳ טיוטה - לאישור מלי</span>
+<h1>מדיניות פרטיות</h1>
+<p>{biz}, {address}.</p>
+<h2>אילו פרטים נאספים</h2>
+<p>בדפי הנחיתה שלנו נאספים רק הפרטים שאתם מוסרים בטופס: שם ומספר טלפון. בנוסף נשמרים נתוני שימוש כלליים בדף (כניסות ולחיצות), בלי זיהוי אישי, לצורך מדידת הפרסום.</p>
+<h2>למה משתמשים בהם</h2>
+<p>כדי לחזור אליכם בטלפון או בוואטסאפ, להתאים לכם טבעת ולהעביר את ההטבה שביקשתם. הפרטים לא נמכרים ולא מועברים לגורם אחר, למעט ספקי שירות שמפעילים עבורנו את הטופס ואת המדידה (למשל Google), ורק לצורך הזה.</p>
+<h2>כמה זמן נשמרים</h2>
+<p>כל עוד אנחנו בקשר איתכם, או עד שתבקשו למחוק אותם.</p>
+<h2>הזכויות שלכם</h2>
+<p>אפשר לבקש בכל עת לעיין בפרטים שנשמרו עליכם, לתקן אותם או למחוק אותם, ולבקש שלא נחזור אליכם - בפנייה אלינו בוואטסאפ או בטלפון (המספר יופיע בדף), או במייל (כתובת - לאישור מלי).</p>
+<h2>קבצי עוגיות ומדידה</h2>
+<p>הדף משתמש בכלי מדידה של גוגל לצורך מדידת הפרסום. אפשר לחסום עוגיות בהגדרות הדפדפן.</p>
+<p style="margin-top:18px;font-size:13px;color:#6b625a">עודכן: דצמבר 2026 · <a href="javascript:history.back()">חזרה לדף</a></p>
+</main></body>
+</html>
+"""
+
+
+def build_privacy():
+    out = PRIVACY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS))
+    with open(os.path.join(HERE, "privacy.html"), "w", encoding="utf-8") as fh:
+        fh.write(out)
+    print("wrote privacy.html", len(out), "bytes")
+
+
 if __name__ == "__main__":
     for n, p in PAGES.items():
         build(n, p)
+    build_privacy()
