@@ -249,18 +249,29 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     var d={event:'sinai_'+act, page:PAGE, audience:AUD, ts:new Date().toISOString()};
     if(extra) for(var k in extra) d[k]=extra[k];
     window.dataLayer.push(d);
-    /* אירועי גוגל (שמות מדויקים, רק שם הדף והקהל): generate_lead, whatsapp_click, phone_click - ל-dataLayer (Tag Manager) ול-gtag (ישיר) */
+    /* אירועי גוגל (שמות מדויקים, רק שם הדף והקהל): whatsapp_click, phone_click - ל-dataLayer (Tag Manager) ול-gtag (ישיר).
+       generate_lead נשלח מדף התודה (leadEvent) - התג אוגר אירועים כ-5 שניות, ובמעבר דף הוא עלול ללכת לאיבוד */
     try{
-      var GA={form_submit:'generate_lead', wa_click:'whatsapp_click', call_click:'phone_click'}[act];
+      var GA={wa_click:'whatsapp_click', call_click:'phone_click'}[act];
       if(GA){
         window.dataLayer.push({event:GA, page:PAGE, audience:AUD});
         if(T.google&&window.gtag) gtag('event',GA,{page:PAGE,audience:AUD});
-        if(T.meta&&window.fbq) fbq('track', act==='form_submit'?'Lead':'Contact', {content_name:GA});
+        if(T.meta&&window.fbq) fbq('track','Contact',{content_name:GA});
       }
       if(T.google&&window.gtag&&ADS[act]) gtag('event','conversion',{send_to:ADS[act]});
     }catch(e){}
     if(HOOK){ try{ navigator.sendBeacon(HOOK, JSON.stringify(d)); }catch(e){} }
     else if(window.console) console.log('track', d);  /* טיוטה: אין שליחה */
+  }
+  /* generate_lead: נקרא בדף התודה, פעם אחת לכל ליד (lid), עם שם הדף שממנו הגיע הטופס והקהל - בלי פרטים אישיים */
+  function leadEvent(from, lid){
+    try{ if(lid&&sessionStorage.getItem('sinai_lead_'+lid)) return; if(lid) sessionStorage.setItem('sinai_lead_'+lid,'1'); }catch(e){}
+    try{
+      window.dataLayer.push({event:'generate_lead', page:from, audience:AUD});
+      if(T.google&&window.gtag) gtag('event','generate_lead',{page:from,audience:AUD});
+      if(T.meta&&window.fbq) fbq('track','Lead',{content_name:'generate_lead'});
+      if(T.google&&window.gtag&&ADS.form_submit) gtag('event','conversion',{send_to:ADS.form_submit});
+    }catch(e){}
   }
   var toast=document.getElementById('toast'), tt;
   function say(m){ toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on');},2200); }
@@ -308,9 +319,10 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     var lead={lid:id, ts:new Date().toISOString(), audience:AUD, page:PAGE, name:n, phone:p,
       utm_source:qs('utm_source'), utm_medium:qs('utm_medium'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content'), utm_term:qs('utm_term'),
       gclid:qs('gclid'), fbclid:qs('fbclid'), ref:document.referrer||'', ua:navigator.userAgent.slice(0,160)};
-    track('form_submit', {plen:p.length, lid:id});  /* בלי השם והטלפון עצמם */
+    track('form_submit', {plen:p.length, lid:id});  /* בלי השם והטלפון עצמם; generate_lead נשלח בדף התודה */
     btn.disabled=true; btn.textContent='שולחים...';
-    function go(){ location.href=THANKS_URL+'?p='+encodeURIComponent(PAGE)+'&lid='+id; }
+    var gone=false;
+    function go(){ if(gone) return; gone=true; location.href=THANKS_URL+'?p='+encodeURIComponent(PAGE)+'&lid='+id; }
     if(!FORM_HOOK){ if(window.console) console.log('lead (draft, not sent)', lead); go(); return; }
     var body=JSON.stringify(lead), sent=false;
     try{ sent=navigator.sendBeacon(FORM_HOOK, new Blob([body],{type:'text/plain'})); }catch(err){}
