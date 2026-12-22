@@ -12,11 +12,19 @@ FILES = {
     "sinai_wedding.html": "wedding.html",
     "sinai_selfgift.html": "self-gift.html",
     "sinai_gift.html": "gift.html",
+    "sinai_thanks_engagement.html": "thanks-engagement.html",
+    "sinai_thanks_wedding.html": "thanks-wedding.html",
+    "sinai_thanks_selfgift.html": "thanks-self-gift.html",
+    "sinai_thanks_gift.html": "thanks-gift.html",
     "privacy.html": "privacy.html",
 }
 os.makedirs(OUT, exist_ok=True)
 for src, dst in FILES.items():
     shutil.copyfile(os.path.join(HERE, src), os.path.join(OUT, dst))
+# התמונות (גרסה 5): זמנית מהאתר שלה, עד שמלי שולחת מקור
+img_out = os.path.join(OUT, "img"); os.makedirs(img_out, exist_ok=True)
+for f in os.listdir(os.path.join(HERE, "img")):
+    shutil.copyfile(os.path.join(HERE, "img", f), os.path.join(img_out, f))
 open(os.path.join(OUT, "CNAME"), "w").write(DOMAIN + "\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
@@ -27,6 +35,7 @@ open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
 open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(
     "# sinai-pages\n\nדפי נחיתה של תכשיטי סיני, מוגשים ב-GitHub Pages בכתובת https://" + DOMAIN + "/\n\n"
     "- engagement.html - טבעת אירוסין\n- engagement-price.html - טבעת אירוסין בתקציב\n- wedding.html - טבעות נישואין\n"
-    "- privacy.html - מדיניות פרטיות (טיוטה)\n- CNAME - תת-הדומיין (לא למחוק)\n\n"
+    "- self-gift.html - תכשיט לעצמך\n- gift.html - מתנה לאישה\n- thanks-*.html - דפי תודה לפי קהל\n"
+    "- privacy.html - מדיניות פרטיות (טיוטה)\n- img/ - לוגו ותמונות (זמנית מהאתר של תכשיטי סיני)\n- CNAME - תת-הדומיין (לא למחוק)\n\n"
     "המקור והבנייה: digital-online-1/claude/b169 (mk_pages.py, mk_repo.py). לא לערוך כאן ידנית.\n")
 print("OK ->", OUT, sorted(os.listdir(OUT)))

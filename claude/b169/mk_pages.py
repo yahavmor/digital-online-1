@@ -1,115 +1,117 @@
 #!/usr/bin/env python3
-# ב169 - תכשיטי סיני: דפים מקדימים לגוגל (טיוטות לבדיקה, לא מקושרים, הטופס לא שולח).
-# גרסה 2 (ראשי 21.12 09:35, בקשות בן): דף קצר וממיר - מעט מידע, הרבה רצון לפנות.
-#  מסך ראשון במובייל בלי גלילה: תמונה (מקום שמור), כותרת, שורה אחת (ההצעה), כפתורים (פרטים / וואטסאפ / חיוג).
-#  מתחת להצעה: "כל הפרטים בשיחה קצרה איתנו" + קישור קטן "תנאי ההטבה" (נוסח ממלי - מקום שמור).
-#  טופס: שם וטלפון בלבד + הכפתור והשורה מהתדריך. 3 שורות אמון קצרות "לאישור מלי". עד 3 תמונות. פס תחתון קבוע: וואטסאפ + חיוג.
-#  מדידה לכל פעולה (track): form_submit, wa_click, call_click - בטיוטה רק dataLayer/console; TRACK_HOOK ריק עד "מאשר".
-# ראשי 21.12 09:50: בתחתית כל דף שורה אחת - שם העסק, כתובת (מקום שמור) וקישור למדיניות פרטיות (privacy.html, "לאישור מלי").
-# גרסה 3 (21.12 12:30, האסטרטגיה החדשה של בן: גוגל מוביל, מטא לרימרקטינג למבקרי הדפים):
-#  - שני דפים נוספים יוצאים מההקפאה: פינוק עצמי לנשים (sinai_selfgift) ומתנה לאישה (sinai_gift) - עם מקומות שמורים
-#    למוצרים, מחירים ותמונות אמיתיים ממלי. בלי מוצרים, מחירים, מבצעים או ביקורות מומצאים.
-#  - בכל הדפים: מקום לפיקסל של מטא (META_PIXEL_ID) ולתג של גוגל (GOOGLE_TAG_ID). ריקים = לא נטען כלום.
-#    כשיוזנו: PageView/page_view בטעינה, Lead/generate_lead בשליחת הטופס, Contact/contact בלחיצה על וואטסאפ או חיוג.
-#  - כפתורי וואטסאפ וחיוג בראש כל דף (ובפס התחתון) למלי וליהודה: PHONES. שני מספרים = בחירה קטנה (מלי / יהודה);
-#    מספר אחד = ישר אליו; אף מספר (טיוטה) = הודעה "המספר יתווסף".
-#  - מדיניות הפרטיות: סעיף רימרקטינג ועוגיות (מטא וגוגל, איך מבטלים).
-# הרצה: python3 claude/b169/mk_pages.py  -> כותב את 5 הדפים ואת privacy.html לתיקייה הזו.
+# ב169 - תכשיטי סיני: דפים מקדימים לגוגל (טיוטות לבדיקה, לא מקושרות, noindex).
+# גרסה 5 (22.12, בקשת בן דרך יהב: לשדרג לפני שעולים, לא מוציאים כסף על קמפיין עד שהדפים ממירים).
+#  המבנה לכל 5 הדפים (השראה מדף מתחרה - מבנה בלבד, בלי טקסט, תמונות או עיצוב משם):
+#  1. לוגו בראש (מהאתר שלה, רקע שחור). 2. מסך ראשון: משפטי כוח וביטחון + טופס מיד (שם וטלפון).
+#  3. כפתור ראשי "לתיאום שיחת ייעוץ", משני "לקטלוג" -> גלריה בתוך הדף. 4. וואטסאפ וטלפון בכל דף (ראש, פס תחתון).
+#  5. מתחת לטופס: "אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות".
+#  6. מחירי יצרן, ניקיון לכל החיים, שינוי מידה לכל החיים - מסומנים "לאישור מלי". 7. תמונות גדולות - זמנית מהאתר שלה (img/).
+#  8. תחתית: כתובת (מקום שמור - לא נמצאה באתר), שעות מהאתר, ניווט, "כל הזכויות שמורות". 9. סריף עברי, שחור/שמנת/זהב.
+#  מגרסה 4 (נשאר): דפי תודה לכל קהל (sinai_thanks_*.html), קליטת לידים ל-FORM_HOOK (ריק = טיוטה), אירועי מדידה.
+# הרצה: python3 claude/b169/mk_pages.py  -> כותב 5 דפים, 4 דפי תודה ו-privacy.html לתיקייה הזו. התמונות: img/.
 import os, html, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# מקומות שמורים - המספרים ממלי ויהודה (ספרות בלבד, בינלאומי: 9725XXXXXXX). יהב מעביר אחרי הפגישה.
+# מקומות שמורים - המספרים ממלי ויהודה (ספרות בלבד, בינלאומי: 9725XXXXXXX). יהב מעביר.
 PHONES = {"mali": "", "yehuda": ""}
 NAMES = {"mali": "מלי", "yehuda": "יהודה"}
-TRACK_HOOK = ""      # ריק בטיוטה. בגרסה הסופית: הוק Make (התראה למלי וליהודה), רק אחרי "מאשר".
-META_PIXEL_ID = ""   # מקום שמור - פיקסל מטא של מלי (רימרקטינג). יגיע אחרי הגישות.
-GOOGLE_TAG_ID = ""   # מקום שמור - תג גוגל (G-XXXX או AW-XXXX). יגיע אחרי הגישות.
-WA_MSG = "היי, הגעתי מהדף של {what} ואשמח לפרטים"
+TRACK_HOOK = ""      # ריק בטיוטה. הוק מדידה (התראה), רק אחרי "מאשר".
+META_PIXEL_ID = ""   # מקום שמור - פיקסל מטא של מלי. ריק = לא נטען.
+GOOGLE_TAG_ID = ""   # מקום שמור - תג גוגל (G-XXXX או AW-XXXX). ריק = לא נטען.
+FORM_HOOK = ""       # כתובת קליטת הלידים (Apps Script של הגיליון, lead_sheet.gs). ריק = טיוטה, הטופס לא שולח.
+SITE_URL = "https://sinai-jewelry.com"   # האתר - קישור רק בדף התודה.
+INSTAGRAM_URL = "https://www.instagram.com/sinai_diamond_jeweller_/"   # מהאתר שלה - קישור רק בדף התודה.
+ADS_LABELS = {"form_submit": "", "wa_click": "", "call_click": ""}  # תוויות המרה Google Ads (AW-XXXX/yyyy). ריק = בלי.
+WA_MSG = "היי, הגעתי מהדף של {what} ואשמח לתאם שיחת ייעוץ"
+IMG = "img/"         # התמונות (זמנית מהאתר שלה; עד שמלי שולחת מקור)
+
+BIZ = "תכשיטי סיני"
+APPROVE = "לאישור מלי"
+ADDRESS = "בורסת היהלומים, רמת גן"          # הכתובת המדויקת (בניין, קומה) לא נמצאה באתר שלה - מקום שמור
+ADDRESS_NOTE = "הכתובת המדויקת (בניין וקומה) - " + APPROVE
+HOURS = "א'-ה' 10:00-21:00 · שישי-שבת סגור"  # מהאתר שלה (sinai-jewelry.com, תחתית הדף)
+NAV_URL = "https://www.google.com/maps/search/?api=1&query=" + "תכשיטי+סיני+בורסת+היהלומים+רמת+גן"
+PRIMARY = "לתיאום שיחת ייעוץ"
+SECONDARY = "לקטלוג"
+AFTER_FORM = "אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות."
+NO_COMMIT = "ללא התחייבות לרכישה."
+# סעיף 6 - כולם "לאישור מלי"
+PROMISES = ["מחירי יצרן - ישירות מהסדנה, בלי מתווכים", "ניקוי לכל החיים", "שינוי מידה לכל החיים"]
+TERMS_PLACEHOLDER = "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
+PRODUCT_SLOTS = 3
+PHOTO_NOTE = "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
 
 PAGES = {
     "sinai_engagement.html": {
-        "slug": "engagement",
-        "title": "טבעת אירוסין | תכשיטי סיני",
-        "kicker": "טבעות אירוסין · בורסת היהלומים",
+        "slug": "engagement", "audience": "engagement",
+        "title": "טבעת אירוסין | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "הטבעת שתלווה את הרגע החשוב בחייכם.",
-        "offer": "סקיצה אישית לפני הייצור + ניקוי ושינוי מידה חינם לכל החיים.",
-        "has_offer": True,
-        "img": "תמונה אמיתית של טבעת אירוסין (ממלי)",
-        "what": "טבעות האירוסין",
-        "cta": "אני רוצה לקבל את ההטבה ולצפות בטבעות",
-        "gallery": ["טבעת 1", "טבעת 2", "טבעת 3"],
+        "power": ["עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בקצב שלכם, בלי לחץ", "סקיצה אישית לפני הייצור"],
+        "offer": "סקיצה אישית לפני הייצור + ניקוי ושינוי מידה חינם לכל החיים.", "has_offer": True,
+        "what": "טבעות האירוסין", "hero": "hero-ring.jpg", "hero_alt": "טבעת אירוסין",
+        "gallery": ["collection.jpg", "pendant.jpg", "earrings.jpg", "necklace.jpg", "bracelet.jpg"],
+        "gallery_title": "מהקטלוג",
     },
     "sinai_engagement_price.html": {
-        "slug": "engagement-price",
-        "title": "טבעת אירוסין בתקציב שלכם | תכשיטי סיני",
-        "kicker": "טבעות אירוסין · בורסת היהלומים",
+        "slug": "engagement-price", "audience": "engagement",
+        "title": "טבעת אירוסין בתקציב שלכם | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "טבעת אירוסין מרשימה, בתקציב שמתאים לכם.",
-        "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.",
-        "has_offer": True,
-        "img": "תמונה אמיתית של טבעת אירוסין (ממלי)",
-        "what": "טבעת אירוסין בתקציב",
-        "cta": "אני רוצה לקבל את ההטבה ולצפות בטבעות",
-        "gallery": ["טבעת 1", "טבעת 2", "טבעת 3"],
+        "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "שיחה קצרה, בלי התחייבות"],
+        "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
+        "what": "טבעת אירוסין בתקציב", "hero": "hero-ring.jpg", "hero_alt": "טבעת אירוסין",
+        "gallery": ["collection.jpg", "pendant.jpg", "earrings.jpg", "necklace.jpg", "bracelet.jpg"],
+        "gallery_title": "מהקטלוג",
     },
     "sinai_wedding.html": {
-        "slug": "wedding",
-        "title": "טבעות נישואין | תכשיטי סיני",
-        "kicker": "טבעות נישואין · בורסת היהלומים",
+        "slug": "wedding", "audience": "wedding",
+        "title": "טבעות נישואין | תכשיטי סיני", "kicker": "טבעות נישואין · בורסת היהלומים",
         "h1": "שתי טבעות. התחלה אחת.",
-        "offer": "הטבה ברכישת זוג טבעות נישואין, לזוגות שמשאירים פרטים בדף.",
-        "has_offer": True,
-        "img": "תמונה אמיתית של זוג טבעות נישואין (ממלי)",
-        "what": "טבעות הנישואין",
-        "cta": "אני רוצה לקבל את ההטבה ולצפות בטבעות",
-        "gallery": ["טבעת 1", "טבעת 2", "טבעת 3"],
+        "power": ["זוג טבעות שמתאימות לכם, ואחת לשנייה", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בקצב שלכם"],
+        "offer": "הטבה ברכישת זוג טבעות נישואין, לזוגות שמשאירים פרטים בדף.", "has_offer": True,
+        "what": "טבעות הנישואין", "hero": "collection.jpg", "hero_alt": "טבעות ותכשיטים",
+        "gallery": ["hero-ring.jpg", "pendant.jpg", "bracelet.jpg", "earrings.jpg", "necklace.jpg"],
+        "gallery_title": "מהקטלוג",
     },
-    # גרסה 3 - יצאו מההקפאה. ההצעה, המוצרים, המחירים והתמונות: רק ממלי.
     "sinai_selfgift.html": {
-        "slug": "self-gift",
-        "title": "תכשיט לעצמך | תכשיטי סיני",
-        "kicker": "תכשיטים לנשים · בורסת היהלומים",
+        "slug": "self-gift", "audience": "selfgift",
+        "title": "תכשיט לעצמך | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "התכשיט שאת קונה לעצמך.",
-        "offer": "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.",
-        "has_offer": False,
-        "img": "תמונה אמיתית של תכשיט מהסדנה (ממלי)",
-        "what": "התכשיטים לנשים",
-        "cta": "אני רוצה לראות את הדגמים ולקבל פרטים",
-        "gallery": ["תכשיט 1", "תכשיט 2", "תכשיט 3"],
-        "products": True,
+        "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בלי לחץ"],
+        "offer": "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
+        "what": "התכשיטים לנשים", "hero": "necklace.jpg", "hero_alt": "שרשרת יהלום",
+        "gallery": ["bracelet.jpg", "earrings.jpg", "pendant.jpg", "collection.jpg", "hero-ring.jpg"],
+        "gallery_title": "הדגמים", "products": True,
     },
     "sinai_gift.html": {
-        "slug": "gift",
-        "title": "מתנה לאישה | תכשיטי סיני",
-        "kicker": "מתנה לאישה · בורסת היהלומים",
+        "slug": "gift", "audience": "gift",
+        "title": "מתנה לאישה | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה שהיא תזכור. אנחנו נעזור לבחור.",
-        "offer": "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.",
-        "has_offer": False,
-        "img": "תמונה אמיתית של תכשיט מתנה (ממלי)",
-        "what": "המתנות לאישה",
-        "cta": "עזרו לי לבחור מתנה",
-        "gallery": ["תכשיט 1", "תכשיט 2", "תכשיט 3"],
-        "products": True,
+        "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
+        "offer": "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
+        "what": "המתנות לאישה", "hero": "pendant.jpg", "hero_alt": "תליון יהלום",
+        "gallery": ["earrings.jpg", "necklace.jpg", "bracelet.jpg", "collection.jpg", "hero-ring.jpg"],
+        "gallery_title": "הדגמים", "products": True,
     },
 }
 
-NO_COMMIT = "ללא התחייבות לרכישה. נחזור אליכם להתאמה אישית."
-APPROVE = "לאישור מלי"
-BIZ = "תכשיטי סיני"
-ADDRESS = "בורסת היהלומים, רמת גן (כתובת מלאה - לאישור מלי)"
-TERMS_PLACEHOLDER = "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
+THANKS = {
+    "engagement": {"file": "sinai_thanks_engagement.html", "repo": "thanks-engagement.html",
+                   "kicker": "טבעות אירוסין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות האירוסין",
+                   "offer": "ההטבה לטבעת האירוסין שמורה לכם: סקיצה אישית לפני הייצור + ניקוי ושינוי מידה חינם לכל החיים.", "img": "hero-ring.jpg"},
+    "wedding": {"file": "sinai_thanks_wedding.html", "repo": "thanks-wedding.html",
+                "kicker": "טבעות נישואין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות הנישואין",
+                "offer": "ההטבה ברכישת זוג טבעות נישואין שמורה לכם.", "img": "collection.jpg"},
+    "selfgift": {"file": "sinai_thanks_selfgift.html", "repo": "thanks-self-gift.html",
+                 "kicker": "תכשיטים לנשים · בורסת היהלומים", "you": "אלייך", "plural": False, "what": "התכשיטים לנשים",
+                 "offer": "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ואת הדגמים שביקשת.", "img": "necklace.jpg"},
+    "gift": {"file": "sinai_thanks_gift.html", "repo": "thanks-gift.html",
+             "kicker": "מתנה לאישה · בורסת היהלומים", "you": "אליך", "plural": False, "what": "המתנות לאישה",
+             "offer": "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ועוזרים לבחור.", "img": "pendant.jpg"},
+}
+THANKS_BY_AUDIENCE = {k: v["repo"] for k, v in THANKS.items()}
 
-# 3 שורות אמון קצרות. בלי ותק, תעודות או ביקורות עד שהם מאומתים.
-TRUST = [
-    "זוג צורפים שמעצב ומייצר בעצמו",
-    "ניקוי ושינוי מידה חינם, לכל החיים",
-    "מחיר יצרן, פגישה פרטית בבורסה",
-]
-
-# מקומות שמורים לדגמים (דפי פינוק עצמי ומתנה). שם, מחיר ותמונה - רק ממלי. לא ממציאים.
-PRODUCT_SLOTS = 3
-
-TEMPLATE = """<!doctype html>
+HEAD = """<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -117,163 +119,296 @@ TEMPLATE = """<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
-<!-- ב169 גרסה 3: מקום לתגי המדידה. המזהים ב-mk_pages.py (META_PIXEL_ID, GOOGLE_TAG_ID); ריקים = לא נטען כלום. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&display=swap">
+<!-- תגי המדידה: המזהים ב-mk_pages.py (META_PIXEL_ID, GOOGLE_TAG_ID); ריקים = לא נטען כלום. -->
 <script>
 window.SINAI_TAGS={{meta:'{meta_id}', google:'{google_id}'}};
 window.dataLayer=window.dataLayer||[];
 (function(T){{
-  if(T.google){{ /* תג גוגל (Google Ads / GA4) */
-    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+T.google; document.head.appendChild(s);
-    window.gtag=function(){{window.dataLayer.push(arguments);}}; gtag('js',new Date()); gtag('config',T.google);
-  }}
-  if(T.meta){{ /* פיקסל מטא - רימרקטינג למבקרי הדף */
-    !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+  if(T.google){{ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+T.google; document.head.appendChild(s);
+    window.gtag=function(){{window.dataLayer.push(arguments);}}; gtag('js',new Date()); gtag('config',T.google); }}
+  if(T.meta){{ !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init',T.meta); fbq('track','PageView');
-  }}
+    fbq('init',T.meta); fbq('track','PageView'); }}
 }})(window.SINAI_TAGS);
 </script>
 <style>
-/* ב169 גרסה 3 - תבנית אחת לכל הדפים. מובייל קודם, מסך ראשון בלי גלילה, פס תחתון קבוע. */
+/* ב169 גרסה 5 - שחור, שמנת, זהב עדין. סריף עברי לכותרות, הרבה רווח. מובייל קודם. */
 :root{{
-  --bg:#f7f3ee; --paper:#fffdfa; --ink:#1f1b17; --muted:#6b625a; --line:#e3d9cd;
-  --gold:#9c7a3c; --gold-deep:#7d5f2a; --accent-bg:#f1e7d6; --ok:#2f6b46; --wa:#25855a;
-  --display:"Frank Ruhl Libre", "David Libre", Georgia, serif;
-  --body:"Heebo", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --bg:#f4eee4; --paper:#fbf8f2; --ink:#17140f; --black:#0e0c0a; --black-2:#1a1612; --muted:#6f665b; --line:#e1d7c6;
+  --gold:#b8955a; --gold-deep:#8d7040; --gold-pale:#e9dcc3; --cream:#f4eee4;
+  --display:"Frank Ruhl Libre","David Libre","Times New Roman",serif;
+  --body:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }}
 *{{box-sizing:border-box}}
-html,body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}}
-body{{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
-.wrap{{max-width:560px;margin:0 auto;padding-block:0 24px}}
-.draft{{position:sticky;top:0;z-index:5;margin:0 -16px 8px;background:#2b2520;color:#f3e9d8;font-size:12px;text-align:center;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.top{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}}
-.kicker{{font-size:12px;letter-spacing:.04em;color:var(--gold-deep);margin:4px 0 6px}}
-.img{{aspect-ratio:16/10;max-width:100%;border-radius:14px;background:linear-gradient(145deg,#efe6d8,#e3d6c2);border:1px dashed #cbb58e;display:grid;place-items:center;color:#8a6f3f;font-size:13px;text-align:center;padding:8px;margin:0 0 10px}}
-h1{{font-family:var(--display);font-weight:700;font-size:clamp(25px,6.6vw,32px);line-height:1.18;margin:0 0 8px;text-wrap:balance}}
-.offer{{margin:0;font-size:17px;font-weight:500}}
-.badge{{display:inline-block;vertical-align:middle;font-size:11px;background:#fff;border:1px solid #d9b96f;color:#7d5f2a;border-radius:999px;padding:1px 8px;margin-inline-start:6px}}
-.under{{font-size:13px;color:var(--muted);margin:6px 0 12px}}
-.under a{{color:var(--gold-deep)}}
-.btn{{display:block;width:100%;border:0;border-radius:12px;background:var(--gold);color:#fff;font:700 17px/1.2 var(--body);padding:14px 16px;text-align:center;text-decoration:none;cursor:pointer}}
-.btn:active{{background:var(--gold-deep)}}
-.btn:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{{outline:3px solid #c9a86a;outline-offset:2px}}
-.ghost{{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:11px 8px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-width:0;cursor:pointer;font-family:var(--body)}}
-.ghost.wa{{border-color:#bfe0cf;color:var(--wa)}}
-.nocommit{{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0}}
-.card{{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}}
-.card h2{{font-family:var(--display);font-size:21px;margin:0 0 10px}}
-.trust{{list-style:none;margin:0;padding:0;display:grid;gap:8px}}
-.trust li{{display:flex;gap:10px;align-items:center;font-size:16px}}
-.trust .ic{{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent-bg);color:var(--gold-deep);display:grid;place-items:center;font-weight:700;font-size:13px}}
-label{{display:block;font-size:14px;font-weight:500;margin:10px 0 5px}}
-input{{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;font:400 17px var(--body);padding:12px 14px;color:var(--ink)}}
-.thanks{{display:none}} .thanks.on{{display:block}} .thanks .ok{{color:var(--ok);font-weight:700;margin:0 0 6px}}
-.gallery{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
-.ph{{aspect-ratio:1/1;max-width:100%;border-radius:12px;background:linear-gradient(145deg,#efe6d8,#e3d6c2);border:1px dashed #cbb58e;display:grid;place-items:center;color:#8a6f3f;font-size:12px;text-align:center;padding:6px}}
-.products{{display:grid;gap:10px}}
-.prod{{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:12px;padding:8px;background:#fff}}
-.prod .ph{{aspect-ratio:1/1;border-radius:10px}}
-.prod b{{display:block;font-size:16px}} .prod span{{display:block;font-size:14px;color:var(--muted)}}
-.prod .price{{color:var(--gold-deep);font-weight:700;margin-top:2px}}
-.terms{{display:none;margin-top:8px;font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px}}
+html,body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:300}}
+body{{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+b,strong{{font-weight:500}}
+.gut{{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+.wrap{{max-width:1080px;margin:0 auto}}
+.draft{{background:#2b2520;color:#d9c9a8;font-size:12px;text-align:center;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* ראש: לוגו + וואטסאפ וחיוג */
+.hdr{{background:var(--black);color:var(--gold)}}
+.hdr .wrap{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0}}
+.hdr img{{display:block;height:64px;width:auto;margin:0 auto}}
+.hdr a,.hdr button{{background:none;border:0;color:var(--gold);font:400 14px var(--body);text-decoration:none;cursor:pointer;padding:6px 0;justify-self:start;letter-spacing:.02em}}
+.hdr .call{{justify-self:end}}
+.hdr a:hover,.hdr button:hover{{color:#d7bb86}}
+/* מסך ראשון: שחור, תמונה גדולה, משפטי כוח, טופס */
+.hero{{background:var(--black);color:var(--cream)}}
+.hero .wrap{{display:grid;gap:22px;padding-bottom:36px}}
+.hero .photo{{margin:0 -18px;aspect-ratio:3/2;max-width:none;overflow:hidden;background:#000}}
+.hero .photo img{{width:100%;height:100%;object-fit:cover;display:block}}
+.kicker{{font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 10px;text-transform:uppercase}}
+h1{{font-family:var(--display);font-weight:500;font-size:clamp(30px,7.4vw,44px);line-height:1.15;margin:0 0 16px;text-wrap:balance;color:#fff}}
+.power{{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}}
+.power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#e9e1d3}}
+.power li::before{{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}}
+.offer{{margin:0;font-size:15px;color:#cfc4b0}}
+.offer a{{color:var(--gold)}}
+.badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
+.terms{{display:none;margin-top:10px;font-size:13px;color:#cfc4b0;border:1px dashed #4a3f30;border-radius:8px;padding:10px}}
 .terms.on{{display:block}}
-.toast{{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2b2520;color:#f3e9d8;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:9}}
-.toast.on{{opacity:1}}
-.bar{{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,253,250,.96);border-top:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));backdrop-filter:blur(6px)}}
-.bar a{{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 8px;text-decoration:none;font-weight:700;font-size:16px}}
-.bar .w{{background:var(--wa);color:#fff}} .bar .c{{background:var(--ink);color:#fff}}
-/* בחירה: מלי / יהודה */
-.sheet{{position:fixed;inset:0;z-index:8;display:none;background:rgba(31,27,23,.45);align-items:flex-end;justify-content:center}}
+/* הטופס */
+.form{{background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}}
+.form h2{{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 4px}}
+.form .sub{{margin:0 0 12px;font-size:14px;color:var(--muted)}}
+label{{display:block;font-size:13px;font-weight:400;color:var(--muted);margin:10px 0 4px;letter-spacing:.02em}}
+input{{width:100%;border:0;border-bottom:1px solid #c9bda7;border-radius:0;background:transparent;font:300 18px var(--body);padding:8px 2px 10px;color:var(--ink)}}
+input:focus{{outline:none;border-bottom-color:var(--gold)}}
+input::placeholder{{color:#b3a894}}
+.btn{{display:block;width:100%;border:0;border-radius:4px;background:var(--gold);color:#fff;font:500 17px/1.2 var(--body);padding:15px 16px;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:.02em;margin-top:18px}}
+.btn:hover{{background:#a8864f}} .btn:active{{background:var(--gold-deep)}} .btn[disabled]{{opacity:.7;cursor:default}}
+.btn2{{display:block;width:100%;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-deep);font:400 16px/1.2 var(--body);padding:13px 16px;text-align:center;text-decoration:none;margin-top:10px}}
+.after{{font-size:14px;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.5}}
+a:focus-visible,button:focus-visible,input:focus-visible{{outline:2px solid var(--gold);outline-offset:2px}}
+/* ההבטחות (לאישור מלי) */
+.promise{{padding-block:34px 8px}}
+.promise ul{{list-style:none;margin:0;padding:0;display:grid;gap:14px}}
+.promise li{{font-family:var(--display);font-size:21px;line-height:1.3;display:flex;gap:12px;align-items:baseline}}
+.promise li::before{{content:"";width:22px;height:1px;background:var(--gold);flex:0 0 auto;transform:translateY(-6px)}}
+.promise .note{{font-size:13px;color:var(--muted);margin:14px 0 0}}
+/* גלריה - תמונות גדולות */
+.gallery{{padding-block:34px}}
+h2.sec{{font-family:var(--display);font-weight:500;font-size:28px;margin:0 0 6px}}
+.gallery .lead{{margin:0 0 18px;color:var(--muted);font-size:15px}}
+.grid{{display:grid;gap:12px}}
+.grid figure{{margin:0;overflow:hidden;border-radius:4px;background:#000}}
+.grid figure.big{{grid-column:1/-1}}
+.grid img{{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1/1;max-width:100%}}
+.grid figure.big img{{aspect-ratio:16/10}}
+.grid figcaption{{display:none}}
+.products{{display:grid;gap:12px;margin-top:20px}}
+.prod{{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px}}
+.prod img{{width:96px;height:96px;object-fit:cover;border-radius:3px;max-width:100%}}
+.prod b{{display:block;font-family:var(--display);font-size:18px;font-weight:500}} .prod span{{display:block;font-size:14px;color:var(--muted)}}
+.prod .price{{color:var(--gold-deep)}}
+/* קריאה שנייה */
+.cta2{{padding-block:10px 40px;text-align:center}}
+.cta2 p{{font-family:var(--display);font-size:24px;margin:0 0 14px}}
+.cta2 .btn{{max-width:360px;margin:0 auto}}
+/* תחתית */
+footer{{background:var(--black);color:#bdb2a0;padding-block:30px 26px;font-size:14px}}
+footer .wrap{{display:grid;gap:8px;text-align:center}}
+footer img{{height:44px;width:auto;margin:0 auto 6px;display:block}}
+footer a{{color:var(--gold);text-decoration:none}} footer a:hover{{text-decoration:underline}}
+footer .rights{{font-size:12px;color:#7d7262;margin-top:10px}}
+/* פס תחתון קבוע במובייל */
+.bar{{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2b2520;border-top:1px solid #3a3227;padding:0 0 env(safe-area-inset-bottom,0px)}}
+.bar a{{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;text-decoration:none;font-weight:400;font-size:16px;background:var(--black);color:var(--gold)}}
+.sheet{{position:fixed;inset:0;z-index:8;display:none;background:rgba(14,12,10,.6);align-items:flex-end;justify-content:center}}
 .sheet.on{{display:flex}}
-.sheet .box{{width:100%;max-width:560px;background:var(--paper);border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}}
-.sheet h3{{margin:0 0 10px;font-size:16px;font-weight:700}}
-.sheet .opt{{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-top:8px;font:500 16px var(--body);color:var(--ink);text-decoration:none;cursor:pointer}}
-.sheet .x{{display:block;width:100%;border:0;background:none;color:var(--muted);font:400 14px var(--body);padding:10px;margin-top:4px;cursor:pointer}}
-footer{{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}}
-footer a{{color:var(--muted)}}
-@media (min-width:600px){{ .draft{{margin:0 0 8px;border-radius:0 0 10px 10px}} .bar{{display:none}} body{{padding-bottom:24px}} .sheet{{align-items:center}} .sheet .box{{border-radius:16px}} }}
-@media (prefers-reduced-motion:reduce){{ .toast,.btn{{transition:none}} }}
+.sheet .box{{width:100%;max-width:520px;background:var(--paper);border-radius:10px 10px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));color:var(--ink)}}
+.sheet h3{{margin:0 0 10px;font-family:var(--display);font-size:20px;font-weight:500}}
+.sheet .opt{{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;margin-top:8px;font:400 16px var(--body);color:var(--ink);text-decoration:none;cursor:pointer}}
+.sheet .x{{display:block;width:100%;border:0;background:none;color:var(--muted);font:300 14px var(--body);padding:10px;margin-top:4px;cursor:pointer}}
+.toast{{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2b2520;color:#f3e9d8;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:9}}
+.toast.on{{opacity:1}}
+/* דף תודה */
+.thx{{background:var(--black);color:var(--cream)}}
+.thx .wrap{{padding-block:34px 40px;display:grid;gap:14px}}
+.okmark{{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:24px}}
+.thx .lead{{font-size:19px;margin:0;color:#e9e1d3}} .thx .lead b{{color:#fff;font-weight:500}}
+.thx .small{{font-size:14px;color:#bdb2a0;margin:0}}
+.card{{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px;margin-top:16px}}
+.card h2{{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 10px}}
+.steps{{margin:0;padding-inline-start:20px;display:grid;gap:8px}}
+.links{{display:grid;gap:10px}}
+.links a,.links span{{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-deep);text-decoration:none;font-size:16px}}
+.links span{{color:var(--muted);border-style:dashed}}
+@media (min-width:860px){{
+  body{{padding-bottom:0}} .bar{{display:none}}
+  .hdr img{{height:76px}} .hdr a,.hdr button{{font-size:15px}}
+  /* מסך ראשון במחשב: מימין הטקסט ומיד הטופס, משמאל התמונה לגובה שניהם */
+  .hero .wrap{{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:start;column-gap:52px;row-gap:26px;padding-block:44px 54px}}
+  .hero .text{{grid-column:1;grid-row:1;padding-top:8px}}
+  .hero .formcol{{grid-column:1;grid-row:2}}
+  .hero .photo{{grid-column:2;grid-row:1/3;margin:0;aspect-ratio:auto;height:100%;min-height:520px;border-radius:4px}}
+  h1{{font-size:46px}}
+  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}}
+  .promise ul{{grid-template-columns:repeat(3,1fr);gap:24px}}
+  .products{{grid-template-columns:repeat(3,1fr)}}
+  .prod{{grid-template-columns:1fr;text-align:center}} .prod img{{width:100%;height:auto;aspect-ratio:1/1}}
+  footer .wrap{{grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:start}}
+}}
+@media (prefers-reduced-motion:reduce){{ .toast{{transition:none}} }}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="draft">טיוטה לבדיקה (ב169) · לא מקושרת · הטופס לא שולח · תמונות, מספרים ותנאים: מקום שמור</div>
+"""
 
-  <!-- 0. ראש הדף: וואטסאפ וחיוג למלי וליהודה (גרסה 3) -->
-  <div class="top">
-    <button class="ghost wa" type="button" id="waTop" data-act="wa_click">💬 וואטסאפ</button>
-    <button class="ghost" type="button" id="callTop" data-act="call_click">📞 חיוג</button>
+HEADER = """<div class="draft">טיוטה לבדיקה (ב169, גרסה 5) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: {approve}</div>
+<header class="hdr gut">
+  <div class="wrap">
+    <button type="button" id="waTop" data-act="wa_click">וואטסאפ</button>
+    <a href="#top" aria-label="{biz}"><img src="{img}logo.jpg" alt="{biz}"></a>
+    <button type="button" class="call" id="callTop" data-act="call_click">חיוג</button>
   </div>
+</header>
+"""
 
-  <!-- 1. מסך ראשון: תמונה, כותרת, שורה אחת, כפתור פרטים -->
-  <section class="hero">
-    <p class="kicker">{kicker}</p>
-    <div class="img" role="img" aria-label="מקום שמור לתמונה">{img}</div>
-    <h1>{h1}</h1>
-    <p class="offer">{offer} <span class="badge">⏳ {approve}</span></p>
-    <p class="under">כל הפרטים בשיחה קצרה איתנו{terms_link}</p>
-    {terms_box}
-    <a class="btn" href="#form" id="ctaTop" data-act="cta_top">השארת פרטים</a>
-  </section>
-{products_html}
-  <!-- 2. טופס: שם וטלפון בלבד -->
-  <section class="card" id="form" aria-labelledby="formH">
-    <h2 id="formH">השאירו פרטים ונחזור אליכם</h2>
-    <form id="leadForm" novalidate>
-      <label for="name">שם</label>
-      <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required>
-      <label for="phone">טלפון</label>
-      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required>
-      <div style="margin-top:12px"><button class="btn" type="submit" id="ctaForm">{cta}</button></div>
-      <p class="nocommit">{nocommit}</p>
-    </form>
-    <div class="thanks" id="thanks">
-      <p class="ok">תודה! קיבלנו את הפרטים.</p>
-      <p style="margin:0">נחזור אליכם בהקדם להתאמה אישית.</p>
+BODY = """<body id="top">
+""" + HEADER + """
+<!-- מסך ראשון: תמונה גדולה, משפטי כוח וביטחון, ומיד הטופס -->
+<section class="hero gut">
+  <div class="wrap">
+    <div class="photo"><img src="{img}{hero}" alt="{hero_alt}" width="1024" height="1024"></div>
+    <div class="text">
+      <p class="kicker">{kicker}</p>
+      <h1>{h1}</h1>
+      <ul class="power">
+{power_html}
+      </ul>
+      <p class="offer">{offer} <span class="badge">{approve}</span>{terms_link}</p>
+      {terms_box}
     </div>
-  </section>
+    <div class="formcol">
+      <form class="form" id="leadForm" novalidate>
+        <h2>השאירו פרטים</h2>
+        <p class="sub">שיחה קצרה, בלי התחייבות.</p>
+        <label for="name">שם</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required>
+        <label for="phone">טלפון</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required>
+        <button class="btn" type="submit" id="ctaForm">{primary}</button>
+        <a class="btn2" href="#gallery" id="ctaCatalog" data-act="catalog_click">{secondary}</a>
+        <p class="after">{after_form}</p>
+      </form>
+    </div>
+  </div>
+</section>
 
-  <!-- 3. אמון: 3 שורות קצרות -->
-  <section class="card" aria-labelledby="trustH">
-    <h2 id="trustH">למה אצלנו <span class="badge">⏳ {approve}</span></h2>
-    <ul class="trust">
-{trust_html}
+<!-- מחירי יצרן, ניקוי ושינוי מידה לכל החיים - לאישור מלי -->
+<section class="promise gut">
+  <div class="wrap">
+    <ul>
+{promise_html}
     </ul>
-  </section>
+    <p class="note">{approve}: הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. {nocommit}</p>
+  </div>
+</section>
 
-  <!-- 4. תמונות: עד 3 -->
-  <section class="card" aria-labelledby="galH">
-    <h2 id="galH">מהסדנה</h2>
-    <div class="gallery">
+<!-- הקטלוג: גלריה בתוך הדף, תמונות גדולות -->
+<section class="gallery gut" id="gallery">
+  <div class="wrap">
+    <h2 class="sec">{gallery_title}</h2>
+    <p class="lead">{photo_note}</p>
+    <div class="grid">
 {gallery_html}
     </div>
-  </section>
+{products_html}
+  </div>
+</section>
 
-  <footer>{biz} · {address} · <a href="privacy.html" id="privacyLink">מדיניות פרטיות</a></footer>
-</div>
+<section class="cta2 gut">
+  <div class="wrap">
+    <p>רוצים לראות מקרוב?</p>
+    <a class="btn" href="#top" id="ctaBottom" data-act="cta_bottom">{primary}</a>
+  </div>
+</section>
 
-<!-- פס תחתון קבוע במובייל -->
+<footer class="gut">
+  <div class="wrap">
+    <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
+    <div>{address} <span class="badge">{approve}</span><br><span style="font-size:13px">{address_note}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html" id="privacyLink">מדיניות פרטיות</a></div>
+    <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
+  </div>
+</footer>
+
 <nav class="bar" aria-label="יצירת קשר מהירה">
-  <a href="#" class="w" id="waBar" data-act="wa_click">💬 וואטסאפ</a>
-  <a href="#" class="c" id="callBar" data-act="call_click">📞 חיוג</a>
+  <a href="#" id="waBar" data-act="wa_click">וואטסאפ</a>
+  <a href="#" id="callBar" data-act="call_click">חיוג</a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+"""
 
+THANKS_BODY = """<body id="top">
+""" + HEADER + """
+<section class="thx gut">
+  <div class="wrap">
+    <p class="kicker">{kicker}</p>
+    <div class="okmark" aria-hidden="true">✓</div>
+    <h1>קיבלנו, תודה!</h1>
+    <p class="lead">הפנייה {your} התקבלה. <b>נחזור {you} תוך דקות.</b></p>
+    <p class="small">בשעות הפעילות ({hours}). אחרי השעות - בבוקר שאחרי.</p>
+  </div>
+</section>
+<section class="gut">
+  <div class="wrap">
+    <div class="card">
+      <h2>מה קורה עכשיו</h2>
+      <ol class="steps">
+        <li>מלי או יהודה חוזרים {you} בשיחה קצרה לבדיקת התקציב והעלויות.</li>
+        <li>קובעים פגישה פרטית בבורסה, או ממשיכים בוואטסאפ.</li>
+        <li>מגיעים, רואים, ומחליטים בנחת. {nocommit}</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>ההטבה {your} שמורה <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">{approve}</span></h2>
+      <p style="margin:0">{offer}</p>
+    </div>
+    <div class="card links">
+      <h2 style="margin:0">בינתיים, להתרשם</h2>
+      <a href="{site_url}" target="_blank" rel="noopener" data-act="site_click">האתר של {biz} ›</a>
+{ig_link}
+    </div>
+    <div class="grid" style="margin-top:16px"><figure class="big"><img src="{img}{thx_img}" alt=""></figure></div>
+  </div>
+</section>
+<footer class="gut" style="margin-top:30px">
+  <div class="wrap">
+    <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
+    <div>{address} <span class="badge">{approve}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html">מדיניות פרטיות</a></div>
+    <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
+  </div>
+</footer>
+<nav class="bar" aria-label="יצירת קשר מהירה">
+  <a href="#" id="waBar" data-act="wa_click">וואטסאפ</a>
+  <a href="#" id="callBar" data-act="call_click">חיוג</a>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+"""
+
+SCRIPT = """
 <script>
 (function(){{
-  var PHONES={phones_json}, NAMES={names_json}, HOOK='{hook}', PAGE='{slug}';
-  var WA_MSG='{wa_msg}';
+  var PHONES={phones_json}, NAMES={names_json}, HOOK='{hook}', PAGE='{slug}', AUD='{audience}';
+  var WA_MSG='{wa_msg}', ADS={ads_json};
   var T=window.SINAI_TAGS||{{}};
+  function qs(k){{ try{{ return new URLSearchParams(location.search).get(k)||''; }}catch(e){{ return ''; }} }}
   function track(act, extra){{
-    var d={{event:'sinai_'+act, page:PAGE, ts:new Date().toISOString()}};
+    var d={{event:'sinai_'+act, page:PAGE, audience:AUD, ts:new Date().toISOString()}};
     if(extra) for(var k in extra) d[k]=extra[k];
     window.dataLayer.push(d);
-    /* תגי המדידה (רק כשהמזהים מוזנים): Lead/generate_lead לטופס, Contact/contact לוואטסאפ וחיוג */
+    /* תגי המדידה (רק כשהמזהים מוזנים): Lead/generate_lead לטופס, Contact/contact לוואטסאפ וחיוג; conversion לפי ADS_LABELS */
     try{{
-      if(act==='form_submit'){{ if(T.meta&&window.fbq) fbq('track','Lead'); if(T.google&&window.gtag) gtag('event','generate_lead',{{page:PAGE}}); }}
-      if(act==='wa_click'||act==='call_click'){{ if(T.meta&&window.fbq) fbq('track','Contact',{{content_name:act}}); if(T.google&&window.gtag) gtag('event','contact',{{method:act,page:PAGE}}); }}
+      if(act==='form_submit'){{ if(T.meta&&window.fbq) fbq('track','Lead'); if(T.google&&window.gtag) gtag('event','generate_lead',{{page:PAGE,audience:AUD}}); }}
+      if(act==='wa_click'||act==='call_click'){{ if(T.meta&&window.fbq) fbq('track','Contact',{{content_name:act}}); if(T.google&&window.gtag) gtag('event','contact',{{method:act,page:PAGE,audience:AUD}}); }}
+      if(T.google&&window.gtag&&ADS[act]) gtag('event','conversion',{{send_to:ADS[act]}});
     }}catch(e){{}}
     if(HOOK){{ try{{ navigator.sendBeacon(HOOK, JSON.stringify(d)); }}catch(e){{}} }}
     else if(window.console) console.log('track', d);  /* טיוטה: אין שליחה */
@@ -288,7 +423,7 @@ footer a{{color:var(--muted)}}
       if(!PHONES[who]) return;
       var a=document.createElement('a'); a.className='opt'; a.href=href(act,who);
       if(act==='wa_click'){{ a.target='_blank'; a.rel='noopener'; }}
-      a.innerHTML='<span>'+(act==='wa_click'?'💬 וואטסאפ ל':'📞 חיוג ל')+NAMES[who]+'</span><span>›</span>';
+      a.innerHTML='<span>'+(act==='wa_click'?'וואטסאפ ל':'חיוג ל')+NAMES[who]+'</span><span>›</span>';
       a.addEventListener('click', function(){{ track(act,{{who:who}}); sheet.classList.remove('on'); }});
       opts.appendChild(a);
     }});
@@ -300,50 +435,70 @@ footer a{{color:var(--muted)}}
   document.querySelectorAll('[data-act]').forEach(function(a){{
     var act=a.getAttribute('data-act');
     a.addEventListener('click', function(e){{
-      if(act==='cta_top'){{ track(act); return; }}
+      if(act!=='wa_click'&&act!=='call_click'){{ track(act); return; }}  /* קישורים רגילים, רק נספרים */
       e.preventDefault();
       if(have.length===0){{ track(act,{{who:'none'}}); say('המספר יתווסף כשמלי ויהודה יעבירו אותו'); return; }}
       if(have.length===1){{ track(act,{{who:have[0]}}); var h=href(act,have[0]); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h; return; }}
       openSheet(act);
     }});
   }});
-  var tl=document.getElementById('termsLink');
-  if(tl) tl.addEventListener('click', function(e){{
-    e.preventDefault(); var t=document.getElementById('terms'); t.classList.toggle('on'); track('terms_open');
-  }});
-  var f=document.getElementById('leadForm'), th=document.getElementById('thanks');
-  f.addEventListener('submit', function(e){{
-    e.preventDefault();
-    var n=f.name.value.trim(), p=f.phone.value.replace(/\\D/g,'');
-    if(!n){{ f.name.focus(); say('איך קוראים לכם?'); return; }}
-    if(p.length<9||p.length>10){{ f.phone.focus(); say('בדקו את מספר הטלפון'); return; }}
-    track('form_submit', {{plen:p.length}});  /* בלי השם והטלפון עצמם */
-    /* טיוטה: אין שליחה. בגרסה הסופית: fetch להוק (רק אחרי "מאשר"). */
-    f.style.display='none'; th.classList.add('on'); th.scrollIntoView({{behavior:'smooth',block:'center'}});
-  }});
-  track('view');
+{script_tail}
 }})();
 </script>
 </body>
 </html>
 """
 
-PRODUCTS_SECTION = """
-  <!-- 1ב. הדגמים: מקומות שמורים - שם, מחיר ותמונה רק ממלי (גרסה 3) -->
-  <section class="card" aria-labelledby="prodH">
-    <h2 id="prodH">הדגמים <span class="badge">⏳ {approve}: מוצרים, מחירים ותמונות אמיתיים</span></h2>
-    <div class="products">
-{items}
-    </div>
-    <p class="nocommit" style="margin-top:10px">המחירים והדגמים יוצגו כפי שמלי תעביר. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>
-  </section>
-"""
-PRODUCT_ITEM = """      <div class="prod"><div class="ph">תמונה {n}<br>(ממלי)</div><div><b>שם הדגם {n} - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">מחיר - ממלי</span></div></div>"""
+PAGE_TAIL = """  var tl=document.getElementById('termsLink');
+  if(tl) tl.addEventListener('click', function(e){{
+    e.preventDefault(); var t=document.getElementById('terms'); t.classList.toggle('on'); track('terms_open');
+  }});
+  var FORM_HOOK='{form_hook}', THANKS_URL='{thanks_url}';
+  var f=document.getElementById('leadForm'), btn=document.getElementById('ctaForm');
+  f.addEventListener('submit', function(e){{
+    e.preventDefault();
+    var n=f.name.value.trim(), p=f.phone.value.replace(/\\D/g,'');
+    if(!n){{ f.name.focus(); say('איך קוראים לכם?'); return; }}
+    if(p.length<9||p.length>10){{ f.phone.focus(); say('בדקו את מספר הטלפון'); return; }}
+    if(btn.disabled) return;
+    var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    /* הליד: שם, טלפון, קהל, דף והמקור (מודעה) - רשומה אחת ל-FORM_HOOK */
+    var lead={{lid:id, ts:new Date().toISOString(), audience:AUD, page:PAGE, name:n, phone:p,
+      utm_source:qs('utm_source'), utm_medium:qs('utm_medium'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content'), utm_term:qs('utm_term'),
+      gclid:qs('gclid'), fbclid:qs('fbclid'), ref:document.referrer||'', ua:navigator.userAgent.slice(0,160)}};
+    track('form_submit', {{plen:p.length, lid:id}});  /* בלי השם והטלפון עצמם */
+    btn.disabled=true; btn.textContent='שולחים...';
+    function go(){{ location.href=THANKS_URL+'?p='+encodeURIComponent(PAGE)+'&lid='+id; }}
+    if(!FORM_HOOK){{ if(window.console) console.log('lead (draft, not sent)', lead); go(); return; }}
+    var body=JSON.stringify(lead), sent=false;
+    try{{ sent=navigator.sendBeacon(FORM_HOOK, new Blob([body],{{type:'text/plain'}})); }}catch(err){{}}
+    if(sent){{ go(); return; }}
+    fetch(FORM_HOOK,{{method:'POST',mode:'no-cors',keepalive:true,headers:{{'Content-Type':'text/plain'}},body:body}}).then(go,go);
+    setTimeout(go,4000);
+  }});
+  track('view', {{utm_source:qs('utm_source'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content')}});"""
+
+THANKS_TAIL = """  track('thanks_view', {from:qs('p'), lid:qs('lid')});"""  # לא עובר format - סוגריים בודדים
+
+TEMPLATE = HEAD + BODY + SCRIPT
+THANKS_TEMPLATE = HEAD + THANKS_BODY + SCRIPT
+
+
+def common(slug, audience, what):
+    return dict(approve=html.escape(APPROVE), biz=html.escape(BIZ), img=IMG, address=html.escape(ADDRESS),
+                address_note=html.escape(ADDRESS_NOTE), hours=html.escape(HOURS), nav_url=html.escape(NAV_URL),
+                nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
+                phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
+                hook=TRACK_HOOK, slug=slug, audience=audience, ads_json=json.dumps(ADS_LABELS),
+                wa_msg=WA_MSG.format(what=what).replace("'", "\\'"))
 
 
 def build(name, p):
-    trust_html = "\n".join('      <li><span class="ic">✓</span><span>%s</span></li>' % html.escape(t) for t in TRUST)
-    gallery_html = "\n".join('      <div class="ph">%s</div>' % html.escape(g) for g in p["gallery"])
+    power_html = "\n".join("        <li>%s</li>" % html.escape(t) for t in p["power"])
+    promise_html = "\n".join("      <li>%s <span class=\"badge\" style=\"border-color:var(--gold-deep);color:var(--gold-deep)\">%s</span></li>" % (html.escape(t), html.escape(APPROVE)) for t in PROMISES)
+    g = p["gallery"]
+    gallery_html = "\n".join('      <figure%s><img src="%s%s" alt="" loading="lazy" width="1024" height="1024"></figure>'
+                             % (' class="big"' if i == 0 else "", IMG, f) for i, f in enumerate(g))
     if p.get("has_offer"):
         terms_link = ' · <a href="#terms" id="termsLink">תנאי ההטבה</a>'
         terms_box = '<div class="terms" id="terms"><b>תנאי ההטבה:</b> %s</div>' % html.escape(TERMS_PLACEHOLDER)
@@ -351,21 +506,35 @@ def build(name, p):
         terms_link, terms_box = "", ""
     products_html = ""
     if p.get("products"):
-        items = "\n".join(PRODUCT_ITEM.format(n=i + 1) for i in range(PRODUCT_SLOTS))
-        products_html = PRODUCTS_SECTION.format(approve=html.escape(APPROVE), items=items)
+        items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">מחיר - ממלי</span></div></div>'
+                          % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
+        products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
+                         '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">המחירים והדגמים יוצגו כפי שמלי תעביר. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
-        offer=html.escape(p["offer"]), img=html.escape(p["img"]), approve=html.escape(APPROVE),
-        terms_link=terms_link, terms_box=terms_box, products_html=products_html,
-        cta=html.escape(p["cta"]), nocommit=html.escape(NO_COMMIT),
-        trust_html=trust_html, gallery_html=gallery_html, biz=html.escape(BIZ), address=html.escape(ADDRESS),
-        phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
-        hook=TRACK_HOOK, slug=p["slug"], meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
-        wa_msg=WA_MSG.format(what=p["what"]).replace("'", "\\'"),
-    )
+        power_html=power_html, offer=html.escape(p["offer"]), terms_link=terms_link, terms_box=terms_box,
+        hero=p["hero"], hero_alt=html.escape(p["hero_alt"]), primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
+        after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
+        photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html,
+        script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
+        **common(p["slug"], p["audience"], p["what"]))
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote", name, len(out), "bytes")
+
+
+def build_thanks(aud, t):
+    pl = t["plural"]
+    ig_link = ('      <a href="%s" target="_blank" rel="noopener" data-act="ig_click">האינסטגרם של %s ›</a>' % (html.escape(INSTAGRAM_URL), html.escape(BIZ))) if INSTAGRAM_URL else \
+              '      <span>אינסטגרם - הקישור יתווסף (ממלי)</span>'
+    out = THANKS_TEMPLATE.format(
+        title="קיבלנו את הפנייה | " + html.escape(BIZ), kicker=html.escape(t["kicker"]),
+        your="שלכם" if pl else "שלך", you=html.escape(t["you"]), offer=html.escape(t["offer"]),
+        site_url=html.escape(SITE_URL), ig_link=ig_link, thx_img=t["img"], script_tail=THANKS_TAIL,
+        **common(t["repo"].replace(".html", ""), aud, t["what"]))
+    with open(os.path.join(HERE, t["file"]), "w", encoding="utf-8") as fh:
+        fh.write(out)
+    print("wrote", t["file"], len(out), "bytes")
 
 
 PRIVACY = """<!doctype html>
@@ -375,19 +544,20 @@ PRIVACY = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>מדיניות פרטיות | {biz}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=Heebo:wght@300;500&display=swap">
 <style>
-body{{margin:0;background:#f7f3ee;color:#1f1b17;font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6;padding:16px}}
-main{{max-width:560px;margin:0 auto}} h1{{font-size:24px;margin:8px 0 4px}} h2{{font-size:17px;margin:18px 0 4px}} p{{margin:6px 0}} ul{{margin:6px 0;padding-inline-start:20px}}
-.badge{{display:inline-block;font-size:12px;background:#fff;border:1px solid #d9b96f;color:#7d5f2a;border-radius:999px;padding:2px 10px;margin-bottom:10px}}
-a{{color:#7d5f2a}}
+body{{margin:0;background:#f4eee4;color:#17140f;font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;padding:16px}}
+main{{max-width:560px;margin:0 auto}} h1{{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:28px;margin:8px 0 4px}} h2{{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:19px;margin:18px 0 4px}} p{{margin:6px 0}} ul{{margin:6px 0;padding-inline-start:20px}}
+.badge{{display:inline-block;font-size:12px;border:1px solid #8d7040;color:#8d7040;border-radius:999px;padding:2px 10px;margin-bottom:10px}}
+a{{color:#8d7040}}
 </style>
 </head>
 <body><main>
-<span class="badge">⏳ טיוטה - לאישור מלי</span>
+<span class="badge">טיוטה - לאישור מלי</span>
 <h1>מדיניות פרטיות</h1>
 <p>{biz}, {address}.</p>
 <h2>אילו פרטים נאספים</h2>
-<p>בדפי הנחיתה שלנו נאספים רק הפרטים שאתם מוסרים בטופס: שם ומספר טלפון. בנוסף נשמרים נתוני שימוש כלליים בדף (כניסות ולחיצות), בלי זיהוי אישי, לצורך מדידת הפרסום.</p>
+<p>בדפי הנחיתה שלנו נאספים רק הפרטים שאתם מוסרים בטופס: שם ומספר טלפון, יחד עם הדף והפרסומת שדרכם הגעתם. בנוסף נשמרים נתוני שימוש כלליים בדף (כניסות ולחיצות), בלי זיהוי אישי, לצורך מדידת הפרסום.</p>
 <h2>למה משתמשים בהם</h2>
 <p>כדי לחזור אליכם בטלפון או בוואטסאפ, להתאים לכם תכשיט ולהעביר את ההטבה שביקשתם. הפרטים לא נמכרים ולא מועברים לגורם אחר, למעט ספקי שירות שמפעילים עבורנו את הטופס, את ההתראות ואת המדידה, ורק לצורך הזה.</p>
 <h2>כמה זמן נשמרים</h2>
@@ -405,7 +575,7 @@ a{{color:#7d5f2a}}
 <li>כלי כללי לביטול פרסום מותאם: <a href="https://www.youronlinechoices.com" rel="noopener" target="_blank">youronlinechoices.com</a>.</li>
 </ul>
 <p>ביטול הפרסום המותאם לא פוגע בשימוש בדפים.</p>
-<p style="margin-top:18px;font-size:13px;color:#6b625a">עודכן: דצמבר 2026 · <a href="javascript:history.back()">חזרה לדף</a></p>
+<p style="margin-top:18px;font-size:13px;color:#6f665b">עודכן: דצמבר 2026 · <a href="javascript:history.back()">חזרה לדף</a></p>
 </main></body>
 </html>
 """
@@ -421,4 +591,6 @@ def build_privacy():
 if __name__ == "__main__":
     for n, p in PAGES.items():
         build(n, p)
+    for aud, t in THANKS.items():
+        build_thanks(aud, t)
     build_privacy()
