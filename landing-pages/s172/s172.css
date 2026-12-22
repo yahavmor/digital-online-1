@@ -76,3 +76,12 @@ details.faq p{color:var(--ink2);margin:8px 0 0;font-size:16px}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vbar i{transition:none}}
 @media (min-width:700px){h1{font-size:36px}.vbox{max-height:640px}}
+/* ב172 גרסה 2 - דף חימום וסינון: מחשבות + קטעי המלצות */
+.msg{padding-block:30px 22px}
+.msg h2{font-size:26px;margin-bottom:12px}
+.msg .lead{font-size:18px;line-height:1.7}
+.clipsec{margin-inline:-18px;padding-inline:18px;padding-block:22px}
+.clipsec .vcard{margin-top:6px}
+.ph{color:var(--mute);font-size:14px;margin:0 0 10px}
+.wa.big{font-size:20px;padding:18px 26px}
+.cta.big h2{font-size:26px}

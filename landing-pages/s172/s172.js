@@ -13,14 +13,15 @@
   var WARM = PAGE === 's172_warm';
   var STAGE = WARM ? 31 : 32;
   var STAGE_NAME = WARM ? 'דף חימום אחרי שיחה' : 'דף מה מקבלים';
-  /* ניקוד (טיוטה, לאישור בן): סולם משפך החימום - חם מ-85, פושר מ-45 */
-  var SCORE = WARM ? { view: 40, v: [50, 60, 70, 80], t: 85, wa: 90 } : { view: 60, scroll: 70, proof: 80, wa: 95 };
+  /* ניקוד (טיוטה, לאישור בן): סולם משפך החימום - חם מ-85, פושר מ-45.
+     דף 1 (גרסה 2, 22.12): צפייה 40, קריאה (גלילה 50%) 50, קטעי המלצות שנצפו מחצית: 1 → 65, 2 → 75, 3+ → 85 (הסרטון המלא: מחצית 65, עד הסוף 80), וואטסאפ 90 */
+  var SCORE = WARM ? { view: 40, read: 50, t: [65, 75, 85], tfull: 80, wa: 90 } : { view: 60, scroll: 70, proof: 80, wa: 95 };
 
   var qs = new URLSearchParams(location.search);
   var lid = (qs.get('lid') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 32); if (lid.length < 8) lid = '';
   var rep = (qs.get('r') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
   var sid = lid || ('anon_' + Math.random().toString(36).slice(2, 12));
-  var score = 0, pct = { 1: 0, 2: 0, 3: 0, 4: 0, t: 0, l: 0 }, t0 = Date.now(), maxScroll = 0, marks = {};
+  var score = 0, pct = {}, t0 = Date.now(), maxScroll = 0, marks = {};
 
   function bucket(s) { return s >= 85 ? 'hot' : (s >= 45 ? 'warm' : 'cold'); }
   function post(url, body) { try { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {}); } catch (e) { return Promise.resolve(); } }
@@ -33,7 +34,10 @@
   function heat(ev) {
     if (!lid) return;
     post(S172_HOOK, { mode: 'event', lid: lid, ev: ev, page: PAGE, stage: STAGE, stage_label: PAGE, stage_name: STAGE_NAME,
-      heat: score, heat_bucket: bucket(score), v1: pct[1], v2: pct[2], v3: pct[3], v4: pct[4], vt: pct.t });
+      heat: score, heat_bucket: bucket(score), v1: pct[1] || 0, v2: pct[2] || 0, v3: pct[3] || 0, v4: pct[4] || 0, vt: tMax() });
+  }
+  function tKeys() { return Object.keys(pct).filter(function (k) { return k.charAt(0) === 't'; }); }
+  function tMax() { var m = 0; tKeys().forEach(function (k) { if (pct[k] > m) m = pct[k]; }); return m;
   }
   function bump(n, ev) { if (n > score) { score = n; heat(ev); } }
 
@@ -63,24 +67,24 @@
       var p = Math.min(100, Math.round(vid.currentTime / vid.duration * 100));
       if (bar) bar.style.width = p + '%';
       if (p > (pct[v] || 0)) pct[v] = p;
-      [25, 50, 75, 100].forEach(function (m) { if (p >= m && !q[m]) { q[m] = 1; track('video_' + m, { video: v }); if (m === 50) onHalf(v); if (m === 100) card.classList.add('watched'); } });
+      [25, 50, 75, 100].forEach(function (m) { if (p >= m && !q[m]) { q[m] = 1; track('video_' + m, { video: v }); if (m === 50) onHalf(v); if (m === 100) { card.classList.add('watched'); onFull(v); } } });
     });
-    vid.addEventListener('ended', function () { if (!q[100]) { q[100] = 1; track('video_100', { video: v }); card.classList.add('watched'); } box.classList.remove('playing'); });
+    vid.addEventListener('ended', function () { if (!q[100]) { q[100] = 1; track('video_100', { video: v }); card.classList.add('watched'); onFull(v); } box.classList.remove('playing'); });
     vid.addEventListener('error', function () { track('video_error', { video: v }); });
   });
   function onHalf(v) {
     if (WARM) {
-      if (v === 't') { bump(SCORE.t, 'testimonials_50'); return; }
-      var n = [1, 2, 3, 4].filter(function (i) { return pct[i] >= 50; }).length;
-      if (n) bump(SCORE.v[n - 1], 'video_' + v + '_50');
+      var n = tKeys().filter(function (k) { return pct[k] >= 50; }).length;
+      if (n) bump(SCORE.t[Math.min(n, SCORE.t.length) - 1], 'video_' + v + '_50');
     } else { bump(SCORE.proof, 'video_' + v + '_50'); }
   }
+  function onFull(v) { if (WARM && v === 't') bump(SCORE.tfull, 'video_t_100'); }
 
   /* גלילה */
   function onScroll() {
     var h = document.documentElement, p = Math.min(100, Math.round((h.scrollTop + innerHeight) / h.scrollHeight * 100));
     if (p > maxScroll) maxScroll = p;
-    [25, 50, 75, 100].forEach(function (m) { if (p >= m && !marks[m]) { marks[m] = 1; track('scroll_' + m); if (!WARM && m === 50) bump(SCORE.scroll, 'scroll_50'); } });
+    [25, 50, 75, 100].forEach(function (m) { if (p >= m && !marks[m]) { marks[m] = 1; track('scroll_' + m); if (m === 50) bump(WARM ? SCORE.read : SCORE.scroll, 'scroll_50'); } });
   }
   addEventListener('scroll', onScroll, { passive: true });
 
