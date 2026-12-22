@@ -10,9 +10,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&display=swap">
 <!-- תגי המדידה: המזהים ב-mk_pages.py (META_PIXEL_ID, GOOGLE_TAG_ID); ריקים = לא נטען כלום. -->
 <script>
-window.SINAI_TAGS={meta:'', google:''};
+window.SINAI_TAGS={meta:'', google:'G-RF2JQ91N50', gtm:'GTM-NDGNQ6SF'};
 window.dataLayer=window.dataLayer||[];
 (function(T){
+  if(T.gtm){ /* Google Tag Manager - ההתקנה הידנית של גוגל */
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',T.gtm);
+  }
   if(T.google){ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+T.google; document.head.appendChild(s);
     window.gtag=function(){window.dataLayer.push(arguments);}; gtag('js',new Date()); gtag('config',T.google); }
   if(T.meta){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -143,6 +147,7 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
 </style>
 </head>
 <body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDGNQ6SF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="draft">טיוטה לבדיקה (ב169, גרסה 5) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: לאישור מלי</div>
 <header class="hdr gut">
   <div class="wrap">
@@ -208,10 +213,14 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     var d={event:'sinai_'+act, page:PAGE, audience:AUD, ts:new Date().toISOString()};
     if(extra) for(var k in extra) d[k]=extra[k];
     window.dataLayer.push(d);
-    /* תגי המדידה (רק כשהמזהים מוזנים): Lead/generate_lead לטופס, Contact/contact לוואטסאפ וחיוג; conversion לפי ADS_LABELS */
+    /* אירועי גוגל (שמות מדויקים, רק שם הדף והקהל): generate_lead, whatsapp_click, phone_click - ל-dataLayer (Tag Manager) ול-gtag (ישיר) */
     try{
-      if(act==='form_submit'){ if(T.meta&&window.fbq) fbq('track','Lead'); if(T.google&&window.gtag) gtag('event','generate_lead',{page:PAGE,audience:AUD}); }
-      if(act==='wa_click'||act==='call_click'){ if(T.meta&&window.fbq) fbq('track','Contact',{content_name:act}); if(T.google&&window.gtag) gtag('event','contact',{method:act,page:PAGE,audience:AUD}); }
+      var GA={form_submit:'generate_lead', wa_click:'whatsapp_click', call_click:'phone_click'}[act];
+      if(GA){
+        window.dataLayer.push({event:GA, page:PAGE, audience:AUD});
+        if(T.google&&window.gtag) gtag('event',GA,{page:PAGE,audience:AUD});
+        if(T.meta&&window.fbq) fbq('track', act==='form_submit'?'Lead':'Contact', {content_name:GA});
+      }
       if(T.google&&window.gtag&&ADS[act]) gtag('event','conversion',{send_to:ADS[act]});
     }catch(e){}
     if(HOOK){ try{ navigator.sendBeacon(HOOK, JSON.stringify(d)); }catch(e){} }

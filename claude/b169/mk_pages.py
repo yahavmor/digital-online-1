@@ -8,6 +8,9 @@
 #  6. מחירי יצרן, ניקיון לכל החיים, שינוי מידה לכל החיים - מסומנים "לאישור מלי". 7. תמונות גדולות - זמנית מהאתר שלה (img/).
 #  8. תחתית: כתובת (מקום שמור - לא נמצאה באתר), שעות מהאתר, ניווט, "כל הזכויות שמורות". 9. סריף עברי, שחור/שמנת/זהב.
 #  מגרסה 4 (נשאר): דפי תודה לכל קהל (sinai_thanks_*.html), קליטת לידים ל-FORM_HOOK (ריק = טיוטה), אירועי מדידה.
+#  22.12 (יהב, גוגל אנליטיקס): תג GTM-NDGNQ6SF בכל 9 הדפים לפי ההתקנה הידנית + gtag ישיר ל-G-RF2JQ91N50 לבדיקה;
+#    אירועים בשמות המדויקים generate_lead / whatsapp_click / phone_click עם page ו-audience בלבד. אם יוגדר תג GA4 בתוך
+#    ה-Tag Manager לאותו נכס - לרוקן GOOGLE_TAG_ID כדי לא לספור פעמיים.
 # הרצה: python3 claude/b169/mk_pages.py  -> כותב 5 דפים, 4 דפי תודה ו-privacy.html לתיקייה הזו. התמונות: img/.
 import os, html, json
 
@@ -18,7 +21,8 @@ PHONES = {"mali": "", "yehuda": ""}
 NAMES = {"mali": "מלי", "yehuda": "יהודה"}
 TRACK_HOOK = ""      # ריק בטיוטה. הוק מדידה (התראה), רק אחרי "מאשר".
 META_PIXEL_ID = ""   # מקום שמור - פיקסל מטא של מלי. ריק = לא נטען.
-GOOGLE_TAG_ID = ""   # מקום שמור - תג גוגל (G-XXXX או AW-XXXX). ריק = לא נטען.
+GOOGLE_TAG_ID = "G-RF2JQ91N50"   # מזהה המדידה של נכס גוגל אנליטיקס "דפי נחיתה - תכשיטי סיני" (ראשי 22.12 09:21). gtag ישיר, לבדיקה.
+GTM_ID = "GTM-NDGNQ6SF"          # תג גוגל / Tag Manager לפי ההתקנה הידנית (יהב 22.12). ריק = לא נטען.
 FORM_HOOK = ""       # כתובת קליטת הלידים (Apps Script של הגיליון, lead_sheet.gs). ריק = טיוטה, הטופס לא שולח.
 SITE_URL = "https://sinai-jewelry.com"   # האתר - קישור רק בדף התודה.
 INSTAGRAM_URL = "https://www.instagram.com/sinai_diamond_jeweller_/"   # מהאתר שלה - קישור רק בדף התודה.
@@ -123,9 +127,13 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&display=swap">
 <!-- תגי המדידה: המזהים ב-mk_pages.py (META_PIXEL_ID, GOOGLE_TAG_ID); ריקים = לא נטען כלום. -->
 <script>
-window.SINAI_TAGS={{meta:'{meta_id}', google:'{google_id}'}};
+window.SINAI_TAGS={{meta:'{meta_id}', google:'{google_id}', gtm:'{gtm_id}'}};
 window.dataLayer=window.dataLayer||[];
 (function(T){{
+  if(T.gtm){{ /* Google Tag Manager - ההתקנה הידנית של גוגל */
+    (function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer',T.gtm);
+  }}
   if(T.google){{ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+T.google; document.head.appendChild(s);
     window.gtag=function(){{window.dataLayer.push(arguments);}}; gtag('js',new Date()); gtag('config',T.google); }}
   if(T.meta){{ !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
@@ -267,8 +275,11 @@ HEADER = """<div class="draft">טיוטה לבדיקה (ב169, גרסה 5) · ל
 </header>
 """
 
+GTM_NOSCRIPT = """<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={gtm_id}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+"""
+
 BODY = """<body id="top">
-""" + HEADER + """
+{gtm_noscript}""" + HEADER + """
 <!-- מסך ראשון: תמונה גדולה, משפטי כוח וביטחון, ומיד הטופס -->
 <section class="hero gut">
   <div class="wrap">
@@ -345,7 +356,7 @@ BODY = """<body id="top">
 """
 
 THANKS_BODY = """<body id="top">
-""" + HEADER + """
+{gtm_noscript}""" + HEADER + """
 <section class="thx gut">
   <div class="wrap">
     <p class="kicker">{kicker}</p>
@@ -404,10 +415,14 @@ SCRIPT = """
     var d={{event:'sinai_'+act, page:PAGE, audience:AUD, ts:new Date().toISOString()}};
     if(extra) for(var k in extra) d[k]=extra[k];
     window.dataLayer.push(d);
-    /* תגי המדידה (רק כשהמזהים מוזנים): Lead/generate_lead לטופס, Contact/contact לוואטסאפ וחיוג; conversion לפי ADS_LABELS */
+    /* אירועי גוגל (שמות מדויקים, רק שם הדף והקהל): generate_lead, whatsapp_click, phone_click - ל-dataLayer (Tag Manager) ול-gtag (ישיר) */
     try{{
-      if(act==='form_submit'){{ if(T.meta&&window.fbq) fbq('track','Lead'); if(T.google&&window.gtag) gtag('event','generate_lead',{{page:PAGE,audience:AUD}}); }}
-      if(act==='wa_click'||act==='call_click'){{ if(T.meta&&window.fbq) fbq('track','Contact',{{content_name:act}}); if(T.google&&window.gtag) gtag('event','contact',{{method:act,page:PAGE,audience:AUD}}); }}
+      var GA={{form_submit:'generate_lead', wa_click:'whatsapp_click', call_click:'phone_click'}}[act];
+      if(GA){{
+        window.dataLayer.push({{event:GA, page:PAGE, audience:AUD}});
+        if(T.google&&window.gtag) gtag('event',GA,{{page:PAGE,audience:AUD}});
+        if(T.meta&&window.fbq) fbq('track', act==='form_submit'?'Lead':'Contact', {{content_name:GA}});
+      }}
       if(T.google&&window.gtag&&ADS[act]) gtag('event','conversion',{{send_to:ADS[act]}});
     }}catch(e){{}}
     if(HOOK){{ try{{ navigator.sendBeacon(HOOK, JSON.stringify(d)); }}catch(e){{}} }}
@@ -485,7 +500,8 @@ THANKS_TEMPLATE = HEAD + THANKS_BODY + SCRIPT
 
 
 def common(slug, audience, what):
-    return dict(approve=html.escape(APPROVE), biz=html.escape(BIZ), img=IMG, address=html.escape(ADDRESS),
+    return dict(approve=html.escape(APPROVE), biz=html.escape(BIZ), img=IMG, address=html.escape(ADDRESS), gtm_id=GTM_ID,
+                gtm_noscript=GTM_NOSCRIPT.format(gtm_id=GTM_ID) if GTM_ID else "",
                 address_note=html.escape(ADDRESS_NOTE), hours=html.escape(HOURS), nav_url=html.escape(NAV_URL),
                 nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
                 phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
