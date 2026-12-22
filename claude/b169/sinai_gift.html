@@ -28,7 +28,7 @@ window.dataLayer=window.dataLayer||[];
 /* ב169 גרסה 5 - שחור, שמנת, זהב עדין. סריף עברי לכותרות, הרבה רווח. מובייל קודם. */
 :root{
   --bg:#f4eee4; --paper:#fbf8f2; --ink:#17140f; --black:#0e0c0a; --black-2:#1a1612; --muted:#6f665b; --line:#e1d7c6;
-  --gold:#b8955a; --gold-deep:#8d7040; --gold-pale:#e9dcc3; --cream:#f4eee4;
+  --gold:#b8955a; --gold-deep:#8d7040; --gold-text:#6a5430; --gold-pale:#e9dcc3; --cream:#f4eee4;  /* gold-text: זהב לטקסט על רקע בהיר, ניגודיות 5.9+ (נגישות) */
   --display:"Frank Ruhl Libre","David Libre","Times New Roman",serif;
   --body:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
@@ -57,8 +57,9 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,7.4vw,44px);l
 .power li{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#e9e1d3}
 .power li::before{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}
 .offer{margin:0;font-size:15px;color:#cfc4b0}
-.offer a{color:var(--gold)}
-.badge{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}
+.offer a,.offer .lnk{color:var(--gold)} .lnk{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+.badge{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}
+.hero .badge,footer .badge,.thx .badge{border-color:var(--gold);color:var(--gold)} .thx a{color:var(--gold)}
 .terms{display:none;margin-top:10px;font-size:13px;color:#cfc4b0;border:1px dashed #4a3f30;border-radius:8px;padding:10px}
 .terms.on{display:block}
 /* הטופס */
@@ -68,12 +69,13 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,7.4vw,44px);l
 label{display:block;font-size:13px;font-weight:400;color:var(--muted);margin:10px 0 4px;letter-spacing:.02em}
 input{width:100%;border:0;border-bottom:1px solid #c9bda7;border-radius:0;background:transparent;font:300 18px var(--body);padding:8px 2px 10px;color:var(--ink)}
 input:focus{outline:none;border-bottom-color:var(--gold)}
-input::placeholder{color:#b3a894}
-.btn{display:block;width:100%;border:0;border-radius:4px;background:var(--gold);color:#fff;font:500 17px/1.2 var(--body);padding:15px 16px;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:.02em;margin-top:18px}
-.btn:hover{background:#a8864f} .btn:active{background:var(--gold-deep)} .btn[disabled]{opacity:.7;cursor:default}
-.btn2{display:block;width:100%;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-deep);font:400 16px/1.2 var(--body);padding:13px 16px;text-align:center;text-decoration:none;margin-top:10px}
+input::placeholder{color:#7f7462}
+.btn{display:block;width:100%;border:0;border-radius:4px;background:var(--gold);color:var(--ink);font:500 17px/1.2 var(--body);padding:15px 16px;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:.02em;margin-top:18px}
+.btn:hover{background:#c4a46a} .btn:active{background:#a8864f} .btn[disabled]{opacity:.7;cursor:default}
+.btn2{display:block;width:100%;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-text);font:400 16px/1.2 var(--body);padding:13px 16px;text-align:center;text-decoration:none;margin-top:10px}
 .after{font-size:14px;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.5}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;top:-60px;right:12px;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:4px;z-index:9;text-decoration:none;font-weight:500} .skip:focus{top:8px}
 /* ההבטחות (לאישור מלי) */
 .promise{padding-block:34px 8px}
 .promise ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -94,7 +96,7 @@ h2.sec{font-family:var(--display);font-weight:500;font-size:28px;margin:0 0 6px}
 .prod{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px}
 .prod img{width:96px;height:96px;object-fit:cover;border-radius:3px;max-width:100%}
 .prod b{display:block;font-family:var(--display);font-size:18px;font-weight:500} .prod span{display:block;font-size:14px;color:var(--muted)}
-.prod .price{color:var(--gold-deep)}
+.prod .price{color:var(--gold-text)}
 /* קריאה שנייה */
 .cta2{padding-block:10px 40px;text-align:center}
 .cta2 p{font-family:var(--display);font-size:24px;margin:0 0 14px}
@@ -104,7 +106,7 @@ footer{background:var(--black);color:#bdb2a0;padding-block:30px 26px;font-size:1
 footer .wrap{display:grid;gap:8px;text-align:center}
 footer img{height:44px;width:auto;margin:0 auto 6px;display:block}
 footer a{color:var(--gold);text-decoration:none} footer a:hover{text-decoration:underline}
-footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
+footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 /* פס תחתון קבוע במובייל */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2b2520;border-top:1px solid #3a3227;padding:0 0 env(safe-area-inset-bottom,0px)}
 .bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;text-decoration:none;font-weight:400;font-size:16px;background:var(--black);color:var(--gold)}
@@ -126,7 +128,7 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
 .card h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 10px}
 .steps{margin:0;padding-inline-start:20px;display:grid;gap:8px}
 .links{display:grid;gap:10px}
-.links a,.links span{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-deep);text-decoration:none;font-size:16px}
+.links a,.links span{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-text);text-decoration:none;font-size:16px}
 .links span{color:var(--muted);border-style:dashed}
 @media (min-width:860px){
   body{padding-bottom:0} .bar{display:none}
@@ -148,7 +150,8 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
 </head>
 <body id="top">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDGNQ6SF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div class="draft">טיוטה לבדיקה (ב169, גרסה 5) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: לאישור מלי</div>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<aside class="draft" aria-label="הערת טיוטה">טיוטה לבדיקה (ב169, גרסה 5) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: לאישור מלי</aside>
 <header class="hdr gut">
   <div class="wrap">
     <button type="button" id="waTop" data-act="wa_click">וואטסאפ</button>
@@ -157,6 +160,7 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
   </div>
 </header>
 
+<main id="main">
 <!-- מסך ראשון: תמונה גדולה, משפטי כוח וביטחון, ומיד הטופס -->
 <section class="hero gut">
   <div class="wrap">
@@ -177,9 +181,9 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
         <h2>השאירו פרטים</h2>
         <p class="sub">שיחה קצרה, בלי התחייבות.</p>
         <label for="name">שם</label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required aria-required="true">
         <label for="phone">טלפון</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required aria-required="true">
         <button class="btn" type="submit" id="ctaForm">לתיאום שיחת ייעוץ</button>
         <a class="btn2" href="#gallery" id="ctaCatalog" data-act="catalog_click">לקטלוג</a>
         <p class="after">אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות.</p>
@@ -192,9 +196,9 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
 <section class="promise gut">
   <div class="wrap">
     <ul>
-      <li>מחירי יצרן - ישירות מהסדנה, בלי מתווכים <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">לאישור מלי</span></li>
-      <li>ניקוי לכל החיים <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">לאישור מלי</span></li>
-      <li>שינוי מידה לכל החיים <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">לאישור מלי</span></li>
+      <li>מחירי יצרן - ישירות מהסדנה, בלי מתווכים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">לאישור מלי</span></li>
+      <li>ניקוי לכל החיים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">לאישור מלי</span></li>
+      <li>שינוי מידה לכל החיים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">לאישור מלי</span></li>
     </ul>
     <p class="note">לאישור מלי: הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. ללא התחייבות לרכישה.</p>
   </div>
@@ -206,13 +210,13 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     <h2 class="sec">הדגמים</h2>
     <p class="lead">התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - לאישור מלי</p>
     <div class="grid">
-      <figure class="big"><img src="img/earrings.jpg" alt="" loading="lazy" width="1024" height="1024"></figure>
-      <figure><img src="img/necklace.jpg" alt="" loading="lazy" width="1024" height="1024"></figure>
-      <figure><img src="img/bracelet.jpg" alt="" loading="lazy" width="1024" height="1024"></figure>
-      <figure><img src="img/collection.jpg" alt="" loading="lazy" width="1024" height="1024"></figure>
-      <figure><img src="img/hero-ring.jpg" alt="" loading="lazy" width="1024" height="1024"></figure>
+      <figure class="big"><img src="img/earrings.jpg" alt="זוג עגילי יהלומים בצורת טיפה על מעמד קטיפה שחור" loading="lazy" width="1024" height="1024"></figure>
+      <figure><img src="img/necklace.jpg" alt="שרשרת יהלומים מזהב עם תליון טיפה על צוואר של אישה" loading="lazy" width="1024" height="1024"></figure>
+      <figure><img src="img/bracelet.jpg" alt="צמיד טניס יהלומים מזהב על פרק יד" loading="lazy" width="1024" height="1024"></figure>
+      <figure><img src="img/collection.jpg" alt="מבחר טבעות יהלומים, צמיד ושרשרת זהב על משטח שיש שחור" loading="lazy" width="1024" height="1024"></figure>
+      <figure><img src="img/hero-ring.jpg" alt="טבעת אירוסין מזהב עם יהלום מרכזי ויהלומים קטנים לאורך הטבעת" loading="lazy" width="1024" height="1024"></figure>
     </div>
-    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">לאישור מלי: שמות, מחירים ותמונות אמיתיים</span></h2>
+    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">לאישור מלי: שמות, מחירים ותמונות אמיתיים</span></h2>
     <div class="products">
       <div class="prod"><img src="img/necklace.jpg" alt="" loading="lazy"><div><b>שם הדגם 1 - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">מחיר - ממלי</span></div></div>
       <div class="prod"><img src="img/bracelet.jpg" alt="" loading="lazy"><div><b>שם הדגם 2 - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">מחיר - ממלי</span></div></div>
@@ -228,12 +232,13 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     <a class="btn" href="#top" id="ctaBottom" data-act="cta_bottom">לתיאום שיחת ייעוץ</a>
   </div>
 </section>
+</main>
 
 <footer class="gut">
   <div class="wrap">
     <div><img src="img/logo.jpg" alt=""><div>תכשיטי סיני</div></div>
     <div>בורסת היהלומים, רמת גן <span class="badge">לאישור מלי</span><br><span style="font-size:13px">הכתובת המדויקת (בניין וקומה) - לאישור מלי</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=תכשיטי+סיני+בורסת+היהלומים+רמת+גן" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
-    <div>שעות פתיחה: א&#x27;-ה&#x27; 10:00-21:00 · שישי-שבת סגור <span class="badge">לאישור מלי</span><br><a href="privacy.html" id="privacyLink">מדיניות פרטיות</a></div>
+    <div>שעות פתיחה: א&#x27;-ה&#x27; 10:00-21:00 · שישי-שבת סגור <span class="badge">לאישור מלי</span><br><a href="privacy.html" id="privacyLink">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 תכשיטי סיני. כל הזכויות שמורות.</div>
   </div>
 </footer>
@@ -296,6 +301,7 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     sheet.classList.add('on');
   }
   document.getElementById('sheetX').addEventListener('click', function(){ sheet.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && sheet.classList.contains('on')) sheet.classList.remove('on'); });
   sheet.addEventListener('click', function(e){ if(e.target===sheet) sheet.classList.remove('on'); });
   var have=Object.keys(PHONES).filter(function(k){return PHONES[k];});
   document.querySelectorAll('[data-act]').forEach(function(a){
@@ -310,7 +316,7 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
   });
   var tl=document.getElementById('termsLink');
   if(tl) tl.addEventListener('click', function(e){
-    e.preventDefault(); var t=document.getElementById('terms'); t.classList.toggle('on'); track('terms_open');
+    e.preventDefault(); var t=document.getElementById('terms'); var on=t.classList.toggle('on'); tl.setAttribute('aria-expanded', on?'true':'false'); track('terms_open');
   });
   var FORM_HOOK='https://hook.eu1.make.com/e5iol36dawf3ai4hc7iluxy3gpl79dou', THANKS_URL='thanks-gift.html';
   var f=document.getElementById('leadForm'), btn=document.getElementById('ctaForm');

@@ -17,6 +17,7 @@ FILES = {
     "sinai_thanks_selfgift.html": "thanks-self-gift.html",
     "sinai_thanks_gift.html": "thanks-gift.html",
     "privacy.html": "privacy.html",
+    "accessibility.html": "accessibility.html",
 }
 os.makedirs(OUT, exist_ok=True)
 for src, dst in FILES.items():
@@ -36,6 +37,6 @@ open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(
     "# sinai-pages\n\nדפי נחיתה של תכשיטי סיני, מוגשים ב-GitHub Pages בכתובת https://" + DOMAIN + "/\n\n"
     "- engagement.html - טבעת אירוסין\n- engagement-price.html - טבעת אירוסין בתקציב\n- wedding.html - טבעות נישואין\n"
     "- self-gift.html - תכשיט לעצמך\n- gift.html - מתנה לאישה\n- thanks-*.html - דפי תודה לפי קהל\n"
-    "- privacy.html - מדיניות פרטיות (טיוטה)\n- img/ - לוגו ותמונות (זמנית מהאתר של תכשיטי סיני)\n- CNAME - תת-הדומיין (לא למחוק)\n\n"
+    "- privacy.html - מדיניות פרטיות (טיוטה)\n- accessibility.html - הצהרת נגישות (טיוטה, פרטי רכז ממלי)\n- img/ - לוגו ותמונות (זמנית מהאתר של תכשיטי סיני)\n- CNAME - תת-הדומיין (לא למחוק)\n\n"
     "המקור והבנייה: digital-online-1/claude/b169 (mk_pages.py, mk_repo.py). לא לערוך כאן ידנית.\n")
 print("OK ->", OUT, sorted(os.listdir(OUT)))

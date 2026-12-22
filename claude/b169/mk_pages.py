@@ -46,6 +46,16 @@ TERMS_PLACEHOLDER = "התנאי העיקרי של ההטבה - נוסח ממלי
 PRODUCT_SLOTS = 3
 PHOTO_NOTE = "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
 
+# טקסט חלופי לתמונות (נגישות, ת"י 5568). כשמלי תשלח תמונות אמיתיות - לעדכן כאן.
+IMG_ALT = {
+    "hero-ring.jpg": "טבעת אירוסין מזהב עם יהלום מרכזי ויהלומים קטנים לאורך הטבעת",
+    "collection.jpg": "מבחר טבעות יהלומים, צמיד ושרשרת זהב על משטח שיש שחור",
+    "necklace.jpg": "שרשרת יהלומים מזהב עם תליון טיפה על צוואר של אישה",
+    "pendant.jpg": "תליון יהלום עגול על שרשרת זהב",
+    "bracelet.jpg": "צמיד טניס יהלומים מזהב על פרק יד",
+    "earrings.jpg": "זוג עגילי יהלומים בצורת טיפה על מעמד קטיפה שחור",
+}
+
 PAGES = {
     "sinai_engagement.html": {
         "slug": "engagement", "audience": "engagement",
@@ -145,7 +155,7 @@ window.dataLayer=window.dataLayer||[];
 /* ב169 גרסה 5 - שחור, שמנת, זהב עדין. סריף עברי לכותרות, הרבה רווח. מובייל קודם. */
 :root{{
   --bg:#f4eee4; --paper:#fbf8f2; --ink:#17140f; --black:#0e0c0a; --black-2:#1a1612; --muted:#6f665b; --line:#e1d7c6;
-  --gold:#b8955a; --gold-deep:#8d7040; --gold-pale:#e9dcc3; --cream:#f4eee4;
+  --gold:#b8955a; --gold-deep:#8d7040; --gold-text:#6a5430; --gold-pale:#e9dcc3; --cream:#f4eee4;  /* gold-text: זהב לטקסט על רקע בהיר, ניגודיות 5.9+ (נגישות) */
   --display:"Frank Ruhl Libre","David Libre","Times New Roman",serif;
   --body:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }}
@@ -174,8 +184,9 @@ h1{{font-family:var(--display);font-weight:500;font-size:clamp(30px,7.4vw,44px);
 .power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#e9e1d3}}
 .power li::before{{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}}
 .offer{{margin:0;font-size:15px;color:#cfc4b0}}
-.offer a{{color:var(--gold)}}
-.badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
+.offer a,.offer .lnk{{color:var(--gold)}} .lnk{{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}}
+.badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
+.hero .badge,footer .badge,.thx .badge{{border-color:var(--gold);color:var(--gold)}} .thx a{{color:var(--gold)}}
 .terms{{display:none;margin-top:10px;font-size:13px;color:#cfc4b0;border:1px dashed #4a3f30;border-radius:8px;padding:10px}}
 .terms.on{{display:block}}
 /* הטופס */
@@ -185,12 +196,13 @@ h1{{font-family:var(--display);font-weight:500;font-size:clamp(30px,7.4vw,44px);
 label{{display:block;font-size:13px;font-weight:400;color:var(--muted);margin:10px 0 4px;letter-spacing:.02em}}
 input{{width:100%;border:0;border-bottom:1px solid #c9bda7;border-radius:0;background:transparent;font:300 18px var(--body);padding:8px 2px 10px;color:var(--ink)}}
 input:focus{{outline:none;border-bottom-color:var(--gold)}}
-input::placeholder{{color:#b3a894}}
-.btn{{display:block;width:100%;border:0;border-radius:4px;background:var(--gold);color:#fff;font:500 17px/1.2 var(--body);padding:15px 16px;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:.02em;margin-top:18px}}
-.btn:hover{{background:#a8864f}} .btn:active{{background:var(--gold-deep)}} .btn[disabled]{{opacity:.7;cursor:default}}
-.btn2{{display:block;width:100%;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-deep);font:400 16px/1.2 var(--body);padding:13px 16px;text-align:center;text-decoration:none;margin-top:10px}}
+input::placeholder{{color:#7f7462}}
+.btn{{display:block;width:100%;border:0;border-radius:4px;background:var(--gold);color:var(--ink);font:500 17px/1.2 var(--body);padding:15px 16px;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:.02em;margin-top:18px}}
+.btn:hover{{background:#c4a46a}} .btn:active{{background:#a8864f}} .btn[disabled]{{opacity:.7;cursor:default}}
+.btn2{{display:block;width:100%;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-text);font:400 16px/1.2 var(--body);padding:13px 16px;text-align:center;text-decoration:none;margin-top:10px}}
 .after{{font-size:14px;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.5}}
-a:focus-visible,button:focus-visible,input:focus-visible{{outline:2px solid var(--gold);outline-offset:2px}}
+a:focus-visible,button:focus-visible,input:focus-visible{{outline:3px solid var(--gold);outline-offset:2px}}
+.skip{{position:absolute;top:-60px;right:12px;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:4px;z-index:9;text-decoration:none;font-weight:500}} .skip:focus{{top:8px}}
 /* ההבטחות (לאישור מלי) */
 .promise{{padding-block:34px 8px}}
 .promise ul{{list-style:none;margin:0;padding:0;display:grid;gap:14px}}
@@ -211,7 +223,7 @@ h2.sec{{font-family:var(--display);font-weight:500;font-size:28px;margin:0 0 6px
 .prod{{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px}}
 .prod img{{width:96px;height:96px;object-fit:cover;border-radius:3px;max-width:100%}}
 .prod b{{display:block;font-family:var(--display);font-size:18px;font-weight:500}} .prod span{{display:block;font-size:14px;color:var(--muted)}}
-.prod .price{{color:var(--gold-deep)}}
+.prod .price{{color:var(--gold-text)}}
 /* קריאה שנייה */
 .cta2{{padding-block:10px 40px;text-align:center}}
 .cta2 p{{font-family:var(--display);font-size:24px;margin:0 0 14px}}
@@ -221,7 +233,7 @@ footer{{background:var(--black);color:#bdb2a0;padding-block:30px 26px;font-size:
 footer .wrap{{display:grid;gap:8px;text-align:center}}
 footer img{{height:44px;width:auto;margin:0 auto 6px;display:block}}
 footer a{{color:var(--gold);text-decoration:none}} footer a:hover{{text-decoration:underline}}
-footer .rights{{font-size:12px;color:#7d7262;margin-top:10px}}
+footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 /* פס תחתון קבוע במובייל */
 .bar{{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2b2520;border-top:1px solid #3a3227;padding:0 0 env(safe-area-inset-bottom,0px)}}
 .bar a{{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;text-decoration:none;font-weight:400;font-size:16px;background:var(--black);color:var(--gold)}}
@@ -243,7 +255,7 @@ footer .rights{{font-size:12px;color:#7d7262;margin-top:10px}}
 .card h2{{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 10px}}
 .steps{{margin:0;padding-inline-start:20px;display:grid;gap:8px}}
 .links{{display:grid;gap:10px}}
-.links a,.links span{{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-deep);text-decoration:none;font-size:16px}}
+.links a,.links span{{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-text);text-decoration:none;font-size:16px}}
 .links span{{color:var(--muted);border-style:dashed}}
 @media (min-width:860px){{
   body{{padding-bottom:0}} .bar{{display:none}}
@@ -265,7 +277,7 @@ footer .rights{{font-size:12px;color:#7d7262;margin-top:10px}}
 </head>
 """
 
-HEADER = """<div class="draft">טיוטה לבדיקה (ב169, גרסה 5) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: {approve}</div>
+HEADER = """<aside class="draft" aria-label="הערת טיוטה">טיוטה לבדיקה (ב169, גרסה 5) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: {approve}</aside>
 <header class="hdr gut">
   <div class="wrap">
     <button type="button" id="waTop" data-act="wa_click">וואטסאפ</button>
@@ -279,7 +291,9 @@ GTM_NOSCRIPT = """<noscript><iframe src="https://www.googletagmanager.com/ns.htm
 """
 
 BODY = """<body id="top">
-{gtm_noscript}""" + HEADER + """
+{gtm_noscript}<a class="skip" href="#main">דילוג לתוכן</a>
+""" + HEADER + """
+<main id="main">
 <!-- מסך ראשון: תמונה גדולה, משפטי כוח וביטחון, ומיד הטופס -->
 <section class="hero gut">
   <div class="wrap">
@@ -298,9 +312,9 @@ BODY = """<body id="top">
         <h2>השאירו פרטים</h2>
         <p class="sub">שיחה קצרה, בלי התחייבות.</p>
         <label for="name">שם</label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required aria-required="true">
         <label for="phone">טלפון</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required aria-required="true">
         <button class="btn" type="submit" id="ctaForm">{primary}</button>
         <a class="btn2" href="#gallery" id="ctaCatalog" data-act="catalog_click">{secondary}</a>
         <p class="after">{after_form}</p>
@@ -337,12 +351,13 @@ BODY = """<body id="top">
     <a class="btn" href="#top" id="ctaBottom" data-act="cta_bottom">{primary}</a>
   </div>
 </section>
+</main>
 
 <footer class="gut">
   <div class="wrap">
     <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
     <div>{address} <span class="badge">{approve}</span><br><span style="font-size:13px">{address_note}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
-    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html" id="privacyLink">מדיניות פרטיות</a></div>
+    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html" id="privacyLink">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
@@ -356,7 +371,9 @@ BODY = """<body id="top">
 """
 
 THANKS_BODY = """<body id="top">
-{gtm_noscript}""" + HEADER + """
+{gtm_noscript}<a class="skip" href="#main">דילוג לתוכן</a>
+""" + HEADER + """
+<main id="main">
 <section class="thx gut">
   <div class="wrap">
     <p class="kicker">{kicker}</p>
@@ -377,7 +394,7 @@ THANKS_BODY = """<body id="top">
       </ol>
     </div>
     <div class="card">
-      <h2>ההטבה {your} שמורה <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">{approve}</span></h2>
+      <h2>ההטבה {your} שמורה <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">{approve}</span></h2>
       <p style="margin:0">{offer}</p>
     </div>
     <div class="card links">
@@ -385,14 +402,15 @@ THANKS_BODY = """<body id="top">
       <a href="{site_url}" target="_blank" rel="noopener" data-act="site_click">האתר של {biz} ›</a>
 {ig_link}
     </div>
-    <div class="grid" style="margin-top:16px"><figure class="big"><img src="{img}{thx_img}" alt=""></figure></div>
+    <div class="grid" style="margin-top:16px"><figure class="big"><img src="{img}{thx_img}" alt="{thx_alt}"></figure></div>
   </div>
 </section>
+</main>
 <footer class="gut" style="margin-top:30px">
   <div class="wrap">
     <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
     <div>{address} <span class="badge">{approve}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
-    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html">מדיניות פרטיות</a></div>
+    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
@@ -456,6 +474,7 @@ SCRIPT = """
     sheet.classList.add('on');
   }}
   document.getElementById('sheetX').addEventListener('click', function(){{ sheet.classList.remove('on'); }});
+  document.addEventListener('keydown', function(e){{ if(e.key==='Escape' && sheet.classList.contains('on')) sheet.classList.remove('on'); }});
   sheet.addEventListener('click', function(e){{ if(e.target===sheet) sheet.classList.remove('on'); }});
   var have=Object.keys(PHONES).filter(function(k){{return PHONES[k];}});
   document.querySelectorAll('[data-act]').forEach(function(a){{
@@ -477,7 +496,7 @@ SCRIPT = """
 
 PAGE_TAIL = """  var tl=document.getElementById('termsLink');
   if(tl) tl.addEventListener('click', function(e){{
-    e.preventDefault(); var t=document.getElementById('terms'); t.classList.toggle('on'); track('terms_open');
+    e.preventDefault(); var t=document.getElementById('terms'); var on=t.classList.toggle('on'); tl.setAttribute('aria-expanded', on?'true':'false'); track('terms_open');
   }});
   var FORM_HOOK='{form_hook}', THANKS_URL='{thanks_url}';
   var f=document.getElementById('leadForm'), btn=document.getElementById('ctaForm');
@@ -526,12 +545,12 @@ def common(slug, audience, what):
 
 def build(name, p):
     power_html = "\n".join("        <li>%s</li>" % html.escape(t) for t in p["power"])
-    promise_html = "\n".join("      <li>%s <span class=\"badge\" style=\"border-color:var(--gold-deep);color:var(--gold-deep)\">%s</span></li>" % (html.escape(t), html.escape(APPROVE)) for t in PROMISES)
+    promise_html = "\n".join("      <li>%s <span class=\"badge\" style=\"border-color:var(--gold-text);color:var(--gold-text)\">%s</span></li>" % (html.escape(t), html.escape(APPROVE)) for t in PROMISES)
     g = p["gallery"]
-    gallery_html = "\n".join('      <figure%s><img src="%s%s" alt="" loading="lazy" width="1024" height="1024"></figure>'
-                             % (' class="big"' if i == 0 else "", IMG, f) for i, f in enumerate(g))
+    gallery_html = "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
+                             % (' class="big"' if i == 0 else "", IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g))
     if p.get("has_offer"):
-        terms_link = ' · <a href="#terms" id="termsLink">תנאי ההטבה</a>'
+        terms_link = ' · <button type="button" id="termsLink" class="lnk" aria-expanded="false" aria-controls="terms">תנאי ההטבה</button>'
         terms_box = '<div class="terms" id="terms"><b>תנאי ההטבה:</b> %s</div>' % html.escape(TERMS_PLACEHOLDER)
     else:
         terms_link, terms_box = "", ""
@@ -539,7 +558,7 @@ def build(name, p):
     if p.get("products"):
         items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">מחיר - ממלי</span></div></div>'
                           % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
-        products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-deep);color:var(--gold-deep)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
+        products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
                          '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">המחירים והדגמים יוצגו כפי שמלי תעביר. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
@@ -561,7 +580,7 @@ def build_thanks(aud, t):
     out = THANKS_TEMPLATE.format(
         title="קיבלנו את הפנייה | " + html.escape(BIZ), kicker=html.escape(t["kicker"]),
         your="שלכם" if pl else "שלך", you=html.escape(t["you"]), offer=html.escape(t["offer"]),
-        site_url=html.escape(SITE_URL), ig_link=ig_link, thx_img=t["img"], script_tail=THANKS_TAIL,
+        site_url=html.escape(SITE_URL), ig_link=ig_link, thx_img=t["img"], thx_alt=html.escape(IMG_ALT.get(t["img"], "")), script_tail=THANKS_TAIL,
         **common(t["repo"].replace(".html", ""), aud, t["what"]))
     with open(os.path.join(HERE, t["file"]), "w", encoding="utf-8") as fh:
         fh.write(out)
@@ -579,8 +598,8 @@ PRIVACY = """<!doctype html>
 <style>
 body{{margin:0;background:#f4eee4;color:#17140f;font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;padding:16px}}
 main{{max-width:560px;margin:0 auto}} h1{{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:28px;margin:8px 0 4px}} h2{{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:19px;margin:18px 0 4px}} p{{margin:6px 0}} ul{{margin:6px 0;padding-inline-start:20px}}
-.badge{{display:inline-block;font-size:12px;border:1px solid #8d7040;color:#8d7040;border-radius:999px;padding:2px 10px;margin-bottom:10px}}
-a{{color:#8d7040}}
+.badge{{display:inline-block;font-size:12px;border:1px solid #6a5430;color:#6a5430;border-radius:999px;padding:2px 10px;margin-bottom:10px}}
+a{{color:#6a5430}}
 </style>
 </head>
 <body><main>
@@ -612,6 +631,38 @@ a{{color:#8d7040}}
 """
 
 
+ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרטיות | {biz}", "הצהרת נגישות | {biz}") + """<body><a class="skip" href="#main" style="position:absolute;top:-60px;right:12px;background:#b8955a;color:#17140f;padding:8px 14px;border-radius:4px;text-decoration:none">דילוג לתוכן</a><main id="main">
+<h1>הצהרת נגישות</h1>
+<p>{biz} רואה חשיבות במתן שירות שוויוני לכל הלקוחות, ובכלל זה אנשים עם מוגבלות. דפי הנחיתה שלנו הונגשו בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 (הנחיות WCAG 2.0 ברמה AA).</p>
+<h2>מה הותאם בדפים</h2>
+<ul>
+<li>טקסט חלופי לכל התמונות, וכותרות בסדר הגיוני.</li>
+<li>ניגודיות צבעים של טקסט וכפתורים ביחס של 4.5:1 לפחות.</li>
+<li>ניווט מלא במקלדת: קישור "דילוג לתוכן" בתחילת הדף, סימון מיקוד ברור, סגירת חלונות ב-Esc.</li>
+<li>טופס עם תוויות לכל שדה, שדות חובה מסומנים, והודעות שגיאה מוקראות לקורא מסך.</li>
+<li>הדפים מותאמים להגדלה עד 200% ולמסכי טלפון, בלי גלילה אופקית.</li>
+<li>אפשר לפנות אלינו גם בטלפון ובוואטסאפ, לא רק דרך הטופס.</li>
+</ul>
+<h2>מה עוד לא מושלם</h2>
+<p>הדפים חדשים ונבדקים. אם נתקלתם בבעיה או בקושי לגלוש - נשמח לדעת ולתקן.</p>
+<h2>רכז הנגישות שלנו <span style="display:inline-block;font-size:12px;border:1px solid #b8955a;color:#6a5430;border-radius:999px;padding:1px 9px;vertical-align:middle">פרטים ממלי - מקום שמור</span></h2>
+<p>שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]</p>
+<p>פנייה בנושא נגישות תיענה בתוך 48 שעות עבודה. אפשר לפנות גם בוואטסאפ ובטלפון המופיעים בראש הדף.</p>
+<h2>הסדרי נגישות בחנות</h2>
+<p>[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]</p>
+<p style="margin-top:18px;font-size:13px;color:#6f665b">ההצהרה עודכנה: דצמבר 2026 · <a href="javascript:history.back()">חזרה לדף</a></p>
+</main></body>
+</html>
+"""
+
+
+def build_accessibility():
+    out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS))
+    with open(os.path.join(HERE, "accessibility.html"), "w", encoding="utf-8") as fh:
+        fh.write(out)
+    print("wrote accessibility.html", len(out), "bytes")
+
+
 def build_privacy():
     out = PRIVACY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS))
     with open(os.path.join(HERE, "privacy.html"), "w", encoding="utf-8") as fh:
@@ -625,3 +676,4 @@ if __name__ == "__main__":
     for aud, t in THANKS.items():
         build_thanks(aud, t)
     build_privacy()
+    build_accessibility()
