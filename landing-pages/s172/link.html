@@ -59,7 +59,10 @@ input,select{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-rad
   var sel=document.getElementById('rep'); REPS.forEach(function(r){var o=document.createElement('option');o.value=r.code;o.textContent=r.name;sel.appendChild(o);});
   function norm(p){ p=(p||'').replace(/\D/g,''); if(p.indexOf('972')===0) p='0'+p.slice(3); return p; }
   function il(p){ return '972'+p.replace(/^0/,''); }
-  function rid(){ var s=''; while(s.length<12) s+=Math.random().toString(36).slice(2); return s.slice(0,12); }
+  function rid(){   /* מזהה אקראי (12 תווים, ~62 ביט), לא נגזר מהטלפון; crypto כשיש, אחרת Math.random */
+    var a='abcdefghijklmnopqrstuvwxyz0123456789', s='';
+    try { var u=new Uint8Array(12); crypto.getRandomValues(u); for (var i=0;i<12;i++) s+=a[u[i]%36]; return s; } catch(e) {}
+    while(s.length<12) s+=Math.random().toString(36).slice(2); return s.slice(0,12); }
   function sent(name, kind, url){
     var hi = name ? 'היי '+name+', ' : 'היי, ';
     return kind===1
