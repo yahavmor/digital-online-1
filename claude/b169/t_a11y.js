@@ -10,7 +10,7 @@ const PAGES = ['engagement','engagement-price','wedding','self-gift','gift','tha
       const p = await ctx.newPage();
       await p.route('**/*', r => r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.fulfill({ status:200, contentType:'text/javascript', body:'' }));
       await p.goto(`http://127.0.0.1:8302/${slug}.html`, { waitUntil:'load' });
-      await p.addScriptTag({ content: AXE });
+      await p.waitForTimeout(1600); await p.addScriptTag({ content: AXE });
       const res = await p.evaluate(async () => await axe.run(document, { runOnly: { type:'tag', values:['wcag2a','wcag2aa','best-practice'] } }));
       const v = res.violations.filter(x => x.impact==='serious' || x.impact==='critical' || x.impact==='moderate');
       if (v.length) { bad += v.length; console.log(dev, slug, 'VIOLATIONS:'); v.forEach(x => console.log('  -', x.impact, x.id, ':', x.help, '|', x.nodes.slice(0,3).map(n => n.target.join(' ')).join(' ; '))); }
