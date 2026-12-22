@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
     /* סרטון מדומה: 1 ו-t ב-warm, l ב-offer */
     await page.evaluate(() => { document.querySelectorAll('.vcard[data-v]').forEach(c => { const v = c.querySelector('video'); Object.defineProperty(v, 'duration', { value: 100 }); let t = 0; Object.defineProperty(v, 'currentTime', { get: () => t, set: x => { t = x; } }); }); });
     const sim = async (v, ct) => { await page.evaluate(([v, ct]) => { const c = document.querySelector(`.vcard[data-v="${v}"]`); const vid = c.querySelector('video'); vid.currentTime = ct; vid.dispatchEvent(new Event('timeupdate')); }, [v, ct]); };
-    if (p === 'warm') { await sim('1', 60); await sim('2', 60); await sim('t', 55); } else { await sim('l', 51); }
+    if (p === 'warm') { await sim('t', 55); await sim('t', 100); } else { await sim('l', 51); }
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.6)); await page.waitForTimeout(300);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(500);
     await page.evaluate(() => { const a = document.querySelector('a.wa'); a.addEventListener('click', e => e.preventDefault()); a.click(); });
