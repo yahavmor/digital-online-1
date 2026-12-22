@@ -23,7 +23,7 @@ TRACK_HOOK = ""      # ריק בטיוטה. הוק מדידה (התראה), רק
 META_PIXEL_ID = ""   # מקום שמור - פיקסל מטא של מלי. ריק = לא נטען.
 GOOGLE_TAG_ID = "G-RF2JQ91N50"   # מזהה המדידה של נכס גוגל אנליטיקס "דפי נחיתה - תכשיטי סיני" (ראשי 22.12 09:21). gtag ישיר, לבדיקה.
 GTM_ID = "GTM-NDGNQ6SF"          # תג גוגל / Tag Manager לפי ההתקנה הידנית (יהב 22.12). ריק = לא נטען.
-FORM_HOOK = ""       # כתובת קליטת הלידים (Apps Script של הגיליון, lead_sheet.gs). ריק = טיוטה, הטופס לא שולח.
+FORM_HOOK = "https://hook.eu1.make.com/e5iol36dawf3ai4hc7iluxy3gpl79dou"   # ב169: Make 9351104 → גיליון בדרייב של יהב + מייל התראה. ריק = טיוטה, הטופס לא שולח.
 SITE_URL = "https://sinai-jewelry.com"   # האתר - קישור רק בדף התודה.
 INSTAGRAM_URL = "https://www.instagram.com/sinai_diamond_jeweller_/"   # מהאתר שלה - קישור רק בדף התודה.
 ADS_LABELS = {"form_submit": "", "wa_click": "", "call_click": ""}  # תוויות המרה Google Ads (AW-XXXX/yyyy). ריק = בלי.
@@ -497,10 +497,12 @@ PAGE_TAIL = """  var tl=document.getElementById('termsLink');
     var gone=false;
     function go(){{ if(gone) return; gone=true; location.href=THANKS_URL+'?p='+encodeURIComponent(PAGE)+'&lid='+id; }}
     if(!FORM_HOOK){{ if(window.console) console.log('lead (draft, not sent)', lead); go(); return; }}
-    var body=JSON.stringify(lead), sent=false;
-    try{{ sent=navigator.sendBeacon(FORM_HOOK, new Blob([body],{{type:'text/plain'}})); }}catch(err){{}}
+    /* נשלח כטופס (x-www-form-urlencoded): בלי preflight, ו-Make מפרק את השדות אוטומטית */
+    var params=new URLSearchParams(); Object.keys(lead).forEach(function(k){{ params.append(k, lead[k]==null?'':String(lead[k])); }});
+    var sent=false;
+    try{{ sent=navigator.sendBeacon(FORM_HOOK, params); }}catch(err){{}}
     if(sent){{ go(); return; }}
-    fetch(FORM_HOOK,{{method:'POST',mode:'no-cors',keepalive:true,headers:{{'Content-Type':'text/plain'}},body:body}}).then(go,go);
+    fetch(FORM_HOOK,{{method:'POST',mode:'no-cors',keepalive:true,headers:{{'Content-Type':'application/x-www-form-urlencoded'}},body:params.toString()}}).then(go,go);
     setTimeout(go,4000);
   }});
   track('view', {{utm_source:qs('utm_source'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content')}});"""

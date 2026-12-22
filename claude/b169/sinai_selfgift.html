@@ -312,7 +312,7 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
   if(tl) tl.addEventListener('click', function(e){
     e.preventDefault(); var t=document.getElementById('terms'); t.classList.toggle('on'); track('terms_open');
   });
-  var FORM_HOOK='', THANKS_URL='thanks-self-gift.html';
+  var FORM_HOOK='https://hook.eu1.make.com/e5iol36dawf3ai4hc7iluxy3gpl79dou', THANKS_URL='thanks-self-gift.html';
   var f=document.getElementById('leadForm'), btn=document.getElementById('ctaForm');
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -330,10 +330,12 @@ footer .rights{font-size:12px;color:#7d7262;margin-top:10px}
     var gone=false;
     function go(){ if(gone) return; gone=true; location.href=THANKS_URL+'?p='+encodeURIComponent(PAGE)+'&lid='+id; }
     if(!FORM_HOOK){ if(window.console) console.log('lead (draft, not sent)', lead); go(); return; }
-    var body=JSON.stringify(lead), sent=false;
-    try{ sent=navigator.sendBeacon(FORM_HOOK, new Blob([body],{type:'text/plain'})); }catch(err){}
+    /* נשלח כטופס (x-www-form-urlencoded): בלי preflight, ו-Make מפרק את השדות אוטומטית */
+    var params=new URLSearchParams(); Object.keys(lead).forEach(function(k){ params.append(k, lead[k]==null?'':String(lead[k])); });
+    var sent=false;
+    try{ sent=navigator.sendBeacon(FORM_HOOK, params); }catch(err){}
     if(sent){ go(); return; }
-    fetch(FORM_HOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:body}).then(go,go);
+    fetch(FORM_HOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()}).then(go,go);
     setTimeout(go,4000);
   });
   track('view', {utm_source:qs('utm_source'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content')});
