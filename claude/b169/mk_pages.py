@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ב169 - תכשיטי סיני: דפים מקדימים לגוגל (טיוטות לבדיקה, לא מקושרות, noindex).
-# גרסה 6 (22.12, בן: יוקרתי יותר - גופן Bona Nova, טופס עם מסגרת זהב ועומק, כפתור עם ברק עדין, כניסה רכה) על בסיס גרסה 5 (22.12, בקשת בן דרך יהב: לשדרג לפני שעולים, לא מוציאים כסף על קמפיין עד שהדפים ממירים).
+# גרסה 7 (22.12, לפי 10 העקרונות מהדוגמאות של צ'אט תכשיטי סיני: שמנת + כחול-לילה, "קבעו פגישה" בכותרת, וואטסאפ צף, פס פגישה, רצועת אמון, צורות יהלום, "החל מ-") על בסיס גרסה 6 (22.12, בן: יוקרתי יותר - גופן Bona Nova, טופס עם מסגרת זהב ועומק, כפתור עם ברק עדין, כניסה רכה) על בסיס גרסה 5 (22.12, בקשת בן דרך יהב: לשדרג לפני שעולים, לא מוציאים כסף על קמפיין עד שהדפים ממירים).
 #  המבנה לכל 5 הדפים (השראה מדף מתחרה - מבנה בלבד, בלי טקסט, תמונות או עיצוב משם):
 #  1. לוגו בראש (מהאתר שלה, רקע שחור). 2. מסך ראשון: משפטי כוח וביטחון + טופס מיד (שם וטלפון).
 #  3. כפתור ראשי "לתיאום שיחת ייעוץ", משני "לקטלוג" -> גלריה בתוך הדף. 4. וואטסאפ וטלפון בכל דף (ראש, פס תחתון).
@@ -41,7 +41,7 @@ SECONDARY = "לקטלוג"
 AFTER_FORM = "אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות."
 NO_COMMIT = "ללא התחייבות לרכישה."
 # סעיף 6 - כולם "לאישור מלי"
-PROMISES = ["מחירי יצרן - ישירות מהסדנה, בלי מתווכים", "ניקוי לכל החיים", "שינוי מידה לכל החיים"]
+PROMISES = ["החנות בבורסת היהלומים, רמת גן", "תעודה לכל יהלום", "מחירי יצרן - ישירות מהסדנה", "ניקוי ושינוי מידה לכל החיים"]  # גרסה 7: רצועת אמון, הכול לאישור מלי
 TERMS_PLACEHOLDER = "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 PRODUCT_SLOTS = 3
 PHOTO_NOTE = "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
@@ -56,6 +56,27 @@ IMG_ALT = {
     "earrings.jpg": "זוג עגילי יהלומים בצורת טיפה על מעמד קטיפה שחור",
 }
 
+# גרסה 7: אייקוני קו דק לרצועת האמון ולצורות היהלום (inline SVG, בלי קבצים)
+_SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">%s</svg>'
+TRUST_ICONS = [
+    _SVG % '<path d="M4 28h24M6 28V12l10-7 10 7v16M12 28v-8h8v8"/>',                                   # חנות
+    _SVG % '<rect x="5" y="6" width="22" height="20" rx="2"/><path d="M9 12h14M9 16h14M9 20h8"/>',     # תעודה
+    _SVG % '<path d="M16 4l6 6-6 18-6-18 6-6zM10 10h12M13 10l3 18M19 10l-3 18"/>',                    # יהלום
+    _SVG % '<circle cx="16" cy="18" r="8"/><path d="M12 8l4-4 4 4"/><path d="M16 14v4l3 2"/>',         # ניקוי/מידה
+]
+DIAMOND_SHAPES = [
+    ("round", "עגול", '<circle cx="16" cy="16" r="11"/><path d="M16 5l11 11-11 11L5 16z"/>'),
+    ("oval", "אובל", '<ellipse cx="16" cy="16" rx="8" ry="12"/><path d="M16 4v24M8 16h16"/>'),
+    ("princess", "פרינסס", '<rect x="6" y="6" width="20" height="20"/><path d="M6 6l20 20M26 6L6 26"/>'),
+    ("emerald", "אמרלד", '<path d="M10 5h12l5 5v12l-5 5H10l-5-5V10z"/><path d="M12 9h8l3 3v8l-3 3h-8l-3-3v-8z"/>'),
+    ("cushion", "קושן", '<rect x="6" y="6" width="20" height="20" rx="6"/><path d="M11 11h10v10H11z"/>'),
+    ("pear", "טיפה", '<path d="M16 4c5 7 9 11 9 17a9 9 0 0 1-18 0c0-6 4-10 9-17z"/><path d="M16 4v26"/>'),
+    ("marquise", "מרקיזה", '<path d="M16 3c7 5 9 10 9 13s-2 8-9 13c-7-5-9-10-9-13s2-8 9-13z"/><path d="M16 3v26"/>'),
+]
+SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפי צורת היהלום">\n      <p>לפי צורת היהלום - בוחרים, ונדבר על זה בשיחה:</p>\n      <div class="row">\n'
+               + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false">%s<span>%s</span></button>' % (k, _SVG % d, n) for k, n, d in DIAMOND_SHAPES)
+               + '\n      </div>\n    </div>')
+
 PAGES = {
     "sinai_engagement.html": {
         "slug": "engagement", "audience": "engagement",
@@ -65,7 +86,7 @@ PAGES = {
         "offer": "סקיצה אישית לפני הייצור + ניקוי ושינוי מידה חינם לכל החיים.", "has_offer": True,
         "what": "טבעות האירוסין", "hero": "hero-ring.jpg", "hero_alt": "טבעת אירוסין",
         "gallery": ["collection.jpg", "pendant.jpg", "earrings.jpg", "necklace.jpg", "bracelet.jpg"],
-        "gallery_title": "מהקטלוג",
+        "gallery_title": "מהקטלוג", "products": True, "shapes": True,
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
@@ -75,7 +96,7 @@ PAGES = {
         "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
         "what": "טבעת אירוסין בתקציב", "hero": "hero-ring.jpg", "hero_alt": "טבעת אירוסין",
         "gallery": ["collection.jpg", "pendant.jpg", "earrings.jpg", "necklace.jpg", "bracelet.jpg"],
-        "gallery_title": "מהקטלוג",
+        "gallery_title": "מהקטלוג", "products": True, "shapes": True,
     },
     "sinai_wedding.html": {
         "slug": "wedding", "audience": "wedding",
@@ -85,7 +106,7 @@ PAGES = {
         "offer": "הטבה ברכישת זוג טבעות נישואין, לזוגות שמשאירים פרטים בדף.", "has_offer": True,
         "what": "טבעות הנישואין", "hero": "collection.jpg", "hero_alt": "טבעות ותכשיטים",
         "gallery": ["hero-ring.jpg", "pendant.jpg", "bracelet.jpg", "earrings.jpg", "necklace.jpg"],
-        "gallery_title": "מהקטלוג",
+        "gallery_title": "מהקטלוג", "products": True, "shapes": True,
     },
     "sinai_selfgift.html": {
         "slug": "self-gift", "audience": "selfgift",
@@ -152,9 +173,9 @@ window.dataLayer=window.dataLayer||[];
 }})(window.SINAI_TAGS);
 </script>
 <style>
-/* ב169 גרסה 6 - שחור, שמנת, זהב עדין. סריף עברי אלגנטי (Bona Nova) לכותרות, Assistant לגוף. עומק עדין: מסגרת זהב לטופס, ברק עדין בכפתור, כניסה רכה למקטעים (מכבד הפחתת תנועה). מובייל קודם. */
+/* ב169 גרסה 7 - שמנת חמה, כחול-לילה אחד, זהב מושתק (לפי העקרונות מהדוגמאות, 22.12). גרסה 6 - סריף עברי אלגנטי (Bona Nova) לכותרות, Assistant לגוף. עומק עדין: מסגרת זהב לטופס, ברק עדין בכפתור, כניסה רכה למקטעים (מכבד הפחתת תנועה). מובייל קודם. */
 :root{{
-  --bg:#f4eee4; --paper:#fbf8f2; --ink:#17140f; --black:#0e0c0a; --black-2:#1a1612; --muted:#6f665b; --line:#e1d7c6;
+  --bg:#f6f1e8; --paper:#fdfaf4; --ink:#1b1a17; --black:#152030; --black-2:#1d2a3d; --muted:#6a655c; --line:#e3dac9;  /* גרסה 7: --black = כחול-לילה (הצבע הכהה היחיד) */
   --gold:#b8955a; --gold-deep:#8d7040; --gold-text:#6a5430; --gold-pale:#e9dcc3; --cream:#f4eee4;  /* gold-text: זהב לטקסט על רקע בהיר, ניגודיות 5.9+ (נגישות) */
   --display:"Bona Nova","Frank Ruhl Libre","David Libre","Times New Roman",serif;
   --body:"Assistant","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -162,36 +183,38 @@ window.dataLayer=window.dataLayer||[];
 }}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:300}}
-body{{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+body{{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 b,strong{{font-weight:500}}
 .gut{{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
 .wrap{{max-width:1080px;margin:0 auto}}
 .draft{{background:#2b2520;color:#d9c9a8;font-size:12px;text-align:center;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* ראש: לוגו + וואטסאפ וחיוג */
 .hdr{{background:var(--black);color:var(--gold)}}
-.hdr .wrap{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0}}
-.hdr img{{display:block;height:64px;width:auto;margin:0 auto}}
-.hdr a,.hdr button{{background:none;border:0;color:var(--gold);font:400 14px var(--body);text-decoration:none;cursor:pointer;padding:6px 0;justify-self:start;letter-spacing:.02em}}
-.hdr .call{{justify-self:end}}
+.hdr .wrap{{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}}
+.hdr img{{display:block;height:56px;width:auto;mix-blend-mode:lighten}}  /* הלוגו על רקע שחור - lighten מעלים את השחור על הכחול */
+.hdr .acts{{display:flex;align-items:center;gap:14px}}
+.hdr .book{{display:inline-block;background:var(--gold);color:var(--ink);border-radius:5px;padding:9px 14px;font:600 14px/1.1 var(--body);text-decoration:none;white-space:nowrap}} .hdr .book:hover{{background:#c4a46a;color:var(--ink)}}
+.hdr a,.hdr button{{background:none;border:0;color:var(--gold);font:400 14px var(--body);text-decoration:none;cursor:pointer;padding:6px 0;letter-spacing:.02em}}
+.hdr .call{{display:inline-flex;align-items:center;gap:6px}} .hdr .call svg{{width:16px;height:16px}}
 .hdr a:hover,.hdr button:hover{{color:#d7bb86}}
-/* מסך ראשון: שחור, תמונה גדולה, משפטי כוח, טופס */
-.hero{{background:var(--black);color:var(--cream)}}
-.hero .wrap{{display:grid;gap:22px;padding-bottom:36px}}
-.hero .photo{{margin:0 -18px;aspect-ratio:3/2;max-width:none;overflow:hidden;background:#000}}
+/* מסך ראשון: שמנת חמה, תמונה גדולה, משפטי ביטחון, טופס */
+.hero{{background:var(--bg);color:var(--ink)}}
+.hero .wrap{{display:grid;gap:22px;padding-block:18px 36px}}
+.hero .photo{{margin:0;aspect-ratio:4/3;max-width:100%;overflow:hidden;background:#000;border-radius:6px;border:1px solid rgba(184,149,90,.35);box-shadow:0 18px 40px rgba(21,32,48,.14)}}
 .hero .photo img{{width:100%;height:100%;object-fit:cover;display:block}}
-.kicker{{font-size:12px;letter-spacing:.16em;color:var(--gold);margin:0 0 12px;text-transform:uppercase;display:flex;align-items:center;gap:10px}} .kicker::before{{content:"";width:26px;height:1px;background:var(--gold)}}
-h1{{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);line-height:1.12;margin:0 0 16px;text-wrap:balance;color:#fff;letter-spacing:.005em}}
+.kicker{{font-size:12px;letter-spacing:.16em;color:var(--gold-text);margin:0 0 12px;text-transform:uppercase;display:flex;align-items:center;gap:10px}} .kicker::before{{content:"";width:26px;height:1px;background:var(--gold)}}
+h1{{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);line-height:1.12;margin:0 0 16px;text-wrap:balance;color:var(--black);letter-spacing:.005em}}
 .power{{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}}
-.power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#e9e1d3}}
+.power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#33302a}}
 .power li::before{{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}}
-.offer{{margin:0;font-size:15px;color:#cfc4b0}}
-.offer a,.offer .lnk{{color:var(--gold)}} .lnk{{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}}
+.offer{{margin:0;font-size:15px;color:var(--muted)}}
+.offer a,.offer .lnk{{color:var(--gold-text)}} .lnk{{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}}
 .badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
-.hero .badge,footer .badge,.thx .badge{{border-color:var(--gold);color:var(--gold)}} .thx a{{color:var(--gold)}}
-.terms{{display:none;margin-top:10px;font-size:13px;color:#cfc4b0;border:1px dashed #4a3f30;border-radius:8px;padding:10px}}
+footer .badge,.thx .badge,.band .badge{{border-color:var(--gold);color:var(--gold)}} .thx a{{color:var(--gold)}}
+.terms{{display:none;margin-top:10px;font-size:13px;color:var(--muted);border:1px dashed #c9bda7;border-radius:8px;padding:10px}}
 .terms.on{{display:block}}
 /* הטופס */
-.form{{position:relative;background:linear-gradient(168deg,#fffdf8 0%,var(--paper) 50%,#f1e9da 100%);color:var(--ink);border:1px solid rgba(184,149,90,.6);border-radius:8px;padding:26px 22px 20px;box-shadow:0 26px 60px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.8)}}
+.form{{position:relative;background:linear-gradient(168deg,#fffdf8 0%,var(--paper) 50%,#f1e9da 100%);color:var(--ink);border:1px solid rgba(184,149,90,.6);border-radius:8px;padding:26px 22px 20px;box-shadow:0 22px 50px rgba(21,32,48,.16),0 2px 6px rgba(21,32,48,.08),inset 0 1px 0 rgba(255,255,255,.8)}}
 .form::before{{content:"";position:absolute;inset:6px;border:1px solid rgba(184,149,90,.32);border-radius:5px;pointer-events:none}}
 .form h2{{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 6px}} .form h2::after{{content:"";display:block;width:36px;height:1px;background:var(--gold);margin-top:8px}}
 .form .sub{{margin:0 0 12px;font-size:14px;color:var(--muted)}}
@@ -211,11 +234,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{{outline:3px solid var(
 @keyframes up{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
 .hero .text{{animation:up .7s ease-out both}} .hero .formcol{{animation:up .7s .18s ease-out both}} .hero .photo{{animation:up .9s .05s ease-out both}}
 html.js .rv{{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}} html.js .rv.in{{opacity:1;transform:none}}
-/* ההבטחות (לאישור מלי) */
-.promise{{padding-block:34px 8px;border-top:1px solid var(--line)}}
+/* פס כחול-לילה מתחת למסך הראשון: הכול מוביל לפגישה */
+.band{{background:var(--black);color:var(--cream)}}
+.band .wrap{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:16px}}
+.band p{{margin:0;font-family:var(--display);font-size:20px;line-height:1.3}}
+.band .btn{{width:auto;margin:0;padding:11px 20px;font-size:15px;flex:0 0 auto}}
+/* רצועת אמון (רק מה שמלי מאשרת) */
+.promise{{padding-block:26px 8px;border-bottom:1px solid var(--line)}}
+.promise li svg{{width:26px;height:26px;flex:0 0 auto;color:var(--gold-text);transform:translateY(5px)}}
 .promise ul{{list-style:none;margin:0;padding:0;display:grid;gap:14px}}
-.promise li{{font-family:var(--display);font-size:21px;line-height:1.3;display:flex;gap:12px;align-items:baseline}}
-.promise li::before{{content:"";width:22px;height:1px;background:var(--gold);flex:0 0 auto;transform:translateY(-6px)}}
+.promise li{{font-family:var(--display);font-size:19px;line-height:1.3;display:flex;gap:12px;align-items:flex-start}}
 .promise .note{{font-size:13px;color:var(--muted);margin:14px 0 0}}
 /* גלריה - תמונות גדולות */
 .gallery{{padding-block:34px}}
@@ -227,11 +255,18 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .grid img{{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1/1;max-width:100%}}
 .grid figure.big img{{aspect-ratio:16/10}}
 .grid figcaption{{display:none}}
+/* בחירה לפי צורת היהלום - אייקונים קטנים */
+.shapes{{margin:0 0 18px}} .shapes p{{margin:0 0 8px;font-size:14px;color:var(--muted)}}
+.shapes .row{{display:flex;flex-wrap:wrap;gap:8px}}
+.shape{{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 6px;font:400 12px var(--body);color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}}
+.shape svg{{width:30px;height:30px;color:var(--black)}} .shape:hover{{border-color:var(--gold)}}
+.shape[aria-pressed="true"]{{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);background:#fff}} .shape[aria-pressed="true"] svg{{color:var(--gold-text)}}
+.picked{{font-size:14px;color:var(--gold-text);margin:6px 0 0;min-height:1.4em}}
 .products{{display:grid;gap:12px;margin-top:20px}}
 .prod{{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;box-shadow:0 6px 18px rgba(23,20,15,.07)}}
 .prod img{{width:96px;height:96px;object-fit:cover;border-radius:3px;max-width:100%}}
 .prod b{{display:block;font-family:var(--display);font-size:18px;font-weight:500}} .prod span{{display:block;font-size:14px;color:var(--muted)}}
-.prod .price{{color:var(--gold-text)}}
+.prod .price{{color:var(--gold-text);font-weight:500}} .prod .price small{{font-weight:300;color:var(--muted)}}
 /* קריאה שנייה */
 .cta2{{padding-block:10px 40px;text-align:center}}
 .cta2 p{{font-family:var(--display);font-size:24px;margin:0 0 14px}}
@@ -239,22 +274,25 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 /* תחתית */
 footer{{background:var(--black);color:#bdb2a0;padding-block:30px 26px;font-size:14px}}
 footer .wrap{{display:grid;gap:8px;text-align:center}}
-footer img{{height:44px;width:auto;margin:0 auto 6px;display:block}}
+footer img{{height:44px;width:auto;margin:0 auto 6px;display:block;mix-blend-mode:lighten}}
 footer a{{color:var(--gold);text-decoration:none}} footer a:hover{{text-decoration:underline}}
 footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
-/* פס תחתון קבוע במובייל */
-.bar{{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2b2520;border-top:1px solid #3a3227;padding:0 0 env(safe-area-inset-bottom,0px)}}
-.bar a{{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;text-decoration:none;font-weight:400;font-size:16px;background:var(--black);color:var(--gold)}}
+/* וואטסאפ צף עם כיתוב + חיוג - בכל הדפים */
+.fab{{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px}}
+.fab a{{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;box-shadow:0 10px 24px rgba(21,32,48,.28);font:500 15px var(--body);transition:transform .2s}}
+.fab a:hover{{transform:translateY(-1px)}}
+.fab .wa{{background:#167346;color:#fff;padding:12px 18px 12px 14px}} .fab .wa svg{{width:22px;height:22px}}
+.fab .ph{{background:var(--black);color:var(--gold);width:48px;height:48px;justify-content:center;border:1px solid rgba(184,149,90,.5)}} .fab .ph svg{{width:20px;height:20px}}
 .sheet{{position:fixed;inset:0;z-index:8;display:none;background:rgba(14,12,10,.6);align-items:flex-end;justify-content:center}}
 .sheet.on{{display:flex}}
 .sheet .box{{width:100%;max-width:520px;background:var(--paper);border-radius:10px 10px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));color:var(--ink)}}
 .sheet h3{{margin:0 0 10px;font-family:var(--display);font-size:20px;font-weight:500}}
 .sheet .opt{{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;margin-top:8px;font:400 16px var(--body);color:var(--ink);text-decoration:none;cursor:pointer}}
 .sheet .x{{display:block;width:100%;border:0;background:none;color:var(--muted);font:300 14px var(--body);padding:10px;margin-top:4px;cursor:pointer}}
-.toast{{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2b2520;color:#f3e9d8;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:9}}
+.toast{{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2b2520;color:#f3e9d8;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:9}}
 .toast.on{{opacity:1}}
 /* דף תודה */
-.thx{{background:var(--black);color:var(--cream)}}
+.thx{{background:var(--black);color:var(--cream)}} .thx .kicker{{color:var(--gold)}} .thx h1{{color:#fff}}
 .thx .wrap{{padding-block:34px 40px;display:grid;gap:14px}}
 .okmark{{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:24px}}
 .thx .lead{{font-size:19px;margin:0;color:#e9e1d3}} .thx .lead b{{color:#fff;font-weight:500}}
@@ -272,10 +310,11 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
   .hero .wrap{{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:start;column-gap:52px;row-gap:26px;padding-block:44px 54px}}
   .hero .text{{grid-column:1;grid-row:1;padding-top:8px}}
   .hero .formcol{{grid-column:1;grid-row:2}}
-  .hero .photo{{grid-column:2;grid-row:1/3;margin:0;aspect-ratio:auto;height:100%;min-height:520px;border-radius:4px}}
+  .hero .photo{{grid-column:2;grid-row:1/3;margin:0;aspect-ratio:auto;height:100%;min-height:520px;border-radius:6px}}
   h1{{font-size:46px}}
   .grid{{grid-template-columns:repeat(2,1fr);gap:16px}}
-  .promise ul{{grid-template-columns:repeat(3,1fr);gap:24px}}
+  .promise ul{{grid-template-columns:repeat(4,1fr);gap:24px}}
+  .band .btn{{min-width:220px}}
   .products{{grid-template-columns:repeat(3,1fr)}}
   .prod{{grid-template-columns:1fr;text-align:center}} .prod img{{width:100%;height:auto;aspect-ratio:1/1}}
   footer .wrap{{grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:start}}
@@ -285,12 +324,14 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 </head>
 """
 
-HEADER = """<aside class="draft" aria-label="הערת טיוטה">טיוטה לבדיקה (ב169, גרסה 6) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: {approve}</aside>
+HEADER = """<aside class="draft" aria-label="הערת טיוטה">טיוטה לבדיקה (ב169, גרסה 7) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: {approve}</aside>
 <header class="hdr gut">
   <div class="wrap">
-    <button type="button" id="waTop" data-act="wa_click">וואטסאפ</button>
     <a href="#top" aria-label="{biz}"><img src="{img}logo.jpg" alt="{biz}"></a>
-    <button type="button" class="call" id="callTop" data-act="call_click">חיוג</button>
+    <div class="acts">
+      <button type="button" class="call" id="callTop" data-act="call_click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>חיוג</button>
+      <a class="book" href="#leadForm" id="bookTop" data-act="book_click">קבעו פגישה</a>
+    </div>
   </div>
 </header>
 """
@@ -323,6 +364,8 @@ BODY = """<body id="top">
         <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required aria-required="true">
         <label for="phone">טלפון</label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required aria-required="true">
+        <input type="hidden" id="shape" name="shape" value="">
+        <p class="picked" id="picked" aria-live="polite"></p>
         <button class="btn" type="submit" id="ctaForm">{primary}</button>
         <a class="btn2" href="#gallery" id="ctaCatalog" data-act="catalog_click">{secondary}</a>
         <p class="after">{after_form}</p>
@@ -331,7 +374,15 @@ BODY = """<body id="top">
   </div>
 </section>
 
-<!-- מחירי יצרן, ניקוי ושינוי מידה לכל החיים - לאישור מלי -->
+<!-- פס תיאום פגישה (כחול-לילה) -->
+<section class="band gut">
+  <div class="wrap">
+    <p>לתיאום פגישה אישית בחנות, בבורסת היהלומים ברמת גן <span class="badge">{approve}</span></p>
+    <a class="btn" href="#leadForm" id="bookBand" data-act="book_click">קבעו פגישה</a>
+  </div>
+</section>
+
+<!-- רצועת אמון - רק מה שמלי מאשרת -->
 <section class="promise gut rv">
   <div class="wrap">
     <ul>
@@ -346,6 +397,7 @@ BODY = """<body id="top">
   <div class="wrap">
     <h2 class="sec">{gallery_title}</h2>
     <p class="lead">{photo_note}</p>
+{shapes_html}
     <div class="grid">
 {gallery_html}
     </div>
@@ -370,9 +422,9 @@ BODY = """<body id="top">
   </div>
 </footer>
 
-<nav class="bar" aria-label="יצירת קשר מהירה">
-  <a href="#" id="waBar" data-act="wa_click">וואטסאפ</a>
-  <a href="#" id="callBar" data-act="call_click">חיוג</a>
+<nav class="fab" aria-label="יצירת קשר מהירה">
+  <a href="#" class="wa" id="waFab" data-act="wa_click"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>דברו איתנו</a>
+  <a href="#" class="ph" id="callFab" data-act="call_click" aria-label="חיוג"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -422,9 +474,9 @@ THANKS_BODY = """<body id="top">
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
-<nav class="bar" aria-label="יצירת קשר מהירה">
-  <a href="#" id="waBar" data-act="wa_click">וואטסאפ</a>
-  <a href="#" id="callBar" data-act="call_click">חיוג</a>
+<nav class="fab" aria-label="יצירת קשר מהירה">
+  <a href="#" class="wa" id="waFab" data-act="wa_click"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>דברו איתנו</a>
+  <a href="#" class="ph" id="callFab" data-act="call_click" aria-label="חיוג"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -513,6 +565,15 @@ PAGE_TAIL = """  var tl=document.getElementById('termsLink');
     e.preventDefault(); var t=document.getElementById('terms'); var on=t.classList.toggle('on'); tl.setAttribute('aria-expanded', on?'true':'false'); track('terms_open');
   }});
   var FORM_HOOK='{form_hook}', THANKS_URL='{thanks_url}';
+  /* בחירה לפי צורת היהלום (גרסה 7): נשמר בשדה נסתר ונשלח עם הליד */
+  var shapeBtns=document.querySelectorAll('.shape'), shapeIn=document.getElementById('shape'), picked=document.getElementById('picked');
+  shapeBtns.forEach(function(b){{ b.addEventListener('click', function(){{
+    var on=b.getAttribute('aria-pressed')!=='true';
+    shapeBtns.forEach(function(x){{ x.setAttribute('aria-pressed','false'); }});
+    b.setAttribute('aria-pressed', on?'true':'false'); shapeIn.value=on?b.getAttribute('data-shape'):'';
+    picked.textContent=on?('הצורה שבחרתם: '+b.querySelector('span').textContent+' - נדבר עליה בשיחה'):'';
+    track('shape_pick',{{shape:shapeIn.value}});
+  }}); }});
   var f=document.getElementById('leadForm'), btn=document.getElementById('ctaForm');
   f.addEventListener('submit', function(e){{
     e.preventDefault();
@@ -524,7 +585,7 @@ PAGE_TAIL = """  var tl=document.getElementById('termsLink');
     /* הליד: שם, טלפון, קהל, דף והמקור (מודעה) - רשומה אחת ל-FORM_HOOK */
     var lead={{lid:id, ts:new Date().toISOString(), audience:AUD, page:PAGE, name:n, phone:p,
       utm_source:qs('utm_source'), utm_medium:qs('utm_medium'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content'), utm_term:qs('utm_term'),
-      gclid:qs('gclid'), fbclid:qs('fbclid'), ref:document.referrer||'', ua:navigator.userAgent.slice(0,160)}};
+      gclid:qs('gclid'), fbclid:qs('fbclid'), ref:document.referrer||'', ua:navigator.userAgent.slice(0,160), shape:(document.getElementById('shape')||{{}}).value||''}};
     track('form_submit', {{plen:p.length, lid:id}});  /* בלי השם והטלפון עצמם; generate_lead נשלח בדף התודה */
     btn.disabled=true; btn.textContent='שולחים...';
     var gone=false;
@@ -559,7 +620,7 @@ def common(slug, audience, what):
 
 def build(name, p):
     power_html = "\n".join("        <li>%s</li>" % html.escape(t) for t in p["power"])
-    promise_html = "\n".join("      <li>%s <span class=\"badge\" style=\"border-color:var(--gold-text);color:var(--gold-text)\">%s</span></li>" % (html.escape(t), html.escape(APPROVE)) for t in PROMISES)
+    promise_html = "\n".join("      <li>%s<span>%s <span class=\"badge\" style=\"border-color:var(--gold-text);color:var(--gold-text)\">%s</span></span></li>" % (TRUST_ICONS[i % len(TRUST_ICONS)], html.escape(t), html.escape(APPROVE)) for i, t in enumerate(PROMISES))
     g = p["gallery"]
     gallery_html = "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
                              % (' class="big"' if i == 0 else "", IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g))
@@ -570,16 +631,17 @@ def build(name, p):
         terms_link, terms_box = "", ""
     products_html = ""
     if p.get("products"):
-        items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">מחיר - ממלי</span></div></div>'
+        items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">החל מ-[מחיר ממלי] ₪ <small>· לאישור מלי</small></span></div></div>'
                           % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
         products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
-                         '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">המחירים והדגמים יוצגו כפי שמלי תעביר. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
+                         '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">מחיר "החל מ-" לכל דגם יוצג ברגע שמלי מעבירה דגמים ומחירים. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
+    shapes_html = SHAPES_HTML if p.get("shapes") else ""
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
         power_html=power_html, offer=html.escape(p["offer"]), terms_link=terms_link, terms_box=terms_box,
         hero=p["hero"], hero_alt=html.escape(p["hero_alt"]), primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
-        photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html,
+        photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
         script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
         **common(p["slug"], p["audience"], p["what"]))
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:

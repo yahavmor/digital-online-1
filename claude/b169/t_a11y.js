@@ -26,7 +26,7 @@ const PAGES = ['engagement','engagement-price','wedding','self-gift','gift','tha
   await p.keyboard.press('Tab'); const first = await p.evaluate(() => document.activeElement.className + '|' + document.activeElement.textContent.trim());
   await p.keyboard.press('Enter'); const hash = await p.evaluate(() => location.hash);
   await p.focus('#termsLink'); await p.keyboard.press('Enter'); const exp = await p.getAttribute('#termsLink','aria-expanded'); const termsVis = await p.isVisible('#terms');
-  await p.click('#waTop'); const open1 = await p.evaluate(() => document.getElementById('sheet').classList.contains('on'));
+  await p.click('#waFab'); const open1 = await p.evaluate(() => document.getElementById('sheet').classList.contains('on'));
   await p.keyboard.press('Escape'); const open2 = await p.evaluate(() => document.getElementById('sheet').classList.contains('on'));
   await p.focus('#name'); await p.keyboard.press('Tab'); const nx = await p.evaluate(() => document.activeElement.id);
   await p.keyboard.press('Tab'); const nx2 = await p.evaluate(() => document.activeElement.id);
