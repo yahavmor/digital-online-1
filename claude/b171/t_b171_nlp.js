@@ -4,7 +4,7 @@ const dir = path.resolve(process.argv[2] || 'work'); const file = n => fs.readFi
 let pass = 0, fail = 0; const ok = (c, m, d) => { (c ? pass++ : fail++); console.log((c ? 'PASS ' : 'FAIL ') + m + (c ? '' : ' <- ' + JSON.stringify(d === undefined ? null : d).slice(0, 300))) };
 const HOOKS = { ING: '9nycxw', LM: 'j4ktyl', TRACK: '4l5p9w', ALERT: '78f809', CALL: 'ec63y3', TRK2: 'axjt5wu2' };
 (async () => { const b = await chromium.launch();
-  for (const code of ['amir', 'yahel']) {
+  for (const code of ['ben']) {
     const c = await b.newContext({ ...devices['iPhone 13'], locale: 'he-IL' }); const p = await c.newPage(); const calls = [], errs = [], fb = [];
     await p.exposeFunction('__rec', s => { fb.push(JSON.parse(s)); });
     p.on('pageerror', e => errs.push(String(e)));

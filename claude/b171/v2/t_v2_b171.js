@@ -28,7 +28,7 @@ let ok = 0, bad = 0; const t = (n, c, d) => { if (c) ok++; else { bad++; console
     }
     await ctx.close(); return { st, errs, posts, quiz };
   }
-  const V2 = ['rami', 'amir', 'yahel', 'galba', 'gal'], V1 = ['rachel', 'karlen', 'karlin', 'yosef', 'ben', 'yahav', ''];
+  const V2 = ['rami', 'amir', 'yahel', 'galba', 'gal', 'ben'], V1 = ['rachel', 'karlen', 'karlin', 'yosef', 'yahav', ''];
   for (const c of V2) { const r = await open('?marketer=' + c + '&utm_source=fb'); t(c + ': no js errors', r.errs.length === 0, r.errs);
     t(c + ' -> v2', r.st.ver === 'v2' && r.st.src1 === 'w38_1_v2_720p.mp4' && r.st.src4 === 'w38_4_v2_720p.mp4', r.st);
     t(c + ': events tagged v2', r.posts.some(p => p.b.metric === 'warm_event' && p.b.vver === 'v2') && !r.posts.some(p => p.b.vver === 'v1'), r.posts.map(p => p.b.vver)); }
@@ -38,7 +38,7 @@ let ok = 0, bad = 0; const t = (n, c, d) => { if (c) ok++; else { bad++; console
   r = await open('', { name: 'x', phone: '0500000001', marketer: 'rachel', ts: Date.now() }); t('saved lead rachel -> v1', r.st.ver === 'v1', r.st);
   r = await open('?marketer=amir&vver=v1'); t('?vver=v1 forces v1', r.st.ver === 'v1');
   // שני הסטים מסתיימים בשאלון: אחרי בקשת השיחה נפתח השאלון
-  for (const c of ['amir', 'yahel', 'galba', 'rami', 'rachel', 'karlen']) { const r = await open('?marketer=' + c, { name: 'x', phone: '0500000001', marketer: c, ts: Date.now() }, true);
+  for (const c of ['amir', 'yahel', 'galba', 'rami', 'ben', 'rachel', 'karlen']) { const r = await open('?marketer=' + c, { name: 'x', phone: '0500000001', marketer: c, ts: Date.now() }, true);
     t(c + ' (' + r.st.ver + '): quiz opens after call request', r.quiz && r.quiz.on && r.quiz.intro && r.quiz.qs === 6 && r.quiz.stage === 15, r.quiz);
     t(c + ': call_request posted with marketer', r.posts.some(p => p.b.event === 'call_request' && p.b.marketer === c), r.posts.filter(p => p.b.event === 'call_request').map(p => p.b.marketer));
     t(c + ': no js errors (deep)', r.errs.length === 0, r.errs); }
