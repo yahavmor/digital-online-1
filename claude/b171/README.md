@@ -1,0 +1,22 @@
+# ב171 - אמיר, יהל וגל למשפך החדש (כמו רמי, ב164): קישורים ובדיקת המיפוי
+
+בקשת ראשי 22.12 10:2x (בן אישר להעביר את אמיר ויהל, ואחריהם גל וקרלין; הממומן מכין קמפיינים). קריאה בלבד - שום דף חי לא השתנה.
+
+## הקישורים (דף מקדים → משפך 4 הסרטונים אוטומטית עם הקוד)
+| משווק | קוד | דף מקדים | משפך 4 הסרטונים (ישיר, אם צריך) |
+|---|---|---|---|
+| אמיר | `amir` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_pre.html?marketer=amir` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=amir` |
+| יהל | `yahel` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_pre.html?marketer=yahel` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=yahel` |
+| גל | `galba` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_pre.html?marketer=galba` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=galba` |
+| קרלין (קיים) | `karlen` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_pre.html?marketer=karlen` | `https://funnel.digitalonline.co.il/landing-pages/landing_option2_warmup.html?marketer=karlen` |
+
+- חובה `marketer=` (לא `aff=`): הפיקסל נבחר רק לפי marketer= (ב141). מותר להוסיף `utm_*`.
+- לגל להשתמש ב-`galba`. הכינוי `gal` עובד (הדפים ממירים ל-galba), אבל בדוח היומי התווית תוצג "gal" במקום "גל".
+
+## מה נבדק (22.12, קבצי main = האתר החי, md5 זהה ל-4 הקבצים)
+- `marketers.json`: amir (ספק 49217), yahel (49695), galba (48240), karlen (43121) - כולם קיימים עם פיקסל. אין קוד שנופל לברירת המחדל (35213) כמו שקרה ליוסף ב-04-06.12.
+- `t_b171.js work` (נגזר מ-t_b164.js): 49/50 - לכל קוד: פיקסל אחד (של המשווק), PageView, Lead פעם אחת, ליד מנג'ר עם הספק הנכון, ההתראה והקליטה (148094) עם הקוד, מעבר למשפך עם הקוד, 0 שגיאות JS. ה"כישלון" היחיד: עם הכינוי `gal` כתובת המשפך נושאת `marketer=gal` (משפך החימום ממיר ל-galba בעצמו).
+- Make (קריאה בלבד): דוח יומי 8737928, התראת בקשת שיחה 9010593, מייל השאלון 6589166 (מודול 5), רשת הביטחון 6589166 (מודול 8 - ספקים), סיכומי הדשבורד 8745278 (מודולים 9, 12) ודשבורד הלידים (MK) - כולם מזהים amir/אמיר, galba/gal/גל, yahel/יהל, karlen/קרלין. התראת הליד הקר 8737914 כבויה מ-10.12 לבקשת בן (ב149) - לא קשור.
+
+## מה חסר / להחלטה (לממומן ולבן)
+- **פיקסל:** אמיר → הפיקסל של אמיר (992417836756468), גל → של גל (2132624993950622), קרלין → של קרלין (1653243919627695). יהל ורמי → NLP - Digital Online (1651086743466533, של בן). אם הקמפיינים של אמיר/גל/קרלין ירוצו "כמו של רמי" מחשבון המודעות של בן על פיקסל NLP - הדף לא ישלח להם Lead ומטא לא תתמטב. פתרון: שינוי `fb_pixel` ב-`marketers.json` לקודים האלה ל-NLP (שורה לכל קוד, דף חי → רק אחרי "מאשר"). אם הקמפיינים ירוצו מהחשבונות של המשווקים עצמם - להשאיר.
