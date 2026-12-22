@@ -68,21 +68,21 @@
 /* קטעי ההמלצות (ע50). כל קטע: {src, poster, title, dur, slot}. slot = אחרי איזו מחשבה (1-5).
    עד שהקטעים מגיעים מהעריכה המערך ריק, ובמקום הראשון מוצג הסרטון המלא כמקום שמור. */
 var CLIPS = [];
-var FULL = { src: '../../nlp/assets/v4/e15.mp4', poster: '../../nlp/assets/v4/e15.webp', title: 'אנשים בדיוק כמוך', dur: '0:50' };
+var FULL = { src: 'vid/testimonials_full.mp4', poster: 'vid/testimonials_full.webp', title: 'מה אומרים אנשים שעברו את התהליך', dur: '3:08', ratio: '430/360' };   /* הסרטון המרוכז (מהדרייב של יהב, 22.12) */
 (function () {
   var LABEL = 'מאנשים שלמדו איתי בתהליכים הקודמים שלי';
   var PLAY = '<button class="play" type="button" aria-label="הפעלת הסרטון"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>';
   function card(c, key, extra) {
     return '<section class="sec tint clipsec"><span class="tag">' + LABEL + '</span>' + (extra || '') +
       '<article class="vcard" data-v="' + key + '"><div class="vh"><div class="t"><b>' + c.title + '</b><small>' + c.dur + ' · ' + LABEL + '</small></div></div>' +
-      '<div class="vbox"><video preload="metadata" playsinline poster="' + c.poster + '" src="' + c.src + '"></video>' + PLAY + '</div>' +
+      '<div class="vbox"' + (c.ratio ? ' style="aspect-ratio:' + c.ratio + ';max-height:none"' : '') + '><video preload="metadata" playsinline poster="' + c.poster + '" src="' + c.src + '"></video>' + PLAY + '</div>' +
       '<div class="vbar"><i></i></div><div class="done">✓ נצפה עד הסוף</div></article></section>';
   }
   var slots = {}; Array.prototype.forEach.call(document.querySelectorAll('.slot'), function (s) { slots[s.getAttribute('data-slot')] = s; });
   if (CLIPS.length) {
     CLIPS.forEach(function (c, i) { var s = slots[c.slot || (i + 1)]; if (s) s.insertAdjacentHTML('beforeend', card(c, 't' + (i + 1))); });
   } else {
-    slots['1'].innerHTML = card(FULL, 't', '<p class="ph">מקום שמור: כאן ייכנסו קטעי ההמלצות הקצרים מהסרטון המרוכז (ע50). עד אז - הסרטון המלא. <span class="approve">לאישור בן</span></p>');
+    slots['1'].innerHTML = card(FULL, 't', '<p class="ph">מקום שמור: כאן ייכנסו קטעי ההמלצות הקצרים מהסרטון המרוכז (ע50). עד אז - הסרטון המלא (3:08). <span class="approve">לאישור בן</span></p>');
   }
 })();
 </script>
