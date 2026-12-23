@@ -139,7 +139,11 @@ G=defaultdict(list)
 for s in ben: G[s["ad"]].append(s)
 def aud(ad,camp):
     v=ADA.get(ad,{}).get("aud","")
-    if v: return v
+    if v:
+        if "מעבדה" in v: return "קר (מעבדה)"
+        if "חם" in v and "קר" not in v: return "חם"
+        if "קר" in v: return "קר"
+        return v
     c=camp.lower()
     if "warm" in c: return "חם"
     if re.search(r"cold|lab|(^|[/ _])ic([/ _]|$)",c): return "קר"
@@ -206,6 +210,7 @@ for v in ("a5s2","a5s","a5v6","pr2","a"):
     print("  הנפילות הגדולות: "+"; ".join("לפני מקטע %d (%s): -%d אנשים"%(k,nm,d) for d,k,nm in drops[:3]))
 # ---------- חלק 3
 print("\n## חלק 3 - ציון משוקלל לכל מודעה (עצירה, צפייה, לחיצה, תשלום, רכישה)\n")
+print("רק מודעות ממומנות של בן (עם הוצאה או במילון המודעות). תנועה אורגנית (קישור בביו, ManyChat, בלי מודעה) מופיעה בחלק 1 בלבד - היא קהל שכבר מכיר, לא מודעה.")
 print("השיטה: לכל מודעה עם 20+ אנשים - שיעור עצירה (10+ שניות פעיל או מקטע 2), הפעלת וידאו, לחיצה על כפתור קנייה, הגעה לתשלום ורכישה, כל אחד מכווץ לממוצע הכללי לפי גודל המדגם (k=30 אנשים), ומנורמל לממוצע (1.00 = ממוצע כל המודעות). משקלים: עצירה 15%, צפייה 15%, לחיצה 25%, תשלום 25%, רכישה 20%. כ-10 רכישות בסך הכול - הציון מדבר על מעורבות ולא על מכירה; הרכישה נספרת אבל לא מכריעה.")
 W={"stop":.15,"video":.15,"cta":.25,"pay":.25,"buy":.20}; K=30.0
 base={k:(T[k]*1.0/T["n"]) for k in W}
@@ -224,9 +229,10 @@ if METAF:
 print("\n| מודעה | קהל | פורמט | אנשים | עצירה | צפייה | לחיצה | תשלום | רכישות | ציון | %s%s |"%("הוק / מסר / אורך / קריאה לפעולה (עריכה)" if COMP else "מרכיבי העריכה","| Meta: צפיות 3 שנ' / ThruPlay / CTR" if META else ""))
 print("|"+"---|"*(11+(1 if META else 0)))
 scored=[]
+def is_ad(ad): return ad_spend(ad)>0 or (ad in ADA and ADA[ad].get("fmt","") not in ("לא מודעה",)) and ad not in ("(בלי מודעה)","link_in_bio","mc_default","new_follower_v2")
 for ad,L in G.items():
     n=agg(L)
-    if n["n"]<20: continue
+    if n["n"]<20 or not is_ad(ad): continue
     sc=0.0; parts={}
     for k,w in W.items():
         rate=(n[k]+K*base[k])/(n["n"]+K); parts[k]=rate/base[k] if base[k] else 0; sc+=w*parts[k]
