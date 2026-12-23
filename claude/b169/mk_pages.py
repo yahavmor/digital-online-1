@@ -12,12 +12,14 @@
 #    אירועים בשמות המדויקים generate_lead / whatsapp_click / phone_click עם page ו-audience בלבד. אם יוגדר תג GA4 בתוך
 #    ה-Tag Manager לאותו נכס - לרוקן GOOGLE_TAG_ID כדי לא לספור פעמיים.
 # הרצה: python3 claude/b169/mk_pages.py  -> כותב 5 דפים, 4 דפי תודה ו-privacy.html לתיקייה הזו. התמונות: img/.
-import os, html, json
+import os, re, html, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # מקומות שמורים - המספרים ממלי ויהודה (ספרות בלבד, בינלאומי: 9725XXXXXXX). יהב מעביר.
-PHONES = {"mali": "", "yehuda": ""}
+# 23.12 (מאשר יהב דרך ראשי): פריסה לבדיקה של מלי - בלי תוויות פנימיות, המספר של העסק מהאתר שלה (tel/wa.me באתר sinai-jewelry.com).
+PUBLIC = True        # True = בלי "לאישור מלי"/"טיוטה"/"ממלי" על הדף; מקומות שמורים בנוסח ניטרלי. False = גרסת העבודה עם התוויות.
+PHONES = {"mali": "972542203069", "yehuda": ""}   # המספר של העסק מהאתר שלה (23.12). מספר שני (יהודה) - ריק עד שיהב מעביר.
 NAMES = {"mali": "מלי", "yehuda": "יהודה"}
 TRACK_HOOK = ""      # ריק בטיוטה. הוק מדידה (התראה), רק אחרי "מאשר".
 META_PIXEL_ID = ""   # מקום שמור - פיקסל מטא של מלי. ריק = לא נטען.
@@ -31,9 +33,9 @@ WA_MSG = "היי, הגעתי מהדף של {what} ואשמח לתאם שיחת �
 IMG = "img/"         # התמונות (זמנית מהאתר שלה; עד שמלי שולחת מקור)
 
 BIZ = "תכשיטי סיני"
-APPROVE = "לאישור מלי"
+APPROVE = "" if PUBLIC else "לאישור מלי"
 ADDRESS = "בורסת היהלומים, רמת גן"          # הכתובת המדויקת (בניין, קומה) לא נמצאה באתר שלה - מקום שמור
-ADDRESS_NOTE = "הכתובת המדויקת (בניין וקומה) - " + APPROVE
+ADDRESS_NOTE = "" if PUBLIC else "הכתובת המדויקת (בניין וקומה) - " + APPROVE
 HOURS = "א'-ה' 10:00-21:00 · שישי-שבת סגור"  # מהאתר שלה (sinai-jewelry.com, תחתית הדף)
 NAV_URL = "https://www.google.com/maps/search/?api=1&query=" + "תכשיטי+סיני+בורסת+היהלומים+רמת+גן"
 PRIMARY = "לתיאום שיחת ייעוץ"
@@ -42,9 +44,9 @@ AFTER_FORM = "אחרי שתשאירו פרטים ניצור קשר לשיחה ק
 NO_COMMIT = "ללא התחייבות לרכישה."
 # סעיף 6 - כולם "לאישור מלי"
 PROMISES = ["החנות בבורסת היהלומים, רמת גן", "תעודה לכל יהלום", "מחירי יצרן - ישירות מהסדנה", "ניקוי ושינוי מידה לכל החיים"]  # גרסה 7: רצועת אמון, הכול לאישור מלי
-TERMS_PLACEHOLDER = "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
+TERMS_PLACEHOLDER = "פרטי ההטבה המלאים ותנאיה יימסרו בשיחה." if PUBLIC else "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 PRODUCT_SLOTS = 3
-PHOTO_NOTE = "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
+PHOTO_NOTE = "" if PUBLIC else "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
 
 # טקסט חלופי לתמונות (נגישות, ת"י 5568). כשמלי תשלח תמונות אמיתיות - לעדכן כאן.
 IMG_ALT = {
@@ -113,7 +115,7 @@ PAGES = {
         "title": "תכשיט לעצמך | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "התכשיט שאת קונה לעצמך.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בלי לחץ"],
-        "offer": "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
+        "offer": "שומרים לך את הפרטים ועוזרים לבחור. כל הפרטים בשיחה קצרה." if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
         "what": "התכשיטים לנשים", "hero": "necklace.jpg", "hero_alt": "שרשרת יהלום",
         "gallery": ["bracelet.jpg", "earrings.jpg", "pendant.jpg", "collection.jpg", "hero-ring.jpg"],
         "gallery_title": "הדגמים", "products": True,
@@ -123,7 +125,7 @@ PAGES = {
         "title": "מתנה לאישה | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה שהיא תזכור. אנחנו נעזור לבחור.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
-        "offer": "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
+        "offer": "שומרים לך את הפרטים ועוזרים לבחור. כל הפרטים בשיחה קצרה." if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
         "what": "המתנות לאישה", "hero": "pendant.jpg", "hero_alt": "תליון יהלום",
         "gallery": ["earrings.jpg", "necklace.jpg", "bracelet.jpg", "collection.jpg", "hero-ring.jpg"],
         "gallery_title": "הדגמים", "products": True,
@@ -139,10 +141,10 @@ THANKS = {
                 "offer": "ההטבה ברכישת זוג טבעות נישואין שמורה לכם.", "img": "collection.jpg"},
     "selfgift": {"file": "sinai_thanks_selfgift.html", "repo": "thanks-self-gift.html",
                  "kicker": "תכשיטים לנשים · בורסת היהלומים", "you": "אלייך", "plural": False, "what": "התכשיטים לנשים",
-                 "offer": "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ואת הדגמים שביקשת.", "img": "necklace.jpg"},
+                 "offer": "שומרים לך את הפרטים ואת הדגמים שביקשת." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ואת הדגמים שביקשת.", "img": "necklace.jpg"},
     "gift": {"file": "sinai_thanks_gift.html", "repo": "thanks-gift.html",
              "kicker": "מתנה לאישה · בורסת היהלומים", "you": "אליך", "plural": False, "what": "המתנות לאישה",
-             "offer": "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ועוזרים לבחור.", "img": "pendant.jpg"},
+             "offer": "שומרים לך את הפרטים ועוזרים לבחור." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ועוזרים לבחור.", "img": "pendant.jpg"},
 }
 THANKS_BY_AUDIENCE = {k: v["repo"] for k, v in THANKS.items()}
 
@@ -388,7 +390,7 @@ BODY = """<body id="top">
     <ul>
 {promise_html}
     </ul>
-    <p class="note">{approve}: הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. {nocommit}</p>
+    <p class="note">{promise_note}</p>
   </div>
 </section>
 
@@ -608,11 +610,22 @@ TEMPLATE = HEAD + BODY + SCRIPT
 THANKS_TEMPLATE = HEAD + THANKS_BODY + SCRIPT
 
 
+def publicize(out):
+    """PUBLIC: מסיר את פס הטיוטה, תגי "לאישור מלי" הריקים והערות ריקות. לא נוגע בתוכן אחר."""
+    if not PUBLIC:
+        return out
+    out = re.sub(r'<aside class="draft"[^>]*>.*?</aside>\n?', '', out, flags=re.S)
+    out = re.sub(r' ?<span class="badge"[^>]*>\s*</span>', '', out)
+    out = re.sub(r'<br><span style="font-size:13px"></span>', '', out)
+    out = re.sub(r'\s*<p class="lead"></p>', '', out)
+    return out
+
+
 def common(slug, audience, what):
     return dict(approve=html.escape(APPROVE), biz=html.escape(BIZ), img=IMG, address=html.escape(ADDRESS), gtm_id=GTM_ID,
                 gtm_noscript=GTM_NOSCRIPT.format(gtm_id=GTM_ID) if GTM_ID else "",
                 address_note=html.escape(ADDRESS_NOTE), hours=html.escape(HOURS), nav_url=html.escape(NAV_URL),
-                nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
+                promise_note=html.escape(NO_COMMIT if PUBLIC else APPROVE + ": הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. " + NO_COMMIT), nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
                 phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
                 hook=TRACK_HOOK, slug=slug, audience=audience, ads_json=json.dumps(ADS_LABELS),
                 wa_msg=WA_MSG.format(what=what).replace("'", "\\'"))
@@ -631,10 +644,15 @@ def build(name, p):
         terms_link, terms_box = "", ""
     products_html = ""
     if p.get("products"):
-        items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">החל מ-[מחיר ממלי] ₪ <small>· לאישור מלי</small></span></div></div>'
-                          % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
-        products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
-                         '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">מחיר "החל מ-" לכל דגם יוצג ברגע שמלי מעבירה דגמים ומחירים. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
+        if PUBLIC:
+            items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>דגם %d</b><span>פרטי הדגם יתווספו בקרוב</span><span class="price">המחיר יתעדכן בקרוב</span></div></div>'
+                              % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
+            products_html = '    <h2 class="sec" style="margin-top:28px">הדגמים</h2>\n    <div class="products">\n%s\n    </div>' % items
+        else:
+            items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">החל מ-[מחיר ממלי] ₪ <small>· לאישור מלי</small></span></div></div>'
+                              % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
+            products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
+                             '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">מחיר "החל מ-" לכל דגם יוצג ברגע שמלי מעבירה דגמים ומחירים. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
     shapes_html = SHAPES_HTML if p.get("shapes") else ""
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
@@ -644,6 +662,7 @@ def build(name, p):
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
         script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
         **common(p["slug"], p["audience"], p["what"]))
+    out = publicize(out)
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote", name, len(out), "bytes")
@@ -652,12 +671,13 @@ def build(name, p):
 def build_thanks(aud, t):
     pl = t["plural"]
     ig_link = ('      <a href="%s" target="_blank" rel="noopener" data-act="ig_click">האינסטגרם של %s ›</a>' % (html.escape(INSTAGRAM_URL), html.escape(BIZ))) if INSTAGRAM_URL else \
-              '      <span>אינסטגרם - הקישור יתווסף (ממלי)</span>'
+              ('' if PUBLIC else '      <span>אינסטגרם - הקישור יתווסף (ממלי)</span>')
     out = THANKS_TEMPLATE.format(
         title="קיבלנו את הפנייה | " + html.escape(BIZ), kicker=html.escape(t["kicker"]),
         your="שלכם" if pl else "שלך", you=html.escape(t["you"]), offer=html.escape(t["offer"]),
         site_url=html.escape(SITE_URL), ig_link=ig_link, thx_img=t["img"], thx_alt=html.escape(IMG_ALT.get(t["img"], "")), script_tail=THANKS_TAIL,
         **common(t["repo"].replace(".html", ""), aud, t["what"]))
+    out = publicize(out)
     with open(os.path.join(HERE, t["file"]), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote", t["file"], len(out), "bytes")
@@ -679,7 +699,7 @@ a{{color:#6a5430}}
 </style>
 </head>
 <body><main>
-<span class="badge">טיוטה - לאישור מלי</span>
+{draft_badge}
 <h1>מדיניות פרטיות</h1>
 <p>{biz}, {address}.</p>
 <h2>אילו פרטים נאספים</h2>
@@ -689,7 +709,7 @@ a{{color:#6a5430}}
 <h2>כמה זמן נשמרים</h2>
 <p>כל עוד אנחנו בקשר איתכם, או עד שתבקשו למחוק אותם.</p>
 <h2>הזכויות שלכם</h2>
-<p>אפשר לבקש בכל עת לעיין בפרטים שנשמרו עליכם, לתקן אותם או למחוק אותם, ולבקש שלא נחזור אליכם - בפנייה אלינו בוואטסאפ או בטלפון (המספרים בראש הדף), או במייל (כתובת - לאישור מלי).</p>
+<p>אפשר לבקש בכל עת לעיין בפרטים שנשמרו עליכם, לתקן אותם או למחוק אותם, ולבקש שלא נחזור אליכם - בפנייה אלינו בוואטסאפ או בטלפון (המספרים בראש הדף){privacy_mail}.</p>
 <h2>עוגיות, מדידה ופרסום מותאם (רימרקטינג)</h2>
 <p>הדפים משתמשים בקבצי עוגיות ובכלי מדידה של גוגל (Google Ads / Google Analytics) ושל מטא (פיקסל של פייסבוק ואינסטגרם). הכלים האלה אוספים נתוני גלישה כלליים - אילו דפים נצפו, מאיזה מכשיר ודפדפן, ואילו פעולות נעשו (למשל שליחת טופס או לחיצה על כפתור), בלי השם והטלפון שמסרתם בטופס.</p>
 <p>המידע משמש אותנו לשני דברים: למדוד איזו פרסומת הביאה אתכם לדף, ולהציג למי שביקר בדפים שלנו פרסומות שלנו בגוגל, בפייסבוק ובאינסטגרם (פרסום מותאם, "רימרקטינג"). גוגל ומטא עשויות לשייך את נתוני הגלישה לחשבון שלכם אצלן, לפי המדיניות שלהן.</p>
@@ -721,11 +741,11 @@ ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרט�
 </ul>
 <h2>מה עוד לא מושלם</h2>
 <p>הדפים חדשים ונבדקים. אם נתקלתם בבעיה או בקושי לגלוש - נשמח לדעת ולתקן.</p>
-<h2>רכז הנגישות שלנו <span style="display:inline-block;font-size:12px;border:1px solid #b8955a;color:#6a5430;border-radius:999px;padding:1px 9px;vertical-align:middle">פרטים ממלי - מקום שמור</span></h2>
-<p>שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]</p>
+<h2>רכז הנגישות שלנו{a11y_badge}</h2>
+<p>{a11y_contact}</p>
 <p>פנייה בנושא נגישות תיענה בתוך 48 שעות עבודה. אפשר לפנות גם בוואטסאפ ובטלפון המופיעים בראש הדף.</p>
 <h2>הסדרי נגישות בחנות</h2>
-<p>[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]</p>
+<p>{a11y_store}</p>
 <p style="margin-top:18px;font-size:13px;color:#6f665b">ההצהרה עודכנה: דצמבר 2026 · <a href="javascript:history.back()">חזרה לדף</a></p>
 </main></body>
 </html>
@@ -733,14 +753,17 @@ ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרט�
 
 
 def build_accessibility():
-    out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS))
+    out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS),
+                               a11y_badge="" if PUBLIC else ' <span style="display:inline-block;font-size:12px;border:1px solid #b8955a;color:#6a5430;border-radius:999px;padding:1px 9px;vertical-align:middle">פרטים ממלי - מקום שמור</span>',
+                               a11y_contact="פרטי רכז/ת הנגישות יתעדכנו בקרוב. עד אז אפשר לפנות בטלפון ובוואטסאפ המופיעים בדפים." if PUBLIC else 'שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]',
+                               a11y_store="פרטי הסדרי הנגישות בחנות יתעדכנו בקרוב." if PUBLIC else "[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]")
     with open(os.path.join(HERE, "accessibility.html"), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote accessibility.html", len(out), "bytes")
 
 
 def build_privacy():
-    out = PRIVACY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS))
+    out = PRIVACY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS), draft_badge="" if PUBLIC else '<span class="badge">טיוטה - לאישור מלי</span>', privacy_mail="" if PUBLIC else ", או במייל (כתובת - לאישור מלי)")
     with open(os.path.join(HERE, "privacy.html"), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote privacy.html", len(out), "bytes")
