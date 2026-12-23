@@ -255,6 +255,18 @@ const P=new URLSearchParams(location.search);
 const variant=P.get('variant')||'',sup=P.get('lm_supplier')||P.get('supplier')||'',src=P.get('utm_source')||'';
 const phone=P.get('phone')||'',email=P.get('email')||'';
 const panel=P.get('panel')||'';
+/* ב168.3 (החלטת יהב 23.12): ליד מוכר שהגיע ממייל 2 (דף הגשר b168_ai, src=guide_mail2) עם טלפון ומייל בכתובת - בלי לבקש פרטים שוב:
+   השדות מתמלאים ומוסתרים, הכפתור הופך ל"להמשיך", והשליחה לליד מנג'ר (טופס 91716) מדולגת כדי לא לפתוח ליד כפול. שאר המדידה (שלב 6, מדד הפאנל) נשארת. */
+const KNOWN_LEAD=(P.get('src')==='guide_mail2'&&/^0\d{8,9}$/.test(phone.replace(/\D/g,''))&&email.indexOf('@')>0);
+document.addEventListener('DOMContentLoaded',function(){
+  if(!KNOWN_LEAD)return;
+  try{
+    document.getElementById('wName').value=P.get('name')||'';document.getElementById('wPhone').value=phone;document.getElementById('wEmail').value=email;
+    ['wName','wPhone','wEmail'].forEach(function(id){document.getElementById(id).style.display='none';});
+    var b=document.getElementById('submitBtn');b.innerHTML='▶&nbsp; להמשיך לסרטון של בן';
+    var t=document.querySelector('.trust-line-small');if(t)t.textContent='הפרטים שלך כבר אצלנו - אין צורך למלא שוב.';
+  }catch(e){}
+});
 dataLayer.push({event:'page_view',page:PAGE,source_variant:variant,supplier:sup,utm_source:src});
 /* Sequential funnel gate -- see two-page-funnel-new-2-1.html for the full
    explanation. Only counts if this browser already has a marker showing
@@ -298,6 +310,7 @@ function submitFullTraining(){
   var wemail=document.getElementById('wEmail').value.trim();
   var ok=true;
   ['eName','ePhone','eEmail'].forEach(function(id){document.getElementById(id).classList.remove('show');});
+  if(!name&&KNOWN_LEAD)name='ליד מהמייל';
   if(!name){document.getElementById('eName').classList.add('show');ok=false;}
   if(!wphone){document.getElementById('ePhone').classList.add('show');ok=false;}
   if(!wemail||wemail.indexOf('@')<0){document.getElementById('eEmail').classList.add('show');ok=false;}
@@ -323,7 +336,7 @@ function submitFullTraining(){
      but it now represents this end-of-funnel details submission. */
   try { fetch(TRACK_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metric:'webinar',panel:panel})}).catch(function(){}); } catch(e) {}
 
-  resolveSupplier({supplier:sup,marketer:P.get('marketer')||''}).then(function(resolvedSupplier){
+  if(!KNOWN_LEAD)resolveSupplier({supplier:sup,marketer:P.get('marketer')||''}).then(function(resolvedSupplier){
     var lmP=new URLSearchParams();
     lmP.append('lm_form','91716');
     lmP.append('lm_key','39a848dcacc6424a9ae29da204e743fc');
