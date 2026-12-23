@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>דיגיטל אונליין | רגע...</title>
+<style>
+html,body{margin:0;height:100%;background:#0a0a0a;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.w{min-height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.sp{width:34px;height:34px;border:3px solid rgba(255,255,255,.2);border-top-color:#ff8a4b;border-radius:50%;margin:0 auto 16px;animation:r .9s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+p{margin:6px 0;color:rgba(255,255,255,.75);font-size:16px}
+a{color:#ff9a5a}
+</style>
+</head>
+<body>
+<div class="w"><div><div class="sp"></div><p>פותחים לך את ההצצה למערכת...</p><p id="fb" style="display:none">אם הדף לא נפתח לבד - <a id="fbl" href="landing_option2_video1.html">לחיצה כאן</a></p></div></div>
+<script>
+/* ב168.2 (23.12): גשר ממייל 2 ל"משפך שני סרטוני הבינה" (two-page-funnel-new-2-e, panel 23) בלי לבקש פרטים שוב.
+   הקישור במייל מכיל רק lid (24 תווים אקראיים) וקוד משווק. הדף שואל את תרחיש 9306393 (אותו resolve של דף החימום),
+   מקבל את פרטי הליד ומעביר למשפך עם phone/email בכתובת - כמו שדפי הנחיתה עושים היום (אותה רמת חשיפה).
+   בלי lid, או lid לא מוכר - עוברים לדף הנחיתה של הסרטונים (landing_option2_video1) שמבקש פרטים. */
+(function(){
+  var RESOLVE_HOOK='https://hook.eu1.make.com/9x64jvj7qv3zl6qqy3qapk83kwoazh5y';
+  var FUNNEL='../funnels/two-page-funnel-new-2-e/two-page-funnel-new-2-e-1.html';
+  var FALLBACK='landing_option2_video1.html';
+  var P=new URLSearchParams(location.search);
+  var lid=(P.get('lid')||'').toLowerCase();
+  var mk=(P.get('marketer')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+  function pass(){var q=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(P.get(k))q.set(k,P.get(k));});if(mk)q.set('marketer',mk);return q;}
+  function go(url){location.replace(url);}
+  function fallback(){var q=pass();var u=FALLBACK+(q.toString()?'?'+q.toString():'');document.getElementById('fbl').href=u;document.getElementById('fb').style.display='block';go(u);}
+  if(!/^[a-f0-9]{24}$/.test(lid)){fallback();return;}
+  var done=false;
+  var t=setTimeout(function(){if(!done){done=true;fallback();}},6000);
+  fetch(RESOLVE_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lid:lid})})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(done)return; done=true; clearTimeout(t);
+    if(!d||!d.ok||!d.phone){fallback();return;}
+    var q=pass();
+    q.set('panel','23');q.set('phone',d.phone);q.set('email',d.email||'');if(d.name)q.set('name',d.name);
+    q.set('lid',lid);q.set('src','guide_mail2');
+    go(FUNNEL+'?'+q.toString());
+  })
+  .catch(function(){if(!done){done=true;clearTimeout(t);fallback();}});
+})();
+</script>
+</body>
+</html>
