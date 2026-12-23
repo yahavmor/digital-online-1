@@ -647,7 +647,8 @@ def build(name, p):
         if PUBLIC:
             items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>דגם %d</b><span>פרטי הדגם יתווספו בקרוב</span><span class="price">המחיר יתעדכן בקרוב</span></div></div>'
                               % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
-            products_html = '    <h2 class="sec" style="margin-top:28px">הדגמים</h2>\n    <div class="products">\n%s\n    </div>' % items
+            ptitle = "דגמים נבחרים" if p["gallery_title"] == "הדגמים" else "הדגמים"   # 23.12 (הערת ראשי): בלי כותרת כפולה בתכשיט לעצמך ובמתנה
+            products_html = '    <h2 class="sec" style="margin-top:28px">%s</h2>\n    <div class="products">\n%s\n    </div>' % (ptitle, items)
         else:
             items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">החל מ-[מחיר ממלי] ₪ <small>· לאישור מלי</small></span></div></div>'
                               % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
