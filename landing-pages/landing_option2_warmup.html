@@ -351,7 +351,7 @@ var PH_COUNT = {3: 3, 4: 3};      /* כמה מקומות שמורים להציג
 var SCORE = { lead: 10, v1: 25, v2: 45, v3: 65, v4: 85, call: 100 };
 /* ב167: מדידה לכל סרטון - שניות צפייה (3/10/30) ותיוג גרסת הסרטונים (vver) בכל אירוע ורשומה, בשני הסטים. */
 var VIDEO_VER = 'v1';             /* גרסת הסרטונים שמוצגת. נקבע לפי המשווק אחרי mkCode (למטה) */
-var V2_MARKETERS = ['rami', 'amir', 'yahel', 'galba', 'gal', 'ben'];      /* החלטת בן 20.12: הסט החדש (v2) רק לרמי; ב171 (בן 22.12 11:33): גם אמיר, יהל וגל (gal = כינוי של galba); ב146/ב171 (22.12): גם בן (ben). רחל וקרלין ושאר הקודים על v1. להוסיף קוד = להרחיב את הרשימה */
+var V2_MARKETERS = ['rami', 'amir', 'yahel', 'galba', 'gal'];      /* החלטת בן 20.12: הסט החדש (v2) רק לרמי; ב171 (בן 22.12 11:33): גם אמיר, יהל וגל (gal = כינוי של galba). רחל וקרלין ושאר הקודים על v1. להוסיף קוד = להרחיב את הרשימה */
 var SEC_MARKS = [3, 10, 30];      /* שניות צפייה שנמדדות לכל סרטון, בנוסף ל-25/50/75/100 אחוז */
 var SIGNIFICANT_PCT = 50;         /* "חלק משמעותי" מסרטון = 50% ומעלה. ניתן לשינוי לפי נתוני הסגירה */
 var PLACEHOLDER_COUNTS = true;    /* כל עוד אין סרטון בשלב (מקום שמור): מעבר לשלב הבא נחשב כצפייה משמעותית, כדי שהניקוד יעבוד כבר בגרסה 0 */
@@ -687,7 +687,25 @@ function next(Q) {
 }
 function finishQuiz() {
   if (!state.quiz.done) { state.quiz.done = Date.now(); save(); track('quiz_done', { pct: quizPct() }); syncQuiz('done'); }
-  showContinue();
+  goS172();
+}
+/* ב168.3 (החלטת יהב 23.12): אחרי השאלון - מעבר לדף החימום של הקטעים (s172/warm.html, ב172). קודם רושמים lid -> טלפון בתרחיש ב172
+   (מאגר 307479, mode=link, פעם אחת לליד) כדי שהצפייה שם תעדכן את דרגת החום של הליד; בכתובת עובר רק lid וקוד המשווק (בלי פרטים אישיים).
+   דילוג על השאלון, או חזרה אחרי שכבר הושלם - נשארים כאן עם הקבוצה השקטה. */
+var S172_HOOK = 'https://hook.eu1.make.com/7q6fve5s84cbw63isgqu958br6wach81';
+function goS172() {
+  quizShow('done'); qEl('qdSub').textContent = 'עוד רגע עוברים לכמה קטעים קצרים מאנשים שעברו את התהליך - חמש דקות שיגידו לך אם זה בשבילך.'; qEl('qdWait').textContent = 'עוברים...';
+  var ph = String(lead.phone || '').replace(/\D/g, ''); if (ph.indexOf('972') === 0) ph = '0' + ph.slice(3);
+  var lid = String(lead.lid || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 32);
+  var url = 's172/warm.html?lid=' + lid + (mkCode ? '&r=' + encodeURIComponent(mkCode) : '') + '&utm_source=warmup&utm_medium=quiz';
+  var wait = Promise.resolve();
+  if (lid.length >= 8 && /^0\d{8,9}$/.test(ph) && !state.quiz.s172) {
+    state.quiz.s172 = Date.now(); save();
+    wait = post(S172_HOOK, { mode: 'link', lid: lid, phone: ph, rep: mkCode || '' });
+  }
+  track('to_s172');
+  var done = false; function go() { if (done) return; done = true; location.href = url; }
+  Promise.resolve(wait).then(function(){ setTimeout(go, 900); }, function(){ setTimeout(go, 900); }); setTimeout(go, 2500);
 }
 function skipQuiz() {
   if (!state.quiz.skipped && !state.quiz.done) {
