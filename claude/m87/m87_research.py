@@ -4,7 +4,7 @@
 חלק 1: המשפך באתר לפי מודעה (utm_content, שיוך לפי הכניסה הראשונה של הביקור), מכל התקופה: כניסות (אנשים), ראו טופס, הגיעו לתשלום, רכישה; הוצאה ועלויות.
 חלק 2: הדף לפי גרסה (variant): נטישה בפתיחה, זמן, הגעה לכל מקטע (איפה נוטשים), וידאו, לחיצות, טופס → תשלום → רכישה.
 חלק 3: ציון משוקלל לכל מודעה על "עצירה, צפייה, לחיצה, תשלום, רכישה" (עם כיווץ לממוצע כשהמדגם קטן), ואיחוד עם מילון המודעות (פורמט, קהל)
-        ועם קובצי המרכיבים של העריכה/הממומן אם קיימים: components.tsv (ad, hook, message, format, length, cta) ו-meta.tsv (ad, impressions, views3s, thruplay, clicks, spend).
+        ועם קובצי המרכיבים של העריכה/הממומן אם קיימים: components.tsv (ad, hook, message, format, length, cta, price, proof, video - נבנה מגיליון הפירוק של העריכה, נשמר מחוץ לריפו) ו-meta.tsv (ad, impressions, views3s, thruplay, clicks, spend).
 הגדרות: "ראו טופס" = form_open (a5s/a5s2) או checkout_view (דפים עם checkout.html); "הגיעו לתשלום" = form_submit / checkout_pay_redirect / checkout_payment_viewed / checkout_details;
 "רכישה" = purchase מאומת (cardcom_webhook / cardcom_page_webhook / manual_bank_transfer), פעם אחת לעסקה, בלי עסקאות בדיקה. "עצירה" = נשאר 10+ שניות פעיל או הגיע למקטע 2.
 בלי בדיקות פנימיות (int=1, claude/test/nocache, שמות בדיקה), בלי סריקות Meta, בלי סורק המייל (ב131).
@@ -216,9 +216,12 @@ W={"stop":.15,"video":.15,"cta":.25,"pay":.25,"buy":.20}; K=30.0
 base={k:(T[k]*1.0/T["n"]) for k in W}
 COMP={}
 if COMPF:
-    for l in open(COMPF,encoding="utf8").read().replace("\r","").split("\n")[1:]:
+    CH=None
+    for l in open(COMPF,encoding="utf8").read().replace("\r","").split("\n"):
         a=l.split("\t")
-        if len(a)>=2 and a[0].strip(): COMP[a[0].strip().lower()]=dict(zip(("hook","message","format","length","cta"),[x.strip() for x in a[1:6]]+[""]*5))
+        if CH is None: CH=[x.strip().lower() for x in a]; continue
+        if len(a)>=2 and a[0].strip(): COMP[a[0].strip().lower()]=dict(zip(CH,[x.strip() for x in a]))
+COMPKEYS=[("hook","הוק"),("message","מסר"),("length","אורך"),("cta","קריאה לפעולה"),("price","מחיר בסרטון"),("proof","הוכחה בסרטון")]
 META={}
 if METAF:
     H=None
@@ -226,7 +229,7 @@ if METAF:
         a=l.split("\t")
         if H is None: H=[x.strip().lower() for x in a]; continue
         if len(a)>=2 and a[0].strip(): META[a[0].strip().lower()]=dict(zip(H,[x.strip() for x in a]))
-print("\n| מודעה | קהל | פורמט | אנשים | עצירה | צפייה | לחיצה | תשלום | רכישות | ציון | %s%s |"%("הוק / מסר / אורך / קריאה לפעולה (עריכה)" if COMP else "מרכיבי העריכה","| Meta: צפיות 3 שנ' / ThruPlay / CTR" if META else ""))
+print("\n| מודעה | קהל | פורמט | אנשים | עצירה | צפייה | לחיצה | תשלום | רכישות | ציון | %s%s |"%("הוק / מסר / אורך / קריאה לפעולה / מחיר / הוכחה (עריכה)" if COMP else "מרכיבי העריכה","| Meta: צפיות 3 שנ' / ThruPlay / CTR" if META else ""))
 print("|"+"---|"*(11+(1 if META else 0)))
 scored=[]
 def is_ad(ad): return ad_spend(ad)>0 or (ad in ADA and ADA[ad].get("fmt","") not in ("לא מודעה",)) and ad not in ("(בלי מודעה)","link_in_bio","mc_default","new_follower_v2")
@@ -239,7 +242,7 @@ for ad,L in G.items():
     scored.append((sc,ad,n,parts))
 for sc,ad,n,parts in sorted(scored,reverse=True):
     a=ADA.get(ad,{}); c=COMP.get(ad,{}); m=META.get(ad,{})
-    comp=" / ".join(c.get(k,"") or "-" for k in ("hook","message","length","cta")) if c else "-"
+    comp=" / ".join(c.get(k,"") or "-" for k,_ in COMPKEYS)+(" (%s)"%c["video"] if c.get("video") else "") if c else "-"
     meta=(" | %s / %s / %s"%(m.get("views3s","-"),m.get("thruplay","-"),m.get("ctr","-"))) if META else ""
     print("| %s | %s | %s | %d | %s (%.2f) | %s (%.2f) | %s (%.2f) | %s (%.2f) | %d (%.2f) | **%.2f** | %s%s |"%(ad,aud(ad,L[0]["camp"]),a.get("fmt","?"),n["n"],pct(n["stop"],n["n"]),parts["stop"],pct(n["video"],n["n"]),parts["video"],pct(n["cta"],n["n"]),parts["cta"],pct(n["pay"],n["n"]),parts["pay"],n["buy"],parts["buy"],sc,comp,meta))
 print("\n### לפי מרכיב (ממוצע הציון של המודעות בקבוצה, משוקלל באנשים)\n")
@@ -253,7 +256,9 @@ def grp(key,lab):
 grp(lambda ad:ADA.get(ad,{}).get("fmt",""),"פורמט (מילון המודעות)")
 grp(lambda ad:aud(ad,G[ad][0]["camp"]),"קהל")
 if COMP:
-    for k,lab in (("hook","הוק"),("message","מסר"),("length","אורך"),("cta","קריאה לפעולה")): grp(lambda ad,k=k:COMP.get(ad,{}).get(k,""),lab+" (פירוק העריכה)")
+    for k,lab in COMPKEYS: grp(lambda ad,k=k:COMP.get(ad,{}).get(k,""),lab+" (פירוק העריכה)")
+    miss=[ad for _,ad,_,_ in scored if ad not in COMP]
+    if miss: print("\nבלי פירוק (לא סרטון או לא במיפוי): "+", ".join(sorted(miss)))
 else:
     print("\nהוק, מסר, אורך וקריאה לפעולה: ממתין לפירוק של העריכה (קובץ components.tsv: ad, hook, message, format, length, cta - שורה לכל utm_content). כשיגיע, הסקריפט מצרף אותו ומחשב ציון לכל ערך.")
 if not META: print("נתוני Meta (עצירה בפיד, צפיות 3 שניות, ThruPlay, CTR): ממתין לייצוא של הממומן (קובץ meta.tsv: ad, impressions, views3s, thruplay, clicks, ctr, spend - שורה לכל utm_content). כשיגיע, הסקריפט מצרף אותו לטבלה.")
