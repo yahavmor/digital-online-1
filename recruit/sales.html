@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שאלון קצר · אנשי ונשות מכירות · לנצח את האוטומט</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#08090C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap">
+<style>
+/* ב174 - שאלון סינון לאנשי מכירות. בדיקה פנימית: לא מקושר, noindex, בלי פיקסלים ובלי מדידה. */
+:root{--bg0:#08090C;--bg2:#111319;--ink:#F3EDE2;--ink2:#DCD5C8;--muted:#A8A296;--gold:#C9A96E;--gold2:#D3B77A;--gold-a:rgba(211,183,122,.16);--gold-b:rgba(211,183,122,.32);--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--err:#F08A7E;--ok:#8FD19E;--font:"Heebo","Arial Hebrew",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg0);color:var(--ink)}
+body{font:400 17px/1.6 var(--font);-webkit-text-size-adjust:100%;min-height:100vh;background:radial-gradient(800px 420px at 50% -10%,rgba(201,169,110,.10),transparent 60%),var(--bg0)}
+.wrap{max-width:560px;margin:0 auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-block;color:var(--gold2);font-weight:700;font-size:13px;border:1px solid var(--gold-b);background:var(--gold-a);padding:3px 11px;border-radius:999px}
+h1{font-size:clamp(27px,7vw,36px);line-height:1.15;margin:12px 0 8px;font-weight:900;text-wrap:balance}
+h1 span{color:var(--gold)}
+.lead{color:var(--ink2);margin:0 0 6px}
+.note{color:var(--muted);font-size:14px;margin:0 0 20px}
+.pend{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 20px}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+legend small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+label.txt{display:block;font-weight:700;margin-bottom:6px}
+label.txt small{color:var(--muted);font-weight:400}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);color:var(--ink);font:400 17px var(--font);padding:12px 14px;margin-bottom:12px}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:has(input:checked){border-color:var(--gold);background:var(--gold-a)}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--gold);flex:none}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink2);margin:6px 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold);flex:none}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;font:900 19px var(--font);padding:15px 16px;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0 0}
+.done{text-align:center;padding:30px 10px}
+.done .ok{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.done h2{margin:0 0 8px;font-size:26px}
+.done p{color:var(--ink2);margin:0}
+[hidden]{display:none!important}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="eyebrow">לנצח את האוטומט · בן נחום</span>
+  <h1>אנשי ונשות <span>מכירות</span> לצוות</h1>
+  <p class="lead">כמה שאלות קצרות, כדי שנדע אם זה מתאים לשני הצדדים. בערך דקה וחצי.</p>
+  <p class="pend">[התפקיד, מה מוכרים ומודל התגמול - בן משלים]</p>
+
+  <form class="card" id="f" novalidate>
+    <fieldset>
+      <legend>1. פרטים ליצירת קשר</legend>
+      <label class="txt" for="name">שם מלא</label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+      <label class="txt" for="phone">טלפון</label>
+      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" required>
+      <label class="txt" for="email">מייל <small>(לא חובה)</small></label>
+      <input type="email" id="email" name="email" autocomplete="email">
+    </fieldset>
+
+    <fieldset data-q="q2">
+      <legend>2. כמה ניסיון יש לך במכירות?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="0" data-t="אין עדיין">אין עדיין</label>
+        <label class="opt"><input type="radio" name="q2" value="1" data-t="עד שנה">עד שנה</label>
+        <label class="opt"><input type="radio" name="q2" value="2" data-t="שנה עד 3">שנה עד 3 שנים</label>
+        <label class="opt"><input type="radio" name="q2" value="3" data-t="יותר מ-3 שנים">יותר מ-3 שנים</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-q="q3">
+      <legend>3. באיזה סוג מכירות יש לך הכי הרבה ניסיון?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="2" data-t="טלפוניות">טלפוניות</label>
+        <label class="opt"><input type="radio" name="q3" value="1" data-t="דיגיטליות (וואטסאפ, צ'אט, רשתות)">דיגיטליות - וואטסאפ, צ'אט ורשתות</label>
+        <label class="opt"><input type="radio" name="q3" value="1" data-t="פנים אל פנים">פנים אל פנים</label>
+        <label class="opt"><input type="radio" name="q3" value="0" data-t="עוד לא מכרתי">עוד לא מכרתי</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-q="q4">
+      <legend>4. יש לך ניסיון בסגירת עסקאות, לא רק בתיאום פגישות?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="3" data-t="כן, זה החלק החזק שלי">כן, זה החלק החזק שלי</label>
+        <label class="opt"><input type="radio" name="q4" value="1" data-t="כן, קצת">כן, קצת</label>
+        <label class="opt"><input type="radio" name="q4" value="0" data-t="לא">לא</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-q="q5">
+      <legend>5. כמה שעות בשבוע פנויות לך לזה?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q5" value="0" data-t="עד 10">עד 10</label>
+        <label class="opt"><input type="radio" name="q5" value="1" data-t="10-20">10 עד 20</label>
+        <label class="opt"><input type="radio" name="q5" value="2" data-t="יותר מ-20">יותר מ-20</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-q="q6">
+      <legend>6. את/ה עובד/ת כרגע במכירות?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q6" value="x" data-t="כן">כן</label>
+        <label class="opt"><input type="radio" name="q6" value="x" data-t="לא">לא</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-q="q7">
+      <legend>7. מה מתאים לך?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q7" value="x" data-t="משרה מלאה">משרה מלאה</label>
+        <label class="opt"><input type="radio" name="q7" value="x" data-t="הכנסה נוספת">הכנסה נוספת</label>
+        <label class="opt"><input type="radio" name="q7" value="x" data-t="עוד לא יודע/ת">עוד לא יודע/ת</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="txt" for="about">משפט על הניסיון שלך - מה מכרת ואיפה <small>(לא חובה)</small></label>
+      <textarea id="about" name="about" maxlength="400"></textarea>
+    </fieldset>
+
+    <label class="consent"><input type="checkbox" id="consent" required> אני מסכים/ה שתשמרו את הפרטים לבדיקת התאמה ותחזרו אליי.</label>
+    <button class="btn" type="submit" id="send">שליחה</button>
+    <p class="err" id="err" aria-live="polite"></p>
+  </form>
+
+  <section class="done card" id="done" hidden>
+    <div class="ok">✓</div>
+    <h2>קיבלנו, תודה!</h2>
+    <p>עוברים על כל התשובות ונחזור אליך תוך יומיים.</p>
+  </section>
+
+  <p class="foot">הפרטים נשמרים רק לבדיקת התאמה לתפקיד.</p>
+</main>
+<script>
+(function(){
+  var HOOK = "https://hook.eu1.make.com/2jp287yq5ucnnjtt9ims6vbgpe7u7csl";  /* ב174: תרחיש Make → גיליון 'מועמדים - אנשי מכירות' + מייל על ניקוד 7+ */
+  var qs = new URLSearchParams(location.search);
+  var SRC = (qs.get('src')||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20);
+  var TEST = qs.get('test')==='1' ? '1' : '';
+  var f = document.getElementById('f'), err = document.getElementById('err'), btn = document.getElementById('send');
+  function lid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+  function pick(n){ var el=f.querySelector('input[name="'+n+'"]:checked'); return el ? {pts: el.value==='x' ? '' : el.value, text: el.getAttribute('data-t')} : null; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent='';
+    var name=f.name.value.trim(), phone=f.phone.value.replace(/[^\d+]/g,''), email=f.email.value.trim();
+    if(name.length<2){ err.textContent='איך קוראים לך?'; f.name.focus(); return; }
+    if(phone.replace(/\D/g,'').length<9){ err.textContent='צריך מספר טלפון תקין.'; f.phone.focus(); return; }
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='כתובת המייל לא תקינה.'; f.email.focus(); return; }
+    var a={}, miss=null;
+    ['q2','q3','q4','q5','q6','q7'].forEach(function(n){ var p=pick(n); if(!p && !miss) miss=n; a[n]=p; });
+    if(miss){ err.textContent='חסרה תשובה בשאלה '+miss.slice(1)+'.'; f.querySelector('[data-q="'+miss+'"]').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if(!document.getElementById('consent').checked){ err.textContent='כדי שנוכל לחזור אליך צריך לסמן את ההסכמה.'; return; }
+    var score = ['q2','q3','q4','q5'].reduce(function(s,n){ return s+Number(a[n].pts||0); },0);
+    var p = new URLSearchParams({lid:lid(), ts:new Date().toISOString(), src:SRC, test:TEST, name:name, phone:phone, email:email,
+      q2:a.q2.text, q2s:a.q2.pts, q3:a.q3.text, q3s:a.q3.pts, q4:a.q4.text, q4s:a.q4.pts, q5:a.q5.text, q5s:a.q5.pts,
+      q6:a.q6.text, q7:a.q7.text, about:f.about.value.trim().slice(0,400), score:String(score), consent:'1', page:'recruit/sales'});
+    btn.disabled=true; btn.textContent='שולחים...';
+    function done(){ f.hidden=true; document.getElementById('done').hidden=false; window.scrollTo({top:0,behavior:'smooth'}); }
+    if(!HOOK || HOOK.indexOf('http')!==0){ if(window.console) console.log('candidate (draft, not sent)', Object.fromEntries(p)); done(); return; }
+    fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(done, function(){ btn.disabled=false; btn.textContent='שליחה'; err.textContent='משהו השתבש בשליחה. אפשר לנסות שוב.'; });
+  });
+})();
+</script>
+</body>
+</html>
