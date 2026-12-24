@@ -65,7 +65,23 @@ IMG_ALT = {
     "pendant.jpg": "תליון יהלום עגול על שרשרת זהב",
     "bracelet.jpg": "צמיד טניס יהלומים מזהב על פרק יד",
     "earrings.jpg": "זוג עגילי יהלומים בצורת טיפה על מעמד קטיפה שחור",
+    # גרסה 10 (24.12): התמונות של מלי (01-07, 11-12), מכווצות ל-150KB ומטה
+    "ring-emerald.jpg": "טבעת אירוסין עם יהלום אמרלד על יד",
+    "ring-round.jpg": "טבעת אירוסין עם יהלום עגול על יד",
+    "ring-oval-marquise.jpg": "טבעת אירוסין עם יהלום אובל ומרקיזות בצדדים על יד",
+    "ring-oval-yellow.jpg": "טבעת אירוסין מזהב צהוב עם יהלום אובל על יד",
+    "ring-radiant-yellow.jpg": "טבעת אירוסין מזהב צהוב עם יהלום רדיאנט על יד",
+    "ring-round-thin-yellow.jpg": "טבעת אירוסין עדינה מזהב צהוב עם יהלום עגול על יד",
+    "lab-ring-hand.jpg": "טבעת זהב צהוב עם יהלום מעבדה עגול על יד",
+    "lab-ring-white.jpg": "טבעת זהב צהוב עם יהלום מעבדה עגול על רקע לבן",
+    "couple-hands.jpg": "ידיים של זוג, יד על יד, עם טבעת",
+    "couple-hands-cactus.jpg": "זוג מרים ידיים משולבות מול השמיים",
 }
+# גרסה 10: גלריית 6 הטבעות על היד בדף האירוסין - כיתוב רק לפי מה שרואים (בלי מחיר, בלי "מהקולקציה שלנו")
+RINGS = [("ring-emerald.jpg", "אמרלד"), ("ring-round.jpg", "עגול"), ("ring-oval-marquise.jpg", "אובל עם מרקיזות"),
+         ("ring-oval-yellow.jpg", "אובל בזהב צהוב"), ("ring-radiant-yellow.jpg", "רדיאנט בזהב צהוב"), ("ring-round-thin-yellow.jpg", "עגול עדין בזהב צהוב")]
+LAB_TEXT = "טבעת להצעה - יהלום מעבדה החל מ-1,000 ₪"   # גרסה 10: מילה במילה כמו שמלי כתבה; המחיר כטקסט בדף, לא בתמונה
+IMG_TALL = {"couple-hands-cactus.jpg"}   # תמונות לאורך - נחתכות 4:5 במקום 16:10
 
 # גרסה 7: אייקוני קו דק לרצועת האמון ולצורות היהלום (inline SVG, בלי קבצים)
 _SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">%s</svg>'
@@ -103,6 +119,13 @@ SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפ
                + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false"><img src="%sshape-%s.jpg" alt="" width="220" height="220" loading="lazy"><span>%s</span></button>' % (k, IMG, k, n) for k, n in DIAMOND_SHAPES)
                + '\n      </div>\n      <p class="lab">יהלום טבעי או יהלום מעבדה - לבחירתכם.</p>\n    </div>')
 
+LAB_CARD = ('    <div class="labcard" id="labring">\n      <div class="pics">\n'
+            '        <img src="%slab-ring-hand.jpg" alt="%s" width="900" height="863" loading="lazy">\n'
+            '        <img src="%slab-ring-white.jpg" alt="%s" width="900" height="863" loading="lazy">\n'
+            '      </div>\n      <p class="labtxt">%s</p>\n'
+            '      <a href="#leadForm" data-act="lab_click">לפרטים ולתיאום פגישה ›</a>\n    </div>'
+            % (IMG, html.escape(IMG_ALT["lab-ring-hand.jpg"]), IMG, html.escape(IMG_ALT["lab-ring-white.jpg"]), html.escape(LAB_TEXT).replace("החל מ-1,000 ₪", '<span style="white-space:nowrap">החל מ-1,000 ₪</span>')))
+
 PAGES = {
     "sinai_engagement.html": {
         "slug": "engagement", "audience": "engagement",
@@ -110,8 +133,9 @@ PAGES = {
         "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
         "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
         "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,
-        "what": "טבעות אירוסין", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
-        "gallery_title": "מהקטלוג", "products": True, "shapes": True,
+        "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
+        "rings": RINGS, "prod_imgs": ["hero-ring.jpg"], "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
+        "gallery_title": "טבעות אירוסין על היד", "products": True, "shapes": True,
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
@@ -120,6 +144,7 @@ PAGES = {
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
+        "lab_card": "top",   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
         "gallery_title": "מהקטלוג", "products": True, "shapes": True, "budget": True,
     },
     "sinai_wedding.html": {
@@ -128,7 +153,8 @@ PAGES = {
         "h1": "טבעות נישואין בבורסת היהלומים - עיצוב אישי לזוג, בפגישה פרטית.",
         "power": ["זוג טבעות שמתאימות לכם, ואחת לשנייה", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בקצב שלכם"],
         "offer": "זוג טבעות שמתאימות לכם, ואחת לשנייה. כל הפרטים בשיחה קצרה.", "has_offer": False,
-        "what": "טבעות נישואין", "imgs": [], "hero_alt": "טבעות נישואין",
+        "what": "טבעות נישואין", "imgs": ["couple-hands.jpg", "couple-hands-cactus.jpg"], "hero_alt": IMG_ALT["couple-hands.jpg"],
+        "prod_imgs": [],   # גרסה 10: 11 ו-12 תמונות אווירה (מסך ראשון + גלריה), בלי כיתוב "לקוחות"; בלוק הדגמים כמו קודם (אייקונים)
         "gallery_title": "הדגמים", "products": True, "wedding": True,
     },
     "sinai_selfgift.html": {
@@ -276,6 +302,13 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .grid img{{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1/1;max-width:100%}}
 .grid figure.big img{{aspect-ratio:16/10}}
 .grid figcaption{{display:none}}
+.grid.rings{{grid-template-columns:repeat(2,1fr);margin-bottom:22px}} .grid.rings figure{{background:var(--paper);display:grid;grid-template-rows:auto auto}}
+.grid.rings figcaption{{display:block;font:400 14px/1.3 var(--body);color:var(--ink);text-align:center;padding:8px 6px}}   /* גרסה 10: כיתוב רק לפי מה שרואים */
+.grid figure.tall{{grid-column:1/-1;justify-self:center;width:min(100%,520px)}} .grid figure.tall img{{aspect-ratio:4/5}}
+.labcard{{background:var(--paper);border:1px solid rgba(184,149,90,.5);border-radius:8px;padding:14px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(23,20,15,.1)}}
+.labcard .pics{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} .labcard .pics img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}}
+.labcard .labtxt{{margin:12px 0 4px;font-family:var(--display);font-size:21px;line-height:1.3;color:var(--black)}} .labcard a{{color:var(--gold-text);font-size:15px}}
+.labtop{{padding-block:0 6px}} .labtop .labcard{{margin:-10px 0 14px}}
 /* בחירה לפי צורת היהלום - אייקונים קטנים */
 .shapes{{margin:0 0 18px}} .shapes p{{margin:0 0 8px;font-size:14px;color:var(--muted)}}
 .shapes .row{{display:flex;flex-wrap:wrap;gap:8px}}
@@ -350,7 +383,8 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
   .hero .formcol{{grid-column:1;grid-row:2}}
   .hero .photo{{grid-column:2;grid-row:1/3;margin:0;aspect-ratio:auto;height:100%;min-height:520px;border-radius:6px}}
   h1{{font-size:46px}}
-  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}}
+  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}} .grid.rings{{grid-template-columns:repeat(3,1fr)}}
+  .labcard{{display:grid;grid-template-columns:minmax(0,420px) 1fr;column-gap:24px;align-items:center;padding:18px}} .labcard .labtxt{{grid-column:2;margin:0 0 8px;font-size:26px}} .labcard a{{grid-column:2}} .labcard .pics{{grid-row:1/3}}
   .promise ul{{grid-template-columns:repeat(4,1fr);gap:24px}}
   .band .btn{{min-width:220px}}
   .products{{grid-template-columns:repeat(3,1fr)}}
@@ -411,7 +445,7 @@ BODY = """<body id="top">
     </div>
   </div>
 </section>
-
+{lab_top}
 <!-- פס תיאום פגישה (כחול-לילה) -->
 <section class="band gut">
   <div class="wrap">
@@ -692,8 +726,13 @@ def build(name, p):
     else:
         hero_html = '<div class="photo ph" role="img" aria-label="%s - התמונות יתווספו בקרוב">%s</div>' % (html.escape(p["hero_alt"]), RINGS_SVG)
     g = imgs[1:]
-    gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
-                    % (' class="big"' if i == 0 else "", IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g)) + '\n    </div>') if g else ""
+    if p.get("rings"):   # גרסה 10: גלריית הטבעות עם כיתוב גלוי (צורה וצבע בלבד)
+        gallery_html = ('    <div class="grid rings">\n' + "\n".join('      <figure><img src="%s%s" alt="%s" loading="lazy" width="1100" height="900"><figcaption>%s</figcaption></figure>'
+                        % (IMG, f, html.escape(IMG_ALT.get(f, "")), html.escape(c)) for f, c in p["rings"]) + '\n    </div>')
+    else:
+        gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
+                        % (' class="tall"' if f in IMG_TALL else (' class="big"' if i == 0 else ""), IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g)) + '\n    </div>') if g else ""
+    pimgs = p.get("prod_imgs", imgs)   # גרסה 10: תמונות בלוק הדגמים בנפרד מהגלריה (אירוסין: כמו בגרסה 9; נישואין: אייקונים)
     if p.get("has_offer") and not PUBLIC:
         terms_link = ' · <button type="button" id="termsLink" class="lnk" aria-expanded="false" aria-controls="terms">תנאי ההטבה</button>'
         terms_box = '<div class="terms" id="terms"><b>תנאי ההטבה:</b> %s</div>' % html.escape(TERMS_PLACEHOLDER)
@@ -705,7 +744,7 @@ def build(name, p):
             prices = PRICES.get(p["slug"], [])
             items = []
             for i in range(PRODUCT_SLOTS):
-                pic = ('<img src="%s%s" alt="" loading="lazy">' % (IMG, imgs[i])) if i < len(imgs) else ('<div class="ph" aria-hidden="true">%s</div>' % DIAMOND_SVG)
+                pic = ('<img src="%s%s" alt="" loading="lazy">' % (IMG, pimgs[i])) if i < len(pimgs) else ('<div class="ph" aria-hidden="true">%s</div>' % DIAMOND_SVG)
                 price = ('<span class="price">החל מ-%s ₪</span>' % html.escape(prices[i])) if i < len(prices) and prices[i] else ""   # מוסתר עד שמלי שולחת מספרים
                 items.append('      <div class="prod">%s<div><b>דגם %d</b><span>פרטי הדגם יתווספו בקרוב</span>%s</div></div>' % (pic, i + 1, price))
             items = "\n".join(items)
@@ -717,6 +756,11 @@ def build(name, p):
             products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
                              '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">מחיר "החל מ-" לכל דגם יוצג ברגע שמלי מעבירה דגמים ומחירים. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
     shapes_html = SHAPES_HTML if p.get("shapes") else ""
+    lab_top = ""
+    if p.get("lab_card") == "shapes":   # גרסה 10: הכרטיס מיד אחרי "יהלום טבעי או יהלום מעבדה - לבחירתכם"
+        shapes_html += "\n" + LAB_CARD
+    elif p.get("lab_card") == "top":   # גרסה 10: בראש דף התקציב, אחרי המסך הראשון
+        lab_top = '<section class="labtop gut"><div class="wrap">\n' + LAB_CARD + '\n</div></section>'
     if p.get("wedding"):   # גרסה 8: במקום צורת היהלום - זהב, רוחב, חריטה ומחיר לזוג (הפרטים ממלי)
         shapes_html = '    <div class="specs">\n' + "\n".join('      <div class="spec"><b>%s</b><span>%s</span></div>' % (html.escape(k), html.escape(v) if v else "הפרטים יתווספו בקרוב") for k, v in WEDDING_SPECS) + '\n    </div>'
     budget_html = ""
@@ -729,7 +773,7 @@ def build(name, p):
         primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
-        hero_html=hero_html, social_html=social_html(), budget_html=budget_html,
+        hero_html=hero_html, social_html=social_html(), budget_html=budget_html, lab_top=lab_top,
         script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
         **common(p["slug"], p["audience"], p["what"]))
     out = publicize(out)
