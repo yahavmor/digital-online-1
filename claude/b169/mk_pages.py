@@ -11,6 +11,8 @@
 #  22.12 (יהב, גוגל אנליטיקס): תג GTM-NDGNQ6SF בכל 9 הדפים לפי ההתקנה הידנית + gtag ישיר ל-G-RF2JQ91N50 לבדיקה;
 #    אירועים בשמות המדויקים generate_lead / whatsapp_click / phone_click עם page ו-audience בלבד. אם יוגדר תג GA4 בתוך
 #    ה-Tag Manager לאותו נכס - לרוקן GOOGLE_TAG_ID כדי לא לספור פעמיים.
+# גרסה 8 (24.12, סקירת מלי לפני גוגל + הפתק של מלי 23.12, דרך ראשי): בכל דף רק המוצר שלו, מחירים/הוכחה חברתית/שעות/חניה מוסתרים עד שמלי שולחת,
+#   בלי הטבות מעורפלות ובלי 'חינם', וואטסאפ צף עם הודעה לפי דף, נישואין: זהב/רוחב/חריטה/מחיר לזוג במקום צורת היהלום, כותרות לפי החיפוש, בלוק הגעה עם הכתובת.
 # הרצה: python3 claude/b169/mk_pages.py  -> כותב 5 דפים, 4 דפי תודה ו-privacy.html לתיקייה הזו. התמונות: img/.
 import os, re, html, json
 
@@ -29,29 +31,36 @@ FORM_HOOK = "https://hook.eu1.make.com/e5iol36dawf3ai4hc7iluxy3gpl79dou"   # ב1
 SITE_URL = "https://sinai-jewelry.com"   # האתר - קישור רק בדף התודה.
 INSTAGRAM_URL = "https://www.instagram.com/sinai_diamond_jeweller_/"   # מהאתר שלה - קישור רק בדף התודה.
 ADS_LABELS = {"form_submit": "", "wa_click": "", "call_click": ""}  # תוויות המרה Google Ads (AW-XXXX/yyyy). ריק = בלי.
-WA_MSG = "היי, הגעתי מהדף של {what} ואשמח לתאם שיחת ייעוץ"
+WA_MSG = "היי, הגעתי מהאתר ואשמח לפרטים על {what}"   # גרסה 8: הודעה מוכנה לפי הדף (what של הדף)
 IMG = "img/"         # התמונות (זמנית מהאתר שלה; עד שמלי שולחת מקור)
 
 BIZ = "תכשיטי סיני"
 APPROVE = "" if PUBLIC else "לאישור מלי"
-ADDRESS = "בורסת היהלומים, רמת גן"          # הכתובת המדויקת (בניין, קומה) לא נמצאה באתר שלה - מקום שמור
+ADDRESS = "בורסת היהלומים, שוהם 23, רמת גן, בניין נועם, חדר 7-16"   # מהפתק של מלי (23.12, קריאת כתב יד דרך ראשי 24.12 - יהב מאשר)
 ADDRESS_NOTE = "" if PUBLIC else "הכתובת המדויקת (בניין וקומה) - " + APPROVE
-HOURS = "א'-ה' 10:00-21:00 · שישי-שבת סגור"  # מהאתר שלה (sinai-jewelry.com, תחתית הדף)
+HOURS = ""        # שעות פתיחה - מוסתר עד שמלי שולחת (גרסה 8). קודם היה מהאתר שלה: "א'-ה' 10:00-21:00 · שישי-שבת סגור"
+PARKING = ""      # חניה - מוסתר עד שמלי שולחת
+BY_APPOINTMENT = "בתיאום פגישה מראש"
 NAV_URL = "https://www.google.com/maps/search/?api=1&query=" + "תכשיטי+סיני+בורסת+היהלומים+רמת+גן"
 PRIMARY = "לתיאום שיחת ייעוץ"
 SECONDARY = "לקטלוג"
 AFTER_FORM = "אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות."
 NO_COMMIT = "ללא התחייבות לרכישה."
 # סעיף 6 - כולם "לאישור מלי"
-PROMISES = ["החנות בבורסת היהלומים, רמת גן", "תעודה לכל יהלום", "מחירי יצרן - ישירות מהסדנה", "ניקוי ושינוי מידה לכל החיים"]  # גרסה 7: רצועת אמון, הכול לאישור מלי
-TERMS_PLACEHOLDER = "פרטי ההטבה המלאים ותנאיה יימסרו בשיחה." if PUBLIC else "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
+PROMISES = ["החנות בבורסת היהלומים, רמת גן", "תעודה לכל תכשיט", "סקיצה אישית ואישור מראש לפני הייצור", "פגישה פרטית, בתיאום מראש"]  # גרסה 8: לפי הפתק של מלי. "מחירי יצרן" הוסר עד שמלי מאשרת שזה מדויק
+TERMS_PLACEHOLDER = "" if PUBLIC else "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 PRODUCT_SLOTS = 3
+# גרסה 8 - מקומות שמורים שמוסתרים עד שמלי שולחת (לא ממציאים מספרים או ביקורות):
+PRICES = {}            # "החל מ-" לכל דגם, לפי slug: {"engagement": ["4,900", "", ""]} - ריק = שורת המחיר לא מוצגת
+BUDGET_EXAMPLES = []   # דף התקציב: 3 דוגמאות לפי טווח, [("עד 5,000 ₪", "תיאור קצר"), ...] - ריק = הבלוק לא מוצג
+SOCIAL = {"since": "", "reviews": [], "customers_img": ""}   # הוכחה חברתית: שנת התחלה ("1998"), ביקורות [("שם פרטי", "טקסט")], תמונת לקוחות (קובץ ב-img/) - ריק = הבלוק לא מוצג
+WEDDING_SPECS = [("סוגי זהב", ""), ("רוחב הטבעת", ""), ("חריטה", ""), ("מחיר לזוג", "")]   # נישואין: הפרטים ממלי; ריק = "יתווסף בקרוב"
 PHOTO_NOTE = "" if PUBLIC else "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
 
 # טקסט חלופי לתמונות (נגישות, ת"י 5568). כשמלי תשלח תמונות אמיתיות - לעדכן כאן.
 IMG_ALT = {
     "hero-ring.jpg": "טבעת אירוסין מזהב עם יהלום מרכזי ויהלומים קטנים לאורך הטבעת",
-    "collection.jpg": "מבחר טבעות יהלומים, צמיד ושרשרת זהב על משטח שיש שחור",
+    "collection.jpg": "מבחר טבעות יהלומים, צמיד ושרשרת זהב על משטח שיש שחור",   # לא בשימוש מגרסה 8 (מוצרים מעורבים)
     "necklace.jpg": "שרשרת יהלומים מזהב עם תליון טיפה על צוואר של אישה",
     "pendant.jpg": "תליון יהלום עגול על שרשרת זהב",
     "bracelet.jpg": "צמיד טניס יהלומים מזהב על פרק יד",
@@ -75,6 +84,24 @@ DIAMOND_SHAPES = [
     ("pear", "טיפה", '<path d="M16 4c5 7 9 11 9 17a9 9 0 0 1-18 0c0-6 4-10 9-17z"/><path d="M16 4v26"/>'),
     ("marquise", "מרקיזה", '<path d="M16 3c7 5 9 10 9 13s-2 8-9 13c-7-5-9-10-9-13s2-8 9-13z"/><path d="M16 3v26"/>'),
 ]
+RINGS_SVG = '<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="44" cy="44" r="26"/><circle cx="76" cy="44" r="26"/><path d="M44 18l-6-8h12z M76 18l-6-8h12z"/></svg>'   # מקום שמור: זוג טבעות
+DIAMOND_SVG = _SVG % '<path d="M16 4l6 6-6 18-6-18 6-6zM10 10h12M13 10l3 18M19 10l-3 18"/>'
+
+
+def social_html():
+    """גרסה 8: הוכחה חברתית - שנה, ביקורות, תמונת לקוחות. מוצג רק כשיש חומר אמיתי ממלי (ריק = כלום)."""
+    if not (SOCIAL.get("since") or SOCIAL.get("reviews") or SOCIAL.get("customers_img")):
+        return ""
+    parts = []
+    if SOCIAL.get("since"):
+        parts.append('    <p class="since">מאז %s בבורסת היהלומים</p>' % html.escape(SOCIAL["since"]))
+    if SOCIAL.get("reviews"):
+        parts.append('    <div class="grid3">\n' + "\n".join('      <blockquote>%s<cite>%s</cite></blockquote>' % (html.escape(t), html.escape(n)) for n, t in SOCIAL["reviews"][:3]) + '\n    </div>')
+    if SOCIAL.get("customers_img"):
+        parts.append('    <div class="grid" style="margin-top:14px"><figure class="big"><img src="%s%s" alt="לקוחות של %s" loading="lazy"></figure></div>' % (IMG, SOCIAL["customers_img"], html.escape(BIZ)))
+    return '<section class="social gut rv">\n  <div class="wrap">\n    <h2 class="sec">מה אומרים עלינו</h2>\n' + "\n".join(parts) + '\n  </div>\n</section>\n'
+
+
 SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפי צורת היהלום">\n      <p>לפי צורת היהלום - בוחרים, ונדבר על זה בשיחה:</p>\n      <div class="row">\n'
                + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false">%s<span>%s</span></button>' % (k, _SVG % d, n) for k, n, d in DIAMOND_SHAPES)
                + '\n      </div>\n    </div>')
@@ -82,69 +109,64 @@ SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפ
 PAGES = {
     "sinai_engagement.html": {
         "slug": "engagement", "audience": "engagement",
-        "title": "טבעת אירוסין | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
-        "h1": "הטבעת שתלווה את הרגע החשוב בחייכם.",
-        "power": ["עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בקצב שלכם, בלי לחץ", "סקיצה אישית לפני הייצור"],
-        "offer": "סקיצה אישית לפני הייצור + ניקוי ושינוי מידה חינם לכל החיים.", "has_offer": True,
-        "what": "טבעות האירוסין", "hero": "hero-ring.jpg", "hero_alt": "טבעת אירוסין",
-        "gallery": ["collection.jpg", "pendant.jpg", "earrings.jpg", "necklace.jpg", "bracelet.jpg"],
+        "title": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
+        "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
+        "power": ["עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
+        "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי ושינוי מידה לכל החיים.", "has_offer": True,
+        "what": "טבעות אירוסין", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
         "gallery_title": "מהקטלוג", "products": True, "shapes": True,
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
-        "title": "טבעת אירוסין בתקציב שלכם | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
-        "h1": "טבעת אירוסין מרשימה, בתקציב שמתאים לכם.",
-        "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "שיחה קצרה, בלי התחייבות"],
+        "title": "טבעת אירוסין לפי תקציב, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין לפי תקציב · בורסת היהלומים",
+        "h1": "טבעת אירוסין לפי התקציב שלכם, בבורסת היהלומים - בעיצוב אישי.",
+        "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
-        "what": "טבעת אירוסין בתקציב", "hero": "hero-ring.jpg", "hero_alt": "טבעת אירוסין",
-        "gallery": ["collection.jpg", "pendant.jpg", "earrings.jpg", "necklace.jpg", "bracelet.jpg"],
-        "gallery_title": "מהקטלוג", "products": True, "shapes": True,
+        "what": "טבעת אירוסין בתקציב שלי", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
+        "gallery_title": "מהקטלוג", "products": True, "shapes": True, "budget": True,
     },
     "sinai_wedding.html": {
         "slug": "wedding", "audience": "wedding",
-        "title": "טבעות נישואין | תכשיטי סיני", "kicker": "טבעות נישואין · בורסת היהלומים",
-        "h1": "שתי טבעות. התחלה אחת.",
-        "power": ["זוג טבעות שמתאימות לכם, ואחת לשנייה", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בקצב שלכם"],
-        "offer": "הטבה ברכישת זוג טבעות נישואין, לזוגות שמשאירים פרטים בדף.", "has_offer": True,
-        "what": "טבעות הנישואין", "hero": "collection.jpg", "hero_alt": "טבעות ותכשיטים",
-        "gallery": ["hero-ring.jpg", "pendant.jpg", "bracelet.jpg", "earrings.jpg", "necklace.jpg"],
-        "gallery_title": "מהקטלוג", "products": True, "shapes": True,
+        "title": "טבעות נישואין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות נישואין · בורסת היהלומים",
+        "h1": "טבעות נישואין בבורסת היהלומים - עיצוב אישי לזוג, בפגישה פרטית.",
+        "power": ["זוג טבעות שמתאימות לכם, ואחת לשנייה", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בקצב שלכם"],
+        "offer": "זוג טבעות שמתאימות לכם, ואחת לשנייה. כל הפרטים בשיחה קצרה.", "has_offer": False,
+        "what": "טבעות נישואין", "imgs": [], "hero_alt": "טבעות נישואין",
+        "gallery_title": "הדגמים", "products": True, "wedding": True,
     },
     "sinai_selfgift.html": {
         "slug": "self-gift", "audience": "selfgift",
-        "title": "תכשיט לעצמך | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
-        "h1": "התכשיט שאת קונה לעצמך.",
-        "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בלי לחץ"],
+        "title": "תכשיט יהלום לעצמך, בבורסת היהלומים | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
+        "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
+        "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
         "offer": "שומרים לך את הפרטים ועוזרים לבחור. כל הפרטים בשיחה קצרה." if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
-        "what": "התכשיטים לנשים", "hero": "necklace.jpg", "hero_alt": "שרשרת יהלום",
-        "gallery": ["bracelet.jpg", "earrings.jpg", "pendant.jpg", "collection.jpg", "hero-ring.jpg"],
+        "what": "תכשיט לעצמי", "imgs": ["necklace.jpg", "bracelet.jpg", "earrings.jpg", "pendant.jpg"], "hero_alt": "שרשרת יהלומים על צוואר של אישה",
         "gallery_title": "הדגמים", "products": True,
     },
     "sinai_gift.html": {
         "slug": "gift", "audience": "gift",
-        "title": "מתנה לאישה | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
-        "h1": "מתנה שהיא תזכור. אנחנו נעזור לבחור.",
+        "title": "מתנה לאישה מבורסת היהלומים - תכשיט בעיצוב אישי | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
+        "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
         "offer": "שומרים לך את הפרטים ועוזרים לבחור. כל הפרטים בשיחה קצרה." if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
-        "what": "המתנות לאישה", "hero": "pendant.jpg", "hero_alt": "תליון יהלום",
-        "gallery": ["earrings.jpg", "necklace.jpg", "bracelet.jpg", "collection.jpg", "hero-ring.jpg"],
+        "what": "מתנה לאישה", "imgs": ["bracelet.jpg", "necklace.jpg", "pendant.jpg", "earrings.jpg"], "hero_alt": "צמיד יהלומים על פרק יד",
         "gallery_title": "הדגמים", "products": True,
     },
 }
 
 THANKS = {
     "engagement": {"file": "sinai_thanks_engagement.html", "repo": "thanks-engagement.html",
-                   "kicker": "טבעות אירוסין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות האירוסין",
-                   "offer": "ההטבה לטבעת האירוסין שמורה לכם: סקיצה אישית לפני הייצור + ניקוי ושינוי מידה חינם לכל החיים.", "img": "hero-ring.jpg"},
+                   "kicker": "טבעות אירוסין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות אירוסין",
+                   "offer": "שמור לכם: סקיצה אישית ואישור מראש לפני הייצור, וניקוי ושינוי מידה לכל החיים.", "img": "hero-ring.jpg"},
     "wedding": {"file": "sinai_thanks_wedding.html", "repo": "thanks-wedding.html",
-                "kicker": "טבעות נישואין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות הנישואין",
-                "offer": "ההטבה ברכישת זוג טבעות נישואין שמורה לכם.", "img": "collection.jpg"},
+                "kicker": "טבעות נישואין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות נישואין",
+                "offer": "שומרים לכם את הפרטים ואת הדגמים שביקשתם.", "img": ""},
     "selfgift": {"file": "sinai_thanks_selfgift.html", "repo": "thanks-self-gift.html",
-                 "kicker": "תכשיטים לנשים · בורסת היהלומים", "you": "אלייך", "plural": False, "what": "התכשיטים לנשים",
+                 "kicker": "תכשיטים לנשים · בורסת היהלומים", "you": "אלייך", "plural": False, "what": "תכשיט לעצמי",
                  "offer": "שומרים לך את הפרטים ואת הדגמים שביקשת." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ואת הדגמים שביקשת.", "img": "necklace.jpg"},
     "gift": {"file": "sinai_thanks_gift.html", "repo": "thanks-gift.html",
-             "kicker": "מתנה לאישה · בורסת היהלומים", "you": "אליך", "plural": False, "what": "המתנות לאישה",
-             "offer": "שומרים לך את הפרטים ועוזרים לבחור." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ועוזרים לבחור.", "img": "pendant.jpg"},
+             "kicker": "מתנה לאישה · בורסת היהלומים", "you": "אליך", "plural": False, "what": "מתנה לאישה",
+             "offer": "שומרים לך את הפרטים ועוזרים לבחור." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ועוזרים לבחור.", "img": "bracelet.jpg"},
 }
 THANKS_BY_AUDIENCE = {k: v["repo"] for k, v in THANKS.items()}
 
@@ -283,7 +305,8 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 .fab{{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px}}
 .fab a{{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;box-shadow:0 10px 24px rgba(21,32,48,.28);font:500 15px var(--body);transition:transform .2s}}
 .fab a:hover{{transform:translateY(-1px)}}
-.fab .wa{{background:#167346;color:#fff;padding:12px 18px 12px 14px}} .fab .wa svg{{width:22px;height:22px}}
+.fab .wa{{background:#167346;color:#fff;padding:14px 20px 14px 16px;font-size:16px;font-weight:600;box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45);animation:wapulse 2.6s ease-out 1.2s infinite}} .fab .wa svg{{width:24px;height:24px}}
+@keyframes wapulse{{0%{{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45)}}60%{{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 14px rgba(22,115,70,0)}}100%{{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,0)}}}}
 .fab .ph{{background:var(--black);color:var(--gold);width:48px;height:48px;justify-content:center;border:1px solid rgba(184,149,90,.5)}} .fab .ph svg{{width:20px;height:20px}}
 .sheet{{position:fixed;inset:0;z-index:8;display:none;background:rgba(14,12,10,.6);align-items:flex-end;justify-content:center}}
 .sheet.on{{display:flex}}
@@ -305,8 +328,24 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 .links{{display:grid;gap:10px}}
 .links a,.links span{{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-text);text-decoration:none;font-size:16px}}
 .links span{{color:var(--muted);border-style:dashed}}
+/* גרסה 8: מקום שמור לתמונה כשאין תמונה של המוצר (נישואין) - בלי תמונה של מוצר אחר */
+.photo.ph{{display:grid;place-items:center;background:var(--black);color:var(--gold)}} .photo.ph svg{{width:38%;height:auto;max-width:220px}}
+.prod .ph{{width:96px;height:96px;border-radius:3px;background:var(--cream);display:grid;place-items:center;color:var(--gold)}} .prod .ph svg{{width:40px;height:40px}}
+/* דוגמאות לפי טווח (דף התקציב) והוכחה חברתית - מוצגים רק כשיש חומר ממלי */
+.budget,.social{{padding-block:8px 30px}} .budget .grid3,.social .grid3{{display:grid;gap:12px;margin-top:14px}}
+.budget .ex{{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px}} .budget .ex b{{display:block;font-family:var(--display);font-size:20px;color:var(--gold-text)}}
+.social blockquote{{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:16px}} .social blockquote cite{{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:8px}}
+.social .since{{font-family:var(--display);font-size:22px;margin:0}}
+/* נישואין: זהב, רוחב, חריטה ומחיר לזוג (הפרטים ממלי) */
+.specs{{display:grid;gap:10px;margin:0 0 18px}} .spec{{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px}}
+.spec b{{display:block;font-family:var(--display);font-size:18px;font-weight:500}} .spec span{{font-size:14px;color:var(--muted)}}
+/* בלוק הגעה */
+.visit{{padding-block:10px 34px}} .visit .box{{background:var(--paper);border:1px solid rgba(184,149,90,.45);border-radius:8px;padding:20px 18px;display:grid;gap:8px}}
+.visit .box p{{margin:0}} .visit .addr{{font-family:var(--display);font-size:21px;color:var(--black)}} .visit .appt{{color:var(--gold-text);font-weight:500}}
+.visit a{{color:var(--gold-text)}} .visit .meta{{font-size:14px;color:var(--muted)}}
 @media (min-width:860px){{
   body{{padding-bottom:0}} .bar{{display:none}}
+  .specs{{grid-template-columns:repeat(4,1fr)}} .budget .grid3,.social .grid3{{grid-template-columns:repeat(3,1fr)}}
   .hdr img{{height:76px}} .hdr a,.hdr button{{font-size:15px}}
   /* מסך ראשון במחשב: מימין הטקסט ומיד הטופס, משמאל התמונה לגובה שניהם */
   .hero .wrap{{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:start;column-gap:52px;row-gap:26px;padding-block:44px 54px}}
@@ -321,7 +360,7 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
   .prod{{grid-template-columns:1fr;text-align:center}} .prod img{{width:100%;height:auto;aspect-ratio:1/1}}
   footer .wrap{{grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:start}}
 }}
-@media (prefers-reduced-motion:reduce){{ .toast,.btn,input{{transition:none}} .btn::after{{display:none;animation:none}} .hero .text,.hero .formcol,.hero .photo{{animation:none}} html.js .rv{{opacity:1;transform:none;transition:none}} }}
+@media (prefers-reduced-motion:reduce){{ .toast,.btn,input{{transition:none}} .btn::after{{display:none;animation:none}} .fab .wa{{animation:none}} .hero .text,.hero .formcol,.hero .photo{{animation:none}} html.js .rv{{opacity:1;transform:none;transition:none}} }}
 </style>
 </head>
 """
@@ -348,7 +387,7 @@ BODY = """<body id="top">
 <!-- מסך ראשון: תמונה גדולה, משפטי כוח וביטחון, ומיד הטופס -->
 <section class="hero gut">
   <div class="wrap">
-    <div class="photo"><img src="{img}{hero}" alt="{hero_alt}" width="1024" height="1024"></div>
+    {hero_html}
     <div class="text">
       <p class="kicker">{kicker}</p>
       <h1>{h1}</h1>
@@ -379,7 +418,7 @@ BODY = """<body id="top">
 <!-- פס תיאום פגישה (כחול-לילה) -->
 <section class="band gut">
   <div class="wrap">
-    <p>לתיאום פגישה אישית בחנות, בבורסת היהלומים ברמת גן <span class="badge">{approve}</span></p>
+    <p>לתיאום פגישה אישית בבורסת היהלומים, {by_appt} <span class="badge">{approve}</span></p>
     <a class="btn" href="#leadForm" id="bookBand" data-act="book_click">קבעו פגישה</a>
   </div>
 </section>
@@ -393,17 +432,28 @@ BODY = """<body id="top">
     <p class="note">{promise_note}</p>
   </div>
 </section>
-
+{social_html}
 <!-- הקטלוג: גלריה בתוך הדף, תמונות גדולות -->
 <section class="gallery gut rv" id="gallery">
   <div class="wrap">
     <h2 class="sec">{gallery_title}</h2>
     <p class="lead">{photo_note}</p>
 {shapes_html}
-    <div class="grid">
 {gallery_html}
-    </div>
 {products_html}
+  </div>
+</section>
+{budget_html}
+<!-- בלוק הגעה (גרסה 8): הכתובת, בתיאום פגישה מראש; שעות וחניה מוצגים רק כשמלי שולחת -->
+<section class="visit gut rv" id="visit">
+  <div class="wrap">
+    <h2 class="sec">איך מגיעים</h2>
+    <div class="box">
+      <p class="addr">{address}</p>
+      <p class="appt">{by_appt}</p>
+      {hours_line}{parking_line}
+      <p><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></p>
+    </div>
   </div>
 </section>
 
@@ -418,8 +468,8 @@ BODY = """<body id="top">
 <footer class="gut">
   <div class="wrap">
     <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
-    <div>{address} <span class="badge">{approve}</span><br><span style="font-size:13px">{address_note}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
-    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html" id="privacyLink">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
+    <div>{address}<br>{by_appt} <span class="badge">{approve}</span><br><span style="font-size:13px">{address_note}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div>{hours_footer}<a href="privacy.html" id="privacyLink">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
@@ -442,7 +492,7 @@ THANKS_BODY = """<body id="top">
     <div class="okmark" aria-hidden="true">✓</div>
     <h1>קיבלנו, תודה!</h1>
     <p class="lead">הפנייה {your} התקבלה. <b>נחזור {you} תוך דקות.</b></p>
-    <p class="small">בשעות הפעילות ({hours}). אחרי השעות - בבוקר שאחרי.</p>
+    <p class="small">{hours_thanks}</p>
   </div>
 </section>
 <section class="gut">
@@ -456,7 +506,7 @@ THANKS_BODY = """<body id="top">
       </ol>
     </div>
     <div class="card">
-      <h2>ההטבה {your} שמורה <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">{approve}</span></h2>
+      <h2>שמור {yl} <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">{approve}</span></h2>
       <p style="margin:0">{offer}</p>
     </div>
     <div class="card links">
@@ -464,15 +514,15 @@ THANKS_BODY = """<body id="top">
       <a href="{site_url}" target="_blank" rel="noopener" data-act="site_click">האתר של {biz} ›</a>
 {ig_link}
     </div>
-    <div class="grid" style="margin-top:16px"><figure class="big"><img src="{img}{thx_img}" alt="{thx_alt}"></figure></div>
+{thx_fig}
   </div>
 </section>
 </main>
 <footer class="gut" style="margin-top:30px">
   <div class="wrap">
     <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
-    <div>{address} <span class="badge">{approve}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
-    <div>שעות פתיחה: {hours} <span class="badge">{approve}</span><br><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
+    <div>{address}<br>{by_appt} <span class="badge">{approve}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div>{hours_footer}<a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
@@ -624,7 +674,11 @@ def publicize(out):
 def common(slug, audience, what):
     return dict(approve=html.escape(APPROVE), biz=html.escape(BIZ), img=IMG, address=html.escape(ADDRESS), gtm_id=GTM_ID,
                 gtm_noscript=GTM_NOSCRIPT.format(gtm_id=GTM_ID) if GTM_ID else "",
-                address_note=html.escape(ADDRESS_NOTE), hours=html.escape(HOURS), nav_url=html.escape(NAV_URL),
+                address_note=html.escape(ADDRESS_NOTE), nav_url=html.escape(NAV_URL), by_appt=html.escape(BY_APPOINTMENT),
+                hours_line=('<p class="meta">שעות פתיחה: %s</p>\n      ' % html.escape(HOURS)) if HOURS else "",
+                parking_line=('<p class="meta">חניה: %s</p>\n      ' % html.escape(PARKING)) if PARKING else "",
+                hours_footer=('שעות פתיחה: %s<br>' % html.escape(HOURS)) if HOURS else "",
+                hours_thanks=('בשעות הפעילות (%s). אחרי השעות - בבוקר שאחרי.' % html.escape(HOURS)) if HOURS else 'בשעות הפעילות. אחרי השעות - בבוקר שאחרי.',
                 promise_note=html.escape(NO_COMMIT if PUBLIC else APPROVE + ": הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. " + NO_COMMIT), nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
                 phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
                 hook=TRACK_HOOK, slug=slug, audience=audience, ads_json=json.dumps(ADS_LABELS),
@@ -634,10 +688,16 @@ def common(slug, audience, what):
 def build(name, p):
     power_html = "\n".join("        <li>%s</li>" % html.escape(t) for t in p["power"])
     promise_html = "\n".join("      <li>%s<span>%s <span class=\"badge\" style=\"border-color:var(--gold-text);color:var(--gold-text)\">%s</span></span></li>" % (TRUST_ICONS[i % len(TRUST_ICONS)], html.escape(t), html.escape(APPROVE)) for i, t in enumerate(PROMISES))
-    g = p["gallery"]
-    gallery_html = "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
-                             % (' class="big"' if i == 0 else "", IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g))
-    if p.get("has_offer"):
+    # גרסה 8: בכל דף רק תמונות של המוצר של הדף. imgs[0] = המסך הראשון, השאר = גלריה; בלי תמונה - מקום שמור (בלי מוצר אחר)
+    imgs = p["imgs"]
+    if imgs:
+        hero_html = '<div class="photo"><img src="%s%s" alt="%s" width="1024" height="1024"></div>' % (IMG, imgs[0], html.escape(p["hero_alt"]))
+    else:
+        hero_html = '<div class="photo ph" role="img" aria-label="%s - התמונות יתווספו בקרוב">%s</div>' % (html.escape(p["hero_alt"]), RINGS_SVG)
+    g = imgs[1:]
+    gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
+                    % (' class="big"' if i == 0 else "", IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g)) + '\n    </div>') if g else ""
+    if p.get("has_offer") and not PUBLIC:
         terms_link = ' · <button type="button" id="termsLink" class="lnk" aria-expanded="false" aria-controls="terms">תנאי ההטבה</button>'
         terms_box = '<div class="terms" id="terms"><b>תנאי ההטבה:</b> %s</div>' % html.escape(TERMS_PLACEHOLDER)
     else:
@@ -645,22 +705,34 @@ def build(name, p):
     products_html = ""
     if p.get("products"):
         if PUBLIC:
-            items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>דגם %d</b><span>פרטי הדגם יתווספו בקרוב</span><span class="price">המחיר יתעדכן בקרוב</span></div></div>'
-                              % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
+            prices = PRICES.get(p["slug"], [])
+            items = []
+            for i in range(PRODUCT_SLOTS):
+                pic = ('<img src="%s%s" alt="" loading="lazy">' % (IMG, imgs[i])) if i < len(imgs) else ('<div class="ph" aria-hidden="true">%s</div>' % DIAMOND_SVG)
+                price = ('<span class="price">החל מ-%s ₪</span>' % html.escape(prices[i])) if i < len(prices) and prices[i] else ""   # מוסתר עד שמלי שולחת מספרים
+                items.append('      <div class="prod">%s<div><b>דגם %d</b><span>פרטי הדגם יתווספו בקרוב</span>%s</div></div>' % (pic, i + 1, price))
+            items = "\n".join(items)
             ptitle = "דגמים נבחרים" if p["gallery_title"] == "הדגמים" else "הדגמים"   # 23.12 (הערת ראשי): בלי כותרת כפולה בתכשיט לעצמך ובמתנה
-            products_html = '    <h2 class="sec" style="margin-top:28px">%s</h2>\n    <div class="products">\n%s\n    </div>' % (ptitle, items)
+            products_html = '    <h2 class="sec" style="margin-top:%s">%s</h2>\n    <div class="products">\n%s\n    </div>' % ("28px" if g else "6px", ptitle, items)
         else:
             items = "\n".join('      <div class="prod"><img src="%s%s" alt="" loading="lazy"><div><b>שם הדגם %d - ממלי</b><span>תיאור קצר - ממלי</span><span class="price">החל מ-[מחיר ממלי] ₪ <small>· לאישור מלי</small></span></div></div>'
                               % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
             products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
                              '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">מחיר "החל מ-" לכל דגם יוצג ברגע שמלי מעבירה דגמים ומחירים. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
     shapes_html = SHAPES_HTML if p.get("shapes") else ""
+    if p.get("wedding"):   # גרסה 8: במקום צורת היהלום - זהב, רוחב, חריטה ומחיר לזוג (הפרטים ממלי)
+        shapes_html = '    <div class="specs">\n' + "\n".join('      <div class="spec"><b>%s</b><span>%s</span></div>' % (html.escape(k), html.escape(v) if v else "הפרטים יתווספו בקרוב") for k, v in WEDDING_SPECS) + '\n    </div>'
+    budget_html = ""
+    if p.get("budget") and BUDGET_EXAMPLES:   # מוסתר עד שמלי שולחת מספרים
+        budget_html = ('<section class="budget gut rv">\n  <div class="wrap">\n    <h2 class="sec">3 דוגמאות לפי תקציב</h2>\n    <div class="grid3">\n'
+                       + "\n".join('      <div class="ex"><b>%s</b><span>%s</span></div>' % (html.escape(a), html.escape(b)) for a, b in BUDGET_EXAMPLES[:3]) + '\n    </div>\n  </div>\n</section>\n')
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
         power_html=power_html, offer=html.escape(p["offer"]), terms_link=terms_link, terms_box=terms_box,
-        hero=p["hero"], hero_alt=html.escape(p["hero_alt"]), primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
+        primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
+        hero_html=hero_html, social_html=social_html(), budget_html=budget_html,
         script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
         **common(p["slug"], p["audience"], p["what"]))
     out = publicize(out)
@@ -675,8 +747,9 @@ def build_thanks(aud, t):
               ('' if PUBLIC else '      <span>אינסטגרם - הקישור יתווסף (ממלי)</span>')
     out = THANKS_TEMPLATE.format(
         title="קיבלנו את הפנייה | " + html.escape(BIZ), kicker=html.escape(t["kicker"]),
-        your="שלכם" if pl else "שלך", you=html.escape(t["you"]), offer=html.escape(t["offer"]),
-        site_url=html.escape(SITE_URL), ig_link=ig_link, thx_img=t["img"], thx_alt=html.escape(IMG_ALT.get(t["img"], "")), script_tail=THANKS_TAIL,
+        your="שלכם" if pl else "שלך", yl="לכם" if pl else "לך", you=html.escape(t["you"]), offer=html.escape(t["offer"]),
+        site_url=html.escape(SITE_URL), ig_link=ig_link, script_tail=THANKS_TAIL,
+        thx_fig=('    <div class="grid" style="margin-top:16px"><figure class="big"><img src="%s%s" alt="%s"></figure></div>' % (IMG, t["img"], html.escape(IMG_ALT.get(t["img"], "")))) if t["img"] else "",
         **common(t["repo"].replace(".html", ""), aud, t["what"]))
     out = publicize(out)
     with open(os.path.join(HERE, t["file"]), "w", encoding="utf-8") as fh:
@@ -706,7 +779,7 @@ a{{color:#6a5430}}
 <h2>אילו פרטים נאספים</h2>
 <p>בדפי הנחיתה שלנו נאספים רק הפרטים שאתם מוסרים בטופס: שם ומספר טלפון, יחד עם הדף והפרסומת שדרכם הגעתם. בנוסף נשמרים נתוני שימוש כלליים בדף (כניסות ולחיצות), בלי זיהוי אישי, לצורך מדידת הפרסום.</p>
 <h2>למה משתמשים בהם</h2>
-<p>כדי לחזור אליכם בטלפון או בוואטסאפ, להתאים לכם תכשיט ולהעביר את ההטבה שביקשתם. הפרטים לא נמכרים ולא מועברים לגורם אחר, למעט ספקי שירות שמפעילים עבורנו את הטופס, את ההתראות ואת המדידה, ורק לצורך הזה.</p>
+<p>כדי לחזור אליכם בטלפון או בוואטסאפ, להתאים לכם תכשיט ולתאם איתכם פגישה. הפרטים לא נמכרים ולא מועברים לגורם אחר, למעט ספקי שירות שמפעילים עבורנו את הטופס, את ההתראות ואת המדידה, ורק לצורך הזה.</p>
 <h2>כמה זמן נשמרים</h2>
 <p>כל עוד אנחנו בקשר איתכם, או עד שתבקשו למחוק אותם.</p>
 <h2>הזכויות שלכם</h2>
@@ -730,6 +803,7 @@ a{{color:#6a5430}}
 
 ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרטיות | {biz}", "הצהרת נגישות | {biz}") + """<body><a class="skip" href="#main" style="position:absolute;top:-60px;right:12px;background:#b8955a;color:#17140f;padding:8px 14px;border-radius:4px;text-decoration:none">דילוג לתוכן</a><main id="main">
 <h1>הצהרת נגישות</h1>
+<p>{biz}, {address}. {by_appt}.</p>
 <p>{biz} רואה חשיבות במתן שירות שוויוני לכל הלקוחות, ובכלל זה אנשים עם מוגבלות. דפי הנחיתה שלנו הונגשו בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 (הנחיות WCAG 2.0 ברמה AA).</p>
 <h2>מה הותאם בדפים</h2>
 <ul>
@@ -754,7 +828,7 @@ ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרט�
 
 
 def build_accessibility():
-    out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS),
+    out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS), by_appt=html.escape(BY_APPOINTMENT),
                                a11y_badge="" if PUBLIC else ' <span style="display:inline-block;font-size:12px;border:1px solid #b8955a;color:#6a5430;border-radius:999px;padding:1px 9px;vertical-align:middle">פרטים ממלי - מקום שמור</span>',
                                a11y_contact="פרטי רכז/ת הנגישות יתעדכנו בקרוב. עד אז אפשר לפנות בטלפון ובוואטסאפ המופיעים בדפים." if PUBLIC else 'שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]',
                                a11y_store="פרטי הסדרי הנגישות בחנות יתעדכנו בקרוב." if PUBLIC else "[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]")

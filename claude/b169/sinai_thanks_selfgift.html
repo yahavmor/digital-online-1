@@ -133,7 +133,8 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 .fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px}
 .fab a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;box-shadow:0 10px 24px rgba(21,32,48,.28);font:500 15px var(--body);transition:transform .2s}
 .fab a:hover{transform:translateY(-1px)}
-.fab .wa{background:#167346;color:#fff;padding:12px 18px 12px 14px} .fab .wa svg{width:22px;height:22px}
+.fab .wa{background:#167346;color:#fff;padding:14px 20px 14px 16px;font-size:16px;font-weight:600;box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45);animation:wapulse 2.6s ease-out 1.2s infinite} .fab .wa svg{width:24px;height:24px}
+@keyframes wapulse{0%{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45)}60%{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 14px rgba(22,115,70,0)}100%{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,0)}}
 .fab .ph{background:var(--black);color:var(--gold);width:48px;height:48px;justify-content:center;border:1px solid rgba(184,149,90,.5)} .fab .ph svg{width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:8;display:none;background:rgba(14,12,10,.6);align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
@@ -155,8 +156,24 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 .links{display:grid;gap:10px}
 .links a,.links span{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;color:var(--gold-text);text-decoration:none;font-size:16px}
 .links span{color:var(--muted);border-style:dashed}
+/* גרסה 8: מקום שמור לתמונה כשאין תמונה של המוצר (נישואין) - בלי תמונה של מוצר אחר */
+.photo.ph{display:grid;place-items:center;background:var(--black);color:var(--gold)} .photo.ph svg{width:38%;height:auto;max-width:220px}
+.prod .ph{width:96px;height:96px;border-radius:3px;background:var(--cream);display:grid;place-items:center;color:var(--gold)} .prod .ph svg{width:40px;height:40px}
+/* דוגמאות לפי טווח (דף התקציב) והוכחה חברתית - מוצגים רק כשיש חומר ממלי */
+.budget,.social{padding-block:8px 30px} .budget .grid3,.social .grid3{display:grid;gap:12px;margin-top:14px}
+.budget .ex{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px} .budget .ex b{display:block;font-family:var(--display);font-size:20px;color:var(--gold-text)}
+.social blockquote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:16px} .social blockquote cite{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:8px}
+.social .since{font-family:var(--display);font-size:22px;margin:0}
+/* נישואין: זהב, רוחב, חריטה ומחיר לזוג (הפרטים ממלי) */
+.specs{display:grid;gap:10px;margin:0 0 18px} .spec{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.spec b{display:block;font-family:var(--display);font-size:18px;font-weight:500} .spec span{font-size:14px;color:var(--muted)}
+/* בלוק הגעה */
+.visit{padding-block:10px 34px} .visit .box{background:var(--paper);border:1px solid rgba(184,149,90,.45);border-radius:8px;padding:20px 18px;display:grid;gap:8px}
+.visit .box p{margin:0} .visit .addr{font-family:var(--display);font-size:21px;color:var(--black)} .visit .appt{color:var(--gold-text);font-weight:500}
+.visit a{color:var(--gold-text)} .visit .meta{font-size:14px;color:var(--muted)}
 @media (min-width:860px){
   body{padding-bottom:0} .bar{display:none}
+  .specs{grid-template-columns:repeat(4,1fr)} .budget .grid3,.social .grid3{grid-template-columns:repeat(3,1fr)}
   .hdr img{height:76px} .hdr a,.hdr button{font-size:15px}
   /* מסך ראשון במחשב: מימין הטקסט ומיד הטופס, משמאל התמונה לגובה שניהם */
   .hero .wrap{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:start;column-gap:52px;row-gap:26px;padding-block:44px 54px}
@@ -171,7 +188,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
   .prod{grid-template-columns:1fr;text-align:center} .prod img{width:100%;height:auto;aspect-ratio:1/1}
   footer .wrap{grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:start}
 }
-@media (prefers-reduced-motion:reduce){ .toast,.btn,input{transition:none} .btn::after{display:none;animation:none} .hero .text,.hero .formcol,.hero .photo{animation:none} html.js .rv{opacity:1;transform:none;transition:none} }
+@media (prefers-reduced-motion:reduce){ .toast,.btn,input{transition:none} .btn::after{display:none;animation:none} .fab .wa{animation:none} .hero .text,.hero .formcol,.hero .photo{animation:none} html.js .rv{opacity:1;transform:none;transition:none} }
 </style>
 </head>
 <body id="top">
@@ -194,7 +211,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     <div class="okmark" aria-hidden="true">✓</div>
     <h1>קיבלנו, תודה!</h1>
     <p class="lead">הפנייה שלך התקבלה. <b>נחזור אלייך תוך דקות.</b></p>
-    <p class="small">בשעות הפעילות (א&#x27;-ה&#x27; 10:00-21:00 · שישי-שבת סגור). אחרי השעות - בבוקר שאחרי.</p>
+    <p class="small">בשעות הפעילות. אחרי השעות - בבוקר שאחרי.</p>
   </div>
 </section>
 <section class="gut">
@@ -208,7 +225,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
       </ol>
     </div>
     <div class="card">
-      <h2>ההטבה שלך שמורה</h2>
+      <h2>שמור לך</h2>
       <p style="margin:0">שומרים לך את הפרטים ואת הדגמים שביקשת.</p>
     </div>
     <div class="card links">
@@ -223,8 +240,8 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 <footer class="gut" style="margin-top:30px">
   <div class="wrap">
     <div><img src="img/logo.jpg" alt=""><div>תכשיטי סיני</div></div>
-    <div>בורסת היהלומים, רמת גן<br><a href="https://www.google.com/maps/search/?api=1&amp;query=תכשיטי+סיני+בורסת+היהלומים+רמת+גן" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
-    <div>שעות פתיחה: א&#x27;-ה&#x27; 10:00-21:00 · שישי-שבת סגור<br><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
+    <div>בורסת היהלומים, שוהם 23, רמת גן, בניין נועם, חדר 7-16<br>בתיאום פגישה מראש<br><a href="https://www.google.com/maps/search/?api=1&amp;query=תכשיטי+סיני+בורסת+היהלומים+רמת+גן" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 תכשיטי סיני. כל הזכויות שמורות.</div>
   </div>
 </footer>
@@ -244,7 +261,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
   } }catch(e){}
   var PHONES={"mali": "972542203069", "yehuda": ""}, NAMES={"mali": "מלי", "yehuda": "יהודה"}, HOOK='', PAGE='thanks-self-gift', AUD='selfgift';
-  var WA_MSG='היי, הגעתי מהדף של התכשיטים לנשים ואשמח לתאם שיחת ייעוץ', ADS={"form_submit": "", "wa_click": "", "call_click": ""};
+  var WA_MSG='היי, הגעתי מהאתר ואשמח לפרטים על תכשיט לעצמי', ADS={"form_submit": "", "wa_click": "", "call_click": ""};
   var T=window.SINAI_TAGS||{};
   function qs(k){ try{ return new URLSearchParams(location.search).get(k)||''; }catch(e){ return ''; } }
   function track(act, extra){
