@@ -121,6 +121,9 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .s-icon{font-size:44px;margin-bottom:8px;}
 .s-title{font-size:22px;font-weight:900;color:var(--green);margin-bottom:6px;}
 .s-sub{font-size:14px;color:var(--mut);line-height:1.7;}
+.brand{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.1;letter-spacing:.3px;direction:ltr;text-align:center;color:var(--cyan);margin:0 0 10px;}   /* ב176: Digital Online בראש מסכי התודה */
+.s-last{margin-top:10px;}
+.s-note{font-size:12px;color:var(--dim);line-height:1.6;margin:10px 0 0;}
 .q-intro{display:none;text-align:center;padding:6px 0 2px;}
 .q-intro.on{display:block;}
 .q-intro .btn-confirm{margin-top:14px;}
@@ -258,10 +261,13 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
         <button class="btn-confirm" id="confirmBtn">📞 אישור - שיחזרו אליי לשיחת היכרות</button>
         <p class="reassure">🔒 שיחה קצרה, ללא עלות וללא התחייבות. הפרטים לא מועברים לאף גורם שלישי.</p>
       </div>
-      <div class="success" id="successMsg">
+      <div class="success" id="successMsg">   <!-- ב176 (24.12, בן): מסך תודה אחרי בקשת השיחה -->
+        <p class="brand">Digital Online</p>
         <div class="s-icon">✅</div>
-        <div class="s-title" id="sTitle">מעולה, נחזור אליך לשיחת היכרות קצרה</div>
-        <div class="s-sub" id="sSub">בזמן שבחרת. עד אז אפשר לחזור לסרטונים מכאן.</div>
+        <div class="s-title" id="sTitle">תודה! קיבלנו את הפרטים שלך.</div>
+        <div class="s-sub" id="sSub">צוות דיגיטל אונליין יחזור אליך בקרוב לתיאום שיחת היכרות אישית - נכיר, נבין מה המטרות שלך ונבדוק יחד איך אפשר להתחיל.</div>
+        <div class="s-title s-last">מחכים לדבר איתך!</div>
+        <p class="s-note" id="sWhen"></p>
       </div>
     </div>
 
@@ -290,11 +296,13 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
           <button class="link-btn" id="quizSkipBtn2" type="button">דילוג על השאלון</button>
         </div>
       </div>
-      <div class="q-done" id="quizDone">
+      <div class="q-done" id="quizDone">   <!-- ב176 (24.12, בן): מסך תודה אחרי השאלון, אותו נוסח -->
+        <p class="brand">Digital Online</p>
         <div class="s-icon" id="qdIcon">🙏</div>
-        <div class="s-title" id="qdTitle">תודה על השיתוף!</div>
-        <div class="s-sub" id="qdSub">עכשיו, כשאנחנו מכירים קצת יותר את הרקע שלך, את המטרות שלך ואת מה שחשוב לך להשיג, נוכל להגיע לשיחת ההיכרות ממוקדים יותר ולבחון כיצד הפעילות שלנו יכולה להתאים לך.</div>
-        <div class="s-title q-wait" id="qdWait">מצפים להכיר אותך!</div>
+        <div class="s-title" id="qdTitle">תודה! קיבלנו את הפרטים שלך.</div>
+        <div class="s-sub" id="qdSub">צוות דיגיטל אונליין יחזור אליך בקרוב לתיאום שיחת היכרות אישית - נכיר, נבין מה המטרות שלך ונבדוק יחד איך אפשר להתחיל.</div>
+        <div class="s-title q-wait" id="qdWait">מחכים לדבר איתך!</div>
+        <p class="s-note" id="qdNext"></p>
         <p class="q-note">עד השיחה, הדרך הכי טובה להמשיך: הקבוצה השקטה בוואטסאפ - עדכונים קצרים ותכנים, בלי ספאם.</p>
         <div id="waWrap"></div>
         <p class="reassure">אפשר גם לחזור לסרטונים מכאן, ההתקדמות נשמרת.</p>
@@ -629,9 +637,8 @@ function showSuccess() {
   document.getElementById('callPanel').classList.add('on');
   document.getElementById('callForm').style.display = 'none';
   document.getElementById('successMsg').classList.add('on');
-  document.getElementById('sTitle').textContent = 'מעולה' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + ', נחזור אליך לשיחת היכרות קצרה';
-  renderAfterCall();
-  document.getElementById('sSub').textContent = (state.call.time === 'בהקדם האפשרי' ? 'בהקדם האפשרי.' : 'בזמן שבחרת: ' + state.call.time + '.') + ' עד אז אפשר לחזור לסרטונים מכאן.';
+  renderAfterCall();   /* ב176: הנוסח של בן קבוע במסך; כאן רק מועד השיחה שנבחר */
+  document.getElementById('sWhen').textContent = (state.call.time === 'בהקדם האפשרי' ? 'נחזור אליך בהקדם האפשרי.' : 'הזמן שבחרת: ' + state.call.time + '.') + ' עד אז אפשר לחזור לסרטונים מכאן.';
   document.querySelectorAll('.btn-next.cta').forEach(function(b){ b.disabled = true; b.textContent = '✓ בקשת השיחה נשלחה'; });
 }
 
@@ -715,7 +722,7 @@ function finishQuiz() {
    דילוג על השאלון, או חזרה אחרי שכבר הושלם - נשארים כאן עם הקבוצה השקטה. */
 var S172_HOOK = 'https://hook.eu1.make.com/7q6fve5s84cbw63isgqu958br6wach81';
 function goS172() {
-  quizShow('done'); qEl('qdSub').textContent = 'עוד רגע עוברים לכמה קטעים קצרים מאנשים שעברו את התהליך - חמש דקות שיגידו לך אם זה בשבילך.'; qEl('qdWait').textContent = 'עוברים...';
+  quizShow('done'); qEl('qdNext').textContent = 'עוד רגע עוברים לכמה קטעים קצרים מאנשים שעברו את התהליך - חמש דקות שיגידו לך אם זה בשבילך.';   /* ב176: הנוסח של בן נשאר, רק שורת המעבר */
   var ph = String(lead.phone || '').replace(/\D/g, ''); if (ph.indexOf('972') === 0) ph = '0' + ph.slice(3);
   var lid = String(lead.lid || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 32);
   var url = 's172/warm.html?lid=' + lid + (mkCode ? '&r=' + encodeURIComponent(mkCode) : '') + '&utm_source=warmup&utm_medium=quiz';
@@ -737,7 +744,7 @@ function skipQuiz() {
 }
 function showContinue() {   /* ממשיכים לחמם: לא מוציאים את הליד החוצה, רק מציעים את הקבוצה השקטה (כמו היום) */
   quizShow('done');
-  if (!state.quiz.done) { qEl('qdIcon').textContent = '👌'; qEl('qdTitle').textContent = 'אין בעיה, נדבר בשיחה'; qEl('qdSub').textContent = 'אפשר לחזור לשאלון בכל רגע מהמכשיר הזה, ההתקדמות נשמרת.'; qEl('qdWait').textContent = 'מצפים להכיר אותך!'; }
+  if (!state.quiz.done) { qEl('qdIcon').textContent = '👌'; qEl('qdNext').textContent = 'אפשר לחזור לשאלון בכל רגע מהמכשיר הזה, ההתקדמות נשמרת.'; }   /* ב176: דילוג - אותו מסך תודה של בן, רק ההערה משתנה */
   var w = qEl('waWrap');
   if (!w.firstChild) {
     var a = document.createElement('a'); a.className = 'btn-wa'; a.id = 'waBtn'; a.href = WA_GROUP; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💬 להצטרפות לקבוצה השקטה בוואטסאפ';
