@@ -47,7 +47,7 @@ SECONDARY = "לקטלוג"
 AFTER_FORM = "אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות."
 NO_COMMIT = "ללא התחייבות לרכישה."
 # סעיף 6 - כולם "לאישור מלי"
-PROMISES = ["החנות בבורסת היהלומים, רמת גן", "תעודה לכל תכשיט", "סקיצה אישית ואישור מראש לפני הייצור", "פגישה פרטית, בתיאום מראש"]  # גרסה 8: לפי הפתק של מלי. "מחירי יצרן" הוסר עד שמלי מאשרת שזה מדויק
+PROMISES = ["החנות בבורסת היהלומים, רמת גן", "מחירי יצרן", "תעודה לכל תכשיט", "סקיצה אישית ואישור מראש לפני הייצור", "פגישה פרטית, בתיאום מראש"]  # גרסה 9 (24.12): מלי אישרה "מחירי יצרן" ו"תעודה לכל תכשיט"
 TERMS_PLACEHOLDER = "" if PUBLIC else "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 PRODUCT_SLOTS = 3
 # גרסה 8 - מקומות שמורים שמוסתרים עד שמלי שולחת (לא ממציאים מספרים או ביקורות):
@@ -75,14 +75,11 @@ TRUST_ICONS = [
     _SVG % '<path d="M16 4l6 6-6 18-6-18 6-6zM10 10h12M13 10l3 18M19 10l-3 18"/>',                    # יהלום
     _SVG % '<circle cx="16" cy="18" r="8"/><path d="M12 8l4-4 4 4"/><path d="M16 14v4l3 2"/>',         # ניקוי/מידה
 ]
-DIAMOND_SHAPES = [
-    ("round", "עגול", '<circle cx="16" cy="16" r="11"/><path d="M16 5l11 11-11 11L5 16z"/>'),
-    ("oval", "אובל", '<ellipse cx="16" cy="16" rx="8" ry="12"/><path d="M16 4v24M8 16h16"/>'),
-    ("princess", "פרינסס", '<rect x="6" y="6" width="20" height="20"/><path d="M6 6l20 20M26 6L6 26"/>'),
-    ("emerald", "אמרלד", '<path d="M10 5h12l5 5v12l-5 5H10l-5-5V10z"/><path d="M12 9h8l3 3v8l-3 3h-8l-3-3v-8z"/>'),
-    ("cushion", "קושן", '<rect x="6" y="6" width="20" height="20" rx="6"/><path d="M11 11h10v10H11z"/>'),
-    ("pear", "טיפה", '<path d="M16 4c5 7 9 11 9 17a9 9 0 0 1-18 0c0-6 4-10 9-17z"/><path d="M16 4v26"/>'),
-    ("marquise", "מרקיזה", '<path d="M16 3c7 5 9 10 9 13s-2 8-9 13c-7-5-9-10-9-13s2-8 9-13z"/><path d="M16 3v26"/>'),
+TRUST_ICONS.insert(1, _SVG % '<path d="M5 17V6h11l11 11-11 11z"/><circle cx="10" cy="11" r="2"/>')          # מחירי יצרן (תג מחיר)
+DIAMOND_SHAPES = [   # גרסה 9 (24.12): 12 צורות מהתמונה של מלי, חתוכות ל-img/shape-*.jpg (220px), במקום ציורי הקו
+    ("round", "עגול"), ("oval", "אובל"), ("princess", "פרינסס"), ("cushion", "קושן"),
+    ("emerald", "אמרלד"), ("asscher", "אשר"), ("marquise", "מרקיזה"), ("pear", "טיפה"),
+    ("heart", "לב"), ("radiant", "רדיאנט"), ("baguette", "בגט"), ("taper", "טייפר"),
 ]
 RINGS_SVG = '<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="44" cy="44" r="26"/><circle cx="76" cy="44" r="26"/><path d="M44 18l-6-8h12z M76 18l-6-8h12z"/></svg>'   # מקום שמור: זוג טבעות
 DIAMOND_SVG = _SVG % '<path d="M16 4l6 6-6 18-6-18 6-6zM10 10h12M13 10l3 18M19 10l-3 18"/>'
@@ -103,24 +100,24 @@ def social_html():
 
 
 SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפי צורת היהלום">\n      <p>לפי צורת היהלום - בוחרים, ונדבר על זה בשיחה:</p>\n      <div class="row">\n'
-               + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false">%s<span>%s</span></button>' % (k, _SVG % d, n) for k, n, d in DIAMOND_SHAPES)
-               + '\n      </div>\n    </div>')
+               + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false"><img src="%sshape-%s.jpg" alt="" width="220" height="220" loading="lazy"><span>%s</span></button>' % (k, IMG, k, n) for k, n in DIAMOND_SHAPES)
+               + '\n      </div>\n      <p class="lab">יהלום טבעי או יהלום מעבדה - לבחירתכם.</p>\n    </div>')
 
 PAGES = {
     "sinai_engagement.html": {
         "slug": "engagement", "audience": "engagement",
         "title": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
-        "power": ["עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
-        "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי ושינוי מידה לכל החיים.", "has_offer": True,
+        "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
+        "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,
         "what": "טבעות אירוסין", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
         "gallery_title": "מהקטלוג", "products": True, "shapes": True,
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
         "title": "טבעת אירוסין לפי תקציב, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין לפי תקציב · בורסת היהלומים",
-        "h1": "טבעת אירוסין לפי התקציב שלכם, בבורסת היהלומים - בעיצוב אישי.",
-        "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
+        "h1": "טבעת אירוסין לפי התקציב שלכם, במחירי יצרן, בבורסת היהלומים.",
+        "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
         "gallery_title": "מהקטלוג", "products": True, "shapes": True, "budget": True,
@@ -157,7 +154,7 @@ PAGES = {
 THANKS = {
     "engagement": {"file": "sinai_thanks_engagement.html", "repo": "thanks-engagement.html",
                    "kicker": "טבעות אירוסין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות אירוסין",
-                   "offer": "שמור לכם: סקיצה אישית ואישור מראש לפני הייצור, וניקוי ושינוי מידה לכל החיים.", "img": "hero-ring.jpg"},
+                   "offer": "שמור לכם: סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "img": "hero-ring.jpg"},
     "wedding": {"file": "sinai_thanks_wedding.html", "repo": "thanks-wedding.html",
                 "kicker": "טבעות נישואין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות נישואין",
                 "offer": "שומרים לכם את הפרטים ואת הדגמים שביקשתם.", "img": ""},
@@ -283,8 +280,8 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .shapes{{margin:0 0 18px}} .shapes p{{margin:0 0 8px;font-size:14px;color:var(--muted)}}
 .shapes .row{{display:flex;flex-wrap:wrap;gap:8px}}
 .shape{{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 6px;font:400 12px var(--body);color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}}
-.shape svg{{width:30px;height:30px;color:var(--black)}} .shape:hover{{border-color:var(--gold)}}
-.shape[aria-pressed="true"]{{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);background:#fff}} .shape[aria-pressed="true"] svg{{color:var(--gold-text)}}
+.shape img{{width:54px;height:54px;border-radius:4px;display:block}} .shape:hover{{border-color:var(--gold)}} .shapes .lab{{margin:10px 0 0;font-size:14px;color:var(--ink)}}
+.shape[aria-pressed="true"]{{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);background:#fff}}
 .picked{{font-size:14px;color:var(--gold-text);margin:6px 0 0;min-height:1.4em}}
 .products{{display:grid;gap:12px;margin-top:20px}}
 .prod{{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;box-shadow:0 6px 18px rgba(23,20,15,.07)}}

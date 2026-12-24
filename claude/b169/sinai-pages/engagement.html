@@ -111,8 +111,8 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px}
 .shapes{margin:0 0 18px} .shapes p{margin:0 0 8px;font-size:14px;color:var(--muted)}
 .shapes .row{display:flex;flex-wrap:wrap;gap:8px}
 .shape{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 6px;font:400 12px var(--body);color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.shape svg{width:30px;height:30px;color:var(--black)} .shape:hover{border-color:var(--gold)}
-.shape[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);background:#fff} .shape[aria-pressed="true"] svg{color:var(--gold-text)}
+.shape img{width:54px;height:54px;border-radius:4px;display:block} .shape:hover{border-color:var(--gold)} .shapes .lab{margin:10px 0 0;font-size:14px;color:var(--ink)}
+.shape[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);background:#fff}
 .picked{font-size:14px;color:var(--gold-text);margin:6px 0 0;min-height:1.4em}
 .products{display:grid;gap:12px;margin-top:20px}
 .prod{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;box-shadow:0 6px 18px rgba(23,20,15,.07)}
@@ -213,11 +213,11 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
       <p class="kicker">טבעות אירוסין · בורסת היהלומים</p>
       <h1>טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.</h1>
       <ul class="power">
-        <li>עיצוב וייצור בסדנה שלנו, בבורסת היהלומים</li>
+        <li>עיצוב וייצור בסדנה שלנו, במחירי יצרן</li>
         <li>פגישה פרטית, בתיאום מראש, בקצב שלכם</li>
         <li>סקיצה אישית ואישור מראש לפני הייצור</li>
       </ul>
-      <p class="offer">סקיצה אישית ואישור מראש לפני הייצור. ניקוי ושינוי מידה לכל החיים.</p>
+      <p class="offer">סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.</p>
       
     </div>
     <div class="formcol">
@@ -251,6 +251,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
   <div class="wrap">
     <ul>
       <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 28h24M6 28V12l10-7 10 7v16M12 28v-8h8v8"/></svg><span>החנות בבורסת היהלומים, רמת גן</span></li>
+      <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 17V6h11l11 11-11 11z"/><circle cx="10" cy="11" r="2"/></svg><span>מחירי יצרן</span></li>
       <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2"/><path d="M9 12h14M9 16h14M9 20h8"/></svg><span>תעודה לכל תכשיט</span></li>
       <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4l6 6-6 18-6-18 6-6zM10 10h12M13 10l3 18M19 10l-3 18"/></svg><span>סקיצה אישית ואישור מראש לפני הייצור</span></li>
       <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="18" r="8"/><path d="M12 8l4-4 4 4"/><path d="M16 14v4l3 2"/></svg><span>פגישה פרטית, בתיאום מראש</span></li>
@@ -266,14 +267,20 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     <div class="shapes" role="group" aria-label="בחירה לפי צורת היהלום">
       <p>לפי צורת היהלום - בוחרים, ונדבר על זה בשיחה:</p>
       <div class="row">
-        <button type="button" class="shape" data-shape="round" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 5l11 11-11 11L5 16z"/></svg><span>עגול</span></button>
-        <button type="button" class="shape" data-shape="oval" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><ellipse cx="16" cy="16" rx="8" ry="12"/><path d="M16 4v24M8 16h16"/></svg><span>אובל</span></button>
-        <button type="button" class="shape" data-shape="princess" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20"/><path d="M6 6l20 20M26 6L6 26"/></svg><span>פרינסס</span></button>
-        <button type="button" class="shape" data-shape="emerald" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 5h12l5 5v12l-5 5H10l-5-5V10z"/><path d="M12 9h8l3 3v8l-3 3h-8l-3-3v-8z"/></svg><span>אמרלד</span></button>
-        <button type="button" class="shape" data-shape="cushion" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="6"/><path d="M11 11h10v10H11z"/></svg><span>קושן</span></button>
-        <button type="button" class="shape" data-shape="pear" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4c5 7 9 11 9 17a9 9 0 0 1-18 0c0-6 4-10 9-17z"/><path d="M16 4v26"/></svg><span>טיפה</span></button>
-        <button type="button" class="shape" data-shape="marquise" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 3c7 5 9 10 9 13s-2 8-9 13c-7-5-9-10-9-13s2-8 9-13z"/><path d="M16 3v26"/></svg><span>מרקיזה</span></button>
+        <button type="button" class="shape" data-shape="round" aria-pressed="false"><img src="img/shape-round.jpg" alt="" width="220" height="220" loading="lazy"><span>עגול</span></button>
+        <button type="button" class="shape" data-shape="oval" aria-pressed="false"><img src="img/shape-oval.jpg" alt="" width="220" height="220" loading="lazy"><span>אובל</span></button>
+        <button type="button" class="shape" data-shape="princess" aria-pressed="false"><img src="img/shape-princess.jpg" alt="" width="220" height="220" loading="lazy"><span>פרינסס</span></button>
+        <button type="button" class="shape" data-shape="cushion" aria-pressed="false"><img src="img/shape-cushion.jpg" alt="" width="220" height="220" loading="lazy"><span>קושן</span></button>
+        <button type="button" class="shape" data-shape="emerald" aria-pressed="false"><img src="img/shape-emerald.jpg" alt="" width="220" height="220" loading="lazy"><span>אמרלד</span></button>
+        <button type="button" class="shape" data-shape="asscher" aria-pressed="false"><img src="img/shape-asscher.jpg" alt="" width="220" height="220" loading="lazy"><span>אשר</span></button>
+        <button type="button" class="shape" data-shape="marquise" aria-pressed="false"><img src="img/shape-marquise.jpg" alt="" width="220" height="220" loading="lazy"><span>מרקיזה</span></button>
+        <button type="button" class="shape" data-shape="pear" aria-pressed="false"><img src="img/shape-pear.jpg" alt="" width="220" height="220" loading="lazy"><span>טיפה</span></button>
+        <button type="button" class="shape" data-shape="heart" aria-pressed="false"><img src="img/shape-heart.jpg" alt="" width="220" height="220" loading="lazy"><span>לב</span></button>
+        <button type="button" class="shape" data-shape="radiant" aria-pressed="false"><img src="img/shape-radiant.jpg" alt="" width="220" height="220" loading="lazy"><span>רדיאנט</span></button>
+        <button type="button" class="shape" data-shape="baguette" aria-pressed="false"><img src="img/shape-baguette.jpg" alt="" width="220" height="220" loading="lazy"><span>בגט</span></button>
+        <button type="button" class="shape" data-shape="taper" aria-pressed="false"><img src="img/shape-taper.jpg" alt="" width="220" height="220" loading="lazy"><span>טייפר</span></button>
       </div>
+      <p class="lab">יהלום טבעי או יהלום מעבדה - לבחירתכם.</p>
     </div>
 
     <h2 class="sec" style="margin-top:6px">הדגמים</h2>
