@@ -83,6 +83,8 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .gallery img{border-style:solid;}
 .panel .disclaimer{margin:10px 0 0;font-size:12px;color:var(--dim);text-align:center;}
 .gallery.rows{grid-template-columns:1fr;gap:12px;}
+.gallery.mixed{grid-template-columns:1fr 1fr;gap:12px;}   /* ב175 שלב 3: 2 צילומים לגובה זה לצד זה, הרוחבי על כל השורה, בלי חיתוך */
+.gallery.mixed figure.wide{grid-column:1/-1;}
 .gallery figure{margin:0;}
 .gallery figure img{aspect-ratio:auto;height:auto;object-fit:contain;background:#fff;border-color:rgba(34,211,238,.35);padding:0;display:block;}
 .gallery figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5;}
@@ -351,7 +353,11 @@ var VIDEOS = VIDEO_SETS.v1;   /* נקבע סופית אחרי זיהוי המש�
 /* type: 'mp4' (כתובת קובץ; poster = תמונת שער; vtt = כתוביות בעברית; vert: 1 = סרטון אנכי 9:16) | 'youtube' (מזהה) | 'vimeo' (מזהה) | '' = מקום שמור.
    הסרטונים בסגנון סרטון 7 הדקות, בלי מנחה. ההוכחות שבתוך הסרטונים (צילום הקמפיין של 8 ₪ לליד בסרטון 2, הודעות וואטסאפ בסרטון 4) - צד העריכה. */
 var PROOFS = {
-  3: { images: [], quotes: [] },   /* שלב 3: גלריה של צילומי מערכת אמיתיים (אפשר להגדיל) + עדויות קצרות של משווקים. ריק = מקומות שמורים מסומנים */
+  3: { layout: 'mixed', images: [   /* ב175 (24.12): 3 צילומי מערכת שבן בחר. שמות מטושטשים, רק מספרים מצטברים. */
+    { src: 'img/proof_s3_1.png', alt: 'דשבורד משפך הלידים: כל הקמפיינים', cap: 'דשבורד משפך הלידים - כל הקמפיינים' },
+    { src: 'img/proof_s3_2.png', alt: 'כרטיס משווקת בדשבורד: ליד ב-18 ₪', cap: 'כרטיס משווקת בתוכנית - ליד ב-18 ₪' },
+    { src: 'img/proof_s3_3.png', alt: 'שאלון החימום: 373 פתחו, 27 לידים חמים', cap: 'שאלון החימום - 373 פתחו, 27 לידים חמים', wide: true }
+  ], quotes: [] },
   4: { layout: 'rows', images: [   /* ב175 (24.12): 3 הוכחות מהממומן (מ86), אושרו על ידי בן. בלי שמות - רק מספרים מצטברים. */
     { src: 'img/proof_m86_1.png', alt: 'תוצאות קמפיין של משווקת בתוכנית: 65 לידים', cap: '<b>65 לידים</b> · 11.89 ₪ לליד · 04.08-09.11' },
     { src: 'img/proof_m86_2.png', alt: 'תוצאות קמפיין של משווקת בתוכנית: 55 לידים', cap: '<b>55 לידים</b> · 15.20 ₪ לליד · 24.11-23.12' },
@@ -577,8 +583,8 @@ function mountProofs() {
   [3,4].forEach(function(n){
     var P = PROOFS[n] || {images:[],quotes:[]}, g = document.getElementById('gallery' + n), q = document.getElementById('quotes' + n);
     var panel = document.getElementById('proofPanel' + n); if (!P.images.length && !P.quotes.length) { if (panel) panel.hidden = true; return; } if (panel) panel.hidden = false;   /* ב175 (24.12, בן): בלי מקומות שמורים ללידים - הבלוק מוסתר עד שיש תמונות או עדויות מאושרות */
-    if (P.layout === 'rows') g.classList.add('rows');
-    if (P.images.length) { P.images.forEach(function(im){ var el = document.createElement('img'); el.src = im.src; el.alt = im.alt || 'הוכחה'; el.loading = 'lazy'; el.addEventListener('click', function(){ var lb = document.getElementById('lightbox'); document.getElementById('lightboxImg').src = im.src; lb.classList.toggle('wide', el.naturalWidth > 3 * el.naturalHeight); lb.classList.add('on'); }); if (im.cap) { var fg = document.createElement('figure'); fg.appendChild(el); var fc = document.createElement('figcaption'); fc.innerHTML = String(im.cap).replace(/<(?!\/?b>)[^>]*>/g, ''); fg.appendChild(fc); g.appendChild(fg); } else g.appendChild(el); }); }
+    if (P.layout) g.classList.add(P.layout);
+    if (P.images.length) { P.images.forEach(function(im){ var el = document.createElement('img'); el.src = im.src; el.alt = im.alt || 'הוכחה'; el.loading = 'lazy'; el.addEventListener('click', function(){ var lb = document.getElementById('lightbox'); document.getElementById('lightboxImg').src = im.src; lb.classList.toggle('wide', el.naturalWidth > 3 * el.naturalHeight); lb.classList.add('on'); }); if (im.cap) { var fg = document.createElement('figure'); if (im.wide) fg.className = 'wide'; fg.appendChild(el); var fc = document.createElement('figcaption'); fc.innerHTML = String(im.cap).replace(/<(?!\/?b>)[^>]*>/g, ''); fg.appendChild(fc); g.appendChild(fg); } else g.appendChild(el); }); }
     P.quotes.forEach(function(qq){ var el = document.createElement('div'); el.className = 'quote'; el.innerHTML = '<b>“</b>' + String(qq.text).replace(/[<>]/g, '') + '<b>”</b>' + (qq.who ? ' <span style="color:rgba(255,255,255,.4)">– ' + String(qq.who).replace(/[<>]/g, '') + '</span>' : ''); q.appendChild(el); });
   });
 }
