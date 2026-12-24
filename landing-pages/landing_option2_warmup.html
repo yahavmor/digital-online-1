@@ -81,6 +81,8 @@ body{font-family:'Heebo',sans-serif;direction:rtl;overflow-x:hidden;min-height:1
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .gallery .ph,.gallery img{aspect-ratio:4/5;border-radius:10px;border:1px dashed rgba(34,211,238,.35);background:rgba(34,211,238,.05);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--dim);padding:8px;line-height:1.4;width:100%;object-fit:cover;cursor:zoom-in;}
 .gallery img{border-style:solid;}
+.panel .disclaimer{margin:10px 0 0;font-size:12px;color:var(--dim);text-align:center;}
+.panel[hidden]{display:none!important;}
 .quotes{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
 .quote{border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.04);border-right:3px solid var(--green);font-size:13px;color:var(--mut);line-height:1.55;}
 .quote b{color:#fff;}
@@ -211,7 +213,7 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
     </div>
     <p class="under">השלב האחרון: מה מקבלים, איך מתחילים ומה נדרש מכם בפועל.</p>
     <button class="btn-next" data-next="4">גלו איך אפשר להקים את המנגנון גם אצלכם <span class="ico">←</span></button>
-    <div class="panel">
+    <div class="panel" id="proofPanel3" hidden>
       <h3>הצצה נוספת לפעילות שלנו</h3>
       <div class="gallery" id="gallery3"></div>
       <div class="quotes" id="quotes3"></div>
@@ -296,10 +298,11 @@ footer .sep{margin:0 6px;color:rgba(255,255,255,.1);}
       <div class="benefit"><em>🔗</em><b>חיבור למערכת השותפים</b><span>עסקים, מוצרים ועמלות במקום אחד</span></div>
       <div class="benefit"><em>📊</em><b>כלים טכנולוגיים, מדידה ושיפור</b><span>AI, מעקב ואופטימיזציה לאורך הדרך</span></div>
     </div>
-    <div class="panel">
-      <h3>מה אומרים שותפים שכבר בפנים</h3>
+    <div class="panel" id="proofPanel4" hidden>
+      <h3>תוצאות אמיתיות מהשטח</h3>
       <div class="gallery" id="gallery4"></div>
       <div class="quotes" id="quotes4"></div>
+      <p class="disclaimer">התוצאות משתנות. זו לא הבטחת הכנסה.</p>
     </div>
     <button class="btn-next cta" data-cta="bottom">אני רוצה לבדוק איך אפשר להתחיל</button>
     <p class="under">שיחת היכרות ובדיקת התאמה ללא התחייבות.</p>
@@ -345,7 +348,7 @@ var PROOFS = {
   4: { images: [], quotes: [] }    /* שלב 4: 3-5 הוכחות אמיתיות. ריק = מקומות שמורים מסומנים */
 };
 /* images: [{src:'', alt:''}], quotes: [{text:'', who:'משווק, 3 חודשים'}]. בלי שמות מלאים. אין לייצר הוכחות ב-AI. */
-var PH_COUNT = {3: 3, 4: 3};      /* כמה מקומות שמורים להציג כשאין חומר */
+var PH_COUNT = {3: 3, 4: 3};      /* ב175: לא בשימוש - בלי מקומות שמורים בדף חי */
 
 /* ---- ניקוד (מפרט בן, סעיף 5): השלב הגבוה ביותר שהושג, לא מצטבר ---- */
 var SCORE = { lead: 10, v1: 25, v2: 45, v3: 65, v4: 85, call: 100 };
@@ -562,8 +565,8 @@ function mountPosters() {
 function mountProofs() {
   [3,4].forEach(function(n){
     var P = PROOFS[n] || {images:[],quotes:[]}, g = document.getElementById('gallery' + n), q = document.getElementById('quotes' + n);
+    var panel = document.getElementById('proofPanel' + n); if (!P.images.length && !P.quotes.length) { if (panel) panel.hidden = true; return; } if (panel) panel.hidden = false;   /* ב175 (24.12, בן): בלי מקומות שמורים ללידים - הבלוק מוסתר עד שיש תמונות או עדויות מאושרות */
     if (P.images.length) { P.images.forEach(function(im){ var el = document.createElement('img'); el.src = im.src; el.alt = im.alt || 'הוכחה'; el.loading = 'lazy'; el.addEventListener('click', function(){ document.getElementById('lightboxImg').src = im.src; document.getElementById('lightbox').classList.add('on'); }); g.appendChild(el); }); }
-    else { for (var i = 0; i < (PH_COUNT[n] || 3); i++) { var ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = 'הוכחה אמיתית ' + (i + 1) + ' - תעלה כאן'; g.appendChild(ph); } }
     P.quotes.forEach(function(qq){ var el = document.createElement('div'); el.className = 'quote'; el.innerHTML = '<b>“</b>' + String(qq.text).replace(/[<>]/g, '') + '<b>”</b>' + (qq.who ? ' <span style="color:rgba(255,255,255,.4)">– ' + String(qq.who).replace(/[<>]/g, '') + '</span>' : ''); q.appendChild(el); });
   });
 }
