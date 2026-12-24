@@ -40,22 +40,26 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.opt:focus-withi
 .btn{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;font:900 19px var(--font);padding:15px 16px;cursor:pointer}
 .btn[disabled]{opacity:.6;cursor:default}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0 0}
-.done{text-align:center;padding:30px 10px}
-.done .ok{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
-.done h2{margin:0 0 8px;font-size:26px}
-.done p{color:var(--ink2);margin:0}
+.done{text-align:center;padding:34px 18px 30px}
+.done .brand{font-size:clamp(34px,10vw,46px);font-weight:900;color:var(--gold);letter-spacing:.5px;line-height:1.1;margin:0 0 6px;direction:ltr}
+.done .ok{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:30px;margin:14px auto 16px}
+.done h2{margin:0 0 12px;font-size:26px;line-height:1.25}
+.done p{color:var(--ink2);margin:0 0 12px;font-size:18px;line-height:1.65}
+.done p.last{font-weight:700;color:var(--ink);margin:0}
 [hidden]{display:none!important}
 .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <div id="intro">
   <span class="eyebrow">דיגיטל אונליין · בן נחום</span>
   <h1>מי יבנה ויוביל את <span>מערך המכירות</span>?</h1>
   <p class="lead">התפקיד: לבנות ולהוביל את מערך המכירות של "דיגיטל אונליין". עבודה מהבית. בחודש הראשון מכירות בעצמך, בחודש השני גיוס והכשרה של צוות. התגמול: עמלות של ארבע ספרות לכל עסקה מזכה.</p>
   <p class="note">כמה שאלות קצרות, כדי שנדע אם זה מתאים לשני הצדדים. בערך דקה וחצי.</p>
   <p class="note"><b>מה מוכרים:</b> את תוכנית ההכשרה והליווי האישי שלנו בשיווק דיגיטלי ובינה מלאכותית, ללידים שכבר צפו בהדרכה שלנו וביקשו שיחה.</p>
 
+  </div>
   <form class="card" id="f" novalidate>
     <fieldset>
       <legend>1. פרטים ליצירת קשר</legend>
@@ -132,10 +136,12 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.opt:focus-withi
     <p class="err" id="err" aria-live="polite"></p>
   </form>
 
-  <section class="done card" id="done" hidden>
+  <section class="done card" id="done" hidden aria-live="polite">   <!-- ב174 (24.12, בן): מסך תודה -->
+    <p class="brand">Digital Online</p>
     <div class="ok">✓</div>
-    <h2>קיבלנו, תודה!</h2>
-    <p>עוברים על כל התשובות ונחזור אליך תוך יומיים.</p>
+    <h2>תודה שמילאת את השאלון!</h2>
+    <p>קיבלנו את הפרטים שלך. צוות דיגיטל אונליין יחזור אליך בקרוב לתיאום שיחת היכרות אישית, שבה נוכל להכיר אותך לעומק, להבין את הצרכים והמטרות שלך ולבדוק יחד את מידת ההתאמה לתהליך.</p>
+    <p class="last">מחכים לדבר איתך!</p>
   </section>
 
   <p class="foot">הפרטים נשמרים רק לבדיקת התאמה לתפקיד.</p>
@@ -164,7 +170,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.opt:focus-withi
       q2:a.q2.text, q2s:a.q2.pts, q3:a.q3.text, q3s:a.q3.pts, q4:a.q4.text, q4s:a.q4.pts, q5:a.q5.text, q5s:a.q5.pts,
       q6:a.q6.text, q6s:a.q6.pts, q7:a.q7.text, about:f.about.value.trim().slice(0,400), score:String(score), consent:'1', page:'recruit/sales'});
     btn.disabled=true; btn.textContent='שולחים...';
-    function done(){ f.hidden=true; document.getElementById('done').hidden=false; window.scrollTo({top:0,behavior:'smooth'}); }
+    function done(){ f.hidden=true; document.getElementById('intro').hidden=true; document.getElementById('done').hidden=false; window.scrollTo({top:0,behavior:'smooth'}); }
     if(!HOOK || HOOK.indexOf('http')!==0){ if(window.console) console.log('candidate (draft, not sent)', Object.fromEntries(p)); done(); return; }
     fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(done, function(){ btn.disabled=false; btn.textContent='שליחה'; err.textContent='משהו השתבש בשליחה. אפשר לנסות שוב.'; });
   });
