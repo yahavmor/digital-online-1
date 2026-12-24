@@ -36,18 +36,18 @@ IMG = "img/"         # התמונות (זמנית מהאתר שלה; עד שמל
 
 BIZ = "תכשיטי סיני"
 APPROVE = "" if PUBLIC else "לאישור מלי"
-ADDRESS = "בורסת היהלומים, רמת גן, בניין נועם, חדר 7-16"   # מהפתק של מלי (23.12). הרחוב (שוהם 23 או תובל 23) לא ודאי - בלי רחוב עד שמלי עונה (ראשי 24.12 11:05)
+ADDRESS = "בורסת היהלומים, תובל 23, בניין נועם, חדר 7-16, רמת גן"   # גרסה 11 (24.12): הכתובת המלאה לפי כתב היד של מלי
 ADDRESS_NOTE = "" if PUBLIC else "הכתובת המדויקת (בניין וקומה) - " + APPROVE
-HOURS = ""        # שעות פתיחה - מוסתר עד שמלי שולחת (גרסה 8). קודם היה מהאתר שלה: "א'-ה' 10:00-21:00 · שישי-שבת סגור"
+HOURS = "א'-ה' 10:00-21:00, בתיאום מראש"   # גרסה 11 (24.12): ממלי
 PARKING = ""      # חניה - מוסתר עד שמלי שולחת
 BY_APPOINTMENT = "בתיאום פגישה מראש"
-NAV_URL = "https://www.google.com/maps/search/?api=1&query=" + "תכשיטי+סיני+בורסת+היהלומים+רמת+גן"
+NAV_URL = "https://www.google.com/maps/search/?api=1&query=" + "תכשיטי+סיני+תובל+23+רמת+גן"   # גרסה 11: עם הרחוב
 PRIMARY = "לתיאום שיחת ייעוץ"
 SECONDARY = "לקטלוג"
 AFTER_FORM = "אחרי שתשאירו פרטים ניצור קשר לשיחה קצרה לבדיקת התקציב והעלויות."
 NO_COMMIT = "ללא התחייבות לרכישה."
 # סעיף 6 - כולם "לאישור מלי"
-PROMISES = ["החנות בבורסת היהלומים, רמת גן", "מחירי יצרן", "תעודה לכל תכשיט", "סקיצה אישית ואישור מראש לפני הייצור", "פגישה פרטית, בתיאום מראש"]  # גרסה 9 (24.12): מלי אישרה "מחירי יצרן" ו"תעודה לכל תכשיט"
+PROMISES = ["החנות בבורסת היהלומים, רמת גן", "40 שנות ניסיון", "מחירי יצרן", "תעודה לכל תכשיט", "סקיצה אישית ואישור מראש לפני הייצור", "פגישה פרטית, בתיאום מראש"]  # גרסה 9 (24.12): מלי אישרה "מחירי יצרן" ו"תעודה לכל תכשיט"
 TERMS_PLACEHOLDER = "" if PUBLIC else "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 PRODUCT_SLOTS = 3
 # גרסה 8 - מקומות שמורים שמוסתרים עד שמלי שולחת (לא ממציאים מספרים או ביקורות):
@@ -76,7 +76,11 @@ IMG_ALT = {
     "lab-ring-white.jpg": "טבעת זהב צהוב עם יהלום מעבדה עגול על רקע לבן",
     "couple-hands.jpg": "ידיים של זוג, יד על יד, עם טבעת",
     "couple-hands-cactus.jpg": "זוג מרים ידיים משולבות מול השמיים",
+    # גרסה 11 (24.12): 09 ו-10 - הזוגות הסכימו (מלי)
+    "couple-proposal.jpg": "הצעת נישואין על ברך אחת בשקיעה, עם נרות ופרחים לבנים",
+    "couple-ring-face.jpg": "יד עם טבעת אירוסין על לחי של גבר מחייך, על רקע הים",
 }
+MOMENT = ("הרגע שאחרי ה'כן'", ["couple-proposal.jpg", "couple-ring-face.jpg"])   # גרסה 11: שורה בדף האירוסין, בלי שמות ובלי "לקוחות"
 # גרסה 10: גלריית 6 הטבעות על היד בדף האירוסין - כיתוב רק לפי מה שרואים (בלי מחיר, בלי "מהקולקציה שלנו")
 RINGS = [("ring-emerald.jpg", "אמרלד"), ("ring-round.jpg", "עגול"), ("ring-oval-marquise.jpg", "אובל עם מרקיזות"),
          ("ring-oval-yellow.jpg", "אובל בזהב צהוב"), ("ring-radiant-yellow.jpg", "רדיאנט בזהב צהוב"), ("ring-round-thin-yellow.jpg", "עגול עדין בזהב צהוב")]
@@ -92,6 +96,7 @@ TRUST_ICONS = [
     _SVG % '<circle cx="16" cy="18" r="8"/><path d="M12 8l4-4 4 4"/><path d="M16 14v4l3 2"/>',         # ניקוי/מידה
 ]
 TRUST_ICONS.insert(1, _SVG % '<path d="M5 17V6h11l11 11-11 11z"/><circle cx="10" cy="11" r="2"/>')          # מחירי יצרן (תג מחיר)
+TRUST_ICONS.insert(1, _SVG % '<path d="M9 4h14M9 28h14M11 4v5l5 7-5 7v5M21 4v5l-5 7 5 7v5"/>')   # גרסה 11: 40 שנות ניסיון (שעון חול)
 DIAMOND_SHAPES = [   # גרסה 9 (24.12): 12 צורות מהתמונה של מלי, חתוכות ל-img/shape-*.jpg (220px), במקום ציורי הקו
     ("round", "עגול"), ("oval", "אובל"), ("princess", "פרינסס"), ("cushion", "קושן"),
     ("emerald", "אמרלד"), ("asscher", "אשר"), ("marquise", "מרקיזה"), ("pear", "טיפה"),
@@ -135,7 +140,7 @@ PAGES = {
         "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,
         "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
         "rings": RINGS, "prod_imgs": ["hero-ring.jpg"], "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
-        "gallery_title": "טבעות אירוסין על היד", "products": True, "shapes": True,
+        "gallery_title": "מהקטלוג שלנו", "products": True, "shapes": True, "moment": True,   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
@@ -309,6 +314,7 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .labcard .pics{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} .labcard .pics img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}}
 .labcard .labtxt{{margin:12px 0 4px;font-family:var(--display);font-size:21px;line-height:1.3;color:var(--black)}} .labcard a{{color:var(--gold-text);font-size:15px}}
 .labtop{{padding-block:0 6px}} .labtop .labcard{{margin:-10px 0 14px}}
+.moment{{margin:4px 0 22px}} .moment h2{{margin-bottom:12px}} .moment .grid{{grid-template-columns:repeat(2,1fr)}} .moment .grid img{{aspect-ratio:3/4}}   /* גרסה 11: הזוגות */
 /* בחירה לפי צורת היהלום - אייקונים קטנים */
 .shapes{{margin:0 0 18px}} .shapes p{{margin:0 0 8px;font-size:14px;color:var(--muted)}}
 .shapes .row{{display:flex;flex-wrap:wrap;gap:8px}}
@@ -383,9 +389,9 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
   .hero .formcol{{grid-column:1;grid-row:2}}
   .hero .photo{{grid-column:2;grid-row:1/3;margin:0;aspect-ratio:auto;height:100%;min-height:520px;border-radius:6px}}
   h1{{font-size:46px}}
-  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}} .grid.rings{{grid-template-columns:repeat(3,1fr)}}
+  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}} .grid.rings{{grid-template-columns:repeat(3,1fr)}} .moment .grid{{max-width:820px;margin-inline:auto}}
   .labcard{{display:grid;grid-template-columns:minmax(0,420px) 1fr;column-gap:24px;align-items:center;padding:18px}} .labcard .labtxt{{grid-column:2;margin:0 0 8px;font-size:26px}} .labcard a{{grid-column:2}} .labcard .pics{{grid-row:1/3}}
-  .promise ul{{grid-template-columns:repeat(4,1fr);gap:24px}}
+  .promise ul{{grid-template-columns:repeat(3,1fr);gap:24px}}   /* גרסה 11: 6 פריטים - 2 שורות של 3 */
   .band .btn{{min-width:220px}}
   .products{{grid-template-columns:repeat(3,1fr)}}
   .prod{{grid-template-columns:1fr;text-align:center}} .prod img{{width:100%;height:auto;aspect-ratio:1/1}}
@@ -732,6 +738,8 @@ def build(name, p):
     else:
         gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
                         % (' class="tall"' if f in IMG_TALL else (' class="big"' if i == 0 else ""), IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g)) + '\n    </div>') if g else ""
+    if p.get("moment"):   # גרסה 11: שתי תמונות הזוגות בשורה עם הכותרת, אחרי הגלריה
+        gallery_html += '\n    <div class="moment">\n      <h2 class="sec">%s</h2>\n      <div class="grid">\n' % html.escape(MOMENT[0]) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" width="675" height="900"></figure>' % (IMG, f, html.escape(IMG_ALT[f])) for f in MOMENT[1]) + '\n      </div>\n    </div>'
     pimgs = p.get("prod_imgs", imgs)   # גרסה 10: תמונות בלוק הדגמים בנפרד מהגלריה (אירוסין: כמו בגרסה 9; נישואין: אייקונים)
     if p.get("has_offer") and not PUBLIC:
         terms_link = ' · <button type="button" id="termsLink" class="lnk" aria-expanded="false" aria-controls="terms">תנאי ההטבה</button>'
@@ -857,7 +865,7 @@ ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרט�
 </ul>
 <h2>מה עוד לא מושלם</h2>
 <p>הדפים חדשים ונבדקים. אם נתקלתם בבעיה או בקושי לגלוש - נשמח לדעת ולתקן.</p>
-<h2>רכז הנגישות שלנו{a11y_badge}</h2>
+<h2>איש קשר לנגישות{a11y_badge}</h2>
 <p>{a11y_contact}</p>
 <p>פנייה בנושא נגישות תיענה בתוך 48 שעות עבודה. אפשר לפנות גם בוואטסאפ ובטלפון המופיעים בראש הדף.</p>
 <h2>הסדרי נגישות בחנות</h2>
@@ -871,7 +879,7 @@ ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרט�
 def build_accessibility():
     out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS), by_appt=html.escape(BY_APPOINTMENT),
                                a11y_badge="" if PUBLIC else ' <span style="display:inline-block;font-size:12px;border:1px solid #b8955a;color:#6a5430;border-radius:999px;padding:1px 9px;vertical-align:middle">פרטים ממלי - מקום שמור</span>',
-                               a11y_contact="פרטי רכז/ת הנגישות יתעדכנו בקרוב. עד אז אפשר לפנות בטלפון ובוואטסאפ המופיעים בדפים." if PUBLIC else 'שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]',
+                               a11y_contact='הטלפון של החנות: <a href="tel:0542203069">054-220-3069</a> (%s).' % html.escape(HOURS) if PUBLIC else 'שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]',
                                a11y_store="פרטי הסדרי הנגישות בחנות יתעדכנו בקרוב." if PUBLIC else "[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]")
     with open(os.path.join(HERE, "accessibility.html"), "w", encoding="utf-8") as fh:
         fh.write(out)
