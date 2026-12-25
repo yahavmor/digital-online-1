@@ -54,7 +54,10 @@ PRODUCT_SLOTS = 3
 # גרסה 8 - מקומות שמורים שמוסתרים עד שמלי שולחת (לא ממציאים מספרים או ביקורות):
 PRICES = {}            # "החל מ-" לכל דגם, לפי slug: {"engagement": ["4,900", "", ""]} - ריק = שורת המחיר לא מוצגת
 BUDGET_EXAMPLES = []   # דף התקציב: 3 דוגמאות לפי טווח, [("עד 5,000 ₪", "תיאור קצר"), ...] - ריק = הבלוק לא מוצג
-SOCIAL = {"since": "", "reviews": [], "customers_img": ""}   # הוכחה חברתית: שנת התחלה ("1998"), ביקורות [("שם פרטי", "טקסט")], תמונת לקוחות (קובץ ב-img/) - ריק = הבלוק לא מוצג
+SOCIAL = {"since": "", "reviews": [], "customers_img": "",
+          # גרסה 12.1 (25.12): 4 הודעות וואטסאפ מלקוחות שמלי שלחה (חתוכות, בלי שמות ותמונות פרופיל), כתמונות, בלי כוכבים; הכותרת "מה כתבו לנו זוגות"
+          "shots": [("review-1.jpg", 595, 315), ("review-2.jpg", 715, 525), ("review-3.jpg", 745, 515), ("review-4.jpg", 645, 295)],
+          "shots_title": "מה כתבו לנו זוגות"}   # הוכחה חברתית: שנת התחלה ("1998"), ביקורות [("שם פרטי", "טקסט")], תמונת לקוחות (קובץ ב-img/) - ריק = הבלוק לא מוצג
 WEDDING_SPECS = [("סוגי זהב", ""), ("רוחב הטבעת", ""), ("חריטה", ""), ("מחיר לזוג", "")]   # נישואין: הפרטים ממלי; ריק = "יתווסף בקרוב"
 PHOTO_NOTE = "" if PUBLIC else "התמונות זמנית מהאתר של תכשיטי סיני, עד שמלי שולחת מקור - " + APPROVE
 
@@ -107,18 +110,21 @@ RINGS_SVG = '<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-
 DIAMOND_SVG = _SVG % '<path d="M16 4l6 6-6 18-6-18 6-6zM10 10h12M13 10l3 18M19 10l-3 18"/>'
 
 
-def social_html():
+def social_html(show_shots=False):
     """גרסה 8: הוכחה חברתית - שנה, ביקורות, תמונת לקוחות. מוצג רק כשיש חומר אמיתי ממלי (ריק = כלום)."""
-    if not (SOCIAL.get("since") or SOCIAL.get("reviews") or SOCIAL.get("customers_img")):
+    if not (SOCIAL.get("since") or SOCIAL.get("reviews") or SOCIAL.get("customers_img") or (SOCIAL.get("shots") and show_shots)):
         return ""
     parts = []
+    if SOCIAL.get("shots") and show_shots:   # גרסה 12.1: צילומי הודעות וואטסאפ, בלי שינוי בטקסט
+        parts.append('    <div class="shots">\n' + "\n".join('      <figure><img src="%s%s" alt="הודעת וואטסאפ מלקוחות, %d מתוך %d" loading="lazy" width="%d" height="%d"></figure>' % (IMG, f, i + 1, len(SOCIAL["shots"]), w, h) for i, (f, w, h) in enumerate(SOCIAL["shots"])) + '\n    </div>')
     if SOCIAL.get("since"):
         parts.append('    <p class="since">מאז %s בבורסת היהלומים</p>' % html.escape(SOCIAL["since"]))
     if SOCIAL.get("reviews"):
         parts.append('    <div class="grid3">\n' + "\n".join('      <blockquote>%s<cite>%s</cite></blockquote>' % (html.escape(t), html.escape(n)) for n, t in SOCIAL["reviews"][:3]) + '\n    </div>')
     if SOCIAL.get("customers_img"):
         parts.append('    <div class="grid" style="margin-top:14px"><figure class="big"><img src="%s%s" alt="לקוחות של %s" loading="lazy"></figure></div>' % (IMG, SOCIAL["customers_img"], html.escape(BIZ)))
-    return '<section class="social gut rv">\n  <div class="wrap">\n    <h2 class="sec">מה אומרים עלינו</h2>\n' + "\n".join(parts) + '\n  </div>\n</section>\n'
+    title = SOCIAL.get("shots_title") if (SOCIAL.get("shots") and show_shots) else "מה אומרים עלינו"
+    return '<section class="social gut rv" id="reviews">\n  <div class="wrap">\n    <h2 class="sec">%s</h2>\n' % html.escape(title) + "\n".join(parts) + '\n  </div>\n</section>\n'
 
 
 SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפי צורת היהלום">\n      <p>לפי צורת היהלום - בוחרים, ונדבר על זה בשיחה:</p>\n      <div class="row">\n'
@@ -141,7 +147,7 @@ PAGES = {
         "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,
         "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
         "rings": RINGS, "prod_imgs": ["hero-ring.jpg"], "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
-        "gallery_title": "מהקטלוג שלנו", "products": True, "shapes": True, "moment": True,   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
+        "gallery_title": "מהקטלוג שלנו", "products": True, "shapes": True, "moment": True, "shots": True,   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
@@ -150,7 +156,7 @@ PAGES = {
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
-        "lab_card": "top",   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
+        "lab_card": "top", "shots": True,   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
         "gallery_title": "מהקטלוג", "products": True, "shapes": True, "budget": True,
     },
     "sinai_wedding.html": {
@@ -373,6 +379,8 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 .budget .ex{{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px}} .budget .ex b{{display:block;font-family:var(--display);font-size:20px;color:var(--gold-text)}}
 .social blockquote{{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:16px}} .social blockquote cite{{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:8px}}
 .social .since{{font-family:var(--display);font-size:22px;margin:0}}
+/* גרסה 12.1: צילומי הודעות וואטסאפ מלקוחות - 2 בשורה במובייל, 4 בדסקטופ; הכיוון של הצילום כמו במקור */
+.social .shots{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}} .social .shots figure{{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px}} .social .shots img{{display:block;width:100%;height:auto;border-radius:3px}}
 /* נישואין: זהב, רוחב, חריטה ומחיר לזוג (הפרטים ממלי) */
 .specs{{display:grid;gap:10px;margin:0 0 18px}} .spec{{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px}}
 .spec b{{display:block;font-family:var(--display);font-size:18px;font-weight:500}} .spec span{{font-size:14px;color:var(--muted)}}
@@ -382,7 +390,7 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 .visit a{{color:var(--gold-text)}} .visit .meta{{font-size:14px;color:var(--muted)}}
 @media (min-width:860px){{
   body{{padding-bottom:0}} .bar{{display:none}}
-  .specs{{grid-template-columns:repeat(4,1fr)}} .budget .grid3,.social .grid3{{grid-template-columns:repeat(3,1fr)}}
+  .specs{{grid-template-columns:repeat(4,1fr)}} .budget .grid3,.social .grid3{{grid-template-columns:repeat(3,1fr)}} .social .shots{{grid-template-columns:repeat(4,1fr);align-items:start}}
   .hdr img{{height:76px}} .hdr a,.hdr button{{font-size:15px}}
   /* מסך ראשון במחשב: מימין הטקסט ומיד הטופס, משמאל התמונה לגובה שניהם */
   .hero .wrap{{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:start;column-gap:52px;row-gap:26px;padding-block:44px 54px}}
@@ -782,7 +790,7 @@ def build(name, p):
         primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
-        hero_html=hero_html, social_html=social_html(), budget_html=budget_html, lab_top=lab_top,
+        hero_html=hero_html, social_html=social_html(show_shots=bool(p.get("shots"))), budget_html=budget_html, lab_top=lab_top,
         script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
         **common(p["slug"], p["audience"], p["what"]))
     out = publicize(out)
