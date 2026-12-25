@@ -35,7 +35,7 @@ open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
     '<title>תכשיטי סיני</title></head><body></body></html>\n')
 open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(
     "# sinai-pages\n\nדפי נחיתה של תכשיטי סיני, מוגשים ב-GitHub Pages בכתובת https://" + DOMAIN + "/\n\n"
-    "- engagement.html - טבעת אירוסין\n- engagement-price.html - טבעת אירוסין בתקציב\n- wedding.html - טבעות נישואין\n"
+    "- engagement.html - טבעת אירוסין\n- engagement-price.html - טבעת אירוסין בתקציב\n- wedding.html - טבעות נישואין (לא מקושר מ-25.12, מלי לא מוכרת כרגע; חסום לגוגל)\n"
     "- self-gift.html - תכשיט לעצמך\n- gift.html - מתנה לאישה\n- thanks-*.html - דפי תודה לפי קהל\n"
     "- privacy.html - מדיניות פרטיות (טיוטה)\n- accessibility.html - הצהרת נגישות (טיוטה, פרטי רכז ממלי)\n- img/ - לוגו ותמונות (זמנית מהאתר של תכשיטי סיני)\n- CNAME - תת-הדומיין (לא למחוק)\n\n"
     "המקור והבנייה: digital-online-1/claude/b169 (mk_pages.py, mk_repo.py). לא לערוך כאן ידנית.\n")
