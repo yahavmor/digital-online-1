@@ -107,7 +107,12 @@ CATALOG = {
     "gift-02-bracelets-set.webp": ("סט צמידים", "כמה צמידים דקים, בכל אחד אבן בצורה אחרת, על פרק יד"),
     "gift-07-bracelet-yellow-gold.webp": ("צמיד משובץ", "צמיד קשיח משובץ אבנים עגולות ומלבניות על פרק יד"),
     # גרסה 14 (25.12, מלי): מתנת לידה (לאבא) והמקבץ הישראלי (בלי 06 - הכיתוב בתליון משובש)
-    "birth-dad-01-bracelet-feet-man.webp": ("לאבא - צמיד כפות רגליים", "צמיד עם שתי כפות רגליים משובצות, לבנה ושחורה, על פרק יד של גבר"),
+    "birth-dad-01-bracelet-feet-man.webp": ("צמיד כפות רגליים", "צמיד עם שתי כפות רגליים משובצות, לבנה ושחורה, על פרק יד של גבר"),
+    # גרסה 14.1 (25.12, מלי): 3 תמונות חדשות (צולמו לאורך, נחתכו לריבוע סביב הצמיד) וצמיד האותיות 01 (אותיות של אבא, אמא והילדה - מלי)
+    "birth-mom-04-bracelet-i-love-mom-real.webp": ("צמיד I love MOM", "צמיד עם הכיתוב I love MOM באותיות משובצות ושורת אבנים, על פרק יד"),
+    "birth-mom-03-bracelet-hamsa-names.webp": ("צמיד חמסות עם שמות הילדים - בהתאמה אישית", "צמיד זהב עם לוחיות שמות וחמסות משובצות לסירוגין, על פרק יד"),
+    "birth-mom-05-bracelet-three-names.webp": ("צמיד שמות - בהתאמה אישית", "צמיד זהב עם שלושה עיגולים, אבן בכל אחד ושם חרוט, על שרשרת דקה"),
+    "birth-mom-01-bracelet-i-love-mom.webp": ("צמיד אותיות של המשפחה - בהתאמה אישית", "צמיד קשיח עם אותיות ולבבות משובצים, על פרק יד"),
     "israeli-01-flag.webp": ("תליון דגל ישראל", "תליון בצורת דגל ישראל משובץ אבנים לבנות וכחולות, על שרשרת זהב"),
     "israeli-02-golani-gold.webp": ("תליון ״גולני שלי״", "תליון זהב בצורת עץ עם הכיתוב גולני שלי, על שרשרת דקה"),
     "israeli-07-paratroopers.webp": ("כנפי הצנחנים", "תליון כסף בצורת כנפי צנחנים, על שרשרת דקה"),
@@ -124,7 +129,12 @@ GIFT_IMGS = ["gift-03-tennis-oval.webp", "gift-11-pendant-green.webp", "gift-13-
 SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
              "gift-07-bracelet-yellow-gold.webp", "gift-09-earrings-princess.webp", "gift-13-earrings-sapphire.webp", "gift-12-pendant-circle.webp", "gift-01-bracelet-letters.webp",
              "gift-03-tennis-oval.webp", "gift-04-bracelet-marquise.webp", "gift-11-pendant-green.webp"]
-BIRTH = ("מתנת לידה", [("birth-mom-02-pendant-mom.webp", "לאמא - תליון אמא"), ("birth-dad-01-bracelet-feet-man.webp", "לאבא - צמיד כפות רגליים")])   # גרסה 14: מקבץ קטן בדף המתנה, אחרי הגלריה
+BIRTH = ("מתנת לידה", [   # גרסה 14: מקבץ קטן בדף המתנה, אחרי הגלריה; גרסה 14.1: "לאמא" 5 פריטים לפי הסדר של ראשי, "לאבא" כמו שהיה
+    ("לאמא", [("birth-mom-02-pendant-mom.webp", "תליון אמא"), ("birth-mom-04-bracelet-i-love-mom-real.webp", "צמיד I love MOM"),
+              ("birth-mom-03-bracelet-hamsa-names.webp", "צמיד חמסות עם שמות הילדים - בהתאמה אישית"), ("birth-mom-05-bracelet-three-names.webp", "צמיד שמות - בהתאמה אישית"),
+              ("birth-mom-01-bracelet-i-love-mom.webp", "צמיד אותיות של המשפחה - בהתאמה אישית")]),
+    ("לאבא", [("birth-dad-01-bracelet-feet-man.webp", "צמיד כפות רגליים")]),
+])
 ISRAELI_IMGS = ["israeli-01-flag.webp", "israeli-02-golani-gold.webp", "israeli-07-paratroopers.webp", "israeli-03-yemin-hashem.webp", "israeli-04-shield-sword-wings.webp",
                 "israeli-05-israel-map.webp", "israeli-08-collection.webp"]   # גרסה 14: דף נפרד, לא מקושר מדפי הפרסום
 ISRAELI_TEXT = "תליוני ״גולני שלי״ וכנפי הצנחנים נתרמו במלחמת חרבות ברזל לחיילים הפצועים, כמחווה קטנה של תודה והוקרה."   # המשפט של מלי, מילה במילה
@@ -138,7 +148,8 @@ IMG_SIZE = {
     "gift-12-pendant-circle.webp": (1200, 930), "gift-04-bracelet-marquise.webp": (1200, 884), "gift-01-bracelet-letters.webp": (1200, 1600), "birth-mom-02-pendant-mom.webp": (1200, 1125),
     "gift-10-ring-heart-red.webp": (1200, 976), "gift-06-ring-emerald-heart.webp": (1200, 976), "gift-05-ring-eternity-pear.webp": (1200, 796), "gift-08-ring-sapphire-pear.webp": (1200, 976),
     "gift-02-bracelets-set.webp": (1200, 892), "gift-07-bracelet-yellow-gold.webp": (1200, 1600),
-    "birth-dad-01-bracelet-feet-man.webp": (1200, 960), "israeli-01-flag.webp": (1200, 976), "israeli-02-golani-gold.webp": (1200, 1050), "israeli-03-yemin-hashem.webp": (1200, 1020),
+    "birth-dad-01-bracelet-feet-man.webp": (1200, 960), "birth-mom-03-bracelet-hamsa-names.webp": (1040, 1040), "birth-mom-04-bracelet-i-love-mom-real.webp": (1040, 1040),
+    "birth-mom-05-bracelet-three-names.webp": (1040, 1040), "birth-mom-01-bracelet-i-love-mom.webp": (1200, 976), "israeli-01-flag.webp": (1200, 976), "israeli-02-golani-gold.webp": (1200, 1050), "israeli-03-yemin-hashem.webp": (1200, 1020),
     "israeli-04-shield-sword-wings.webp": (1200, 1020), "israeli-05-israel-map.webp": (1200, 675), "israeli-07-paratroopers.webp": (1120, 2000), "israeli-08-collection.webp": (1200, 675),
 }
 def img_wh(f, default=(1024, 1024)):
@@ -390,7 +401,7 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .labcard .pics{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} .labcard .pics img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}}
 .labcard .labtxt{{margin:12px 0 4px;font-family:var(--display);font-size:21px;line-height:1.3;color:var(--black)}} .labcard a{{color:var(--gold-text);font-size:15px}}
 .labtop{{padding-block:0 6px}} .labtop .labcard{{margin:-10px 0 14px}}
-.birth{{margin:4px 0 22px}} .birth h2{{margin-bottom:12px}}   /* גרסה 14: מתנת לידה */
+.birth{{margin:4px 0 22px}} .birth h2{{margin-bottom:6px}} .birth h3{{margin:10px 0 10px;font-family:var(--display);font-weight:400;font-size:22px;color:var(--black)}} .birth .grid.rings{{margin-bottom:8px}}   /* גרסה 14: מתנת לידה; 14.1: לאמא / לאבא */
 .moment{{margin:4px 0 22px}} .moment h2{{margin-bottom:12px}} .moment .grid{{grid-template-columns:repeat(2,1fr)}} .moment .grid img{{aspect-ratio:3/4}}   /* גרסה 11: הזוגות */
 /* בחירה לפי צורת היהלום - אייקונים קטנים */
 .shapes{{margin:0 0 18px}} .shapes p{{margin:0 0 8px;font-size:14px;color:var(--muted)}}
@@ -470,7 +481,7 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
   .hero .formcol{{grid-column:1;grid-row:2}}
   .hero .photo{{grid-column:2;grid-row:1/3;margin:0;aspect-ratio:auto;height:100%;min-height:520px;border-radius:6px}}
   h1{{font-size:46px}}
-  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}} .grid.rings{{grid-template-columns:repeat(3,1fr)}} .moment .grid{{grid-template-columns:repeat(4,1fr)}} .birth .grid{{max-width:820px;margin-inline:auto}}
+  .grid{{grid-template-columns:repeat(2,1fr);gap:16px}} .grid.rings{{grid-template-columns:repeat(3,1fr)}} .moment .grid{{grid-template-columns:repeat(4,1fr)}} 
   .labcard{{display:grid;grid-template-columns:minmax(0,420px) 1fr;column-gap:24px;align-items:center;padding:18px}} .labcard .labtxt{{grid-column:2;margin:0 0 8px;font-size:26px}} .labcard a{{grid-column:2}} .labcard .pics{{grid-row:1/3}}
   .promise ul{{grid-template-columns:repeat(3,1fr);gap:24px}}   /* גרסה 11: 6 פריטים - 2 שורות של 3 */
   .band .btn{{min-width:220px}}
@@ -829,7 +840,9 @@ def build(name, p):
         gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" %s></figure>'
                         % (' class="tall"' if f in IMG_TALL else (' class="big"' if i == 0 else ""), IMG, f, html.escape(IMG_ALT.get(f, "")), img_wh(f)) for i, f in enumerate(g)) + '\n    </div>\n    <p class="imgnote">%s</p>' % html.escape(IMG_NOTE)) if g else ""
     if p.get("birth"):   # גרסה 14: מקבץ "מתנת לידה" אחרי הגלריה בדף המתנה
-        gallery_html += '\n    <div class="birth">\n      <h2 class="sec">%s</h2>\n      <div class="grid rings">\n' % html.escape(BIRTH[0]) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)) for f, c in BIRTH[1]) + '\n      </div>\n      <p class="imgnote">%s</p>\n    </div>' % html.escape(IMG_NOTE)
+        gallery_html += '\n    <div class="birth">\n      <h2 class="sec">%s</h2>\n' % html.escape(BIRTH[0]) + "\n".join(
+            '      <h3>%s</h3>\n      <div class="grid rings">\n' % html.escape(who) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)) for f, c in items) + '\n      </div>'
+            for who, items in BIRTH[1]) + '\n      <p class="imgnote">%s</p>\n    </div>' % html.escape(IMG_NOTE)
     if p.get("moment"):   # גרסה 11: שתי תמונות הזוגות בשורה עם הכותרת, אחרי הגלריה
         gallery_html += '\n    <div class="moment">\n      <h2 class="sec">%s</h2>\n      <div class="grid">\n' % html.escape(MOMENT[0]) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" %s></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f)) for f in MOMENT[1]) + '\n      </div>\n    </div>'
     pimgs = p.get("prod_imgs", imgs)   # גרסה 10: תמונות בלוק הדגמים בנפרד מהגלריה (אירוסין: כמו בגרסה 9; נישואין: אייקונים)
