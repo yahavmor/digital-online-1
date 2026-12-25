@@ -190,3 +190,6 @@ scrollWidth 390 בשלושת הדפים, 0 שגיאות JS; המסך הראשו�
 - שיתוף: og:title (כותרת הדף), og:description (ה-h1 + נקודה 2), og:image 1200x630 מהתמונה הראשית (img/og-<slug>.jpg), og:url, og:locale, twitter:card, meta description; אייקון favicon.png + apple-touch-icon.png (הטבעת מהלוגו) בכל הדפים.
 - מובייל: וואטסאפ צף עגול עם אייקון בלבד (48px, כמו הטלפון; aria-label "דברו איתנו"), ריווח 96px בתחתית הפוטר (70px במחשב) כדי ששורת הזכויות לא תוסתר.
 - sinai-pages main: 872e0ac.
+
+## 25.12 (11:55) - גרסה 13.1 (ליטוש, ראשי)
+- תיאור השיתוף (og:description + meta description) בתקציב, מתנה ולעצמך: המשפט השני = הנקודה הראשונה של הדף (og_point: 0) במקום הנקודה השנייה שחזרה על עצמה. אירוסין בלי שינוי. sinai-pages main: d6c4e0f.

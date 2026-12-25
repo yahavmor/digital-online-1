@@ -190,7 +190,7 @@ PAGES = {
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,   # גרסה 13: במקום "התאמה אישית והצעת מחיר..." (כפול לנקודה 1)
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["ring-oval-yellow.jpg"], "hero_alt": IMG_ALT["ring-oval-yellow.jpg"],   # גרסה 12.3: תמונה של מלי במקום hero-ring.jpg
-        "lab_card": "top", "shots": True,   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
+        "lab_card": "top", "shots": True, "og_point": 0,   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
         "gallery_title": "מהקטלוג", "products": False, "shapes": True, "budget": True,   # גרסה 12.3: בלי בלוק הדגמים
     },
     "sinai_wedding.html": {
@@ -209,7 +209,7 @@ PAGES = {
         "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
         "offer": "" if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,   # גרסה 13: בלי השורה "שומרים לך את הפרטים..."
-        "what": "תכשיט לעצמי", "imgs": SELF_IMGS, "hero_alt": CATALOG[SELF_IMGS[0]][1], "catalog": True,   # גרסה 13: התמונות של מלי, גלריה עם כיתוב
+        "what": "תכשיט לעצמי", "imgs": SELF_IMGS, "hero_alt": CATALOG[SELF_IMGS[0]][1], "catalog": True, "og_point": 0,   # גרסה 13: התמונות של מלי, גלריה עם כיתוב
         "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
     },
     "sinai_gift.html": {
@@ -218,7 +218,7 @@ PAGES = {
         "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
         "offer": "" if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,   # גרסה 13: בלי השורה "שומרים לך את הפרטים..."
-        "what": "מתנה לאישה", "imgs": GIFT_IMGS, "hero_alt": CATALOG[GIFT_IMGS[0]][1], "catalog": True,   # גרסה 13: התמונות של מלי, גלריה עם כיתוב
+        "what": "מתנה לאישה", "imgs": GIFT_IMGS, "hero_alt": CATALOG[GIFT_IMGS[0]][1], "catalog": True, "og_point": 0,   # גרסה 13: התמונות של מלי, גלריה עם כיתוב
         "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): כמו בתכשיט לעצמך
     },
 }
@@ -770,7 +770,7 @@ def common(slug, audience, what):
 LIVE_BASE = "https://go.sinai-jewelry.com/"   # גרסה 13: תגיות שיתוף (וואטסאפ/פייסבוק) לכל דף, מהטקסט שכבר בדף
 def og_tags(p):
     url = LIVE_BASE + p["slug"] + ".html"
-    desc = p["h1"] + " " + p["power"][1] + "."
+    desc = p["h1"] + " " + p["power"][p.get("og_point", 1)] + "."   # 25.12 (ראשי, ליטוש): בתקציב, מתנה ולעצמך - הנקודה הראשונה של הדף, בלי חזרה
     return ("<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"%s\">\n<meta property=\"og:locale\" content=\"he_IL\">\n"
             "<meta property=\"og:url\" content=\"%s\">\n<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n<meta name=\"description\" content=\"%s\">\n"
             "<meta property=\"og:image\" content=\"%simg/og-%s.jpg\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"%s\">\n"
