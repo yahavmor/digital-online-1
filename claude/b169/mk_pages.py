@@ -63,7 +63,6 @@ PHOTO_NOTE = "" if PUBLIC else "התמונות זמנית מהאתר של תכש
 
 # טקסט חלופי לתמונות (נגישות, ת"י 5568). כשמלי תשלח תמונות אמיתיות - לעדכן כאן.
 IMG_ALT = {
-    "hero-ring.jpg": "טבעת אירוסין מזהב עם יהלום מרכזי ויהלומים קטנים לאורך הטבעת",
     "collection.jpg": "מבחר טבעות יהלומים, צמיד ושרשרת זהב על משטח שיש שחור",   # לא בשימוש מגרסה 8 (מוצרים מעורבים)
     "necklace.jpg": "שרשרת יהלומים מזהב עם תליון טיפה על צוואר של אישה",
     "pendant.jpg": "תליון יהלום עגול על שרשרת זהב",
@@ -146,8 +145,8 @@ PAGES = {
         "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
         "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,
         "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
-        "rings": RINGS, "prod_imgs": ["hero-ring.jpg"], "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
-        "gallery_title": "מהקטלוג שלנו", "products": True, "shapes": True, "moment": True, "shots": True,   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
+        "rings": RINGS, "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
+        "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": True,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "audience": "engagement",
@@ -155,9 +154,9 @@ PAGES = {
         "h1": "טבעת אירוסין לפי התקציב שלכם, במחירי יצרן, בבורסת היהלומים.",
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
-        "what": "טבעת אירוסין בתקציב שלי", "imgs": ["hero-ring.jpg"], "hero_alt": "טבעת אירוסין",
+        "what": "טבעת אירוסין בתקציב שלי", "imgs": ["ring-oval-yellow.jpg"], "hero_alt": IMG_ALT["ring-oval-yellow.jpg"],   # גרסה 12.3: תמונה של מלי במקום hero-ring.jpg
         "lab_card": "top", "shots": True,   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
-        "gallery_title": "מהקטלוג", "products": True, "shapes": True, "budget": True,
+        "gallery_title": "מהקטלוג", "products": False, "shapes": True, "budget": True,   # גרסה 12.3: בלי בלוק הדגמים
     },
     "sinai_wedding.html": {
         "slug": "wedding", "audience": "wedding",
@@ -192,7 +191,7 @@ PAGES = {
 THANKS = {
     "engagement": {"file": "sinai_thanks_engagement.html", "repo": "thanks-engagement.html",
                    "kicker": "טבעות אירוסין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות אירוסין",
-                   "offer": "שמור לכם: סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "img": "hero-ring.jpg"},
+                   "offer": "שמור לכם: סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "img": "ring-round.jpg"},
     "wedding": {"file": "sinai_thanks_wedding.html", "repo": "thanks-wedding.html",
                 "kicker": "טבעות נישואין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות נישואין",
                 "offer": "שומרים לכם את הפרטים ואת הדגמים שביקשתם.", "img": ""},
@@ -242,6 +241,7 @@ window.dataLayer=window.dataLayer||[];
 }}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:300}}
+html{{font-variant-numeric:lining-nums}}  /* גרסה 12.3 (25.12, ראשי): ספרות רגילות בכל האתר (Bona Nova מציג ספרות בסגנון ישן) */
 body{{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 b,strong{{font-weight:500}}
 .gut{{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
@@ -824,6 +824,7 @@ PRIVACY = """<!doctype html>
 <title>מדיניות פרטיות | {biz}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Assistant:wght@300;400;600&display=swap">
 <style>
+html{{font-variant-numeric:lining-nums}}
 body{{margin:0;background:#f4eee4;color:#17140f;font-family:"Assistant","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;padding:16px}}
 main{{max-width:560px;margin:0 auto}} h1{{font-family:"Bona Nova","Frank Ruhl Libre",serif;font-weight:400;font-size:28px;margin:8px 0 4px}} h2{{font-family:"Bona Nova","Frank Ruhl Libre",serif;font-weight:400;font-size:19px;margin:18px 0 4px}} p{{margin:6px 0}} ul{{margin:6px 0;padding-inline-start:20px}}
 .badge{{display:inline-block;font-size:12px;border:1px solid #6a5430;color:#6a5430;border-radius:999px;padding:2px 10px;margin-bottom:10px}}
