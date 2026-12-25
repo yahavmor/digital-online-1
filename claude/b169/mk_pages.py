@@ -89,6 +89,41 @@ RINGS = [("ring-emerald.jpg", "אמרלד"), ("ring-round.jpg", "עגול"), ("r
          ("ring-oval-yellow.jpg", "אובל בזהב צהוב"), ("ring-radiant-yellow.jpg", "רדיאנט בזהב צהוב"), ("ring-round-thin-yellow.jpg", "עגול עדין בזהב צהוב")]
 LAB_TEXT = "טבעת להצעה - יהלום מעבדה חצי קראט, זהב 14 קראט, החל מ-1,000 ₪"   # גרסה 12 (25.12): מילה במילה כמו שמלי כתבה; המחיר כטקסט בדף, לא בתמונה
 IMG_TALL = {"couple-hands-cactus.jpg"}   # תמונות לאורך - נחתכות 4:5 במקום 16:10
+# גרסה 13 (25.12, ראשי): תמונות המתנה ולעצמך ממלי (תיקיית Drive gift-*), WebP ברוחב 1200 ואיכות 75. כיתוב לפי הצורה בלבד, טקסט חלופי לפי מה שרואים.
+CATALOG = {
+    "gift-03-tennis-oval.webp": ("צמיד טניס", "צמיד טניס עם אבנים אובליות על פרק יד"),
+    "gift-11-pendant-green.webp": ("תליון טיפה", "תליון טיפה עם אבן ירוקה ומסגרת אבנים קטנות על שרשרת דקה"),
+    "gift-13-earrings-sapphire.webp": ("עגילי פרח", "עגיל פרח עם אבן כחולה במרכז ואבנים קטנות מסביב, על אוזן"),
+    "gift-09-earrings-princess.webp": ("עגילים צמודים", "עגיל צמוד עם אבן מרובעת על אוזן"),
+    "gift-12-pendant-circle.webp": ("תליון עיגול", "תליון עיגול משובץ אבנים קטנות על צוואר"),
+    "gift-04-bracelet-marquise.webp": ("צמיד מרקיזה", "צמיד דק עם אבן מרקיזה אחת על פרק יד"),
+    "gift-01-bracelet-letters.webp": ("צמיד אותיות - בהתאמה אישית", "צמיד שרשרת כפול עם שלוש אותיות משובצות על פרק יד"),
+    "birth-mom-02-pendant-mom.webp": ("תליון אמא - מתנה ליולדת", "תליון עם האותיות MOM משובצות אבנים קטנות, על שרשרת דקה"),
+    "gift-10-ring-heart-red.webp": ("טבעת לב", "טבעת עם אבן לב אדומה ומסגרת אבנים קטנות על אצבע"),
+    "gift-06-ring-emerald-heart.webp": ("טבעת שתי אבנים - מלבן ולב", "טבעת פתוחה עם שתי אבנים, מלבנית ולב, על אצבע"),
+    "gift-05-ring-eternity-pear.webp": ("טבעת איטרניטי - טיפות", "טבעת עם שורת אבנים בצורת טיפה על אצבע"),
+    "gift-08-ring-sapphire-pear.webp": ("טבעת טיפה", "טבעת עם אבן טיפה כחולה ומסגרת אבנים קטנות על אצבע"),
+    "gift-02-bracelets-set.webp": ("סט צמידים", "כמה צמידים דקים, בכל אחד אבן בצורה אחרת, על פרק יד"),
+    "gift-07-bracelet-yellow-gold.webp": ("צמיד משובץ", "צמיד קשיח משובץ אבנים עגולות ומלבניות על פרק יד"),
+}
+IMG_ALT.update({k: v[1] for k, v in CATALOG.items()})
+GIFT_IMGS = ["gift-03-tennis-oval.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
+             "gift-04-bracelet-marquise.webp", "gift-01-bracelet-letters.webp", "birth-mom-02-pendant-mom.webp", "gift-10-ring-heart-red.webp"]   # [0] = המסך הראשון
+SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
+             "gift-07-bracelet-yellow-gold.webp", "gift-09-earrings-princess.webp", "gift-13-earrings-sapphire.webp", "gift-12-pendant-circle.webp"]
+IMG_NOTE = "התמונות להמחשה."   # גרסה 13: שורה קטנה מתחת לכל גלריה
+# גרסה 13: רוחב וגובה לכל תמונה (מהקבצים עצמם) - למניעת קפיצות בטעינה
+IMG_SIZE = {
+    "ring-emerald.jpg": (1100, 820), "ring-round.jpg": (1100, 949), "ring-oval-marquise.jpg": (1100, 908), "ring-oval-yellow.jpg": (1100, 908),
+    "ring-radiant-yellow.jpg": (1100, 825), "ring-round-thin-yellow.jpg": (1100, 935), "couple-hands.jpg": (1100, 733), "couple-hands-cactus.jpg": (600, 900),
+    "couple-proposal.jpg": (675, 900), "couple-ring-face.jpg": (675, 900), "necklace.jpg": (1024, 1024), "bracelet.jpg": (1024, 1024), "earrings.jpg": (1024, 1024), "pendant.jpg": (1024, 1024),
+    "gift-03-tennis-oval.webp": (1200, 1200), "gift-11-pendant-green.webp": (1200, 930), "gift-13-earrings-sapphire.webp": (1200, 1200), "gift-09-earrings-princess.webp": (1200, 944),
+    "gift-12-pendant-circle.webp": (1200, 930), "gift-04-bracelet-marquise.webp": (1200, 884), "gift-01-bracelet-letters.webp": (1200, 1600), "birth-mom-02-pendant-mom.webp": (1200, 1125),
+    "gift-10-ring-heart-red.webp": (1200, 976), "gift-06-ring-emerald-heart.webp": (1200, 976), "gift-05-ring-eternity-pear.webp": (1200, 796), "gift-08-ring-sapphire-pear.webp": (1200, 976),
+    "gift-02-bracelets-set.webp": (1200, 892), "gift-07-bracelet-yellow-gold.webp": (1200, 1600),
+}
+def img_wh(f, default=(1024, 1024)):
+    return 'width="%d" height="%d"' % IMG_SIZE.get(f, default)
 
 # גרסה 7: אייקוני קו דק לרצועת האמון ולצורות היהלום (inline SVG, בלי קבצים)
 _SVG = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">%s</svg>'
@@ -127,7 +162,7 @@ def social_html(show_shots=False):
 
 
 SHAPES_HTML = ('    <div class="shapes" role="group" aria-label="בחירה לפי צורת היהלום">\n      <p>לפי צורת היהלום - בוחרים, ונדבר על זה בשיחה:</p>\n      <div class="row">\n'
-               + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false"><img src="%sshape-%s.jpg" alt="" width="220" height="220" loading="lazy"><span>%s</span></button>' % (k, IMG, k, n) for k, n in DIAMOND_SHAPES)
+               + "\n".join('        <button type="button" class="shape" data-shape="%s" aria-pressed="false"><img src="%sshape-%s.jpg" alt="%s" width="220" height="220" loading="lazy"><span>%s</span></button>' % (k, IMG, k, n, n) for k, n in DIAMOND_SHAPES)
                + '\n      </div>\n      <p class="lab">יהלום טבעי או יהלום מעבדה - לבחירתכם.</p>\n    </div>')
 
 LAB_CARD = ('    <div class="labcard" id="labring">\n      <div class="pics">\n'
@@ -143,7 +178,7 @@ PAGES = {
         "title": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
         "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
-        "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,
+        "offer": "ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,   # גרסה 13: בלי "סקיצה אישית..." (כבר בנקודה 3)
         "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
         "rings": RINGS, "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
         "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": True,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
@@ -153,7 +188,7 @@ PAGES = {
         "title": "טבעת אירוסין לפי תקציב, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין לפי תקציב · בורסת היהלומים",
         "h1": "טבעת אירוסין לפי התקציב שלכם, במחירי יצרן, בבורסת היהלומים.",
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
-        "offer": "התאמה אישית והצעת מחיר: 2-3 כיוונים בתקציב שלכם, לפני שמגיעים.", "has_offer": True,
+        "offer": "ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,   # גרסה 13: במקום "התאמה אישית והצעת מחיר..." (כפול לנקודה 1)
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["ring-oval-yellow.jpg"], "hero_alt": IMG_ALT["ring-oval-yellow.jpg"],   # גרסה 12.3: תמונה של מלי במקום hero-ring.jpg
         "lab_card": "top", "shots": True,   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
         "gallery_title": "מהקטלוג", "products": False, "shapes": True, "budget": True,   # גרסה 12.3: בלי בלוק הדגמים
@@ -173,34 +208,34 @@ PAGES = {
         "title": "תכשיט יהלום לעצמך, בבורסת היהלומים | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
-        "offer": "שומרים לך את הפרטים ועוזרים לבחור. כל הפרטים בשיחה קצרה." if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
-        "what": "תכשיט לעצמי", "imgs": ["necklace.jpg", "bracelet.jpg", "earrings.jpg", "pendant.jpg"], "hero_alt": "שרשרת יהלומים על צוואר של אישה",
-        "gallery_title": "הדגמים", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
+        "offer": "" if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,   # גרסה 13: בלי השורה "שומרים לך את הפרטים..."
+        "what": "תכשיט לעצמי", "imgs": SELF_IMGS, "hero_alt": CATALOG[SELF_IMGS[0]][1], "catalog": True,   # גרסה 13: התמונות של מלי, גלריה עם כיתוב
+        "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
     },
     "sinai_gift.html": {
         "slug": "gift", "audience": "gift",
         "title": "מתנה לאישה מבורסת היהלומים - תכשיט בעיצוב אישי | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
-        "offer": "שומרים לך את הפרטים ועוזרים לבחור. כל הפרטים בשיחה קצרה." if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,
-        "what": "מתנה לאישה", "imgs": ["bracelet.jpg", "necklace.jpg", "pendant.jpg", "earrings.jpg"], "hero_alt": "צמיד יהלומים על פרק יד",
-        "gallery_title": "הדגמים", "products": False,   # גרסה 12.2 (25.12, ראשי): כמו בתכשיט לעצמך
+        "offer": "" if PUBLIC else "ההצעה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "has_offer": False,   # גרסה 13: בלי השורה "שומרים לך את הפרטים..."
+        "what": "מתנה לאישה", "imgs": GIFT_IMGS, "hero_alt": CATALOG[GIFT_IMGS[0]][1], "catalog": True,   # גרסה 13: התמונות של מלי, גלריה עם כיתוב
+        "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): כמו בתכשיט לעצמך
     },
 }
 
 THANKS = {
     "engagement": {"file": "sinai_thanks_engagement.html", "repo": "thanks-engagement.html",
                    "kicker": "טבעות אירוסין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות אירוסין",
-                   "offer": "שמור לכם: סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "img": "ring-round.jpg"},
+                   "offer": "סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "img": "ring-round.jpg"},   # גרסה 13: בלי "שמור לכם:" (כבר בכותרת)
     "wedding": {"file": "sinai_thanks_wedding.html", "repo": "thanks-wedding.html",
                 "kicker": "טבעות נישואין · בורסת היהלומים", "you": "אליכם", "plural": True, "what": "טבעות נישואין",
                 "offer": "שומרים לכם את הפרטים ואת הדגמים שביקשתם.", "img": ""},
     "selfgift": {"file": "sinai_thanks_selfgift.html", "repo": "thanks-self-gift.html",
                  "kicker": "תכשיטים לנשים · בורסת היהלומים", "you": "אלייך", "plural": False, "what": "תכשיט לעצמי",
-                 "offer": "שומרים לך את הפרטים ואת הדגמים שביקשת." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ואת הדגמים שביקשת.", "img": "necklace.jpg"},
+                 "offer": "" if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "img": "gift-06-ring-emerald-heart.webp"},   # גרסה 13: בלי הבלוק "שמור לך" (אין בקשת דגמים בטופס)
     "gift": {"file": "sinai_thanks_gift.html", "repo": "thanks-gift.html",
              "kicker": "מתנה לאישה · בורסת היהלומים", "you": "אליך", "plural": False, "what": "מתנה לאישה",
-             "offer": "שומרים לך את הפרטים ועוזרים לבחור." if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור. עד אז: שומרים לך את הפרטים ועוזרים לבחור.", "img": "bracelet.jpg"},
+             "offer": "" if PUBLIC else "ההטבה לדף הזה (אם תהיה) - נוסח ממלי, מקום שמור.", "img": "gift-03-tennis-oval.webp"},   # גרסה 13: בלי הבלוק "שמור לך"
 }
 THANKS_BY_AUDIENCE = {k: v["repo"] for k, v in THANKS.items()}
 
@@ -211,7 +246,9 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/png" sizes="64x64" href="{img}favicon.png">
+<link rel="apple-touch-icon" href="{img}apple-touch-icon.png">
+{og_tags}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Assistant:wght@300;400;500;600&display=swap">
 <!-- תגי המדידה: המזהים ב-mk_pages.py (META_PIXEL_ID, GOOGLE_TAG_ID); ריקים = לא נטען כלום. -->
@@ -317,6 +354,7 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .grid.rings{{grid-template-columns:repeat(2,1fr);margin-bottom:22px}} .grid.rings figure{{background:var(--paper);display:grid;grid-template-rows:auto auto}}
 .grid.rings figcaption{{display:block;font:400 14px/1.3 var(--body);color:var(--ink);text-align:center;padding:8px 6px}}   /* גרסה 10: כיתוב רק לפי מה שרואים */
 .grid figure.tall{{grid-column:1/-1;justify-self:center;width:min(100%,520px)}} .grid figure.tall img{{aspect-ratio:4/5}}
+.imgnote{{margin:-12px 0 22px;font-size:13px;color:var(--muted)}}   /* גרסה 13: "התמונות להמחשה." מתחת לכל גלריה */
 .labcard{{background:var(--paper);border:1px solid rgba(184,149,90,.5);border-radius:8px;padding:14px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(23,20,15,.1)}}
 .labcard .pics{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} .labcard .pics img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}}
 .labcard .labtxt{{margin:12px 0 4px;font-family:var(--display);font-size:21px;line-height:1.3;color:var(--black)}} .labcard a{{color:var(--gold-text);font-size:15px}}
@@ -339,7 +377,7 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .cta2 p{{font-family:var(--display);font-size:24px;margin:0 0 14px}}
 .cta2 .btn{{max-width:360px;margin:0 auto}}
 /* תחתית */
-footer{{background:var(--black);color:#bdb2a0;padding-block:30px 26px;font-size:14px}}
+footer{{background:var(--black);color:#bdb2a0;padding-block:30px calc(96px + env(safe-area-inset-bottom,0px));font-size:14px}}   /* גרסה 13: מקום לכפתורים הצפים מתחת לשורת הזכויות במובייל */
 footer .wrap{{display:grid;gap:8px;text-align:center}}
 footer img{{height:44px;width:auto;margin:0 auto 6px;display:block;mix-blend-mode:lighten}}
 footer a{{color:var(--gold);text-decoration:none}} footer a:hover{{text-decoration:underline}}
@@ -351,6 +389,7 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 .fab .wa{{background:#167346;color:#fff;padding:14px 20px 14px 16px;font-size:16px;font-weight:600;box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45);animation:wapulse 2.6s ease-out 1.2s infinite}} .fab .wa svg{{width:24px;height:24px}}
 @keyframes wapulse{{0%{{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45)}}60%{{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 14px rgba(22,115,70,0)}}100%{{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,0)}}}}
 .fab .ph{{background:var(--black);color:var(--gold);width:48px;height:48px;justify-content:center;border:1px solid rgba(184,149,90,.5)}} .fab .ph svg{{width:20px;height:20px}}
+.fab .wa{{width:48px;height:48px;padding:0;justify-content:center}} .fab .wa span{{display:none}} .fab .wa svg{{width:24px;height:24px}}   /* גרסה 13: במובייל וואטסאפ עגול עם אייקון בלבד, כמו הטלפון */
 .sheet{{position:fixed;inset:0;z-index:8;display:none;background:rgba(14,12,10,.6);align-items:flex-end;justify-content:center}}
 .sheet.on{{display:flex}}
 .sheet .box{{width:100%;max-width:520px;background:var(--paper);border-radius:10px 10px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));color:var(--ink)}}
@@ -390,6 +429,7 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 .visit a{{color:var(--gold-text)}} .visit .meta{{font-size:14px;color:var(--muted)}}
 @media (min-width:860px){{
   body{{padding-bottom:0}} .bar{{display:none}}
+  footer{{padding-bottom:70px}} .fab .wa{{width:auto;height:auto;padding:14px 20px 14px 16px}} .fab .wa span{{display:inline}} .fab .wa svg{{width:22px;height:22px}}
   .specs{{grid-template-columns:repeat(4,1fr)}} .budget .grid3,.social .grid3{{grid-template-columns:repeat(3,1fr)}} .social .shots{{grid-template-columns:repeat(4,1fr);align-items:start}}
   .hdr img{{height:76px}} .hdr a,.hdr button{{font-size:15px}}
   /* מסך ראשון במחשב: מימין הטקסט ומיד הטופס, משמאל התמונה לגובה שניהם */
@@ -414,7 +454,7 @@ footer .rights{{font-size:12px;color:#a3977f;margin-top:10px}}
 HEADER = """<aside class="draft" aria-label="הערת טיוטה">טיוטה לבדיקה (ב169, גרסה 7) · לא מקושרת · הטופס לא שולח · תמונות זמנית מהאתר שלה · מספרים, כתובת והבטחות: {approve}</aside>
 <header class="hdr gut">
   <div class="wrap">
-    <a href="#top" aria-label="{biz}"><img src="{img}logo.jpg" alt="{biz}"></a>
+    <a href="#top" aria-label="{biz}"><img src="{img}logo.jpg" alt="{biz}" width="640" height="354"></a>
     <div class="acts">
       <button type="button" class="call" id="callTop" data-act="call_click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>חיוג</button>
       <a class="book" href="#leadForm" id="bookTop" data-act="book_click">קבעו פגישה</a>
@@ -464,7 +504,7 @@ BODY = """<body id="top">
 <!-- פס תיאום פגישה (כחול-לילה) -->
 <section class="band gut">
   <div class="wrap">
-    <p>לתיאום פגישה אישית בבורסת היהלומים, {by_appt} <span class="badge">{approve}</span></p>
+    <p>פגישה אישית בבורסת היהלומים, בתיאום מראש <span class="badge">{approve}</span></p>
     <a class="btn" href="#leadForm" id="bookBand" data-act="book_click">קבעו פגישה</a>
   </div>
 </section>
@@ -496,7 +536,6 @@ BODY = """<body id="top">
     <h2 class="sec">איך מגיעים</h2>
     <div class="box">
       <p class="addr">{address}</p>
-      <p class="appt">{by_appt}</p>
       {hours_line}{parking_line}
       <p><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></p>
     </div>
@@ -513,15 +552,15 @@ BODY = """<body id="top">
 
 <footer class="gut">
   <div class="wrap">
-    <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
-    <div>{address}<br>{by_appt} <span class="badge">{approve}</span><br><span style="font-size:13px">{address_note}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div><img src="{img}logo.jpg" alt="{biz}" width="640" height="354"><div>{biz}</div></div>
+    <div>{address}<br><span style="font-size:13px">{address_note}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
     <div>{hours_footer}<a href="privacy.html" id="privacyLink">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
 
 <nav class="fab" aria-label="יצירת קשר מהירה">
-  <a href="#" class="wa" id="waFab" data-act="wa_click"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>דברו איתנו</a>
+  <a href="#" class="wa" id="waFab" data-act="wa_click" aria-label="דברו איתנו"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg><span>דברו איתנו</span></a>
   <a href="#" class="ph" id="callFab" data-act="call_click" aria-label="חיוג"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
@@ -537,7 +576,7 @@ THANKS_BODY = """<body id="top">
     <p class="kicker">{kicker}</p>
     <div class="okmark" aria-hidden="true">✓</div>
     <h1>קיבלנו, תודה!</h1>
-    <p class="lead">הפנייה {your} התקבלה. <b>נחזור {you} תוך דקות.</b></p>
+    <p class="lead">הפנייה {your} התקבלה. <b>נחזור {you} בהקדם.</b></p>
     <p class="small">{hours_thanks}</p>
   </div>
 </section>
@@ -551,11 +590,7 @@ THANKS_BODY = """<body id="top">
         <li>מגיעים, רואים, ומחליטים בנחת. {nocommit}</li>
       </ol>
     </div>
-    <div class="card">
-      <h2>שמור {yl} <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">{approve}</span></h2>
-      <p style="margin:0">{offer}</p>
-    </div>
-    <div class="card links">
+{offer_card}    <div class="card links">
       <h2 style="margin:0">בינתיים, להתרשם</h2>
       <a href="{site_url}" target="_blank" rel="noopener" data-act="site_click">האתר של {biz} ›</a>
 {ig_link}
@@ -566,14 +601,14 @@ THANKS_BODY = """<body id="top">
 </main>
 <footer class="gut" style="margin-top:30px">
   <div class="wrap">
-    <div><img src="{img}logo.jpg" alt=""><div>{biz}</div></div>
-    <div>{address}<br>{by_appt} <span class="badge">{approve}</span><br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div><img src="{img}logo.jpg" alt="{biz}" width="640" height="354"><div>{biz}</div></div>
+    <div>{address}<br><a href="{nav_url}" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
     <div>{hours_footer}<a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 {biz}. כל הזכויות שמורות.</div>
   </div>
 </footer>
 <nav class="fab" aria-label="יצירת קשר מהירה">
-  <a href="#" class="wa" id="waFab" data-act="wa_click"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>דברו איתנו</a>
+  <a href="#" class="wa" id="waFab" data-act="wa_click" aria-label="דברו איתנו"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg><span>דברו איתנו</span></a>
   <a href="#" class="ph" id="callFab" data-act="call_click" aria-label="חיוג"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
@@ -714,6 +749,7 @@ def publicize(out):
     out = re.sub(r' ?<span class="badge"[^>]*>\s*</span>', '', out)
     out = re.sub(r'<br><span style="font-size:13px"></span>', '', out)
     out = re.sub(r'\s*<p class="lead"></p>', '', out)
+    out = re.sub(r'\s*<p class="offer">\s*</p>', '', out)   # גרסה 13: דפים בלי שורת הצעה
     return out
 
 
@@ -724,11 +760,21 @@ def common(slug, audience, what):
                 hours_line=('<p class="meta">שעות פתיחה: %s</p>\n      ' % html.escape(HOURS)) if HOURS else "",
                 parking_line=('<p class="meta">חניה: %s</p>\n      ' % html.escape(PARKING)) if PARKING else "",
                 hours_footer=('שעות פתיחה: %s<br>' % html.escape(HOURS)) if HOURS else "",
-                hours_thanks=('בשעות הפעילות (%s). אחרי השעות - בבוקר שאחרי.' % html.escape(HOURS)) if HOURS else 'בשעות הפעילות. אחרי השעות - בבוקר שאחרי.',
+                hours_thanks=('בשעות הפעילות (%s). אחרי השעות - ביום העבודה הבא.' % html.escape(HOURS)) if HOURS else 'בשעות הפעילות. אחרי השעות - ביום העבודה הבא.',
                 promise_note=html.escape(NO_COMMIT if PUBLIC else APPROVE + ": הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. " + NO_COMMIT), nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
                 phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
                 hook=TRACK_HOOK, slug=slug, audience=audience, ads_json=json.dumps(ADS_LABELS),
                 wa_msg=WA_MSG.format(what=what).replace("'", "\\'"))
+
+
+LIVE_BASE = "https://go.sinai-jewelry.com/"   # גרסה 13: תגיות שיתוף (וואטסאפ/פייסבוק) לכל דף, מהטקסט שכבר בדף
+def og_tags(p):
+    url = LIVE_BASE + p["slug"] + ".html"
+    desc = p["h1"] + " " + p["power"][1] + "."
+    return ("<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"%s\">\n<meta property=\"og:locale\" content=\"he_IL\">\n"
+            "<meta property=\"og:url\" content=\"%s\">\n<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n<meta name=\"description\" content=\"%s\">\n"
+            "<meta property=\"og:image\" content=\"%simg/og-%s.jpg\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"%s\">\n"
+            "<meta name=\"twitter:card\" content=\"summary_large_image\">\n") % (html.escape(BIZ), url, html.escape(p["title"]), html.escape(desc), html.escape(desc), LIVE_BASE, p["slug"], html.escape(p["hero_alt"]))
 
 
 def build(name, p):
@@ -737,16 +783,17 @@ def build(name, p):
     # גרסה 8: בכל דף רק תמונות של המוצר של הדף. imgs[0] = המסך הראשון, השאר = גלריה; בלי תמונה - מקום שמור (בלי מוצר אחר)
     imgs = p["imgs"]
     if imgs:
-        hero_html = '<div class="photo"><img src="%s%s" alt="%s" width="1024" height="1024"></div>' % (IMG, imgs[0], html.escape(p["hero_alt"]))
+        hero_html = '<div class="photo"><img src="%s%s" alt="%s" %s></div>' % (IMG, imgs[0], html.escape(p["hero_alt"]), img_wh(imgs[0]))   # גרסה 13: רוחב וגובה אמיתיים, בלי טעינה עצלה
     else:
         hero_html = '<div class="photo ph" role="img" aria-label="%s - התמונות יתווספו בקרוב">%s</div>' % (html.escape(p["hero_alt"]), RINGS_SVG)
     g = imgs[1:]
-    if p.get("rings"):   # גרסה 10: גלריית הטבעות עם כיתוב גלוי (צורה וצבע בלבד)
-        gallery_html = ('    <div class="grid rings">\n' + "\n".join('      <figure><img src="%s%s" alt="%s" loading="lazy" width="1100" height="900"><figcaption>%s</figcaption></figure>'
-                        % (IMG, f, html.escape(IMG_ALT.get(f, "")), html.escape(c)) for f, c in p["rings"]) + '\n    </div>')
+    captioned = p.get("rings") or (p.get("catalog") and [(f, CATALOG[f][0]) for f in g])   # גרסה 13: גם המתנה ולעצמך - גלריה עם כיתוב לפי הצורה
+    if captioned:   # גרסה 10: גלריית הטבעות עם כיתוב גלוי (צורה וצבע בלבד)
+        gallery_html = ('    <div class="grid rings">\n' + "\n".join('      <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>'
+                        % (IMG, f, html.escape(IMG_ALT.get(f, "")), img_wh(f, (1100, 900)), html.escape(c)) for f, c in captioned) + '\n    </div>\n    <p class="imgnote">%s</p>' % html.escape(IMG_NOTE))
     else:
-        gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" width="1024" height="1024"></figure>'
-                        % (' class="tall"' if f in IMG_TALL else (' class="big"' if i == 0 else ""), IMG, f, html.escape(IMG_ALT.get(f, ""))) for i, f in enumerate(g)) + '\n    </div>') if g else ""
+        gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" %s></figure>'
+                        % (' class="tall"' if f in IMG_TALL else (' class="big"' if i == 0 else ""), IMG, f, html.escape(IMG_ALT.get(f, "")), img_wh(f)) for i, f in enumerate(g)) + '\n    </div>\n    <p class="imgnote">%s</p>' % html.escape(IMG_NOTE)) if g else ""
     if p.get("moment"):   # גרסה 11: שתי תמונות הזוגות בשורה עם הכותרת, אחרי הגלריה
         gallery_html += '\n    <div class="moment">\n      <h2 class="sec">%s</h2>\n      <div class="grid">\n' % html.escape(MOMENT[0]) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" width="675" height="900"></figure>' % (IMG, f, html.escape(IMG_ALT[f])) for f in MOMENT[1]) + '\n      </div>\n    </div>'
     pimgs = p.get("prod_imgs", imgs)   # גרסה 10: תמונות בלוק הדגמים בנפרד מהגלריה (אירוסין: כמו בגרסה 9; נישואין: אייקונים)
@@ -791,7 +838,7 @@ def build(name, p):
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
         hero_html=hero_html, social_html=social_html(show_shots=bool(p.get("shots"))), budget_html=budget_html, lab_top=lab_top,
-        script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]),
+        script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]), og_tags=og_tags(p),
         **common(p["slug"], p["audience"], p["what"]))
     out = publicize(out)
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
@@ -806,8 +853,10 @@ def build_thanks(aud, t):
     out = THANKS_TEMPLATE.format(
         title="קיבלנו את הפנייה | " + html.escape(BIZ), kicker=html.escape(t["kicker"]),
         your="שלכם" if pl else "שלך", yl="לכם" if pl else "לך", you=html.escape(t["you"]), offer=html.escape(t["offer"]),
-        site_url=html.escape(SITE_URL), ig_link=ig_link, script_tail=THANKS_TAIL,
-        thx_fig=('    <div class="grid" style="margin-top:16px"><figure class="big"><img src="%s%s" alt="%s"></figure></div>' % (IMG, t["img"], html.escape(IMG_ALT.get(t["img"], "")))) if t["img"] else "",
+        site_url=html.escape(SITE_URL), ig_link=ig_link, script_tail=THANKS_TAIL, og_tags="",
+        offer_card=('    <div class="card">\n      <h2>שמור %s <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s</span></h2>\n      <p style="margin:0">%s</p>\n    </div>\n'
+                    % ("לכם" if pl else "לך", html.escape(APPROVE), html.escape(t["offer"]))) if t["offer"] else "",   # גרסה 13: בלי הבלוק כשאין הצעה (מתנה, לעצמך)
+        thx_fig=('    <div class="grid" style="margin-top:16px"><figure class="big"><img src="%s%s" alt="%s" %s></figure></div>' % (IMG, t["img"], html.escape(IMG_ALT.get(t["img"], "")), img_wh(t["img"]))) if t["img"] else "",
         **common(t["repo"].replace(".html", ""), aud, t["what"]))
     out = publicize(out)
     with open(os.path.join(HERE, t["file"]), "w", encoding="utf-8") as fh:
@@ -822,6 +871,8 @@ PRIVACY = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>מדיניות פרטיות | {biz}</title>
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Assistant:wght@300;400;600&display=swap">
 <style>
 html{{font-variant-numeric:lining-nums}}
@@ -842,7 +893,7 @@ a{{color:#6a5430}}
 <h2>כמה זמן נשמרים</h2>
 <p>כל עוד אנחנו בקשר איתכם, או עד שתבקשו למחוק אותם.</p>
 <h2>הזכויות שלכם</h2>
-<p>אפשר לבקש בכל עת לעיין בפרטים שנשמרו עליכם, לתקן אותם או למחוק אותם, ולבקש שלא נחזור אליכם - בפנייה אלינו בוואטסאפ או בטלפון (המספרים בראש הדף){privacy_mail}.</p>
+<p>אפשר לבקש בכל עת לעיין בפרטים שנשמרו עליכם, לתקן אותם או למחוק אותם, ולבקש שלא נחזור אליכם - בפנייה אלינו בוואטסאפ או בטלפון 054-220-3069{privacy_mail}.</p>
 <h2>עוגיות, מדידה ופרסום מותאם (רימרקטינג)</h2>
 <p>הדפים משתמשים בקבצי עוגיות ובכלי מדידה של גוגל (Google Ads / Google Analytics) ושל מטא (פיקסל של פייסבוק ואינסטגרם). הכלים האלה אוספים נתוני גלישה כלליים - אילו דפים נצפו, מאיזה מכשיר ודפדפן, ואילו פעולות נעשו (למשל שליחת טופס או לחיצה על כפתור), בלי השם והטלפון שמסרתם בטופס.</p>
 <p>המידע משמש אותנו לשני דברים: למדוד איזו פרסומת הביאה אתכם לדף, ולהציג למי שביקר בדפים שלנו פרסומות שלנו בגוגל, בפייסבוק ובאינסטגרם (פרסום מותאם, "רימרקטינג"). גוגל ומטא עשויות לשייך את נתוני הגלישה לחשבון שלכם אצלן, לפי המדיניות שלהן.</p>
@@ -877,7 +928,7 @@ ACCESSIBILITY = PRIVACY.split("<body><main>")[0].replace("מדיניות פרט�
 <p>הדפים חדשים ונבדקים. אם נתקלתם בבעיה או בקושי לגלוש - נשמח לדעת ולתקן.</p>
 <h2>איש קשר לנגישות{a11y_badge}</h2>
 <p>{a11y_contact}</p>
-<p>פנייה בנושא נגישות תיענה בתוך 48 שעות עבודה. אפשר לפנות גם בוואטסאפ ובטלפון המופיעים בראש הדף.</p>
+<p>פנייה בנושא נגישות תיענה בתוך 48 שעות עבודה. אפשר לפנות גם בוואטסאפ ובטלפון 054-220-3069.</p>
 <h2>הסדרי נגישות בחנות</h2>
 <p>{a11y_store}</p>
 <p style="margin-top:18px;font-size:13px;color:#6f665b">ההצהרה עודכנה: דצמבר 2026 · <a href="javascript:history.back()">חזרה לדף</a></p>
@@ -890,7 +941,7 @@ def build_accessibility():
     out = ACCESSIBILITY.format(biz=html.escape(BIZ), address=html.escape(ADDRESS), by_appt=html.escape(BY_APPOINTMENT),
                                a11y_badge="" if PUBLIC else ' <span style="display:inline-block;font-size:12px;border:1px solid #b8955a;color:#6a5430;border-radius:999px;padding:1px 9px;vertical-align:middle">פרטים ממלי - מקום שמור</span>',
                                a11y_contact='הטלפון של החנות: <a href="tel:0542203069">054-220-3069</a> (%s).' % html.escape(HOURS) if PUBLIC else 'שם: [שם רכז/ת הנגישות]<br>טלפון: [טלפון]<br>דוא"ל: [כתובת מייל]',
-                               a11y_store="פרטי הסדרי הנגישות בחנות יתעדכנו בקרוב." if PUBLIC else "[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]")
+                               a11y_store="לפרטים על הנגישות בבניין ובחנות - אפשר לפנות אלינו בטלפון לפני ההגעה." if PUBLIC else "[מקום שמור - פרטים ממלי: גישה לכיסא גלגלים, חניית נכים, מעלית, שירותים נגישים. אם החנות בבורסת היהלומים - הסדרי הנגישות של הבניין.]")
     with open(os.path.join(HERE, "accessibility.html"), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote accessibility.html", len(out), "bytes")

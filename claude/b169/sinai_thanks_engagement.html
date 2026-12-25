@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>קיבלנו את הפנייה | תכשיטי סיני</title>
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Assistant:wght@300;400;500;600&display=swap">
@@ -111,6 +113,7 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px}
 .grid.rings{grid-template-columns:repeat(2,1fr);margin-bottom:22px} .grid.rings figure{background:var(--paper);display:grid;grid-template-rows:auto auto}
 .grid.rings figcaption{display:block;font:400 14px/1.3 var(--body);color:var(--ink);text-align:center;padding:8px 6px}   /* גרסה 10: כיתוב רק לפי מה שרואים */
 .grid figure.tall{grid-column:1/-1;justify-self:center;width:min(100%,520px)} .grid figure.tall img{aspect-ratio:4/5}
+.imgnote{margin:-12px 0 22px;font-size:13px;color:var(--muted)}   /* גרסה 13: "התמונות להמחשה." מתחת לכל גלריה */
 .labcard{background:var(--paper);border:1px solid rgba(184,149,90,.5);border-radius:8px;padding:14px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(23,20,15,.1)}
 .labcard .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px} .labcard .pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}
 .labcard .labtxt{margin:12px 0 4px;font-family:var(--display);font-size:21px;line-height:1.3;color:var(--black)} .labcard a{color:var(--gold-text);font-size:15px}
@@ -133,7 +136,7 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px}
 .cta2 p{font-family:var(--display);font-size:24px;margin:0 0 14px}
 .cta2 .btn{max-width:360px;margin:0 auto}
 /* תחתית */
-footer{background:var(--black);color:#bdb2a0;padding-block:30px 26px;font-size:14px}
+footer{background:var(--black);color:#bdb2a0;padding-block:30px calc(96px + env(safe-area-inset-bottom,0px));font-size:14px}   /* גרסה 13: מקום לכפתורים הצפים מתחת לשורת הזכויות במובייל */
 footer .wrap{display:grid;gap:8px;text-align:center}
 footer img{height:44px;width:auto;margin:0 auto 6px;display:block;mix-blend-mode:lighten}
 footer a{color:var(--gold);text-decoration:none} footer a:hover{text-decoration:underline}
@@ -145,6 +148,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 .fab .wa{background:#167346;color:#fff;padding:14px 20px 14px 16px;font-size:16px;font-weight:600;box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45);animation:wapulse 2.6s ease-out 1.2s infinite} .fab .wa svg{width:24px;height:24px}
 @keyframes wapulse{0%{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,.45)}60%{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 14px rgba(22,115,70,0)}100%{box-shadow:0 10px 24px rgba(21,32,48,.28),0 0 0 0 rgba(22,115,70,0)}}
 .fab .ph{background:var(--black);color:var(--gold);width:48px;height:48px;justify-content:center;border:1px solid rgba(184,149,90,.5)} .fab .ph svg{width:20px;height:20px}
+.fab .wa{width:48px;height:48px;padding:0;justify-content:center} .fab .wa span{display:none} .fab .wa svg{width:24px;height:24px}   /* גרסה 13: במובייל וואטסאפ עגול עם אייקון בלבד, כמו הטלפון */
 .sheet{position:fixed;inset:0;z-index:8;display:none;background:rgba(14,12,10,.6);align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .sheet .box{width:100%;max-width:520px;background:var(--paper);border-radius:10px 10px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));color:var(--ink)}
@@ -184,6 +188,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 .visit a{color:var(--gold-text)} .visit .meta{font-size:14px;color:var(--muted)}
 @media (min-width:860px){
   body{padding-bottom:0} .bar{display:none}
+  footer{padding-bottom:70px} .fab .wa{width:auto;height:auto;padding:14px 20px 14px 16px} .fab .wa span{display:inline} .fab .wa svg{width:22px;height:22px}
   .specs{grid-template-columns:repeat(4,1fr)} .budget .grid3,.social .grid3{grid-template-columns:repeat(3,1fr)} .social .shots{grid-template-columns:repeat(4,1fr);align-items:start}
   .hdr img{height:76px} .hdr a,.hdr button{font-size:15px}
   /* מסך ראשון במחשב: מימין הטקסט ומיד הטופס, משמאל התמונה לגובה שניהם */
@@ -208,7 +213,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="hdr gut">
   <div class="wrap">
-    <a href="#top" aria-label="תכשיטי סיני"><img src="img/logo.jpg" alt="תכשיטי סיני"></a>
+    <a href="#top" aria-label="תכשיטי סיני"><img src="img/logo.jpg" alt="תכשיטי סיני" width="640" height="354"></a>
     <div class="acts">
       <button type="button" class="call" id="callTop" data-act="call_click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>חיוג</button>
       <a class="book" href="#leadForm" id="bookTop" data-act="book_click">קבעו פגישה</a>
@@ -222,8 +227,8 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     <p class="kicker">טבעות אירוסין · בורסת היהלומים</p>
     <div class="okmark" aria-hidden="true">✓</div>
     <h1>קיבלנו, תודה!</h1>
-    <p class="lead">הפנייה שלכם התקבלה. <b>נחזור אליכם תוך דקות.</b></p>
-    <p class="small">בשעות הפעילות (א&#x27;-ה&#x27; 10:00-21:00, בתיאום מראש). אחרי השעות - בבוקר שאחרי.</p>
+    <p class="lead">הפנייה שלכם התקבלה. <b>נחזור אליכם בהקדם.</b></p>
+    <p class="small">בשעות הפעילות (א&#x27;-ה&#x27; 10:00-21:00, בתיאום מראש). אחרי השעות - ביום העבודה הבא.</p>
   </div>
 </section>
 <section class="gut">
@@ -238,27 +243,27 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     </div>
     <div class="card">
       <h2>שמור לכם</h2>
-      <p style="margin:0">שמור לכם: סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.</p>
+      <p style="margin:0">סקיצה אישית ואישור מראש לפני הייצור. ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.</p>
     </div>
     <div class="card links">
       <h2 style="margin:0">בינתיים, להתרשם</h2>
       <a href="https://sinai-jewelry.com" target="_blank" rel="noopener" data-act="site_click">האתר של תכשיטי סיני ›</a>
       <a href="https://www.instagram.com/sinai_diamond_jeweller_/" target="_blank" rel="noopener" data-act="ig_click">האינסטגרם של תכשיטי סיני ›</a>
     </div>
-    <div class="grid" style="margin-top:16px"><figure class="big"><img src="img/ring-round.jpg" alt="טבעת אירוסין עם יהלום עגול על יד"></figure></div>
+    <div class="grid" style="margin-top:16px"><figure class="big"><img src="img/ring-round.jpg" alt="טבעת אירוסין עם יהלום עגול על יד" width="1100" height="949"></figure></div>
   </div>
 </section>
 </main>
 <footer class="gut" style="margin-top:30px">
   <div class="wrap">
-    <div><img src="img/logo.jpg" alt=""><div>תכשיטי סיני</div></div>
-    <div>בורסת היהלומים, תובל 23, בניין נועם, חדר 7-16, רמת גן<br>בתיאום פגישה מראש<br><a href="https://www.google.com/maps/search/?api=1&amp;query=תכשיטי+סיני+תובל+23+רמת+גן" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
+    <div><img src="img/logo.jpg" alt="תכשיטי סיני" width="640" height="354"><div>תכשיטי סיני</div></div>
+    <div>בורסת היהלומים, תובל 23, בניין נועם, חדר 7-16, רמת גן<br><a href="https://www.google.com/maps/search/?api=1&amp;query=תכשיטי+סיני+תובל+23+רמת+גן" target="_blank" rel="noopener" data-act="nav_click">ניווט לחנות ›</a></div>
     <div>שעות פתיחה: א&#x27;-ה&#x27; 10:00-21:00, בתיאום מראש<br><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
     <div class="rights" style="grid-column:1/-1">© 2026 תכשיטי סיני. כל הזכויות שמורות.</div>
   </div>
 </footer>
 <nav class="fab" aria-label="יצירת קשר מהירה">
-  <a href="#" class="wa" id="waFab" data-act="wa_click"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>דברו איתנו</a>
+  <a href="#" class="wa" id="waFab" data-act="wa_click" aria-label="דברו איתנו"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg><span>דברו איתנו</span></a>
   <a href="#" class="ph" id="callFab" data-act="call_click" aria-label="חיוג"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="box"><h3 id="sheetH">למי לפנות?</h3><div id="sheetOpts"></div><button class="x" type="button" id="sheetX">ביטול</button></div></div>
