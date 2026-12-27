@@ -20,6 +20,7 @@
   var qs = new URLSearchParams(location.search);
   var lid = (qs.get('lid') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 32); if (lid.length < 8) lid = '';
   var rep = (qs.get('r') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
+  var vParam = (qs.get('v') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16); /* ב172 (27.12): 'lead' = גרסת הלידים החדשים (טופס פייסבוק, מ91); ריק = נציגים */
   var sid = lid || ('anon_' + Math.random().toString(36).slice(2, 12));
   var score = 0, pct = {}, t0 = Date.now(), maxScroll = 0, marks = {};
 
@@ -27,7 +28,7 @@
   function post(url, body) { try { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {}); } catch (e) { return Promise.resolve(); } }
   function track(ev, extra) {
     var b = { metric: 's172', ev: 's172_' + ev, variant: PAGE, sid: sid, sec_on_page: Math.round((Date.now() - t0) / 1000), max_scroll_pct: maxScroll,
-      qs: lid ? 'lid' : '', dev: innerWidth < 700 ? 'm' : 'd', x: JSON.stringify(Object.assign({ score: score, rep: rep }, extra || {})) };
+      qs: lid ? 'lid' : '', dev: innerWidth < 700 ? 'm' : 'd', x: JSON.stringify(Object.assign({ score: score, rep: rep, v: vParam }, extra || {})) };
     if (extra && extra.video != null) b.video = String(extra.video);
     post(TRACK_HOOK, b);
   }
