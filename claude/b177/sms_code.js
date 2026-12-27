@@ -1,5 +1,6 @@
 // ב177-2: מסרון אחד לליד חדש דרך Micropay (scheduleSms), תוך כ-2 דקות מהטופס.
 // קלט: token (מודול הטוקן - יהב מזין), phone, name, lid, blocked (לשונית "הסרות", שורה לטלפון), sender, template (עם [שם] ו-[קישור]), base (כתובת הקישור הקצר, בלי https:// כדי לחסוך תווים).
+// 27.12: בלי תחילית "פרסומת:" - החלטת יהב ובן. דרך ההסרה ("השב הסר") נשארת חובה.
 // פלט: ok ("1"/"0"), reason, body (JSON ל-Micropay), msg, segments, link, phone (מנורמל).
 const PLACEHOLDER = "PASTE_MICROPAY_TOKEN_HERE";
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return /^05\d{8}$/.test(d) ? d : ""; };
@@ -15,7 +16,6 @@ if (lid.length !== 24) return fail("אין lid");
 const link = String(input.base || "funnel.digitalonline.co.il/s/?") + lid;
 const first = String(input.name || "").trim().split(/\s+/)[0] || "";
 let msg = String(input.template || "").replace("[שם]", first ? first : "").replace(", ,", ",").replace("היי ,", "היי,").replace("[קישור]", link).replace(/\s+/g, " ").trim();
-if (!/^פרסומת/.test(msg)) msg = "פרסומת: " + msg;
 if (!/הסר/.test(msg)) msg += " להסרה השב הסר";
 // עד 2 הודעות (134 תווים ב-UCS-2): קודם בלי האימוג'י, ואם עדיין ארוך - בלי השם.
 const build = (nm, emoji) => { let m = String(input.template || "").replace("[שם]", nm).replace("[קישור]", link); if (!emoji) m = m.replace(/\s?[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?/gu, ""); return m.replace("היי ,", "היי,").replace(/\s+/g, " ").trim(); };
