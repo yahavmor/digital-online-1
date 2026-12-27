@@ -1,6 +1,7 @@
 // ב178: ליד מטופס פייסבוק -> אותו מבנה שהדף שולח להוק הקליטה של 6589166.
 // קלט: phone, name, email (ישירים, אופציונלי), field_data (JSON של מערך [{name, values[]}] מהטריגר של פייסבוק), form_name, campaign_name, adset_name, ad_name,
 //       lead_id, created_time, codes (קודי המשווקים מופרדים בפסיק, מ-marketers.json), default_code (ברירת מחדל: ben).
+// קלט נוסף (27.12, עיצוב חדש): page_id, page_name (הדף שממנו הגיע הליד), pages (מיפוי 'מזהה_דף:קוד' מופרד בפסיקים) - זיהוי המשווק לפי הדף קודם, קוד בשם הטופס/הקמפיין רק כגיבוי.
 // קלט נוסף: lm_key (מפתח טופס ליד מנג'ר, כמו בדף), test ("1" = ליד בדיקה: בליד מנג'ר השם "בדיקה - לא לחזור").
 // פלט: ok ("1"/"0"), reason, phone (05XXXXXXXX), name, email, marketer, matched_on, supplier, body (JSON להוק הקליטה), lm_body (JSON להוק ליד מנג'ר, כמו הדף - ב171).
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return /^05\d{8}$/.test(d) ? d : ""; };
@@ -17,7 +18,14 @@ const phone = norm(rawPhone);
 const codes = String(input.codes || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
 const sources = [["form", input.form_name], ["campaign", input.campaign_name], ["adset", input.adset_name], ["ad", input.ad_name]];
 let marketer = "", matched_on = "";
+// 1) לפי הדף (העיצוב החדש: הקמפיינים של המשווקים רצים מהדפים שלהם)
+const pageMap = {};
+String(input.pages || "").split(",").forEach(pair => { const [pid, code] = pair.split(":").map(x => String(x || "").trim()); if (pid && code) pageMap[pid] = code.toLowerCase(); });
+const pageId = String(input.page_id || "").trim();
+if (pageId && pageMap[pageId]) { marketer = pageMap[pageId]; matched_on = "page: " + (input.page_name || pageId); }
+// 2) גיבוי: קוד בשם הטופס / הקמפיין / קבוצת המודעות / המודעה
 outer: for (const [label, text] of sources) {
+  if (marketer) break;
   const t = String(text || "").toLowerCase();
   if (!t) continue;
   for (const c of codes) { if (new RegExp("(^|[^a-z0-9])" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(t)) { marketer = c; matched_on = label + ": " + String(text); break outer; } }
