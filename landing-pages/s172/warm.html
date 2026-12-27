@@ -14,7 +14,7 @@
 <header class="wrap hdr"><img src="img/logo.png" alt="דיגיטל אונליין" width="400" height="252"><small>בן נחום</small></header>
 <main class="wrap">
 <section class="hero">
-  <p class="kicker">לפני שנדבר שוב</p>
+  <p class="kicker" id="kicker">לפני שנדבר שוב</p>
   <h1>חמש דקות שיגידו לך אם זה בשבילך</h1>
   <p class="lead">קטעים קצרים מאנשים שעברו את התהליך, וכמה מחשבות של בן על מה שמשתנה בעולם. תעבור על זה בקצב שלך, ובסוף תחליט אם זה מדבר אליך.</p>
 </section>
@@ -61,7 +61,7 @@
   <p class="wa-note">בלי התחייבות. בן חוזר אליך אישית.</p>
 </section>
 </main>
-<footer class="wrap foot">בן נחום · דיגיטל אונליין · <a href="../../nlp/privacy.html">מדיניות פרטיות</a><br>הדף נשלח אישית אחרי שיחה ואינו מיועד להפצה.</footer>
+<footer class="wrap foot">בן נחום · דיגיטל אונליין · <a href="../../nlp/privacy.html">מדיניות פרטיות</a><br><span id="footNote">הדף נשלח אישית אחרי שיחה ואינו מיועד להפצה.</span></footer>
 <a class="fab" data-wa="fab" href="#" aria-label="שלח הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5L9.4 8.5c-.2-.4-.4-.3-.6-.3z"/></svg></a>
 <script>
 /* קטעי ההמלצות (ע50, מהעריכה 22.12). כל קטע: {src, poster, title, dur, slot}. slot = אחרי איזו מחשבה (1-5).
@@ -88,6 +88,14 @@ var FULL = null;   /* הסרטון המלא (3:08) ירד מהדף לפי דוח
     slots['1'].innerHTML = card(FULL, 't', '');
   }
 })();
+</script>
+<script>
+/* ב172 (27.12): גרסה ללידים חדשים (?v=lead) - מסך התודה של טופס הפייסבוק (מ91). בלי v=lead הדף נשאר כמו שהנציגים שולחים היום. */
+try { if (new URLSearchParams(location.search).get('v') === 'lead') {
+  document.title = 'בן נחום - חמש דקות לפני השיחה';
+  document.getElementById('kicker').textContent = 'לפני שנדבר';
+  var fn = document.getElementById('footNote'); if (fn) { fn.previousSibling && fn.previousSibling.nodeName === 'BR' && fn.previousSibling.remove(); fn.remove(); }
+} } catch (e) {}
 </script>
 <script src="s172.js"></script>
 </body>
