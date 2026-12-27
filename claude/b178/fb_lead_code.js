@@ -1,7 +1,8 @@
 // ב178: ליד מטופס פייסבוק -> אותו מבנה שהדף שולח להוק הקליטה של 6589166.
 // קלט: phone, name, email (ישירים, אופציונלי), field_data (JSON של מערך [{name, values[]}] מהטריגר של פייסבוק), form_name, campaign_name, adset_name, ad_name,
 //       lead_id, created_time, codes (קודי המשווקים מופרדים בפסיק, מ-marketers.json), default_code (ברירת מחדל: ben).
-// פלט: ok ("1"/"0"), reason, phone (05XXXXXXXX), name, email, marketer, matched_on, body (JSON להוק).
+// קלט נוסף: lm_key (מפתח טופס ליד מנג'ר, כמו בדף), test ("1" = ליד בדיקה: בליד מנג'ר השם "בדיקה - לא לחזור").
+// פלט: ok ("1"/"0"), reason, phone (05XXXXXXXX), name, email, marketer, matched_on, supplier, body (JSON להוק הקליטה), lm_body (JSON להוק ליד מנג'ר, כמו הדף - ב171).
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return /^05\d{8}$/.test(d) ? d : ""; };
 let fields = [];
 try { const raw = input.field_data; fields = Array.isArray(raw) ? raw : JSON.parse(String(raw || "[]")); } catch (e) { fields = []; }
@@ -22,7 +23,20 @@ outer: for (const [label, text] of sources) {
   for (const c of codes) { if (new RegExp("(^|[^a-z0-9])" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(t)) { marketer = c; matched_on = label + ": " + String(text); break outer; } }
 }
 if (!marketer) { marketer = String(input.default_code || "ben").toLowerCase(); matched_on = "ברירת מחדל"; }
-const fail = reason => ({ ok: "0", reason, phone, name, email, marketer, matched_on, body: "" });
+const fail = reason => ({ ok: "0", reason, phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
 if (!phone) return fail("טלפון לא תקין: " + rawPhone);
+// ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף.
+const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213 };
+const supplier = SUPPLIERS[marketer] || 35213;
+const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name);
+const lmName = isTest ? "בדיקה - לא לחזור" : name;
+const src = "facebook_form";
+const q = new URLSearchParams();
+q.append("lm_form", "89937"); q.append("lm_key", String(input.lm_key || ""));
+q.append("subscribers_name", lmName); q.append("subscribers_phone", phone); q.append("subscribers_email", email);
+q.append("fld_144377", "1"); q.append("fld_105911", src); q.append("fld_107862", src);
+q.append("lm_supplier", String(supplier)); q.append("lm_bc", src); q.append("fields[REF]", "");
+q.append("utm_medium", "lead_form"); q.append("utm_campaign", String(input.campaign_name || input.form_name || "")); q.append("page", "landing_option2");
+const lm_body = JSON.stringify({ qs: q.toString(), page: "landing_option2", phone, name: lmName, email });
 const payload = { phone, name, email, stage: 1, stage_label: "landing", page: "landing_option2", marketer, variant: "", panel: "טופס פייסבוק", event: "fb_lead_" + String(input.lead_id || ""), lead_ts: String(input.created_time || "") };
-return { ok: "1", reason: "", phone, name, email, marketer, matched_on, body: JSON.stringify(payload) };
+return { ok: "1", reason: "", phone, name: isTest ? lmName : name, email, marketer, matched_on, supplier: String(supplier), body: JSON.stringify(Object.assign(payload, { name: isTest ? lmName : name })), lm_body };
