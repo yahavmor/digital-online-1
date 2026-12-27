@@ -24,7 +24,7 @@ if (msg.length > 134) { msg = build(first, false); trimmed = "בלי אימוג'
 if (msg.length > 134) { msg = build("", false); trimmed = "בלי אימוג'י ובלי שם"; }
 const segments = msg.length <= 70 ? 1 : Math.ceil(msg.length / 67);
 if (!token || token === PLACEHOLDER) return { ...fail("אין טוקן Micropay במודול הטוקן"), msg, segments, link, phone };
-if (!/^[A-Za-z0-9]{2,11}$/.test(from)) return { ...fail("שם שולח לא תקין (2-11 תווים באנגלית)"), msg, segments, link, phone };
+if (!/^[A-Za-z0-9]{2,11}$/.test(from)) return { ...fail("שולח לא תקין (מספר מאושר או 2-11 תווים באנגלית)"), msg, segments, link, phone };
 const now = new Date().toLocaleString("sv-SE", { timeZone: "Asia/Jerusalem" }).slice(0, 16);
 const body = JSON.stringify({ token, from, msg, list: phone, desc: "b177 lead " + now });
 return { ok: "1", reason: "", body, msg, segments, link, phone, trimmed };
