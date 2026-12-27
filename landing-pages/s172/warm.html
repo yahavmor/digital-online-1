@@ -92,7 +92,7 @@ var FULL = null;   /* הסרטון המלא (3:08) ירד מהדף לפי דוח
 <script>
 /* ב172 (27.12): גרסה ללידים חדשים (?v=lead) - מסך התודה של טופס הפייסבוק (מ91). בלי v=lead הדף נשאר כמו שהנציגים שולחים היום. */
 try { if (new URLSearchParams(location.search).get('v') === 'lead') {
-  document.title = 'בן נחום - חמש דקות לפני השיחה';
+  document.title = 'דיגיטל אונליין - חמש דקות לפני השיחה';
   document.getElementById('kicker').textContent = 'לפני שנדבר';
   var fn = document.getElementById('footNote'); if (fn) { fn.previousSibling && fn.previousSibling.nodeName === 'BR' && fn.previousSibling.remove(); fn.remove(); }
 } } catch (e) {}
