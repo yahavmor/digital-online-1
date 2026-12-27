@@ -10,10 +10,10 @@ let fields = [];
 try { const raw = input.field_data; fields = Array.isArray(raw) ? raw : JSON.parse(String(raw || "[]")); } catch (e) { fields = []; }
 const get = (...keys) => { for (const k of keys) { const f = fields.find(x => String(x.name || "").toLowerCase() === k); if (f) { const v = Array.isArray(f.values) ? f.values[0] : (f.values !== undefined ? f.values : f.value); if (v) return String(v).trim(); } } return ""; };
 // עדיפות לשדות ישירים (phone/name/email ממופים מהטריגר), ואחריהם field_data.
-const rawPhone = String(input.phone || "").trim() || get("phone_number", "phone", "טלפון", "מספר_טלפון");
+const rawPhone = String(input.phone || "").trim() || get("phone_number", "phone", "phone number", "טלפון", "מספר_טלפון");
 const email = (String(input.email || "").trim() || get("email", "אימייל", "מייל")).toLowerCase();
 let name = String(input.name || "").trim() || get("full_name", "name", "שם_מלא", "שם");
-if (!name) name = [get("first_name"), get("last_name")].filter(Boolean).join(" ");
+if (!name) name = [get("first_name", "first name"), get("last_name", "last name")].filter(Boolean).join(" "); // 27.12: בטופס של גל המפתחות הם "first name" ו-"phone" (עם רווח)
 const phone = norm(rawPhone);
 // זיהוי משווק: מחפשים קוד ידוע (מילה שלמה, לא תלוי רישיות) בשם הטופס, הקמפיין, קבוצת המודעות והמודעה - לפי הסדר הזה.
 const codes = String(input.codes || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
