@@ -74,6 +74,10 @@ rep("qEl('qdNext').textContent = 'אפשר לחזור לשאלון בכל רגע
 rep('<div class="video-card">', '<p class="watch-note">חשוב לצפות עד הסוף - הסרטון האחרון מחבר את כל החלקים ומראה איך אפשר להפוך את הידע הזה להזדמנות אמיתית.</p>\n    <div class="video-card">', count=0)
 assert h.count('class="watch-note"') == 4
 rep('</style>', '.watch-note{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.28);color:#dbeafe;font-size:.95rem;line-height:1.5;text-align:center}   /* ב182 (ג) */\n</style>')
+# סוג הטופס (ראשי 14:10, מ97 3ב): ?ft=HV|HI (כוונה גבוהה / נפח) בכתובת מסך הסיום - נרשם בכל אירוע
+rep("vver: VIDEO_VER };\n  if (extra) for (var k in extra) b[k] = extra[k];",
+    "vver: VIDEO_VER, ft: FORM_TYPE };   /* ב182: ft = סוג הטופס (HV/HI) מכתובת מסך הסיום */\n  if (extra) for (var k in extra) b[k] = extra[k];")
+rep("var VARIANT = 'leads';", "var VARIANT = 'leads';\nvar FORM_TYPE = (function(){ try { return (new URLSearchParams(location.search).get('ft') || '').toUpperCase().slice(0, 8); } catch(e) { return ''; } })();   /* ב182: HV = כוונה גבוהה, HI = נפח גבוה */")
 # הערת כותרת
 rep("/* ב155 (13.12, מפרט בן 15:17 + 5 ההחלטות):", "/* ב182 (28.12): גרסת הלידים - נבנית מהדף החי ב-claude/b182/build_leads_page.py. אחרי טופס לידים בפייסבוק: בלי טופס, סרטונים v1/v2 אקראי, שאלון, הודעת תודה של בן. לא לערוך ידנית.\n   ב155 (13.12, מפרט בן 15:17 + 5 ההחלטות):")
 assert 'goS172();' not in h.split('function finishQuiz')[1].split('}')[0]

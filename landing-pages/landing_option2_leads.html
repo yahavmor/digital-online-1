@@ -406,6 +406,7 @@ var TRACK_HOOK = 'https://hook.eu1.make.com/4l5p9w6f2mwbk4zhdvovv1nmlha88w6q';
 var RESOLVE_HOOK = 'https://hook.eu1.make.com/9x64jvj7qv3zl6qqy3qapk83kwoazh5y';   /* ב168: lid מהקישור במייל -> פרטי הליד (תרחיש 9306393) */
 var PAGE = 'landing_option2_leads';   /* ב182: גרסת הלידים (אחרי טופס פייסבוק), בלי טופס ובלי בקשת שיחה */
 var VARIANT = 'leads';
+var FORM_TYPE = (function(){ try { return (new URLSearchParams(location.search).get('ft') || '').toUpperCase().slice(0, 8); } catch(e) { return ''; } })();   /* ב182: HV = כוונה גבוהה, HI = נפח גבוה */
 var STAGE_BASE = 10;              /* שלב N במשפך = stage 10+N במאגר 148094 (11-14), כדי לא להתנגש ב-1-8 הקיימים */
 var STAGE_NAMES = {1:'ההזדמנות', 2:'השיטה', 3:'ההוכחות', 4:'מתחילים'};
 var QUIZ_STAGE = STAGE_BASE + 5;   /* 15 = questionnaire: רשומה אחת לליד במאגר 148094 (phone+stage) שמתעדכנת אחרי כל תשובה - q1..q6, q3_detail, quiz_pct, quiz_last_q, quiz_done */
@@ -490,7 +491,7 @@ function recalcScore() {
 /* ---- שליחות ---- */
 function post(url, body) { try { return fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), keepalive:true }).catch(function(){}); } catch(e) { return Promise.resolve(); } }
 function track(ev, extra) {   /* אירוע נפרד לגיליון, בלי פרטים אישיים */
-  var b = { metric: 'warm_event', ev: ev, panel: 'w' + (state.stage || 1), stage: state.stage || 1, page: PAGE, marketer: mkCode, variant: VARIANT, score: state.score, lid: lead.lid, vver: VIDEO_VER };
+  var b = { metric: 'warm_event', ev: ev, panel: 'w' + (state.stage || 1), stage: state.stage || 1, page: PAGE, marketer: mkCode, variant: VARIANT, score: state.score, lid: lead.lid, vver: VIDEO_VER, ft: FORM_TYPE };   /* ב182: ft = סוג הטופס (HV/HI) מכתובת מסך הסיום */
   if (extra) for (var k in extra) b[k] = extra[k];
   post(TRACK_HOOK, b);
   try { dataLayer.push(Object.assign({ event: 'warm_' + ev, page: PAGE, stage: state.stage, score: state.score, marketer: mkCode }, extra || {})); } catch(e) {}

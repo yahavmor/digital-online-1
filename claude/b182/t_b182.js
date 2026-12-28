@@ -19,12 +19,12 @@ async function ctx(browser, dev) {
   const browser = await chromium.launch();
   // 1) מסלול מלא בטלפון, vver כפוי v2
   let { c, p, hooks, errors } = await ctx(browser, 'iPhone 13');
-  await p.goto(FILE + '?marketer=yosef&utm_source=fb_form&vver=v2'); await p.waitForTimeout(800);
+  await p.goto(FILE + '?marketer=yosef&utm_source=fb_form&vver=v2&ft=hv'); await p.waitForTimeout(800);
   ok((await p.title()).startsWith('לפני השיחה'), 'כותרת דפדפן');
   ok(await p.evaluate(() => VIDEO_VER) === 'v2', '?vver=v2 כופה v2');
   ok(await p.evaluate(() => PAGE) === 'landing_option2_leads' && await p.evaluate(() => VARIANT) === 'leads', 'PAGE/VARIANT של גרסת הלידים');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'בלי גלילה אופקית בטלפון');
-  const enter = hooks.find(h => h.body.ev === 'funnel_enter'); ok(enter && enter.body.vver === 'v2' && enter.body.page === 'landing_option2_leads' && enter.body.marketer === 'yosef' && !enter.body.phone, 'אירוע כניסה לגיליון עם vver, page ו-marketer, בלי טלפון');
+  const enter = hooks.find(h => h.body.ev === 'funnel_enter'); ok(enter && enter.body.vver === 'v2' && enter.body.page === 'landing_option2_leads' && enter.body.marketer === 'yosef' && enter.body.ft === 'HV' && !enter.body.phone, 'אירוע כניסה לגיליון עם vver, page, marketer ו-ft=HV, בלי טלפון');
   for (const n of [2, 3, 4]) { await p.click(`.stage.on .btn-next[data-next="${n}"]`); await p.waitForTimeout(250); }
   ok(await p.evaluate(() => state.stage) === 4, 'הגעה לשלב 4');
   ok(await p.evaluate(() => getComputedStyle(document.getElementById('callPanel')).display === 'none'), 'אין בקשת שיחה');
