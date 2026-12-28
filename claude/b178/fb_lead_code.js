@@ -5,6 +5,7 @@
 // קלט נוסף: lm_key (מפתח טופס ליד מנג'ר, כמו בדף), test ("1" = ליד בדיקה: בליד מנג'ר השם "בדיקה - לא לחזור").
 // קלט נוסף (27.12, הסכמה): disclaimers = custom_disclaimer_responses מהטריגר ([{checkbox_key, is_checked}]) - תיבת ההסכמה של הטופס. בלי תיבה מסומנת: consent=0 - הליד הולך לליד מנג'ר ולרשימת השיחות (148094 עם page facebook_form) בלי מייל ומסרון; עם תיבה מסומנת: המסלול המלא (page landing_option2).
 // קלט נוסף (28.12, מ96/יוסף): forms = מיפוי 'מזהה_טופס:קוד' מופרד בפסיקים - זיהוי המשווק לפי הטופס קודם לדף (משווק שמריץ טופס משלו מהדף של בן); consent_forms = מזהי טפסים שבהם תיבת ההסכמה חובה (consent=1 תמיד, גם אם הטריגר לא מחזיר את התיבות).
+// ב182 (28.12): consent_src (מקור ההסכמה: fb_form:<מפתח התיבה> / :consent_forms / :force) ו-consent_ts (זמן הליד) בגוף להוק הקליטה - לתיעוד ההסכמה ברשומה (דורש מיפוי ב-6589166 מודול 2).
 // פלט: ok ("1"/"0"), reason, consent ("1"/"0"), consent_keys, phone (05XXXXXXXX), name, email, marketer, matched_on, supplier, body (JSON להוק הקליטה), lm_body (JSON להוק ליד מנג'ר, כמו הדף - ב171).
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return /^05\d{8}$/.test(d) ? d : ""; };
 let fields = [];
@@ -61,5 +62,5 @@ q.append("fld_144377", "1"); q.append("fld_105911", src); q.append("fld_107862",
 q.append("lm_supplier", String(supplier)); q.append("lm_bc", src); q.append("fields[REF]", "");
 q.append("utm_medium", "lead_form"); q.append("utm_campaign", String(input.campaign_name || input.form_name || "")); q.append("page", "landing_option2");
 const lm_body = JSON.stringify({ qs: q.toString(), page: "landing_option2", phone, name: lmName, email });
-const payload = { phone, name, email, stage: 1, stage_label: "landing", page: consent ? "landing_option2" : "facebook_form", consent: consent ? "1" : "0", marketer, variant: "", panel: "טופס פייסבוק", event: "fb_lead_" + String(input.lead_id || ""), lead_ts: String(input.created_time || "") };
+const payload = { phone, name, email, stage: 1, stage_label: "landing", page: consent ? "landing_option2" : "facebook_form", consent: consent ? "1" : "0", consent_src: consent ? ("fb_form" + (consent_keys ? ":" + consent_keys : (String(input.consent_force || "") === "1" ? ":force" : ":consent_forms"))) : "", consent_ts: consent ? String(input.created_time || "") : "", marketer, variant: "", panel: "טופס פייסבוק", event: "fb_lead_" + String(input.lead_id || ""), lead_ts: String(input.created_time || "") };
 return { ok: "1", reason: "", consent: consent ? "1" : "0", consent_keys, phone, name: isTest ? lmName : name, email, marketer, matched_on, supplier: String(supplier), body: JSON.stringify(Object.assign(payload, { name: isTest ? lmName : name })), lm_body };
