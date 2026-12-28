@@ -1,0 +1,15 @@
+{
+  "_note": "ב178 (28.12, מ96/יוסף) - תיקון מוכן ל-9438181 (הדף של בן), לא הופעל. להפעיל רק אחרי שהממומן מחזיר את מזהה הטופס של יוסף (מ96). לפני ההפעלה: GET בלופרינט טרי + expectedLastEdit. הנמענים של מודולים 4 ו-7 לא משתנים.",
+  "scenario": 9438181,
+  "operations_plan": [
+    {"op": "module_parameters_set", "moduleId": 8, "change": "fields += custom_disclaimer_responses (כמו ב-9442722)"},
+    {"op": "module_config_set", "moduleId": 2, "change": "mapper.codeEditorJavascript = claude/b178/fb_lead_code.js (28.12); mapper.input: הוספת disclaimers={{ifempty(8.custom_disclaimer_responses; 8.customDisclaimerResponses)}}, consent_force='', form_id={{8.formId}}, forms='<מזהה הטופס של יוסף>:yosef', consent_forms='1765890272214818' (הטופס של בן, תיבה חובה - המסלול המלא נשמר גם אם הטריגר לא מחזיר את התיבות); phone/name כמו ב-9442722 (ifempty עם phone / 'first name')"},
+    {"op": "module_config_set", "moduleId": 3, "change": "label: page לפי הסכמה (landing_option2 = מסלול מלא, facebook_form = רק רשימת השיחות + ליד מנג'ר)"}
+  ],
+  "behavior": {
+    "ben_form_1765890272214818": "בלי שינוי: marketer=ben, supplier 35213, consent=1, page landing_option2 (מייל 1 + מסרון + רשימת השיחות + ליד מנג'ר)",
+    "yosef_form_on_ben_page": "marketer=yosef (form_id), supplier 49786; בלי תיבת הסכמה → consent=0, page facebook_form → רק ליד מנג'ר (ספק 49786) + רשימת השיחות, בלי מייל ובלי מסרון; עם תיבה מסומנת → המסלול המלא",
+    "unmapped_form_on_ben_page": "marketer=ben (page), consent לפי התיבה; מייל התרעה ליהב לא נשלח (matched_on אינו 'ברירת מחדל') - לשקול"
+  },
+  "local_test": "node (28.12 13:2x): 7 מקרים עברו - בן עם/בלי disclaimers → consent 1; יוסף בלי תיבה → consent 0 / facebook_form / lm_supplier 49786; יוסף עם תיבה → consent 1; טופס לא ממופה → ben; טלפון לא תקין → ok 0; forms ריק → זהה להיום"
+}

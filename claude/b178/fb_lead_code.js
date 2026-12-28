@@ -4,6 +4,7 @@
 // קלט נוסף (27.12, עיצוב חדש): page_id, page_name (הדף שממנו הגיע הליד), pages (מיפוי 'מזהה_דף:קוד' מופרד בפסיקים) - זיהוי המשווק לפי הדף קודם, קוד בשם הטופס/הקמפיין רק כגיבוי.
 // קלט נוסף: lm_key (מפתח טופס ליד מנג'ר, כמו בדף), test ("1" = ליד בדיקה: בליד מנג'ר השם "בדיקה - לא לחזור").
 // קלט נוסף (27.12, הסכמה): disclaimers = custom_disclaimer_responses מהטריגר ([{checkbox_key, is_checked}]) - תיבת ההסכמה של הטופס. בלי תיבה מסומנת: consent=0 - הליד הולך לליד מנג'ר ולרשימת השיחות (148094 עם page facebook_form) בלי מייל ומסרון; עם תיבה מסומנת: המסלול המלא (page landing_option2).
+// קלט נוסף (28.12, מ96/יוסף): forms = מיפוי 'מזהה_טופס:קוד' מופרד בפסיקים - זיהוי המשווק לפי הטופס קודם לדף (משווק שמריץ טופס משלו מהדף של בן); consent_forms = מזהי טפסים שבהם תיבת ההסכמה חובה (consent=1 תמיד, גם אם הטריגר לא מחזיר את התיבות).
 // פלט: ok ("1"/"0"), reason, consent ("1"/"0"), consent_keys, phone (05XXXXXXXX), name, email, marketer, matched_on, supplier, body (JSON להוק הקליטה), lm_body (JSON להוק ליד מנג'ר, כמו הדף - ב171).
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return /^05\d{8}$/.test(d) ? d : ""; };
 let fields = [];
@@ -19,11 +20,16 @@ const phone = norm(rawPhone);
 const codes = String(input.codes || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
 const sources = [["form", input.form_name], ["campaign", input.campaign_name], ["adset", input.adset_name], ["ad", input.ad_name]];
 let marketer = "", matched_on = "";
+// 0) לפי הטופס (28.12): טופס של משווק שרץ מדף של אחר - המיפוי forms גובר על הדף
+const formMap = {};
+String(input.forms || "").split(",").forEach(pair => { const [fid, code] = pair.split(":").map(x => String(x || "").trim()); if (fid && code) formMap[fid] = code.toLowerCase(); });
+const formId = String(input.form_id || input.form_name || "").trim();
+if (formId && formMap[formId]) { marketer = formMap[formId]; matched_on = "form_id: " + formId; }
 // 1) לפי הדף (העיצוב החדש: הקמפיינים של המשווקים רצים מהדפים שלהם)
 const pageMap = {};
 String(input.pages || "").split(",").forEach(pair => { const [pid, code] = pair.split(":").map(x => String(x || "").trim()); if (pid && code) pageMap[pid] = code.toLowerCase(); });
 const pageId = String(input.page_id || "").trim();
-if (pageId && pageMap[pageId]) { marketer = pageMap[pageId]; matched_on = "page: " + (input.page_name || pageId); }
+if (!marketer && pageId && pageMap[pageId]) { marketer = pageMap[pageId]; matched_on = "page: " + (input.page_name || pageId); }
 // 2) גיבוי: קוד בשם הטופס / הקמפיין / קבוצת המודעות / המודעה
 outer: for (const [label, text] of sources) {
   if (marketer) break;
@@ -44,7 +50,8 @@ let discl = [];
 try { const raw = input.disclaimers; discl = Array.isArray(raw) ? raw : JSON.parse(String(raw || "[]")); } catch (e) { discl = []; }
 if (!Array.isArray(discl)) discl = [];
 const checked = discl.filter(d => d && /^(true|1|yes)$/i.test(String(d.is_checked !== undefined ? d.is_checked : d.value)));
-const consent = String(input.consent_force || "") === "1" || checked.length > 0;
+const consentForms = String(input.consent_forms || "").split(",").map(x => x.trim()).filter(Boolean);
+const consent = String(input.consent_force || "") === "1" || checked.length > 0 || (formId && consentForms.includes(formId));
 const consent_keys = checked.map(d => String(d.checkbox_key || d.name || "")).join(",");
 const src = "facebook_form";
 const q = new URLSearchParams();
