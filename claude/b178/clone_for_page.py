@@ -8,6 +8,7 @@
 import json, sys, os
 src, page_id, code, page_name = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 forms = sys.argv[5] if len(sys.argv) > 5 else ""
+journey = sys.argv[6] if len(sys.argv) > 6 else "0"   # "0" = לקוח עם דף משלו: בלי מייל ובלי SMS (בן 28.12); "1" = מסע מלא
 bp = json.load(open(src, encoding="utf-8"))
 bp = bp.get("response", {}).get("blueprint", bp.get("blueprint", bp))
 here = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +28,7 @@ def walk(flow):
                 if i["name"] == "page_id": i["value"] = "{{ifempty(8.pageId; \"%s\")}}" % page_id
                 if i["name"] == "page_name": i["value"] = page_name
                 if i["name"] == "pages": i["value"] = f"{page_id}:{code}"
-            for extra, val in (("forms", forms), ("consent_forms", ""), ("form_id", "{{8.formId}}")):
+            for extra, val in (("forms", forms), ("consent_forms", ""), ("form_id", "{{8.formId}}"), ("journey", journey)):   # journey=0: לקוח עם דף משלו - בלי מייל ובלי SMS (בן 28.12)
                 if extra not in names: m["mapper"]["input"].append({"name": extra, "value": val})
             m["metadata"]["designer"]["name"] = f"פענוח הליד, זיהוי המשווק לפי הדף ({page_name} → {code}) או הטופס, הסכמה לפי תיבת ה-disclaimer, ספק ליד מנג'ר (ב171) - claude/b178/fb_lead_code.js"
         for key in ("mapper", "metadata"):

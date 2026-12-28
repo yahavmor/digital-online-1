@@ -70,6 +70,10 @@ assert old_cont
 h = h[:old_cont.start()] + "  /* ב182: בלי קבוצת וואטסאפ */\n}" + h[old_cont.end():]
 rep("qEl('qdNext').textContent = 'אפשר לחזור לשאלון בכל רגע מהמכשיר הזה, ההתקדמות נשמרת.'; }",
     "qEl('qdNext').textContent = 'אפשר לחזור לשאלון בכל רגע מהמכשיר הזה, ההתקדמות נשמרת.'; } else { qEl('qdNext').textContent = ''; }")
+# (ג) בן 28.12 14:05: מעל הסרטונים, מילה במילה
+rep('<div class="video-card">', '<p class="watch-note">חשוב לצפות עד הסוף - הסרטון האחרון מחבר את כל החלקים ומראה איך אפשר להפוך את הידע הזה להזדמנות אמיתית.</p>\n    <div class="video-card">', count=0)
+assert h.count('class="watch-note"') == 4
+rep('</style>', '.watch-note{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.28);color:#dbeafe;font-size:.95rem;line-height:1.5;text-align:center}   /* ב182 (ג) */\n</style>')
 # הערת כותרת
 rep("/* ב155 (13.12, מפרט בן 15:17 + 5 ההחלטות):", "/* ב182 (28.12): גרסת הלידים - נבנית מהדף החי ב-claude/b182/build_leads_page.py. אחרי טופס לידים בפייסבוק: בלי טופס, סרטונים v1/v2 אקראי, שאלון, הודעת תודה של בן. לא לערוך ידנית.\n   ב155 (13.12, מפרט בן 15:17 + 5 ההחלטות):")
 assert 'goS172();' not in h.split('function finishQuiz')[1].split('}')[0]
