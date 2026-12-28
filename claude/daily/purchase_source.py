@@ -55,17 +55,18 @@ def channel(f,buy):
     elif not qs or (not src and not camp): ch="ישיר (בלי פרמטרים)"
     else: ch="אחר: "+src+"/"+med
     return ch,aff,camp,cont,route
-rows=[]; CH=Counter()
+rows=[]; CH=Counter(); TESTS=0
 for b in BUY:
     f=FS.get(b["sid"]); how="sid"
     if not f and b["vid"] and b["vid"] in FV and FV[b["vid"]]["ts"]<=b["ts"]: f=FV[b["vid"]]; how="מכשיר"
+    if f and (re.search("claude|test|nocache",(f["qs"] or "").lower()) or f["variant"]=="test"): TESTS+=1; continue  # הכניסה הייתה בדיקה (כמו is_test ב-sales7d)
     if f:
         ch,aff,camp,cont,route=channel(f,b)
         rows.append((b["ts"][:10],b["variant"] or "?",ch,camp or "-",cont or "-",route or "-",how,f["variant"] or "?",f["ts"][:16]))
     else:
         ch="ישיר / לא ידוע"; rows.append((b["ts"][:10],b["variant"] or "?",ch,"-","-","-","אין כניסה","-","-"))
     CH[ch.split(" (")[0]]+=1
-print("purchase_source: %d רכישות מאומתות%s"%(len(rows)," מ-"+SINCE if SINCE else " (הכול)"))
+print("purchase_source: %d רכישות מאומתות%s%s"%(len(rows)," מ-"+SINCE if SINCE else " (הכול)",(" (ועוד %d שהכניסה שלהן הייתה בדיקה - לא נספרות)"%TESTS) if TESTS else ""))
 print("תאריך\tדף הרכישה\tערוץ\tקמפיין\tתוכן\tנתיב\tשויך לפי\tדף הכניסה\tכניסה ראשונה")
 for r in rows: print("\t".join(r))
 print("לפי ערוץ: "+", ".join("%s %d"%(k,v) for k,v in CH.most_common()))
