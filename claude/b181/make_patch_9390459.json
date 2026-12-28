@@ -1,0 +1,151 @@
+{
+ "scenarioId": 9390459,
+ "note": "להפעיל עם scenario_patch אחרי מאשר יהב (expectedLastEdit מ-scenario_get טרי). לפני כן: כותרת 'מסלול' בעמודה Y של לשונית 'מועמדים', ושורות gi1-gi5 בלשונית 'קודים'. שדה 'to' במודול 4: להעתיק מהמודול הקיים (scenario_module_get) לפני ההפעלה.",
+ "operations": [
+  {
+   "op": "module_config_set",
+   "moduleId": 2,
+   "label": "ניקוד ודירוג לפי מסלול: מכירות ש2-ש6 עד 13 (9/5); מדריכים ש2-ש7 עד 14 (10/6) - ב181",
+   "config": {
+    "mapper": {
+     "scope": "roundtrip",
+     "variables": [
+      {
+       "name": "score",
+       "value": "{{parseNumber(ifempty(1.q2s; \"0\"); \".\") + parseNumber(ifempty(1.q3s; \"0\"); \".\") + parseNumber(ifempty(1.q4s; \"0\"); \".\") + parseNumber(ifempty(1.q5s; \"0\"); \".\") + parseNumber(ifempty(1.q6s; \"0\"); \".\") + parseNumber(ifempty(1.q7s; \"0\"); \".\")}}"
+      },
+      {
+       "name": "max",
+       "value": "{{if(1.track = \"instructors\"; 14; 13)}}"
+      },
+      {
+       "name": "grade",
+       "value": "{{if(parseNumber(ifempty(1.q2s; \"0\"); \".\") + parseNumber(ifempty(1.q3s; \"0\"); \".\") + parseNumber(ifempty(1.q4s; \"0\"); \".\") + parseNumber(ifempty(1.q5s; \"0\"); \".\") + parseNumber(ifempty(1.q6s; \"0\"); \".\") + parseNumber(ifempty(1.q7s; \"0\"); \".\") >= if(1.track = \"instructors\"; 10; 9); \"מתאים\"; if(parseNumber(ifempty(1.q2s; \"0\"); \".\") + parseNumber(ifempty(1.q3s; \"0\"); \".\") + parseNumber(ifempty(1.q4s; \"0\"); \".\") + parseNumber(ifempty(1.q5s; \"0\"); \".\") + parseNumber(ifempty(1.q6s; \"0\"); \".\") + parseNumber(ifempty(1.q7s; \"0\"); \".\") >= if(1.track = \"instructors\"; 6; 5); \"אולי\"; \"לא מתאים כרגע\"))}}"
+      },
+      {
+       "name": "track",
+       "value": "{{if(1.track = \"instructors\"; \"מדריכים\"; \"מכירות\")}}"
+      },
+      {
+       "name": "source",
+       "value": "{{switch(ifempty(1.src; emptystring); \"g1\"; \"קבוצה 1\"; \"g2\"; \"קבוצה 2\"; \"g3\"; \"קבוצה 3\"; \"ig\"; \"אינסטגרם\"; \"ad\"; \"מודעה\"; \"gi1\"; \"מדריכים - קבוצה 1\"; \"gi2\"; \"מדריכים - קבוצה 2\"; \"gi3\"; \"מדריכים - קבוצה 3\"; \"gi4\"; \"מדריכים - קבוצה 4\"; \"gi5\"; \"מדריכים - קבוצה 5\"; emptystring; \"לא ידוע\"; 1.src)}}"
+      },
+      {
+       "name": "is_test",
+       "value": "{{if(1.test = \"1\" || contains(ifempty(1.name; emptystring); \"בדיקה\"); \"בדיקה\"; emptystring)}}"
+      },
+      {
+       "name": "title",
+       "value": "{{if(1.track = \"instructors\"; \"מועמד/ת מתאים/ה להדריך משווקים\"; \"מועמד/ת מתאים/ה להוביל את מערך המכירות\")}}"
+      },
+      {
+       "name": "l2",
+       "value": "{{if(1.track = \"instructors\"; \"ניסיון בקמפיינים במטא\"; \"ניסיון במכירות\")}}"
+      },
+      {
+       "name": "l3",
+       "value": "{{if(1.track = \"instructors\"; \"במה עבד/ה בפועל\"; \"סוג מכירות\")}}"
+      },
+      {
+       "name": "l4",
+       "value": "{{if(1.track = \"instructors\"; \"ניסיון בהדרכה או בליווי\"; \"סגירת עסקאות\")}}"
+      },
+      {
+       "name": "l5",
+       "value": "{{if(1.track = \"instructors\"; \"מתי נוח לעבוד\"; \"ניהול או הכשרה של אנשי מכירות\")}}"
+      },
+      {
+       "name": "l6",
+       "value": "{{if(1.track = \"instructors\"; \"שעות בשבוע\"; \"זמן להקדיש\")}}"
+      },
+      {
+       "name": "l7",
+       "value": "{{if(1.track = \"instructors\"; \"הדרכה מרחוק בשיתוף מסך\"; \"עובד/ת כרגע במכירות\")}}"
+      },
+      {
+       "name": "l8",
+       "value": "{{if(1.track = \"instructors\"; \"לקוח או עובד שליווה/תה\"; \"הדבר הכי גדול שבנה/תה או הוביל/ה\")}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "op": "module_config_set",
+   "moduleId": 3,
+   "label": "שורה בגיליון 'מועמדים' - עמודה Y מסלול (ב181)",
+   "config": {
+    "mapper": {
+     "mode": "map",
+     "values": {
+      "0": "{{formatDate(now; \"DD.MM.YYYY HH:mm:ss\"; \"Asia/Jerusalem\")}}",
+      "1": "{{1.name}}",
+      "2": "{{1.phone}}",
+      "3": "{{1.email}}",
+      "4": "{{2.source}}",
+      "5": "{{1.q2}}",
+      "6": "{{1.q3}}",
+      "7": "{{1.q4}}",
+      "8": "{{1.q5}}",
+      "9": "{{1.q6}}",
+      "10": "{{1.q7}}",
+      "11": "{{1.about}}",
+      "12": "{{2.score}}",
+      "13": "{{2.grade}}",
+      "14": "חדש",
+      "15": "",
+      "16": "",
+      "17": "",
+      "18": "{{1.lid}}",
+      "19": "{{2.is_test}}",
+      "20": "",
+      "21": "{{1.src}}",
+      "22": "",
+      "23": "",
+      "24": "{{2.track}}"
+     },
+     "sheetId": "מועמדים",
+     "spreadsheetId": "19bPH7W1Rh9NSI03JKnhE6r9L0yW5L7-f68uE12f4OXY",
+     "tableFirstRow": "A1:Z1",
+     "insertDataOption": "INSERT_ROWS",
+     "valueInputOption": "RAW",
+     "insertUnformatted": false
+    }
+   }
+  },
+  {
+   "op": "filter_set",
+   "moduleId": 4,
+   "filter": {
+    "name": "דירוג 'מתאים' (מכירות 9+/13, מדריכים 10+/14)",
+    "conditions": [
+     [
+      {
+       "a": "{{2.grade}}",
+       "b": "מתאים",
+       "o": "text:equal"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "op": "module_config_set",
+   "moduleId": 4,
+   "label": "מועמד מתאים - מייל מיידי לבן וליהב (מכירות או מדריכים, ב181)",
+   "config": {
+    "mapper": {
+     "to": [
+      "<הנמענים כמו במודול 4 הקיים - לא נכתבים בפרויקט>"
+     ],
+     "bodyType": "rawHtml",
+     "subject": "✅ {{2.title}} ({{2.score}}/{{2.max}}): {{1.name}}",
+     "content": "<div dir='rtl' style='font-family:Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #e3e3e3;border-radius:12px;overflow:hidden'><div style='background:#1b1b1b;color:#c9a24a;padding:16px 20px;font-size:18px;font-weight:bold'>✅ {{2.title}} (ניקוד {{2.score}}/{{2.max}})</div><table style='width:100%;padding:8px 20px;font-size:14px;border-collapse:collapse'><tr><td style='color:#666;padding:5px 0;width:130px'>מסלול</td><td style='font-weight:bold'>{{2.track}}</td></tr><tr><td style='color:#666;padding:5px 0'>שם</td><td style='font-weight:bold'>{{1.name}}</td></tr><tr><td style='color:#666;padding:5px 0'>טלפון</td><td dir='ltr' style='text-align:right'><a href='tel:{{1.phone}}'>{{1.phone}}</a></td></tr><tr><td style='color:#666;padding:5px 0'>מייל</td><td dir='ltr' style='text-align:right'>{{ifempty(1.email; \"-\")}}</td></tr><tr><td style='color:#666;padding:5px 0'>מקור</td><td>{{2.source}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l2}}</td><td>{{1.q2}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l3}}</td><td>{{1.q3}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l4}}</td><td>{{1.q4}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l5}}</td><td>{{1.q5}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l6}}</td><td>{{1.q6}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l7}}</td><td>{{1.q7}}</td></tr><tr><td style='color:#666;padding:5px 0'>{{2.l8}}</td><td>{{ifempty(1.about; \"-\")}}</td></tr><tr><td style='color:#666;padding:5px 0'>דירוג</td><td style='font-weight:bold'>{{2.grade}}</td></tr>{{if(2.is_test = \"בדיקה\"; \"<tr><td style='color:#666;padding:5px 0'>רשומה</td><td>בדיקה פנימית</td></tr>\"; emptystring)}}</table><div style='padding:4px 20px 14px;font-size:14px;line-height:1.7'>כל המועמדים נשמרים בגיליון <a href='https://docs.google.com/spreadsheets/d/19bPH7W1Rh9NSI03JKnhE6r9L0yW5L7-f68uE12f4OXY/edit'>מועמדים (ב174/ב181)</a>. מבטיחים בשאלון חזרה תוך יומיים.</div><div style='padding:0 20px 14px;font-size:12px;color:#999'>{{formatDate(now; \"DD.MM.YYYY HH:mm\"; \"Asia/Jerusalem\")}} · תרחיש ב174/ב181</div></div>"
+    },
+    "parameters": {
+     "__IMTCONN__": 11713706
+    }
+   }
+  }
+ ]
+}
