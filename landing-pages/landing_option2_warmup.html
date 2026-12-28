@@ -428,11 +428,11 @@ var QUESTIONS = [
 var qs = new URLSearchParams(location.search);
 var lead = {};
 try { lead = JSON.parse(sessionStorage.getItem('lp2_lead') || '{}') || {}; } catch(e) { lead = {}; }
-if (!lead.phone) { try { var ll = JSON.parse(localStorage.getItem('lp2_lead') || '{}') || {}; if (ll.phone) lead = ll; } catch(e) {} }
+try { localStorage.removeItem('lp2_lead'); } catch(e) {}  /* ב180 (28.12, מאשר יהב): פרטי הליד רק ב-sessionStorage, לא ב-localStorage */
 function randId() { try { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); } catch(e) { return String(Date.now()) + Math.random().toString(16).slice(2, 10); } }
 if (!lead.lid) { lead.lid = (qs.get('lid') || '').replace(/[^a-f0-9]/g, '').slice(0, 24) || randId(); }
 if (!lead.ts) lead.ts = Date.now();
-function saveLead() { try { sessionStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} try { localStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} }
+function saveLead() { try { sessionStorage.setItem('lp2_lead', JSON.stringify(lead)); } catch(e) {} }
 saveLead();
 /* ב168: מי שהגיע מהמייל "המדריך שביקשת" במכשיר אחר - אין פרטים מקומיים, רק lid בכתובת. משלימים מ-Make לפי ה-lid (מזהה אקראי, בלי פרטים אישיים בכתובת). */
 (function resolveFromMail(){
@@ -487,6 +487,7 @@ function track(ev, extra) {   /* אירוע נפרד לגיליון, בלי פר
   post(TRACK_HOOK, b);
   try { dataLayer.push(Object.assign({ event: 'warm_' + ev, page: PAGE, stage: state.stage, score: state.score, marketer: mkCode }, extra || {})); } catch(e) {}
 }
+function qsUtm(k) { try { return new URLSearchParams(location.search).get(k) || ''; } catch(e) { return ''; } }
 function leadRecord(extra) {  /* המידע לנציג (מפרט סעיף 5) - נשמר במאגר תחת שלב 10+N */
   var n = state.stage || 1;
   var b = { phone: lead.phone || '', name: lead.name || '', email: lead.email || '', stage: STAGE_BASE + n, stage_label: 'warm_' + n, page: PAGE, panel: 'w' + n,
@@ -495,7 +496,8 @@ function leadRecord(extra) {  /* המידע לנציג (מפרט סעיף 5) - �
     heat: state.score, heat_bucket: bucket(state.score), call_requested: state.call.confirmed ? 'yes' : 'no', call_time: state.call.time || '',
     q1: state.quiz.a.q1 || '', q2: state.quiz.a.q2 || '', q3: state.quiz.a.q3 || '', q3_detail: state.quiz.a.q3_detail || '', q4: state.quiz.a.q4 || '', q5: state.quiz.a.q5 || '', q6: state.quiz.a.q6 || '',
     quiz_pct: quizPct(), quiz_last_q: quizAnswered(), quiz_done: state.quiz.done ? 'yes' : 'no', quiz_skipped: state.quiz.skipped ? 'yes' : 'no',
-    vver: VIDEO_VER, vt_1: vt(1), vt_2: vt(2), vt_3: vt(3), vt_4: vt(4) };   /* ב167: גרסת הסרטונים + סימני הצפייה לכל סרטון ("3,10,30,end") */
+    vver: VIDEO_VER, vt_1: vt(1), vt_2: vt(2), vt_3: vt(3), vt_4: vt(4),
+    utm_source: lead.src || qsUtm('utm_source'), utm_medium: lead.medium || qsUtm('utm_medium'), utm_content: lead.content || qsUtm('utm_content') };   /* ב180: מקור, ערוץ ותוכן */   /* ב167: גרסת הסרטונים + סימני הצפייה לכל סרטון ("3,10,30,end") */
   if (extra) for (var k in extra) b[k] = extra[k];
   return b;
 }

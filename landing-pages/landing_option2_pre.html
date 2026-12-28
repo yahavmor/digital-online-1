@@ -182,7 +182,9 @@ window.submitForm = async function submitForm() {
   document.getElementById('eEmail').classList.remove('show');
   document.getElementById('eLegal').classList.remove('show');
   if(!name) { document.getElementById('eName').classList.add('show'); ok=false; }
-  if(!phone) { document.getElementById('ePhone').classList.add('show'); ok=false; }
+  /* ב180 (28.12, מאשר יהב): טלפון נייד תקין בלבד - 10 ספרות שמתחילות ב-05 (רווחים ומקפים מנוקים) */
+  phone = phone.replace(/\D/g, '');
+  if(!/^05\d{8}$/.test(phone)) { document.getElementById('ePhone').classList.add('show'); ok=false; }
   if(!email || email.indexOf('@')<0) { document.getElementById('eEmail').classList.add('show'); ok=false; }
   if(!document.getElementById('legalBox').checked) { document.getElementById('eLegal').classList.add('show'); ok=false; }
   if(!ok) return;
@@ -192,7 +194,7 @@ window.submitForm = async function submitForm() {
   btn.textContent = 'שולח…';
   submitted2 = 1;
 
-  try { dataLayer.push({event:'form_submitted', name:name, phone:phone, email:email, page:'landing_option2'}); } catch(e) {}
+  try { dataLayer.push({event:'form_submitted', page:'landing_option2'}); } catch(e) {} /* ב180: בלי שם, טלפון ומייל בשכבת הנתונים */
   try { if(typeof fbq==='function') fbq('track','Lead'); } catch(e) {}
   /* ב124: אמיר - ה-Lead גם לפיקסל NLP - Digital Online, עד שאמיר משתף את הפיקסל שלו. רק Lead, בלי PageView */
   /* ב142 (04.12): Lead גם לפיקסל NLP - Digital Online לכל קוד משווק, לא רק amir (ב124) - קמפייני הלידים של המשווקים (מ73) מתמטבים עליו. פעם אחת לכל שליחה. */
@@ -261,7 +263,7 @@ window.submitForm = async function submitForm() {
   try {
     ingReq = fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode, variant: lp2Variant}),
+      body: JSON.stringify({phone: phone, name: name, email: email, stage: 1, stage_label: 'landing', page: 'landing_option2', marketer: mkCode, variant: lp2Variant, utm_source: p.src || '', utm_medium: p.medium || '', utm_content: P.get('utm_content') || ''}), /* ב180: מקור, ערוץ ותוכן מהקישור */
       keepalive: true
     }).catch(function(){});
   } catch(e) {}
@@ -275,7 +277,7 @@ window.submitForm = async function submitForm() {
   var sep2 = location.search ? '&' : '?';
   if (lp2Variant === 'video' || lp2Variant === 'warmup') {
     /* ב143: הפרטים לדף הסרטון עוברים ב-sessionStorage בלבד - הכתובת נשארת בלי טלפון ומייל. ב155: אותו דבר למשפך החימום. */
-    try { sessionStorage.setItem('lp2_lead', JSON.stringify({name: name, phone: phone, email: email, marketer: mkCode, variant: lp2Variant, src: p.src || '', ts: Date.now()})); } catch(e) {}
+    try { sessionStorage.setItem('lp2_lead', JSON.stringify({name: name, phone: phone, email: email, marketer: mkCode, variant: lp2Variant, src: p.src || '', medium: p.medium || '', content: P.get('utm_content') || '', ts: Date.now()})); } catch(e) {}
     window.location.href = (lp2Variant === 'warmup' ? 'landing_option2_warmup.html' : 'landing_option2_call.html') + location.search;
     return;
   }
@@ -322,7 +324,7 @@ window.submitForm = async function submitForm() {
       <input class="field" id="fName" type="text" placeholder="שם מלא" autocomplete="name"/>
       <div class="err" id="eName">נא להזין שם מלא</div>
       <input class="field" id="fPhone" type="tel" placeholder="טלפון (למשל 050-1234567)" autocomplete="tel" inputmode="numeric"/>
-      <div class="err" id="ePhone">נא להזין מספר טלפון</div>
+      <div class="err" id="ePhone">נא להזין טלפון נייד תקין (10 ספרות, מתחיל ב-05)</div>
       <input class="field" id="fEmail" type="email" placeholder="אימייל" autocomplete="email"/>
       <div class="err" id="eEmail">נא להזין אימייל תקין</div>
       <button class="btn-popup" id="popupBtn" onclick="submitForm()">שלח לי עכשיו</button>
@@ -391,7 +393,7 @@ window.addEventListener('scroll', function() {
   }
 }, {passive:true});
 document.addEventListener('DOMContentLoaded', () => {
-    loadFacebookPixel();
+    /* ב180 (28.12, מאשר יהב): הפיקסל נטען פעם אחת ב-shared/pixels.js. הקריאה הכפולה כאן גרמה ל-PageView פעמיים. */
     if(typeof initCountdown==='function') initCountdown();
 });
 

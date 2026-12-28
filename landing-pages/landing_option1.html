@@ -239,7 +239,7 @@ async function handleSubmit(){
   try {
     fetch('https://hook.eu1.make.com/9nycxwodyby36g30ezp05idn0rqihnlh', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({phone: data.phone, name: data.name, email: data.email, stage: 1, stage_label: 'landing', page: 'landing_option1'}),
+      body: JSON.stringify({phone: data.phone, name: data.name, email: data.email, stage: 1, stage_label: 'landing', page: 'landing_option1', utm_source: p.src || '', utm_medium: p.medium || '', utm_content: new URLSearchParams(location.search).get('utm_content') || ''}), /* ב180: מקור, ערוץ ותוכן */
       keepalive: true
     }).catch(function(){});
   } catch(e) {}

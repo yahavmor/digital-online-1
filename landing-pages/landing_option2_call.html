@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function() {
   /* הגעה לדף הסרטון נרשמת ב-148094 כשלב 2 (call_video) - כדי למדוד כמה מהגרסה הזו באמת הגיעו לדף */
   if (lead.phone) {
     try { fetch(INGEST_HOOK, { method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ phone: lead.phone, name: lead.name || '', email: lead.email || '', stage: 2, stage_label: 'call_video', page: PAGE, panel: 'v', marketer: mkCode, variant: VARIANT }), keepalive: true }).catch(function(){}); } catch(e) {}
+      body: JSON.stringify({ phone: lead.phone, name: lead.name || '', email: lead.email || '', stage: 2, stage_label: 'call_video', page: PAGE, panel: 'v', marketer: mkCode, variant: VARIANT, utm_source: lead.src || '', utm_medium: lead.medium || '', utm_content: lead.content || '' }), keepalive: true }).catch(function(){}); } catch(e) {} /* ב180: מקור, ערוץ ותוכן */
   }
 });
 </script>
