@@ -52,11 +52,15 @@
     "fb_pixel": "1651086743466533"
   },
   "haim": {
-    "lm_supplier": 35213,
+    "lm_supplier": 33485,
     "fb_pixel": "1651086743466533"
   },
   "oleg": {
-    "lm_supplier": 35213,
+    "lm_supplier": 23436,
+    "fb_pixel": "1651086743466533"
+  },
+  "zeev": {
+    "lm_supplier": 49679,
     "fb_pixel": "1651086743466533"
   }
 }

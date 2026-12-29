@@ -42,7 +42,7 @@ if (!marketer) { marketer = String(input.default_code || "ben").toLowerCase(); m
 const fail = reason => ({ ok: "0", reason, consent: "0", consent_keys: "", phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
 if (!phone) return fail("טלפון לא תקין: " + rawPhone);
 // ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף.
-const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213 };
+const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213, haim: 33485, oleg: 23436, zeev: 49679 };
 const supplier = SUPPLIERS[marketer] || 35213;
 const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name);
 const lmName = isTest ? "בדיקה - לא לחזור" : name;
