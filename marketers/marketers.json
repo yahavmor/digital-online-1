@@ -62,5 +62,9 @@
   "zeev": {
     "lm_supplier": 49679,
     "fb_pixel": "1651086743466533"
+  },
+  "ofra": {
+    "lm_supplier": 49703,
+    "fb_pixel": "1651086743466533"
   }
 }
