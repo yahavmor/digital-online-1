@@ -207,5 +207,5 @@
 ## 11. 14:2x - פריסת ב182 + ב183 (מאשר יהב בצ'אט 14:2x)
 - main c639e511: landing-pages/landing_option2_leads.html (חדש, 571c8f1b) + extra/privacy.html (b98e9d0c). worktree → push origin HEAD:main → md5 חי = main אחרי 75 שניות (ניסיון אחד).
 - בדיקת עשן על הדף החי (iPhone 13, הוקים מיורטים): PAGE, vver כפוי, 4 הערות, אירוע כניסה עם ft/vver/marketer בלי טלפון, 0 שגיאות JS.
-- מסמכים: כתובת מסך הסיום סומנה פעילה במדריך של לירן (פרק 6) וב-claude/b182/README.md; claude/b183/README.md - סעיף פריסה.
+- מסמכים: כתובת מסך הסיום סומנה פעילה במדריך טפסי הלידים למשווקים (פרק 6) וב-claude/b182/README.md; claude/b183/README.md - סעיף פריסה.
 - לא שונה: שום דף חי אחר, שום תרחיש Make.
