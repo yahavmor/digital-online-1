@@ -4,9 +4,10 @@
 
 - engagement.html - טבעת אירוסין
 - engagement-price.html - טבעת אירוסין בתקציב
-- wedding.html - טבעות נישואין
+- wedding.html - טבעות נישואין (לא מקושר מ-25.12, מלי לא מוכרת כרגע; חסום לגוגל)
 - self-gift.html - תכשיט לעצמך
 - gift.html - מתנה לאישה
+- israeli.html - המקבץ הישראלי (לא מקושר מדפי הפרסום ולא בגוגל; הקישור נשלח למלי)
 - thanks-*.html - דפי תודה לפי קהל
 - privacy.html - מדיניות פרטיות (טיוטה)
 - accessibility.html - הצהרת נגישות (טיוטה, פרטי רכז ממלי)

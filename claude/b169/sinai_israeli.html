@@ -408,8 +408,9 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
       if(act!=='wa_click'&&act!=='call_click'){ track(act); return; }  /* קישורים רגילים, רק נספרים */
       e.preventDefault();
       if(have.length===0){ track(act,{who:'none'}); say('המספר יתווסף כשמלי ויהודה יעבירו אותו'); return; }
-      if(have.length===1){ track(act,{who:have[0]}); var h=href(act,have[0]); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h; return; }
-      openSheet(act);
+      /* גרסה 14.3 (בקשת יהודה 27.12): חיוג - יהודה, וואטסאפ - מלי. בלי בחירה. אם המספר של אחד חסר - השני */
+      var who=(act==='call_click'?'yehuda':'mali'); if(!PHONES[who]) who=have[0];
+      track(act,{who:who}); var h=href(act,who); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h;
     });
   });
   var tl=document.getElementById('termsLink');

@@ -204,7 +204,7 @@ LAB_CARD = ('    <div class="labcard" id="labring">\n      <div class="pics">\n'
 
 PAGES = {
     "sinai_engagement.html": {
-        "slug": "engagement", "audience": "engagement",
+        "slug": "engagement", "index": True, "audience": "engagement",
         "title": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
         "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
@@ -214,7 +214,7 @@ PAGES = {
         "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": True,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
-        "slug": "engagement-price", "audience": "engagement",
+        "slug": "engagement-price", "index": True, "audience": "engagement",
         "title": "טבעת אירוסין לפי תקציב, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין לפי תקציב · בורסת היהלומים",
         "h1": "טבעת אירוסין לפי התקציב שלכם, במחירי יצרן, בבורסת היהלומים.",
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
@@ -234,7 +234,7 @@ PAGES = {
         "gallery_title": "הדגמים", "products": True, "wedding": True,
     },
     "sinai_selfgift.html": {
-        "slug": "self-gift", "audience": "selfgift",
+        "slug": "self-gift", "index": True, "audience": "selfgift",
         "title": "תכשיט יהלום לעצמך, בבורסת היהלומים | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
@@ -243,7 +243,7 @@ PAGES = {
         "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
     },
     "sinai_gift.html": {
-        "slug": "gift", "audience": "gift",
+        "slug": "gift", "index": True, "audience": "gift",
         "title": "מתנה לאישה מבורסת היהלומים - תכשיט בעיצוב אישי | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
@@ -725,8 +725,9 @@ SCRIPT = """
       if(act!=='wa_click'&&act!=='call_click'){{ track(act); return; }}  /* קישורים רגילים, רק נספרים */
       e.preventDefault();
       if(have.length===0){{ track(act,{{who:'none'}}); say('המספר יתווסף כשמלי ויהודה יעבירו אותו'); return; }}
-      if(have.length===1){{ track(act,{{who:have[0]}}); var h=href(act,have[0]); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h; return; }}
-      openSheet(act);
+      /* גרסה 14.3 (בקשת יהודה 27.12): חיוג - יהודה, וואטסאפ - מלי. בלי בחירה. אם המספר של אחד חסר - השני */
+      var who=(act==='call_click'?'yehuda':'mali'); if(!PHONES[who]) who=have[0];
+      track(act,{{who:who}}); var h=href(act,who); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h;
     }});
   }});
 {script_tail}
@@ -890,6 +891,8 @@ def build(name, p):
         script_tail=PAGE_TAIL.format(form_hook=FORM_HOOK, thanks_url=THANKS_BY_AUDIENCE[p["audience"]]), og_tags=og_tags(p),
         **common(p["slug"], p["audience"], p["what"]))
     out = publicize(out)
+    if p.get("index"):   # גרסה 14.2 (27.12): 4 הדפים שאושרו פתוחים למנועי חיפוש; השאר noindex
+        out = out.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">', 1)
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
         fh.write(out)
     print("wrote", name, len(out), "bytes")
