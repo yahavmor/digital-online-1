@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>משווקים - מבט אחד</title>
+<!-- ב190 (30.12): דשבורד אחד ופשוט לכל המשווקים. רק מספרים, בלי שום פרט של ליד.
+     מקור הנתונים: הגיליון של ב119 (LeadFunnel!B2, Quiz!B2) שתרחיש 8745278 מעדכן - אותו מקור כמו dashboard.html.
+     הדף קורא ישירות מהגיליון (gviz), בלי תרחיש Make ובלי פעולות. הרשימה: marketers.json. -->
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1c2430;--mut:#6b7684;--line:#e4e8ee;--acc:#0f6fde;--g:#1f9d55;--y:#d99a06;--r:#d9433b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Arial,"Noto Sans Hebrew",sans-serif}
+body{padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+h1{font-size:20px;margin:0}
+.upd{color:var(--mut);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:7px 14px;font:inherit;color:var(--fg);cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mut);font-size:13px;background:#fafbfc}
+td:first-child,th:first-child{text-align:right;font-weight:600;position:sticky;right:0;background:var(--card)}
+tr.tot td{font-weight:700;background:#fafbfc}
+td.na{color:var(--mut)}
+.cpl.g{color:var(--g)}.cpl.y{color:var(--y)}.cpl.r{color:var(--r)}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+.err{background:#fff4f3;border:1px solid #f3c5c2;color:#7a241f;padding:10px 12px;border-radius:8px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>משווקים - מבט אחד</h1>
+  <span class="seg" role="tablist"><button class="on" data-p="today">היום</button><button data-p="7">7 ימים</button></span>
+  <span class="upd" id="upd">טוען...</span>
+</header>
+<div id="err" class="err" hidden></div>
+<div class="tw"><table>
+<thead><tr><th>משווק</th><th>הוצאה ₪</th><th>לידים</th><th>עלות לליד</th><th>הגיעו לשאלון</th><th>לידים חמים</th><th>בקשות שיחה</th><th>רכישות</th></tr></thead>
+<tbody id="tb"><tr><td colspan="8" class="na">טוען נתונים...</td></tr></tbody>
+</table></div>
+<p class="note">לידים = השאירו פרטים בדף המקדים או בטופס פייסבוק (בלי לידי בדיקה). חמים = ביקשו שיחה או התקדמו בשאלון. "בקשות שיחה" מתוך החמים. הוצאה - מלשונית ההוצאה (פעם ביום); "-" = לא הוזנה, "*" = חסרה לחלק מהימים (ואז עלות לליד נמוכה מהאמת). המספרים מתעדכנים כל חצי שעה.</p>
+<script>
+(function(){
+  var SHEET="1BH9ek3TUQYyeTqPfxuW6Sio1dkt-Jari688owyiSRtM", TAB="LeadFunnel", QTAB="Quiz";
+  /* שם בעברית לכל קוד ב-marketers.json; המפתח בנתוני הגיליון (gal = galba, karlen = karlin) */
+  var NAMES={rachel:"רחל",amir:"אמיר",galba:"גל",karlen:"קרלין",rami:"רמי",yahel:"יהל",yosef:"יוסף",shacharca:"שחר",talsht:"טל",ronitsh:"רונית",moriash:"מוריה",ben:"בן",haim:"חיים",oleg:"אולג",zeev:"זאב",malki:"מלכי",ofra:"עופרה",yahav:"יהב"};
+  var KEY={galba:"gal",shacharca:"shahar"};
+  var HIDE={yahav:1,moriash:1,talsht:1,ronitsh:1}; /* לא פעילים בפס הזה */
+  var period="today", D=null, Q=null, list=null, updated="", err=[];
+  var $=function(id){return document.getElementById(id)};
+  function ilDate(off){var d=new Date(Date.now()-(off||0)*864e5);return d.toLocaleString("sv-SE",{timeZone:"Asia/Jerusalem"}).slice(0,10)}
+  function range(){var to=ilDate(0);return period==="today"?[to,to]:[ilDate(6),to]}
+  function nf(n){return Math.round(n).toLocaleString("he-IL")}
+  function money(n,miss){return n==null?'<span class="na">-</span>':nf(n)+" ₪"+(miss?'<span class="na" title="הוצאה לא הוזנה ל-'+miss+' ימים עם לידים">*</span>':"")}
+  function cell(rows,r){var c=rows[r]&&rows[r].c&&rows[r].c[1];return c&&c.v!=null?String(c.v):""}
+  function gviz(tab){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json&headers=0&range=A1:B2&sheet="+encodeURIComponent(tab)+"&t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){var j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));return (j.table&&j.table.rows)||[]})}
+  function load(){
+    gviz(TAB).then(function(rows){updated=cell(rows,0);var out=[];
+      cell(rows,1).split("\n").forEach(function(l){var a=l.split("\t");if(/^\d{4}-\d{2}-\d{2}$/.test(a[0]))out.push({d:a[0],m:a[1],l:+a[2]||0,h:+a[3]||0,s:a[4]===""||a[4]==null?null:+a[4],n:+a[5]||0})});
+      D=out;render()}).catch(function(){err.push("לידים");render()});
+    gviz(QTAB).then(function(rows){var out=[];
+      cell(rows,1).split("\n").forEach(function(l){var a=l.split("\t");if(/^\d{4}-\d{2}-\d{2}$/.test(a[0]))out.push({d:a[0],m:a[1],s:+a[2]||0})});
+      Q=out;render()}).catch(function(){err.push("שאלון");render()});
+  }
+  function agg(key){var r=range(),o={l:0,h:0,s:null,n:0,q:0,miss:0};
+    (D||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1]||x.m!==key)return;o.l+=x.l;o.h+=x.h;if(x.s!=null)o.s=(o.s||0)+x.s;else if(x.l)o.miss++;o.n+=x.n});
+    (Q||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1]||x.m!==key)return;o.q+=x.s});
+    return o}
+  function cpl(o){if(o.s==null||!o.l)return '<span class="na">-</span>';var v=o.s/o.l,c=v>30?"r":v>20?"y":"g";return '<span class="cpl '+c+'">'+nf(v)+' ₪</span>'}
+  function row(name,o,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+name+'</td><td>'+money(o.s)+'</td><td>'+nf(o.l)+'</td><td>'+cpl(o)+'</td><td>'+(o.l?Math.round(Math.min(o.q,o.l)/o.l*100)+"%":'<span class="na">-</span>')+'</td><td>'+nf(o.h)+'</td><td class="na">-</td><td>'+nf(o.n)+'</td></tr>'}
+  function render(){
+    $("err").hidden=!err.length;$("err").textContent=err.length?"לא הצלחנו לטעון: "+err.join(", ")+". ננסה שוב בעוד דקה.":"";
+    $("upd").textContent=updated?"עודכן "+updated.slice(11,16)+" ("+updated.slice(8,10)+"."+updated.slice(5,7)+")":"";
+    if(!D||!list)return;
+    var h="",T={l:0,h:0,s:null,n:0,q:0,miss:0};
+    list.forEach(function(code){var o=agg(KEY[code]||code);h+=row(NAMES[code]||code,o);T.l+=o.l;T.h+=o.h;T.n+=o.n;T.q+=o.q;T.miss+=o.miss;if(o.s!=null)T.s=(T.s||0)+o.s});
+    var oth=agg("other");if(oth.l){h+=row('<span class="na">בלי קוד</span>',oth);T.l+=oth.l;T.h+=oth.h;T.n+=oth.n;T.q+=oth.q}
+    h+=row("סה\"כ",T,"tot");$("tb").innerHTML=h}
+  fetch("/marketers/marketers.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(m){list=Object.keys(m).filter(function(k){return !HIDE[k]});render()})
+    .catch(function(){list=Object.keys(NAMES).filter(function(k){return !HIDE[k]});render()});
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".seg button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");period=b.dataset.p;render()})});
+  load();setInterval(function(){err=[];load()},15*60*1000);
+})();
+</script>
+</body>
+</html>
