@@ -64,8 +64,8 @@ const consent_ts = consent ? String(input.created_time || "") : "";
 // 30.12 12:20: ההסכמה מחושבת לפני בדיקת הטלפון, כדי שגם ליד שנפסל (למשל ליד בדיקה של מטא עם טלפון דמה) ידווח consent נכון בהתראה.
 const fail = reason => ({ ok: "0", reason, consent: consent ? "1" : "0", consent_keys, slot, phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
 if (!phone) return fail("טלפון לא תקין: " + rawPhone);
-// ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף. ב179 (29.12): haim, oleg, zeev. ב189 (30.12): ofra.
-const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213, haim: 33485, oleg: 23436, zeev: 49679, ofra: 49703 };
+// ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף. ב179 (29.12): haim, oleg, zeev. ב189 (30.12): ofra. ב195 (30.12): ilan.
+const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213, haim: 33485, oleg: 23436, zeev: 49679, ofra: 49703, ilan: 43060 };
 const supplier = slot ? 0 : (SUPPLIERS[marketer] || 35213);   // משבצת בלי שיוך: אין ספק
 const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name);
 const lmName = isTest ? "בדיקה - לא לחזור" : name;
