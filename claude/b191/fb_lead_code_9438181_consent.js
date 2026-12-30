@@ -23,7 +23,8 @@ if (!name) name = [get("first_name", "first name"), get("last_name", "last name"
 const phone = norm(rawPhone);
 // זיהוי משווק: מחפשים קוד ידוע (מילה שלמה, לא תלוי רישיות) בשם הטופס, הקמפיין, קבוצת המודעות והמודעה - לפי הסדר הזה.
 const codes = String(input.codes || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
-const sources = [["form", input.form_name], ["campaign", input.campaign_name], ["adset", input.adset_name], ["ad", input.ad_name]];
+// ב194 (30.12): form_label = שם הטופס ממטא (מודול GetForm, רק לטופס שלא ברשימה הקבועה) - טופס חדש בשם "Form | zeev | 30.12" מזוהה לפי הקוד בשם, בלי להוסיף מזהה.
+const sources = [["form", input.form_name], ["form_label", input.form_label], ["campaign", input.campaign_name], ["adset", input.adset_name], ["ad", input.ad_name]];
 let marketer = "", matched_on = "";
 // 1) לפי הדף (העיצוב החדש: הקמפיינים של המשווקים רצים מהדפים שלהם)
 const pageMap = {};
@@ -37,12 +38,21 @@ outer: for (const [label, text] of sources) {
   if (!t) continue;
   for (const c of codes) { if (new RegExp("(^|[^a-z0-9])" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(t)) { marketer = c; matched_on = label + ": " + String(text); break outer; } }
 }
+// ב194 (30.12): משבצות משווק m01..m10 - טפסים מוכנים מראש "Form | m01 | 31.12" (מזוהים לפי שם הטופס, form_label ממודול GetForm, רק לטופס שלא ברשימה הקבועה).
+//   משבצת בלי שיוך: marketer = קוד המשבצת (m01), הליד נשמר ועובר במסע לפי ההסכמה, אבל לא נשלח לליד מנג'ר (lm_body ריק - אין ספק עד השיוך) והתראה ליהב (matched_on מתחיל ב-slot:).
+//   השיוך משבצת→משווק+ספק יגיע ממאגר "משווקים" (ב194, מחר); עד אז הליד מחכה עם marketer=m01.
+let slot = "";
+if (!marketer) {
+  const lbl = String(input.form_label || "").toLowerCase();
+  const sm = lbl.match(/(^|[^a-z0-9])m(0[1-9]|10)([^a-z0-9]|$)/);
+  if (sm) { slot = "m" + sm[2]; marketer = slot; matched_on = "slot: " + String(input.form_label || ""); }
+}
 if (!marketer) { marketer = String(input.default_code || "ben").toLowerCase(); matched_on = "ברירת מחדל"; }
-const fail = reason => ({ ok: "0", reason, consent: "0", consent_keys: "", phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
+const fail = reason => ({ ok: "0", reason, consent: "0", consent_keys: "", slot: "", phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
 if (!phone) return fail("טלפון לא תקין: " + rawPhone);
 // ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף. ב179 (29.12): haim, oleg, zeev. ב189 (30.12): ofra.
 const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213, haim: 33485, oleg: 23436, zeev: 49679, ofra: 49703 };
-const supplier = SUPPLIERS[marketer] || 35213;
+const supplier = slot ? 0 : (SUPPLIERS[marketer] || 35213);   // משבצת בלי שיוך: אין ספק
 const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name);
 const lmName = isTest ? "בדיקה - לא לחזור" : name;
 // הסכמה: תיבת disclaimer מסומנת בטופס (custom_disclaimer_responses). consent_force="1" עוקף (לטפסים שההסכמה בהם בטקסט בלבד - רק בהחלטה).
@@ -65,8 +75,8 @@ q.append("subscribers_name", lmName); q.append("subscribers_phone", phone); q.ap
 q.append("fld_144377", "1"); q.append("fld_105911", src); q.append("fld_107862", src);
 q.append("lm_supplier", String(supplier)); q.append("lm_bc", src); q.append("fields[REF]", "");
 q.append("utm_medium", "lead_form"); q.append("utm_campaign", String(input.campaign_name || input.form_name || "")); q.append("page", "landing_option2");
-const lm_body = JSON.stringify({ qs: q.toString(), page: "landing_option2", phone, name: lmName, email });
+const lm_body = slot ? "" : JSON.stringify({ qs: q.toString(), page: "landing_option2", phone, name: lmName, email });
 // ב191: שמות הקמפיין / סדרת המודעות / המודעה ומזהה הטופס נשמרים ברשומת הליד (6589166 מודול 2 ממפה אותם ל-148094)
 const ads = { adset_name: String(input.adset_name || ""), adset_id: String(input.adset_id || ""), ad_name: String(input.ad_name || ""), campaign_name: String(input.campaign_name || ""), fb_form_id: String(input.form_id || ""), utm_medium: "lead_form" };
 const payload = Object.assign({ phone, name, email, stage: 1, stage_label: "landing", page: consent ? "landing_option2" : "facebook_form", consent: consent ? "1" : "0", consent_src, consent_ts, marketer, variant: "", panel: "טופס פייסבוק", event: "fb_lead_" + String(input.lead_id || ""), lead_ts: String(input.created_time || "") }, ads);
-return { ok: "1", reason: "", consent: consent ? "1" : "0", consent_keys, phone, name: isTest ? lmName : name, email, marketer, matched_on, supplier: String(supplier), body: JSON.stringify(Object.assign(payload, { name: isTest ? lmName : name })), lm_body };
+return { ok: "1", reason: "", consent: consent ? "1" : "0", consent_keys, slot, phone, name: isTest ? lmName : name, email, marketer, matched_on, supplier: slot ? "" : String(supplier), body: JSON.stringify(Object.assign(payload, { name: isTest ? lmName : name })), lm_body };
