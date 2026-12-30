@@ -9,7 +9,7 @@ const lines = s => String(s || "").split("\n").filter(l => l.trim() !== "");
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return d; };
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; };
-const MK = { rachel: "רחל", amir: "אמיר", galba: "גל", gal: "גל", rami: "רמי", karlen: "קרלין", yahel: "יהל", yehudit: "יהודית", yosef: "יוסף", shahar: "שחר", shira: "שירה", ben: "בן", haim: "חיים", oleg: "אולג", yahav: "יהב (SMS)" };
+const MK = { rachel: "רחל", amir: "אמיר", galba: "גל", gal: "גל", rami: "רמי", karlen: "קרלין", yahel: "יהל", yehudit: "יהודית", yosef: "יוסף", shahar: "שחר", shira: "שירה", ben: "בן", haim: "חיים", oleg: "אולג", zeev: "זאב", malki: "מלכי", ofra: "עופרה", yahav: "יהב (SMS)" };
 const LEVEL = { 4: "4 חם מאוד", 3: "3 חם", 2: "2 פושר", 1: "1 קר" };
 const COLOR = { 4: "#b91c1c", 3: "#c2410c", 2: "#a16207", 1: "#475569" };
 const buyersP = new Set(), buyersE = new Set();
