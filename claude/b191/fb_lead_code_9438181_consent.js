@@ -4,7 +4,9 @@
 // קלט נוסף (27.12, עיצוב חדש): page_id, page_name (הדף שממנו הגיע הליד), pages (מיפוי 'מזהה_דף:קוד' מופרד בפסיקים) - זיהוי המשווק לפי הדף קודם, קוד בשם הטופס/הקמפיין רק כגיבוי.
 // ב182/ב186 (29.12): form_name מגיע כקוד המשווק לפי מזהה הטופס (switch במיפוי), כך שבדף של בן כל טופס של משווק מזוהה לפי הטופס; pages ריק. טופס לא רשום -> 'ברירת מחדל' -> התראה ליהב (מודול 7). ב192 (30.12): הטופס של יוסף.
 // ב191 (30.12): adset_id, form_id בקלט; adset_name/adset_id/ad_name/campaign_name/fb_form_id/utm_medium=lead_form נשמרים ברשומת הליד (מדידת המרה לפי קהל).
-// ב191.2 (30.12, החלטת ראשי - לפריסה ב-9438181 אחרי 'מאשר'): הסכמה כמו ב-9442722. קלט נוסף: disclaimers = {{ifempty(8.custom_disclaimer_responses; 8.customDisclaimerResponses)}} ([{checkbox_key, is_checked}]), consent_force ("" / "1" - עוקף, רק בהחלטה).
+// ב191.2 (30.12, החלטת ראשי 11:11, נפרס 30.12): הסכמה לפי תיבת ההסכמה בטופס. הטריגר (NewLeadMultiple) לא מחזיר את תשובת התיבה, לכן מודול 9 (GetLeadDetails, קריאה בלבד) מביא אותה לכל ליד.
+//   קלט: disclaimers = {{9.customDisclaimerResponses}} - אובייקט {מפתח_התיבה: true/false} (או מערך [{checkbox_key, is_checked}] / JSON); consent_forms = מזהי טפסים שבהם התיבה חובה (consent=1 תמיד, גם אם הקריאה נכשלה); consent_force ("" / "1" - עוקף, רק בהחלטה).
+//   בדיקה 30.12: בכל 9 הטפסים בדף של בן יש תיבת הסכמה; רק בטופס הבסיס של בן היא חובה, ב-8 טפסי המשווקים היא רשות (לא מסומנת כברירת מחדל) - לכן תשובת הליד קובעת.
 //   בלי תיבה מסומנת: consent=0 והליד נשלח להוק הקליטה עם page=facebook_form - נשמר ב-148094 ועובר לליד מנג'ר ולרשימת השיחות, אבל בלי מייל 1 ובלי מסרון (9306406 / 6589166 מודול 11 מסננים page=landing_option2).
 //   עם תיבה מסומנת (או consent_force=1): המסלול המלא (page landing_option2). consent_src / consent_ts נשמרים ברשומה (ב182).
 // קלט נוסף: lm_key (מפתח טופס ליד מנג'ר, כמו בדף), test ("1" = ליד בדיקה: בליד מנג'ר השם "בדיקה - לא לחזור").
@@ -45,13 +47,16 @@ const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name)
 const lmName = isTest ? "בדיקה - לא לחזור" : name;
 // הסכמה: תיבת disclaimer מסומנת בטופס (custom_disclaimer_responses). consent_force="1" עוקף (לטפסים שההסכמה בהם בטקסט בלבד - רק בהחלטה).
 let discl = [];
-try { const raw = input.disclaimers; discl = Array.isArray(raw) ? raw : JSON.parse(String(raw || "[]")); } catch (e) { discl = []; }
-if (!Array.isArray(discl)) discl = [];
-const checked = discl.filter(d => d && /^(true|1|yes)$/i.test(String(d.is_checked !== undefined ? d.is_checked : d.value)));
+try { let raw = input.disclaimers; if (typeof raw === "string") { raw = raw.trim(); raw = raw ? JSON.parse(raw) : []; } if (Array.isArray(raw)) discl = raw; else if (raw && typeof raw === "object") discl = Object.keys(raw).map(k => ({ checkbox_key: k, is_checked: raw[k] })); } catch (e) { discl = []; }
+const isYes = v => v === true || /^(true|1|yes)$/i.test(String(v));
+const checked = discl.filter(d => d && isYes(d.is_checked !== undefined ? d.is_checked : d.value));
 const forced = String(input.consent_force || "") === "1";
-const consent = forced || checked.length > 0;
-const consent_keys = checked.map(d => String(d.checkbox_key || d.name || "")).join(",");
-const consent_src = consent ? (forced ? "fb_form:force" : "fb_form:" + consent_keys) : "";
+const formIdStr = String(input.form_id || "").trim();
+const consentForms = String(input.consent_forms || "").split(",").map(s => s.trim()).filter(Boolean);
+const byForm = !!formIdStr && consentForms.indexOf(formIdStr) >= 0;   // תיבה חובה בטופס - ההסכמה חלק מהשליחה
+const consent = forced || checked.length > 0 || byForm;
+const consent_keys = checked.map(d => String(d.checkbox_key || d.name || "").slice(0, 60)).join(",");
+const consent_src = consent ? (forced ? "fb_form:force" : (checked.length ? "fb_form:checkbox" : "fb_form:consent_forms")) : "";
 const consent_ts = consent ? String(input.created_time || "") : "";
 const src = "facebook_form";
 const q = new URLSearchParams();
