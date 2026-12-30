@@ -48,13 +48,6 @@ if (!marketer) {
   if (sm) { slot = "m" + sm[2]; marketer = slot; matched_on = "slot: " + String(input.form_label || ""); }
 }
 if (!marketer) { marketer = String(input.default_code || "ben").toLowerCase(); matched_on = "ברירת מחדל"; }
-const fail = reason => ({ ok: "0", reason, consent: "0", consent_keys: "", slot: "", phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
-if (!phone) return fail("טלפון לא תקין: " + rawPhone);
-// ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף. ב179 (29.12): haim, oleg, zeev. ב189 (30.12): ofra.
-const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213, haim: 33485, oleg: 23436, zeev: 49679, ofra: 49703 };
-const supplier = slot ? 0 : (SUPPLIERS[marketer] || 35213);   // משבצת בלי שיוך: אין ספק
-const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name);
-const lmName = isTest ? "בדיקה - לא לחזור" : name;
 // הסכמה: תיבת disclaimer מסומנת בטופס (custom_disclaimer_responses). consent_force="1" עוקף (לטפסים שההסכמה בהם בטקסט בלבד - רק בהחלטה).
 let discl = [];
 try { let raw = input.disclaimers; if (typeof raw === "string") { raw = raw.trim(); raw = raw ? JSON.parse(raw) : []; } if (Array.isArray(raw)) discl = raw; else if (raw && typeof raw === "object") discl = Object.keys(raw).map(k => ({ checkbox_key: k, is_checked: raw[k] })); } catch (e) { discl = []; }
@@ -68,6 +61,14 @@ const consent = forced || checked.length > 0 || byForm;
 const consent_keys = checked.map(d => String(d.checkbox_key || d.name || "").slice(0, 60)).join(",");
 const consent_src = consent ? (forced ? "fb_form:force" : (checked.length ? "fb_form:checkbox" : "fb_form:consent_forms")) : "";
 const consent_ts = consent ? String(input.created_time || "") : "";
+// 30.12 12:20: ההסכמה מחושבת לפני בדיקת הטלפון, כדי שגם ליד שנפסל (למשל ליד בדיקה של מטא עם טלפון דמה) ידווח consent נכון בהתראה.
+const fail = reason => ({ ok: "0", reason, consent: consent ? "1" : "0", consent_keys, slot, phone, name, email, marketer, matched_on, supplier: "", body: "", lm_body: "" });
+if (!phone) return fail("טלפון לא תקין: " + rawPhone);
+// ליד מנג'ר (ב171): אותו מיפוי משווק→ספק כמו בדף (marketers.json); קוד לא מוכר → yahav (35213), כמו בדף. ב179 (29.12): haim, oleg, zeev. ב189 (30.12): ofra.
+const SUPPLIERS = { yahav: 35213, amir: 49217, moriash: 48878, rami: 48637, galba: 48240, rachel: 45165, karlen: 43121, talsht: 49021, ronitsh: 49505, shacharca: 49615, yahel: 49695, yosef: 49786, ben: 35213, haim: 33485, oleg: 23436, zeev: 49679, ofra: 49703 };
+const supplier = slot ? 0 : (SUPPLIERS[marketer] || 35213);   // משבצת בלי שיוך: אין ספק
+const isTest = String(input.test || "") === "1" || /בדיקה|test/i.test(name);
+const lmName = isTest ? "בדיקה - לא לחזור" : name;
 const src = "facebook_form";
 const q = new URLSearchParams();
 q.append("lm_form", "89937"); q.append("lm_key", String(input.lm_key || ""));
