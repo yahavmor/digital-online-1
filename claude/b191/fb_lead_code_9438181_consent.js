@@ -10,6 +10,7 @@
 //   בלי תיבה מסומנת: consent=0 והליד נשלח להוק הקליטה עם page=facebook_form - נשמר ב-148094 ועובר לליד מנג'ר ולרשימת השיחות, אבל בלי מייל 1 ובלי מסרון (9306406 / 6589166 מודול 11 מסננים page=landing_option2).
 //   עם תיבה מסומנת (או consent_force=1): המסלול המלא (page landing_option2). consent_src / consent_ts נשמרים ברשומה (ב182).
 // קלט נוסף: lm_key (מפתח טופס ליד מנג'ר, כמו בדף), test ("1" = ליד בדיקה: בליד מנג'ר השם "בדיקה - לא לחזור").
+// ב195 (30.12 12:54, ראשי): slots = שיוך משבצות למשווקים 'משבצת:קוד' מופרד בפסיקים (קלט m01:ilan). משבצת משויכת = המשווק עצמו (ספק מ-SUPPLIERS, ליד מנג'ר רגיל, בלי התראת משבצת). במקום מאגר המשווקים של ב194 עד שייבנה.
 // פלט: ok ("1"/"0"), reason, consent ("1"/"0"), consent_keys, phone (05XXXXXXXX), name, email, marketer, matched_on, supplier, body (JSON להוק הקליטה), lm_body (JSON להוק ליד מנג'ר, כמו הדף - ב171).
 const norm = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return /^05\d{8}$/.test(d) ? d : ""; };
 let fields = [];
@@ -41,11 +42,17 @@ outer: for (const [label, text] of sources) {
 // ב194 (30.12): משבצות משווק m01..m10 - טפסים מוכנים מראש "Form | m01 | 31.12" (מזוהים לפי שם הטופס, form_label ממודול GetForm, רק לטופס שלא ברשימה הקבועה).
 //   משבצת בלי שיוך: marketer = קוד המשבצת (m01), הליד נשמר ועובר במסע לפי ההסכמה, אבל לא נשלח לליד מנג'ר (lm_body ריק - אין ספק עד השיוך) והתראה ליהב (matched_on מתחיל ב-slot:).
 //   השיוך משבצת→משווק+ספק יגיע ממאגר "משווקים" (ב194, מחר); עד אז הליד מחכה עם marketer=m01.
+const slotMap = {};
+String(input.slots || "").split(",").forEach(pair => { const [s, code] = pair.split(":").map(x => String(x || "").trim().toLowerCase()); if (s && code) slotMap[s] = code; });
 let slot = "";
 if (!marketer) {
   const lbl = String(input.form_label || "").toLowerCase();
   const sm = lbl.match(/(^|[^a-z0-9])m(0[1-9]|10)([^a-z0-9]|$)/);
-  if (sm) { slot = "m" + sm[2]; marketer = slot; matched_on = "slot: " + String(input.form_label || ""); }
+  if (sm) {
+    const s = "m" + sm[2];
+    if (slotMap[s]) { marketer = slotMap[s]; matched_on = "form_label (" + s + " -> " + marketer + "): " + String(input.form_label || ""); }
+    else { slot = s; marketer = slot; matched_on = "slot: " + String(input.form_label || ""); }
+  }
 }
 if (!marketer) { marketer = String(input.default_code || "ben").toLowerCase(); matched_on = "ברירת מחדל"; }
 // הסכמה: תיבת disclaimer מסומנת בטופס (custom_disclaimer_responses). consent_force="1" עוקף (לטפסים שההסכמה בהם בטקסט בלבד - רק בהחלטה).
