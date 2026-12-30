@@ -397,6 +397,7 @@ var VIDEO_VER = 'v1';             /* גרסת הסרטונים שמוצגת. נ�
 var V2_MARKETERS = ['rami', 'amir', 'yahel', 'galba', 'gal'];      /* החלטת בן 20.12: הסט החדש (v2) רק לרמי; ב171 (בן 22.12 11:33): גם אמיר, יהל וגל (gal = כינוי של galba). רחל וקרלין ושאר הקודים על v1. להוסיף קוד = להרחיב את הרשימה */
 var SEC_MARKS = [3, 10, 30];      /* שניות צפייה שנמדדות לכל סרטון, בנוסף ל-25/50/75/100 אחוז */
 var SIGNIFICANT_PCT = 50;         /* "חלק משמעותי" מסרטון = 50% ומעלה. ניתן לשינוי לפי נתוני הסגירה */
+var AUTO_NEXT = true;             /* מע55 (30.12): בסוף סרטון 1-3 עוברים אוטומטית לשלב הבא ומנסים לנגן את הסרטון הבא (26% הגיעו לסרטון 2 ולא לחצו נגן) */
 var PLACEHOLDER_COUNTS = true;    /* כל עוד אין סרטון בשלב (מקום שמור): מעבר לשלב הבא נחשב כצפייה משמעותית, כדי שהניקוד יעבוד כבר בגרסה 0 */
 function bucket(s) { return s >= SCORE.v4 ? 'hot' : (s >= SCORE.v2 ? 'warm' : 'cold'); }   /* טיוטה: חם מ-85, פושר מ-45 */
 
@@ -578,25 +579,38 @@ function mountVideo(n) {
     v.addEventListener('loadedmetadata', function(){ if (v.videoHeight > v.videoWidth) box.classList.add('vert'); else box.classList.remove('vert'); try { var p = +localStorage.getItem(posKey(n)) || 0; if (p > 3 && p < v.duration - 3) v.currentTime = p; } catch(e) {} });
     v.addEventListener('play', function(){ noteStart(n); });
     v.addEventListener('timeupdate', function(){ if (v.duration) { notePct(n, v.currentTime / v.duration * 100); noteSec(n, v.currentTime); try { localStorage.setItem(posKey(n), String(Math.floor(v.currentTime))); } catch(e) {} } });
-    v.addEventListener('ended', function(){ notePct(n, 100); try { localStorage.removeItem(posKey(n)); } catch(e) {} });
+    v.addEventListener('ended', function(){ notePct(n, 100); try { localStorage.removeItem(posKey(n)); } catch(e) {} autoNext(n); });
     v.addEventListener('error', function(){ try { box.removeChild(v); } catch(e) {} ph.style.display = ''; mounted[n] = 0; track('video_error', { video: n }); });
     ph.style.display = 'none'; box.insertBefore(v, box.firstChild); return;
   }
   if (V.type === 'vimeo') {
     var f = document.createElement('iframe'); f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(V.src) + '?dnt=1&title=0&byline=0&portrait=0&texttrack=he';
     f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; ph.style.display = 'none'; box.insertBefore(f, box.firstChild);
-    var wire = function(){ try { var pl = new Vimeo.Player(f); pl.on('play', function(){ noteStart(n); }); pl.on('timeupdate', function(d){ notePct(n, d.percent * 100); noteSec(n, d.seconds || 0); }); pl.on('ended', function(){ notePct(n, 100); }); } catch(e) {} };
+    var wire = function(){ try { var pl = new Vimeo.Player(f); pl.on('play', function(){ noteStart(n); }); pl.on('timeupdate', function(d){ notePct(n, d.percent * 100); noteSec(n, d.seconds || 0); }); pl.on('ended', function(){ notePct(n, 100); autoNext(n); }); } catch(e) {} };
     if (window.Vimeo && Vimeo.Player) wire(); else { var s = document.createElement('script'); s.src = 'https://player.vimeo.com/api/player.js'; s.onload = wire; document.head.appendChild(s); }
     return;
   }
   if (V.type === 'youtube') {
     var d = document.createElement('div'); d.id = 'ytPlayer' + n; ph.style.display = 'none'; box.insertBefore(d, box.firstChild);
     var make = function(){ var pl = new YT.Player('ytPlayer' + n, { videoId: V.src, playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'he', cc_lang_pref: 'he', cc_load_policy: 1 },
-        events: { onStateChange: function(e){ if (e.data === 1) noteStart(n); if (e.data === 0) notePct(n, 100); } } });
+        events: { onStateChange: function(e){ if (e.data === 1) noteStart(n); if (e.data === 0) { notePct(n, 100); autoNext(n); } } } });
       setInterval(function(){ try { var du = pl.getDuration(); if (du) { notePct(n, pl.getCurrentTime() / du * 100); noteSec(n, pl.getCurrentTime()); } } catch(e) {} }, 2000); };
     if (window.YT && YT.Player) make(); else { var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function(){ if (prev) prev(); make(); };
       if (!document.getElementById('ytApi')) { var s2 = document.createElement('script'); s2.id = 'ytApi'; s2.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s2); } }
   }
+}
+/* מע55 (30.12): מעבר אוטומטי לסרטון הבא. בסוף סרטון 1-3: יציאה ממסך מלא, מעבר לשלב הבא (how=auto, נרשם כ-stage_N כרגיל + אירוע auto_next)
+   וניסיון ניגון של הסרטון הבא. אם הדפדפן חוסם (אין מחווה) - נשאר הנגן עם כפתור הניגון ונרשם auto_play_blocked. לא קופצים אם הצופה כבר עבר שלב בעצמו או אם הדף ברקע. */
+function autoNext(n) {
+  if (!AUTO_NEXT || n >= 4 || state.stage !== n) return;
+  if (document.visibilityState === 'hidden') return;
+  var cur = document.querySelector('.video-box[data-video="' + n + '"] video');
+  try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); else if (cur && cur.webkitDisplayingFullscreen && cur.webkitExitFullscreen) cur.webkitExitFullscreen(); } catch(e) {}
+  track('auto_next', { video: n });
+  showStage(n + 1, 'auto');
+  var box = document.querySelector('.video-box[data-video="' + (n + 1) + '"]'), v = box && box.querySelector('video');
+  if (!v) return;
+  try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){ track('auto_play_blocked', { video: n + 1 }); }); } catch(e) {}
 }
 var preloaded = {};
 function preloadNext(n) {   /* טעינה מוקדמת של הסרטון הבא (mp4: מטא-דאטה + תמונת שער) */

@@ -15,7 +15,8 @@
      ב161 (16.12): מי שמילא את כל השאלון מסומן "ליד חם מאוד" באריח השני.
      ב155.2 (15.12): כרטיס "שאלון לפני השיחה" מלשונית Quiz באותו גיליון - ספירות תשובות לפי יום ומשווק, בלי טקסט חופשי ובלי פרטים אישיים.
      ב167 (20.12): כרטיס "הסרטונים במשפך" מלשונית Video באותו גיליון - לכל סרטון: הגיעו, התחילו, 3/10/30 שניות, עד הסוף; ובקשות שיחה ושאלון. לפי יום כניסה וגרסת סרטונים (v1 = הנוכחיים).
-     הוצאות (20.12): "בן" נוסף לרשימת המשווקים. -->
+     הוצאות (20.12): "בן" נוסף לרשימת המשווקים.
+     ב191 (30.12): כרטיס "המסע אחרי השארת הפרטים" - שלבי המסע מהטופס ועד הרכישה, מאותם נתונים (LeadFunnel + Video), אחוז מכל שלב מהשלב הקודם ומהלידים. -->
 <style>
   :root{--bg:#f4f5f8;--card:#fff;--line:#e6e8ef;--text:#1c2033;--sub:#5f6577;--muted:#8a90a0;--accent:#1e6b3a;
     --grey:#9aa0ad;--green:#1f9d55;--yellow:#e0a100;--red:#d93636}
@@ -51,10 +52,10 @@
   /* ב155.2: כרטיס השאלון */
   .qz .grid{margin-bottom:12px}
   .qz h3{font-size:16px;font-weight:700;margin:14px 0 6px;line-height:1.35}
-  .qz .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14.5px;padding:4px 0}
-  .qz .row .n{color:var(--sub);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .qz .bar{grid-column:1/-1;height:7px;background:#eceef4;border-radius:4px;overflow:hidden}
-  .qz .bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+  .qz .row,.jr .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14.5px;padding:4px 0}
+  .qz .row .n,.jr .row .n{color:var(--sub);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .qz .bar,.jr .bar{grid-column:1/-1;height:7px;background:#eceef4;border-radius:4px;overflow:hidden}
+  .qz .bar i,.jr .bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
   .qz .note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}
   .qz .empty{font-size:16px;color:var(--muted);padding:6px 0 2px}
   /* ב167: כרטיס הסרטונים */
@@ -69,6 +70,7 @@
   .vd td small{color:var(--muted);font-size:12px}
   .vd .note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}
   .vd .empty{font-size:16px;color:var(--muted);padding:6px 0 2px}
+  .jrow small.prev{color:var(--muted);margin-inline-start:6px}
 </style>
 </head>
 <body>
@@ -132,7 +134,7 @@
     document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===period))});
     if(failed&&!D){$("out").innerHTML='<div class="err">לא הצלחנו לטעון את המספרים. נסו לרענן את הדף בעוד דקה.</div>';return}
     if(!D)return;
-    var h='<section class="card sum"><div class="head"><h2>כל הקמפיינים</h2></div>'+tiles(sum(null))+'</section>'+quizCard()+videoCard();
+    var h='<section class="card sum"><div class="head"><h2>כל הקמפיינים</h2></div>'+tiles(sum(null))+'</section>'+journeyCard()+quizCard()+videoCard();
     MK.forEach(function(m){var o=sum(m[0]),dt=dot(o);
       h+='<section class="card" data-mk="'+m[0]+'"><div class="head"><span class="dot '+dt[0]+'" role="img" aria-label="'+esc(dt[1])+'"></span><h2>'+m[1]+'</h2></div><p class="why">'+esc(dt[1])+'</p>'+tiles(o)+'</section>'});
     $("out").innerHTML=h;$("legend").hidden=false;
@@ -140,6 +142,20 @@
       u.textContent="עודכן לאחרונה: "+(day===ilDate(0)?"היום":day===ilDate(1)?"אתמול":day.split("-").reverse().slice(0,2).join("."))+" ב-"+t;
       var nowIL=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Jerusalem"}).slice(0,16),age=(Date.parse(nowIL.replace(" ","T")+":00Z")-Date.parse(updated.replace(" ","T")+":00Z"))/36e5;u.className="upd"+(age>2?" old":"");if(age>2)u.textContent+=" (לא מעודכן - כדאי לבדוק)"}
     else{u.textContent="עודכן לאחרונה: עוד אין נתון"}}
+  /* ב191 (30.12): המסע אחרי השארת הפרטים - שלב אחרי שלב. לידים ורכישות מ-LeadFunnel (כל הדפים), המשפך והשאלון מלשונית Video (לפי יום כניסה) */
+  function journeyCard(){
+    var h='<section class="card jr" id="journey"><div class="head"><h2>המסע אחרי השארת הפרטים</h2></div><p class="why">כמה מהלידים ממשיכים בכל שלב: מהטופס, דרך 4 הסרטונים והשאלון, עד בקשת השיחה והרכישה. האחוז הגדול - מתוך מי שנכנסו למשפך הסרטונים; הקטן - כמה נשארו מהשלב הקודם.</p>';
+    if(vFailed&&!V)return h+'<div class="empty">לא הצלחנו לטעון את נתוני המסע.</div></section>';
+    if(!V)return h+'<div class="empty">טוען...</div></section>';
+    var G=vsum(),ks=Object.keys(G),T={l:0,c:0,qs:0,qd:0,v:[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]};
+    ks.forEach(function(k){var o=G[k];T.l+=o.l;T.c+=o.c;T.qs+=o.qs;T.qd+=o.qd;o.v.forEach(function(a,i){a.forEach(function(n,j){T.v[i][j]+=n})})});
+    var all=sum(null),leads=all.l,buys=all.n;
+    if(!leads&&!T.l)return h+'<div class="empty">עוד אין נתונים בתקופה הזו.</div></section>';
+    var steps=[["השאירו פרטים (כל הדפים)",leads,null],["נכנסו למשפך הסרטונים",T.l,leads],["התחילו לצפות בסרטון 1",T.v[0][1],T.l],["הגיעו לסרטון 2",T.v[1][0],T.v[0][1]],["הגיעו לסרטון 3",T.v[2][0],T.v[1][0]],["הגיעו לסרטון 4",T.v[3][0],T.v[2][0]],["סיימו את סרטון 4",T.v[3][5],T.v[3][0]],["פתחו את השאלון",T.qs,T.l,"מהנכנסים"],["סיימו את השאלון",T.qd,T.qs],["ביקשו שיחה",T.c,T.l,"מהנכנסים"],["רכישות (כל המשפך)",buys,leads,"מהלידים"]];
+    var base=T.l||leads;
+    steps.forEach(function(s,i){var v=s[1],prev=s[2],na=v==null;var pb=base&&!na?Math.round(v/base*100):0;
+      h+='<div class="row jrow"><span>'+s[0]+'</span><span class="n">'+(na?'עוד אין נתון':nf(v))+(!na&&i>0&&i<10?' <small>'+pb+'%</small>':'')+(!na&&prev?' <small class="prev">'+Math.round(v/prev*100)+'% '+(s[3]||'מהקודם')+'</small>':'')+'</span><span class="bar"><i style="width:'+(na?0:Math.min(100,pb))+'%"></i></span></div>'});
+    return h+'<p class="note">"השאירו פרטים" ו"רכישות" - מכל דפי המשפך (גיליון הלידים והמכירות); שאר השלבים - משפך 4 הסרטונים בלבד, לפי יום הכניסה. רכישה עדיין לא מקושרת לליד ולסרטון, לכן האחוז שלה הוא מכלל הלידים.</p></section>'}
   /* ב155.2: שאלון לפני השיחה - ספירות בלבד */
   function qsum(){var r=range(),o={s:0,d:0,k:0,q:QS.map(function(x){return new Array(x[1].length+1).join(',').split(',').map(function(){return 0})})};
     (Q||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1])return;o.s+=x.s;o.d+=x.dn;o.k+=x.k;x.q.forEach(function(c,i){c.forEach(function(v,j){if(o.q[i][j]!=null)o.q[i][j]+=v})})});return o}
