@@ -42,15 +42,16 @@ td.na{color:var(--mut)}
 <thead><tr><th>משווק</th><th>הוצאה ₪</th><th>לידים</th><th>עלות לליד</th><th>הגיעו לשאלון</th><th>לידים חמים</th><th>בקשות שיחה</th><th>רכישות</th></tr></thead>
 <tbody id="tb"><tr><td colspan="8" class="na">טוען נתונים...</td></tr></tbody>
 </table></div>
-<p class="note">לידים = השאירו פרטים בדף המקדים או בטופס פייסבוק (בלי לידי בדיקה). חמים = ביקשו שיחה או התקדמו בשאלון. "בקשות שיחה" מתוך החמים. הוצאה - מלשונית ההוצאה (פעם ביום); "-" = לא הוזנה, "*" = חסרה לחלק מהימים (ואז עלות לליד נמוכה מהאמת). המספרים מתעדכנים כל חצי שעה.</p>
+<p class="note">לידים = השאירו פרטים בדף המקדים או בטופס פייסבוק (בלי לידי בדיקה). חמים = ביקשו שיחה או התקדמו בשאלון. "בקשות שיחה" מתוך החמים. הוצאה - מחשבונות המודעות (מתעדכנת כל שעה, 08:00-23:00), ואם אין - מלשונית ההוצאה; "-" = אין, "*" = חסרה לחלק מהימים (ואז עלות לליד נמוכה מהאמת). לידים וחמים מתעדכנים כל 15 דקות (08:00-23:00).</p>
 <script>
 (function(){
-  var SHEET="1BH9ek3TUQYyeTqPfxuW6Sio1dkt-Jari688owyiSRtM", TAB="LeadFunnel", QTAB="Quiz";
+  var SHEET="1BH9ek3TUQYyeTqPfxuW6Sio1dkt-Jari688owyiSRtM", TAB="LeadFunnel", QTAB="Quiz", LTAB="Live", STAB="Spend";
+  /* ב190 (2)+(3): Live = לידים/חמים/בקשות שיחה כל 15 דק׳ (תרחיש 9501086 משלים את ב119), Spend = הוצאה חיה מחשבונות המודעות כל שעה (תרחיש 9501109); אם לשונית לא נטענת - נופלים חזרה ל-LeadFunnel */
   /* שם בעברית לכל קוד ב-marketers.json; המפתח בנתוני הגיליון (gal = galba, karlen = karlin) */
   var NAMES={rachel:"רחל",amir:"אמיר",galba:"גל",karlen:"קרלין",rami:"רמי",yahel:"יהל",yosef:"יוסף",shacharca:"שחר",talsht:"טל",ronitsh:"רונית",moriash:"מוריה",ben:"בן",haim:"חיים",oleg:"אולג",zeev:"זאב",malki:"מלכי",ofra:"עופרה",yahav:"יהב"};
   var KEY={galba:"gal",shacharca:"shahar"};
   var HIDE={yahav:1,moriash:1,talsht:1,ronitsh:1}; /* לא פעילים בפס הזה */
-  var period="today", D=null, Q=null, list=null, updated="", err=[];
+  var period="today", D=null, Q=null, L=null, S=null, list=null, updated="", err=[];
   var $=function(id){return document.getElementById(id)};
   function ilDate(off){var d=new Date(Date.now()-(off||0)*864e5);return d.toLocaleString("sv-SE",{timeZone:"Asia/Jerusalem"}).slice(0,10)}
   function range(){var to=ilDate(0);return period==="today"?[to,to]:[ilDate(6),to]}
@@ -63,23 +64,33 @@ td.na{color:var(--mut)}
     gviz(TAB).then(function(rows){updated=cell(rows,0);var out=[];
       cell(rows,1).split("\n").forEach(function(l){var a=l.split("\t");if(/^\d{4}-\d{2}-\d{2}$/.test(a[0]))out.push({d:a[0],m:a[1],l:+a[2]||0,h:+a[3]||0,s:a[4]===""||a[4]==null?null:+a[4],n:+a[5]||0})});
       D=out;render()}).catch(function(){err.push("לידים");render()});
+    gviz(LTAB).then(function(rows){var out=[],ts="";
+      cell(rows,1).split("\n").forEach(function(l){var a=l.split("\t");if(a[0]==="#l1"&&a[1]==="updated")ts=a[2]||"";else if(/^\d{4}-\d{2}-\d{2}$/.test(a[0]))out.push({d:a[0],m:a[1],l:+a[2]||0,h:+a[3]||0,c:+a[4]||0})});
+      if(ts){L=out;if(ts>updated)updated=ts}render()}).catch(function(){render()});
+    gviz(STAB).then(function(rows){var out={};
+      cell(rows,1).split("\n").forEach(function(l){var a=l.split("\t");if(/^\d{4}-\d{2}-\d{2}$/.test(a[0])&&a[2]!=="")out[a[0]+"\t"+a[1]]=+a[2]});
+      S=out;render()}).catch(function(){render()});
     gviz(QTAB).then(function(rows){var out=[];
       cell(rows,1).split("\n").forEach(function(l){var a=l.split("\t");if(/^\d{4}-\d{2}-\d{2}$/.test(a[0]))out.push({d:a[0],m:a[1],s:+a[2]||0})});
       Q=out;render()}).catch(function(){err.push("שאלון");render()});
   }
-  function agg(key){var r=range(),o={l:0,h:0,s:null,n:0,q:0,miss:0};
-    (D||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1]||x.m!==key)return;o.l+=x.l;o.h+=x.h;if(x.s!=null)o.s=(o.s||0)+x.s;else if(x.l)o.miss++;o.n+=x.n});
+  function agg(key){var r=range(),o={l:0,h:0,c:L?0:null,s:null,n:0,q:0,miss:0},days={};
+    (D||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1]||x.m!==key)return;if(!L){o.l+=x.l;o.h+=x.h}o.n+=x.n;
+      var sp=S&&S[x.d+"\t"+key]!=null?S[x.d+"\t"+key]:x.s;if(sp!=null)o.s=(o.s||0)+sp;else if(x.l)o.miss++;days[x.d]=1});
+    (L||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1]||x.m!==key)return;o.l+=x.l;o.h+=x.h;o.c+=x.c;
+      if(!days[x.d]){var sp=S&&S[x.d+"\t"+key];if(sp!=null)o.s=(o.s||0)+sp;else if(x.l)o.miss++;days[x.d]=1}});
+    if(S){for(var k in S){var d=k.split("\t");if(d[1]===key&&d[0]>=r[0]&&d[0]<=r[1]&&!days[d[0]]){o.s=(o.s||0)+S[k];days[d[0]]=1}}}
     (Q||[]).forEach(function(x){if(x.d<r[0]||x.d>r[1]||x.m!==key)return;o.q+=x.s});
     return o}
   function cpl(o){if(o.s==null||!o.l)return '<span class="na">-</span>';var v=o.s/o.l,c=v>30?"r":v>20?"y":"g";return '<span class="cpl '+c+'">'+nf(v)+' ₪</span>'}
-  function row(name,o,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+name+'</td><td>'+money(o.s)+'</td><td>'+nf(o.l)+'</td><td>'+cpl(o)+'</td><td>'+(o.l?Math.round(Math.min(o.q,o.l)/o.l*100)+"%":'<span class="na">-</span>')+'</td><td>'+nf(o.h)+'</td><td class="na">-</td><td>'+nf(o.n)+'</td></tr>'}
+  function row(name,o,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+name+'</td><td>'+money(o.s)+'</td><td>'+nf(o.l)+'</td><td>'+cpl(o)+'</td><td>'+(o.l?Math.round(Math.min(o.q,o.l)/o.l*100)+"%":'<span class="na">-</span>')+'</td><td>'+nf(o.h)+'</td><td>'+(o.c==null?'<span class="na">-</span>':nf(o.c))+'</td><td>'+nf(o.n)+'</td></tr>'}
   function render(){
     $("err").hidden=!err.length;$("err").textContent=err.length?"לא הצלחנו לטעון: "+err.join(", ")+". ננסה שוב בעוד דקה.":"";
     $("upd").textContent=updated?"עודכן "+updated.slice(11,16)+" ("+updated.slice(8,10)+"."+updated.slice(5,7)+")":"";
     if(!D||!list)return;
-    var h="",T={l:0,h:0,s:null,n:0,q:0,miss:0};
-    list.forEach(function(code){var o=agg(KEY[code]||code);h+=row(NAMES[code]||code,o);T.l+=o.l;T.h+=o.h;T.n+=o.n;T.q+=o.q;T.miss+=o.miss;if(o.s!=null)T.s=(T.s||0)+o.s});
-    var oth=agg("other");if(oth.l){h+=row('<span class="na">בלי קוד</span>',oth);T.l+=oth.l;T.h+=oth.h;T.n+=oth.n;T.q+=oth.q}
+    var h="",T={l:0,h:0,c:L?0:null,s:null,n:0,q:0,miss:0};
+    list.forEach(function(code){var o=agg(KEY[code]||code);h+=row(NAMES[code]||code,o);T.l+=o.l;T.h+=o.h;if(L)T.c+=o.c;T.n+=o.n;T.q+=o.q;T.miss+=o.miss;if(o.s!=null)T.s=(T.s||0)+o.s});
+    var oth=agg("other");if(oth.l){h+=row('<span class="na">בלי קוד</span>',oth);T.l+=oth.l;T.h+=oth.h;if(L)T.c+=oth.c;T.n+=oth.n;T.q+=oth.q}
     h+=row("סה\"כ",T,"tot");$("tb").innerHTML=h}
   fetch("/marketers/marketers.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(m){list=Object.keys(m).filter(function(k){return !HIDE[k]});render()})
     .catch(function(){list=Object.keys(NAMES).filter(function(k){return !HIDE[k]});render()});
