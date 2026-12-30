@@ -2,8 +2,8 @@ const fs=require('fs'); const code=fs.readFileSync(__dirname+'/sms_code_v3.js','
 const run=input=>new Function('input',code)(input);
 const base={token:"tok",phone:"0500000001",name:"בדיקה",lid:"a".repeat(24),blocked:"",sender:"0505226181",
  template:"פרסומת: הסרטון שלך לפני השיחה: [קישור] להסרה: [קישור הסרה]",
- template_a:"פרסומת: ההדרכה שביקשת מחכה לך: [קישור] להסרה: [קישור הסרה]",
- template_b:"פרסומת: מי משלם לך ועל מה בדיוק? [קישור] להסרה: [קישור הסרה]",
+ template_a:"פרסומת מבן נחום: ההדרכה מחכה לך: [קישור] להסרה: [קישור הסרה]",
+ template_b:"פרסומת מבן נחום: מי משלם ועל מה? [קישור] להסרה: [קישור הסרה]",
  holidays:"2027-04-22,2027-04-28,2027-06-11,2027-10-02,2027-10-03,2027-10-11,2027-10-16,2027-10-23"};
 const show=(n,r)=>console.log(n,r.ok,r.reason,r.send_at,r.variant_used,r.msg.length,r.segments);
 show("default",run({...base}));
