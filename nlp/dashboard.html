@@ -1588,13 +1588,20 @@ function renderHub(M,B){
  $("hubSrc").innerHTML='<b>מקורות:</b> אירועים מהאתר - שורה אחרונה '+(ttl||"-")+' · הוצאה יומית (Make) - יום אחרון '+(lastSpend||"-")+' · רשימת משווקים (Make) - נטענה '+(loaded||"-")+' · אינסטגרם ומודעות Meta - '+(META_LIVE?"מחובר":"<b>אין חיבור</b> (החיבור הקיים ב-Make לא מאושר)")+'. התקופה לפי הבורר למעלה.';
  /* Instagram */
  const bio=M.sess.filter(s=>(s.cr||"").toLowerCase()==="link_in_bio");
+ /* ב196: שורות הדף המקדים (variant=pre) שהגיעו מקישור הביו - utm_source=ig ו-utm_medium=bio ב-qs. בלי בדיקות, לפי הסינון הרגיל. */
+ const BIO0=new Date("2026-12-31T00:00:00"), isBio=r=>{if(r.variant!=="pre"||!r.vid||r.t<BIO0||(!showTests&&isTest(r)))return false;const p=qsObj(r.qs);return (p.get("utm_source")||"").toLowerCase()==="ig"&&(p.get("utm_medium")||"").toLowerCase()==="bio"},
+  bioPre={view:{n:0,all:0},lead:{n:0,all:0}};
+ [["pre_view","view"],["pre_lead","lead"]].forEach(([ev,k])=>{const per=new Set(),all=new Set();rows.forEach(r=>{if(r.ev!==ev||!isBio(r))return;all.add(r.vid);if(r.t>=B.a&&r.t<B.b)per.add(r.vid)});bioPre[k]={n:per.size,all:all.size}});
  $("hubIgSrc").textContent=srcLine("אינסטגרם דרך Make (לא מחובר) + "+EV,ttl);
  const igRow=(l,v,src)=>'<tr><td>'+l+'</td><td>'+v+'</td><td class="note">'+src+'</td></tr>';
  table($("hubIg"),["נתון","ערך","מקור"],[
   igRow("סרטונים שפורסמו + תאריך",noData(META_WHY),"Instagram"),igRow("צפיות",noData(META_WHY),"Instagram"),igRow("Reach",noData(META_WHY),"Instagram"),igRow("זמן צפייה ממוצע",noData(META_WHY),"Instagram"),
   igRow("ביקורי פרופיל",noData(META_WHY),"Instagram"),igRow("עוקבים חדשים",noData(META_WHY),"Instagram"),
   igRow("כניסות מהביו (link_in_bio)",bio.length?fmt(new Set(bio.map(s=>s.vid||s.sid)).size)+' <small>אנשים · '+fmt(bio.length)+' ביקורים</small>':'0 <small>(מקור מחובר, לא היו כניסות בתקופה)</small>',EV),
-  igRow("מהביו: הגיעו לסליקה / רכשו",fmt(bio.filter(s=>s.chk).length)+' / '+fmt(bio.filter(s=>s.buy).length),EV)]);
+  igRow("מהביו: הגיעו לסליקה / רכשו",fmt(bio.filter(s=>s.chk).length)+' / '+fmt(bio.filter(s=>s.buy).length),EV),
+  /* ב196 (31.12, ראשי 13:00): קישור הביו החדש (א59) - הדף המקדים, לפי utm בלבד (utm_source=ig וגם utm_medium=bio), בלי תנאי על קוד המשווק. אנשים = מכשירים (vid). */
+  igRow("קישור הביו החדש (א59, מ-31.12): כניסות לדף המקדים",bioPre.view.n+' <small>בתקופה · מצטבר מ-31.12: '+fmt(bioPre.view.all)+'</small>',EV),
+  igRow("קישור הביו החדש: השאירו פרטים",bioPre.lead.n+' <small>'+(bioPre.view.n?pf(pct(bioPre.lead.n,bioPre.view.n))+' מהכניסות · ':'')+'מצטבר מ-31.12: '+fmt(bioPre.lead.all)+'</small>',EV)]);
  /* Paid per ad */
  const isPaid=s=>s&&s.src==="מודעות Meta"&&!s.aff, paid=M.sess.filter(isPaid), m={};
  paid.forEach(s=>{const k=(s.ad||"")+"|"+(s.cr||"");const o=m[k]||(m[k]={ad:s.ad,cr:s.cr,cmp:s.cmp,v:0,ppl:new Set(),chk:0,buy:0,rev:0});o.v++;o.ppl.add(s.vid||s.sid);if(s.chk)o.chk++;});
