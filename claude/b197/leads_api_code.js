@@ -1,10 +1,10 @@
 // ב197: API לקישור האישי של המשווק - לידים לפי יום, כמה קיבלו שיחה, כמה נסגרו. מספרים בלבד, בלי שום פרט מזהה בפלט.
 // input.rows: שורות "key¦phone¦stage¦first_seen¦call_outcome¦call_outcome_at¦t" מ-148094 (רק הרשומות של המשווק). הטלפון משמש לאיחוד בלבד ולא יוצא החוצה.
-// input.code, input.name: מהמאגר של המשווקים (237596) לפי הטוקן. input.start: תאריך התחלה (ברירת מחדל 2026-11-22, כמו הדשבורד).
+// input.code, input.name: מהמאגר של המשווקים (237596) לפי הטוקן. input.start: תאריך התחלה (ברירת מחדל 2026-12-31 (ראשי 31.12 13:00; היה 2026-11-22), כמו הדשבורד).
 const SEP = "¦";
 const V = s => String(s == null ? "" : s).trim();
 const norm = p => { let d = V(p).replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); if (/^5\d{8}$/.test(d)) d = "0" + d; return d; };
-const START = V(input.start) || "2026-11-22";
+const START = V(input.start) || "2026-12-31"; // ראשי 31.12 13:00: הספירה בדף מתחילה מ-31.12 בלבד (לפני כן בן לא לחץ על כפתורי התוצאה, ו"קיבלו שיחה" היה 0 על עשרות לידים)
 const CALLED = /^(talked|callback|closed|not_relevant)$/;
 const leads = new Map();
 let rows = 0;

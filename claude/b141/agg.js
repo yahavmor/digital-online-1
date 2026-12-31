@@ -10,7 +10,7 @@ const MK = m => { m = String(m || "").toLowerCase().trim();
   if (m === "karlen" || m === "karlin" || m === "קרלין") return "karlen"; /* ב123 */
   /* ב141: המשווקים של מ73 */ if (m === "rami" || m === "רמי") return "rami"; if (m === "yahel" || m === "יהל") return "yahel";
   if (m === "yehudit" || m === "יהודית") return "yehudit"; if (m === "yosef" || m === "יוסף") return "yosef";
-  if (m === "shahar" || m === "shacharca" || m === "שחר") return "shahar"; if (m === "shira" || m === "שירה") return "shira"; return "other"; };
+  if (m === "shahar" || m === "shacharca" || m === "שחר") return "shahar"; if (m === "shira" || m === "שירה") return "shira"; if (m === "yahav" || m === "יהב" || m === "יהב מור") return "yahav"; /* ב196 31.12: קישור הביו של אינסטגרם */ return "other"; };
 const day = v => { v = String(v == null ? "" : v).trim(); let m;
   if (/^\d{5}(\.\d+)?$/.test(v)) return new Date(Date.UTC(1899, 11, 30) + Math.floor(+v) * 864e5).toISOString().slice(0, 10);
   if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0");
