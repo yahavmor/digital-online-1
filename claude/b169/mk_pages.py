@@ -53,6 +53,7 @@ PROMISES = ["פגישה אישית בבורסת היהלומים, רמת גן", 
 TERMS_PLACEHOLDER = "" if PUBLIC else "התנאי העיקרי של ההטבה - נוסח ממלי (מקום שמור). חובה לפי חוק הגנת הצרכן וכללי גוגל."
 PRODUCT_SLOTS = 3
 # גרסה 8 - מקומות שמורים שמוסתרים עד שמלי שולחת (לא ממציאים מספרים או ביקורות):
+# גרסה 15 (31.12, יהודה בקבוצה 15:56, דרך ראשי): "from_price" לדף - שורת "החל מ-" במסך הראשון (אירוסין: טבעות אירוסין החל מ-1,000 ₪; מתנה ולעצמך: תליונים החל מ-800 ₪). בלי מחירים לפריטים אחרים.
 PRICES = {}            # "החל מ-" לכל דגם, לפי slug: {"engagement": ["4,900", "", ""]} - ריק = שורת המחיר לא מוצגת
 BUDGET_EXAMPLES = []   # דף התקציב: 3 דוגמאות לפי טווח, [("עד 5,000 ₪", "תיאור קצר"), ...] - ריק = הבלוק לא מוצג
 SOCIAL = {"since": "", "reviews": [], "customers_img": "",
@@ -204,7 +205,7 @@ LAB_CARD = ('    <div class="labcard" id="labring">\n      <div class="pics">\n'
 
 PAGES = {
     "sinai_engagement.html": {
-        "slug": "engagement", "index": True, "audience": "engagement",
+        "slug": "engagement", "from_price": "טבעות אירוסין החל מ-1,000 ₪", "index": True, "audience": "engagement",
         "title": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
         "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
@@ -214,7 +215,7 @@ PAGES = {
         "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": True,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
-        "slug": "engagement-price", "index": True, "audience": "engagement",
+        "slug": "engagement-price", "from_price": "טבעות אירוסין החל מ-1,000 ₪", "index": True, "audience": "engagement",
         "title": "טבעת אירוסין לפי תקציב, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין לפי תקציב · בורסת היהלומים",
         "h1": "טבעת אירוסין לפי התקציב שלכם, במחירי יצרן, בבורסת היהלומים.",
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
@@ -234,7 +235,7 @@ PAGES = {
         "gallery_title": "הדגמים", "products": True, "wedding": True,
     },
     "sinai_selfgift.html": {
-        "slug": "self-gift", "index": True, "audience": "selfgift",
+        "slug": "self-gift", "from_price": "תליונים החל מ-800 ₪", "index": True, "audience": "selfgift",
         "title": "תכשיט יהלום לעצמך, בבורסת היהלומים | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
@@ -243,7 +244,7 @@ PAGES = {
         "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
     },
     "sinai_gift.html": {
-        "slug": "gift", "index": True, "audience": "gift",
+        "slug": "gift", "from_price": "תליונים החל מ-800 ₪", "index": True, "audience": "gift",
         "title": "מתנה לאישה מבורסת היהלומים - תכשיט בעיצוב אישי | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
@@ -345,6 +346,7 @@ h1{{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);
 .power{{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}}
 .power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#33302a}}
 .power li::before{{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}}
+.from{{margin:-6px 0 14px;font-size:18px;font-weight:500;color:var(--gold-text)}}
 .offer{{margin:0;font-size:15px;color:var(--muted)}} .offer.story{{font-size:17px;line-height:1.6;color:#33302a}}   /* גרסה 14: המשפט על התרומה */
 .offer a,.offer .lnk{{color:var(--gold-text)}} .lnk{{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}}
 .badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
@@ -523,6 +525,7 @@ BODY = """<body id="top">
       <ul class="power">
 {power_html}
       </ul>
+      {from_html}
       <p class="offer{offer_class}">{offer} <span class="badge">{approve}</span>{terms_link}</p>
       {terms_box}
     </div>
@@ -883,7 +886,7 @@ def build(name, p):
                        + "\n".join('      <div class="ex"><b>%s</b><span>%s</span></div>' % (html.escape(a), html.escape(b)) for a, b in BUDGET_EXAMPLES[:3]) + '\n    </div>\n  </div>\n</section>\n')
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
-        power_html=power_html, offer=html.escape(p["offer"]), offer_class=(" " + p["offer_class"]) if p.get("offer_class") else "", terms_link=terms_link, terms_box=terms_box,
+        power_html=power_html, from_html=('<p class="from">%s</p>' % html.escape(p["from_price"])) if p.get("from_price") else "", offer=html.escape(p["offer"]), offer_class=(" " + p["offer_class"]) if p.get("offer_class") else "", terms_link=terms_link, terms_box=terms_box,
         primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
