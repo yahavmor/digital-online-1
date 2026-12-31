@@ -33,7 +33,9 @@ open(os.path.join(OUT, ".nojekyll"), "w").write("")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
     '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
     '<meta name="robots" content="noindex, nofollow">'
-    '<meta http-equiv="refresh" content="0; url=engagement.html">'
+    # ב169 31.12: המעבר שומר את פרמטרי הכתובת (gclid, utm) - מטא-רענון היה מוחק אותם והכניסה נרשמה כ"ישיר"
+    '<script>location.replace("engagement.html"+location.search+location.hash)</script>'
+    '<noscript><meta http-equiv="refresh" content="0; url=engagement.html"></noscript>'
     '<title>תכשיטי סיני</title></head><body></body></html>\n')
 open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(
     "# sinai-pages\n\nדפי נחיתה של תכשיטי סיני, מוגשים ב-GitHub Pages בכתובת https://" + DOMAIN + "/\n\n"
