@@ -112,8 +112,19 @@ REAL = ("מהסדנה שלנו בבורסה", [
     ("real-08-ring-at-display-case.webp", "טבעת ליד הוויטרינה"),
 ])
 # 16:42 (ראשי): 3 צילומי צמידים אמיתיים - צמידי החוט ליד "צמידים החל מ-900 ₪" (מתנה ולעצמך), צמיד הטניס בגלריה
+REAL_MORE = {   # 16:46 (ראשי): עוד 18 צילומים - טבעות לדפי האירוסין, צמידים ושרשרת היד למתנה ולעצמך, צמיד הגבר למתנה. כפילויות - גרסה אחת בכל דף, בלי כיתוב על התמונה
+    "engagement": [("all-12-model-oval-ring.webp", "טבעת אובל על היד"), ("all-02-two-rings-table.webp", "טבעת אובל וטבעת שתי אבנים"), ("all-01-band-ring-hand.webp", "טבעת שורה משובצת"),
+                   ("all-22-proposal-desert-night.webp", "הרגע של ההצעה"), ("all-25-hand-display-with-text.webp", "טבעות מול הוויטרינה"), ("all-24-model-round-ring.webp", "טבעת עגולה על היד")],
+    "engagement-price": [("all-20-model-oval-ring-b.webp", "טבעת אובל על היד"), ("all-14-two-rings-table-b.webp", "טבעת אובל וטבעת שתי אבנים"), ("all-13-eternity-band-finger.webp", "טבעת איטרניטי"),
+                         ("all-03-marquise-ring-red-box-small.webp", "טבעת מרקיזה בקופסה"), ("all-24-model-round-ring.webp", "טבעת עגולה על היד"), ("all-22-proposal-desert-night.webp", "הרגע של ההצעה")],
+}
 CORDS = [("real-10-black-cord-bracelet-diamond.webp", "צמיד חוט שחור עם יהלום"), ("real-11-pink-cord-bracelet-diamond.webp", "צמיד חוט ורוד עם יהלום")]
-REAL_ALT = {"real-10-black-cord-bracelet-diamond.webp": "צמיד חוט שחור עם יהלום קטן וסוגר זהב", "real-11-pink-cord-bracelet-diamond.webp": "צמיד חוט ורוד עם יהלום על כף יד", "real-12-black-tennis-bracelet-from-video.webp": "צמיד טניס זהב עם אבנים שחורות ויהלומים על כף יד",
+REAL_ALT = {"all-01-band-ring-hand.webp": "טבעת זהב עם שורת יהלומים על אצבע", "all-02-two-rings-table.webp": "יד עם טבעת יהלום אובל וטבעת שתי אבנים", "all-03-marquise-ring-red-box-small.webp": "טבעת זהב עם יהלום מרקיזה בקופסה אדומה",
+    "all-04-star-hand-chain-sinai-bag.webp": "שרשרת יד זהב עם מגן דוד, לצד שקית וקופסה של תכשיטי סיני", "all-06-bracelet-rings-sofa.webp": "יד עם צמיד זהב, טבעת אובל וטבעת שורה על ספה", "all-12-model-oval-ring.webp": "טבעת יהלום אובל על יד, מקרוב",
+    "all-13-eternity-band-finger.webp": "טבעת איטרניטי משובצת על אצבע", "all-14-two-rings-table-b.webp": "יד עם טבעת יהלום אובל וטבעת שתי אבנים על שולחן", "all-20-model-oval-ring-b.webp": "טבעת יהלום אובל על יד",
+    "all-21-bracelet-rings-sofa-b.webp": "יד עם צמיד זהב ושלוש טבעות", "all-22-proposal-desert-night.webp": "הצעת נישואין במדבר בלילה, ענידת טבעת", "all-24-model-round-ring.webp": "טבעת יהלום עגול על יד",
+    "all-25-hand-display-with-text.webp": "יד עם שלוש טבעות יהלום מול ויטרינה בחנות", "all-27-star-hand-chain-marble.webp": "שרשרת יד זהב עם מגן דוד וטבעת, על שיש", "all-28-man-black-tennis-bracelet.webp": "גבר עם צמיד טניס שחור וטבעת",
+    "real-10-black-cord-bracelet-diamond.webp": "צמיד חוט שחור עם יהלום קטן וסוגר זהב", "real-11-pink-cord-bracelet-diamond.webp": "צמיד חוט ורוד עם יהלום על כף יד", "real-12-black-tennis-bracelet-from-video.webp": "צמיד טניס זהב עם אבנים שחורות ויהלומים על כף יד",
     "real-01-oval-and-square-rings.webp": "יד עם טבעת יהלום אובל וטבעת יהלום מרובעת, בסדנה", "real-02-bracelet-and-rings-over-sketches.webp": "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים",
     "real-03-ring-store-display.webp": "יד עם טבעת יהלום מול תצוגת שרשראות בחנות", "real-04-emerald-cut-ring-closeup.webp": "תקריב של טבעת יהלום אמרלד על אצבע", "real-05-ring-on-hand-table.webp": "יד עם טבעת יהלום ליד שולחן העבודה",
     "real-06-radiant-ring-closeup.webp": "תקריב של טבעת יהלום רדיאנט על אצבע", "real-07-two-rings-square-and-pear.webp": "יד עם טבעת יהלום מרובע וטבעת יהלום טיפה", "real-08-ring-at-display-case.webp": "יד עם טבעת יהלום ליד ויטרינת החנות",
@@ -127,6 +138,8 @@ LAB_TEXT = "טבעת להצעה - יהלום מעבדה חצי קראט, זהב 
 IMG_TALL = {"couple-hands-cactus.jpg", "real-02-bracelet-and-rings-over-sketches.webp"}   # תמונות לאורך - נחתכות 4:5 במקום 16:10
 # גרסה 13 (25.12, ראשי): תמונות המתנה ולעצמך ממלי (תיקיית Drive gift-*), WebP ברוחב 1200 ואיכות 75. כיתוב לפי הצורה בלבד, טקסט חלופי לפי מה שרואים.
 CATALOG = {
+    "all-04-star-hand-chain-sinai-bag.webp": ("שרשרת יד עם מגן דוד", "שרשרת יד זהב עם מגן דוד, לצד שקית וקופסה של תכשיטי סיני"), "all-27-star-hand-chain-marble.webp": ("שרשרת יד עם מגן דוד", "שרשרת יד זהב עם מגן דוד וטבעת, על שיש"),
+    "all-06-bracelet-rings-sofa.webp": ("צמיד זהב וטבעות", "יד עם צמיד זהב, טבעת אובל וטבעת שורה על ספה"), "all-21-bracelet-rings-sofa-b.webp": ("צמיד זהב וטבעות", "יד עם צמיד זהב ושלוש טבעות"), "all-28-man-black-tennis-bracelet.webp": ("צמיד טניס שחור לגבר", "גבר עם צמיד טניס שחור וטבעת"),   # 16:46
     "real-12-black-tennis-bracelet-from-video.webp": ("צמיד טניס שחור עם יהלומים", "צמיד טניס זהב עם אבנים שחורות ויהלומים על כף יד"),   # 16:42
     "real-02-bracelet-and-rings-over-sketches.webp": ("צמיד על הסקיצות - סקיצה ואישור לפני הייצור", "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים"),   # גרסה 16.1: צילום אמיתי מהחנות (ראשי 16:35)
     "gift-03-tennis-oval.webp": ("צמיד טניס", "צמיד טניס עם אבנים אובליות על פרק יד"),
@@ -160,10 +173,10 @@ CATALOG = {
 }
 IMG_ALT.update({k: v[1] for k, v in CATALOG.items()})
 # גרסה 14 (25.12, מלי): כל 13 תמונות המתנה בשני הדפים ([0] = המסך הראשון); תליון אמא עבר למקבץ "מתנת לידה"
-GIFT_IMGS = ["gift-03-tennis-oval.webp", "real-02-bracelet-and-rings-over-sketches.webp", "real-12-black-tennis-bracelet-from-video.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
+GIFT_IMGS = ["gift-03-tennis-oval.webp", "real-02-bracelet-and-rings-over-sketches.webp", "real-12-black-tennis-bracelet-from-video.webp", "all-04-star-hand-chain-sinai-bag.webp", "all-06-bracelet-rings-sofa.webp", "all-28-man-black-tennis-bracelet.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
              "gift-04-bracelet-marquise.webp", "gift-01-bracelet-letters.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp", "gift-05-ring-eternity-pear.webp",
              "gift-06-ring-emerald-heart.webp", "gift-07-bracelet-yellow-gold.webp", "gift-08-ring-sapphire-pear.webp"]
-SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "real-02-bracelet-and-rings-over-sketches.webp", "real-12-black-tennis-bracelet-from-video.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
+SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "real-02-bracelet-and-rings-over-sketches.webp", "real-12-black-tennis-bracelet-from-video.webp", "all-27-star-hand-chain-marble.webp", "all-21-bracelet-rings-sofa-b.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
              "gift-07-bracelet-yellow-gold.webp", "gift-09-earrings-princess.webp", "gift-13-earrings-sapphire.webp", "gift-12-pendant-circle.webp", "gift-01-bracelet-letters.webp",
              "gift-03-tennis-oval.webp", "gift-04-bracelet-marquise.webp", "gift-11-pendant-green.webp"]
 BIRTH = ("מתנת לידה", [   # גרסה 14: מקבץ קטן בדף המתנה, אחרי הגלריה; גרסה 14.1: "לאמא" 5 פריטים לפי הסדר של ראשי, "לאבא" כמו שהיה
@@ -178,6 +191,9 @@ ISRAELI_TEXT = "המקבץ הישראלי המיוחד. תכשיטים שנול�
 IMG_NOTE = "התמונות להמחשה."   # גרסה 13: שורה קטנה מתחת לכל גלריה
 # גרסה 13: רוחב וגובה לכל תמונה (מהקבצים עצמם) - למניעת קפיצות בטעינה
 IMG_SIZE = {
+    "all-01-band-ring-hand.webp": (900, 1200), "all-02-two-rings-table.webp": (896, 1195), "all-03-marquise-ring-red-box-small.webp": (215, 464), "all-04-star-hand-chain-sinai-bag.webp": (900, 1125), "all-06-bracelet-rings-sofa.webp": (896, 1195),
+    "all-12-model-oval-ring.webp": (896, 1195), "all-13-eternity-band-finger.webp": (900, 1200), "all-14-two-rings-table-b.webp": (896, 1195), "all-20-model-oval-ring-b.webp": (896, 1195), "all-21-bracelet-rings-sofa-b.webp": (896, 1195),
+    "all-22-proposal-desert-night.webp": (900, 503), "all-24-model-round-ring.webp": (896, 1195), "all-25-hand-display-with-text.webp": (896, 1194), "all-27-star-hand-chain-marble.webp": (900, 1125), "all-28-man-black-tennis-bracelet.webp": (555, 1200),
     "real-10-black-cord-bracelet-diamond.webp": (900, 900), "real-11-pink-cord-bracelet-diamond.webp": (675, 1200), "real-12-black-tennis-bracelet-from-video.webp": (888, 1200),
     "real-01-oval-and-square-rings.webp": (900, 1200), "real-02-bracelet-and-rings-over-sketches.webp": (900, 1200), "real-03-ring-store-display.webp": (900, 1200), "real-04-emerald-cut-ring-closeup.webp": (900, 1200),
     "real-05-ring-on-hand-table.webp": (900, 1200), "real-06-radiant-ring-closeup.webp": (900, 1200), "real-07-two-rings-square-and-pear.webp": (900, 1200), "real-08-ring-at-display-case.webp": (675, 1200), "real-09-vine-halo-ring-sinai-cards.webp": (900, 1200),
@@ -899,7 +915,7 @@ def build(name, p):
             for who, items in BIRTH[1]) + '\n      <p class="imgnote">%s</p>\n    </div>' % html.escape(IMG_NOTE)
     if p.get("real"):   # גרסה 16.1: צילומים אמיתיים מהחנות + סרטון קצר (בלי קול, מתנגן בשקט)
         tiles = []
-        for f, c in REAL[1]:
+        for f, c in REAL[1] + REAL_MORE.get(p["slug"], []):
             if f.endswith(".mp4"):
                 tiles.append('        <figure><video src="%s%s" poster="%sreal-video-poster.webp" muted autoplay loop playsinline preload="metadata" width="576" height="1024" aria-label="%s"></video><figcaption>%s</figcaption></figure>' % (IMG, f, IMG, html.escape(IMG_ALT["real-video-poster.webp"]), html.escape(c)))
             else:
