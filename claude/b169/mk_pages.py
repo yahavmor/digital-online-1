@@ -111,7 +111,10 @@ REAL = ("מהסדנה שלנו בבורסה", [
     ("real-05-ring-on-hand-table.webp", "טבעת על היד, בסדנה"),
     ("real-08-ring-at-display-case.webp", "טבעת ליד הוויטרינה"),
 ])
-REAL_ALT = {"real-01-oval-and-square-rings.webp": "יד עם טבעת יהלום אובל וטבעת יהלום מרובעת, בסדנה", "real-02-bracelet-and-rings-over-sketches.webp": "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים",
+# 16:42 (ראשי): 3 צילומי צמידים אמיתיים - צמידי החוט ליד "צמידים החל מ-900 ₪" (מתנה ולעצמך), צמיד הטניס בגלריה
+CORDS = [("real-10-black-cord-bracelet-diamond.webp", "צמיד חוט שחור עם יהלום"), ("real-11-pink-cord-bracelet-diamond.webp", "צמיד חוט ורוד עם יהלום")]
+REAL_ALT = {"real-10-black-cord-bracelet-diamond.webp": "צמיד חוט שחור עם יהלום קטן וסוגר זהב", "real-11-pink-cord-bracelet-diamond.webp": "צמיד חוט ורוד עם יהלום על כף יד", "real-12-black-tennis-bracelet-from-video.webp": "צמיד טניס זהב עם אבנים שחורות ויהלומים על כף יד",
+    "real-01-oval-and-square-rings.webp": "יד עם טבעת יהלום אובל וטבעת יהלום מרובעת, בסדנה", "real-02-bracelet-and-rings-over-sketches.webp": "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים",
     "real-03-ring-store-display.webp": "יד עם טבעת יהלום מול תצוגת שרשראות בחנות", "real-04-emerald-cut-ring-closeup.webp": "תקריב של טבעת יהלום אמרלד על אצבע", "real-05-ring-on-hand-table.webp": "יד עם טבעת יהלום ליד שולחן העבודה",
     "real-06-radiant-ring-closeup.webp": "תקריב של טבעת יהלום רדיאנט על אצבע", "real-07-two-rings-square-and-pear.webp": "יד עם טבעת יהלום מרובע וטבעת יהלום טיפה", "real-08-ring-at-display-case.webp": "יד עם טבעת יהלום ליד ויטרינת החנות",
     "real-09-vine-halo-ring-sinai-cards.webp": "יד עם טבעת הילה משובצת, ברקע כרטיסי ביקור של תכשיטי סיני", "real-video-poster.webp": "טבעת הילה משובצת על יד, בסדנה"}
@@ -124,6 +127,7 @@ LAB_TEXT = "טבעת להצעה - יהלום מעבדה חצי קראט, זהב 
 IMG_TALL = {"couple-hands-cactus.jpg", "real-02-bracelet-and-rings-over-sketches.webp"}   # תמונות לאורך - נחתכות 4:5 במקום 16:10
 # גרסה 13 (25.12, ראשי): תמונות המתנה ולעצמך ממלי (תיקיית Drive gift-*), WebP ברוחב 1200 ואיכות 75. כיתוב לפי הצורה בלבד, טקסט חלופי לפי מה שרואים.
 CATALOG = {
+    "real-12-black-tennis-bracelet-from-video.webp": ("צמיד טניס שחור עם יהלומים", "צמיד טניס זהב עם אבנים שחורות ויהלומים על כף יד"),   # 16:42
     "real-02-bracelet-and-rings-over-sketches.webp": ("צמיד על הסקיצות - סקיצה ואישור לפני הייצור", "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים"),   # גרסה 16.1: צילום אמיתי מהחנות (ראשי 16:35)
     "gift-03-tennis-oval.webp": ("צמיד טניס", "צמיד טניס עם אבנים אובליות על פרק יד"),
     "gift-11-pendant-green.webp": ("תליון טיפה", "תליון טיפה עם אבן ירוקה ומסגרת אבנים קטנות על שרשרת דקה"),
@@ -156,10 +160,10 @@ CATALOG = {
 }
 IMG_ALT.update({k: v[1] for k, v in CATALOG.items()})
 # גרסה 14 (25.12, מלי): כל 13 תמונות המתנה בשני הדפים ([0] = המסך הראשון); תליון אמא עבר למקבץ "מתנת לידה"
-GIFT_IMGS = ["gift-03-tennis-oval.webp", "real-02-bracelet-and-rings-over-sketches.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
+GIFT_IMGS = ["gift-03-tennis-oval.webp", "real-02-bracelet-and-rings-over-sketches.webp", "real-12-black-tennis-bracelet-from-video.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
              "gift-04-bracelet-marquise.webp", "gift-01-bracelet-letters.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp", "gift-05-ring-eternity-pear.webp",
              "gift-06-ring-emerald-heart.webp", "gift-07-bracelet-yellow-gold.webp", "gift-08-ring-sapphire-pear.webp"]
-SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "real-02-bracelet-and-rings-over-sketches.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
+SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "real-02-bracelet-and-rings-over-sketches.webp", "real-12-black-tennis-bracelet-from-video.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
              "gift-07-bracelet-yellow-gold.webp", "gift-09-earrings-princess.webp", "gift-13-earrings-sapphire.webp", "gift-12-pendant-circle.webp", "gift-01-bracelet-letters.webp",
              "gift-03-tennis-oval.webp", "gift-04-bracelet-marquise.webp", "gift-11-pendant-green.webp"]
 BIRTH = ("מתנת לידה", [   # גרסה 14: מקבץ קטן בדף המתנה, אחרי הגלריה; גרסה 14.1: "לאמא" 5 פריטים לפי הסדר של ראשי, "לאבא" כמו שהיה
@@ -174,6 +178,7 @@ ISRAELI_TEXT = "המקבץ הישראלי המיוחד. תכשיטים שנול�
 IMG_NOTE = "התמונות להמחשה."   # גרסה 13: שורה קטנה מתחת לכל גלריה
 # גרסה 13: רוחב וגובה לכל תמונה (מהקבצים עצמם) - למניעת קפיצות בטעינה
 IMG_SIZE = {
+    "real-10-black-cord-bracelet-diamond.webp": (900, 900), "real-11-pink-cord-bracelet-diamond.webp": (675, 1200), "real-12-black-tennis-bracelet-from-video.webp": (888, 1200),
     "real-01-oval-and-square-rings.webp": (900, 1200), "real-02-bracelet-and-rings-over-sketches.webp": (900, 1200), "real-03-ring-store-display.webp": (900, 1200), "real-04-emerald-cut-ring-closeup.webp": (900, 1200),
     "real-05-ring-on-hand-table.webp": (900, 1200), "real-06-radiant-ring-closeup.webp": (900, 1200), "real-07-two-rings-square-and-pear.webp": (900, 1200), "real-08-ring-at-display-case.webp": (675, 1200), "real-09-vine-halo-ring-sinai-cards.webp": (900, 1200),
     "ring-emerald.jpg": (1100, 820), "ring-round.jpg": (1100, 949), "ring-oval-marquise.jpg": (1100, 908), "ring-oval-yellow.jpg": (1100, 908),
@@ -269,7 +274,7 @@ PAGES = {
         "gallery_title": "הדגמים", "products": True, "wedding": True,
     },
     "sinai_selfgift.html": {
-        "slug": "self-gift", "from_price": "תליונים החל מ-800 ₪ · צמידים החל מ-900 ₪", "index": True, "audience": "selfgift",
+        "slug": "self-gift", "from_price": "תליונים החל מ-800 ₪ · צמידים החל מ-900 ₪", "cords": True, "index": True, "audience": "selfgift",
         "title": "תכשיט יהלום לעצמך, בבורסת היהלומים | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
@@ -278,7 +283,7 @@ PAGES = {
         "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
     },
     "sinai_gift.html": {
-        "slug": "gift", "from_price": "תליונים החל מ-800 ₪ · צמידים החל מ-900 ₪", "index": True, "audience": "gift",
+        "slug": "gift", "from_price": "תליונים החל מ-800 ₪ · צמידים החל מ-900 ₪", "cords": True, "index": True, "audience": "gift",
         "title": "מתנה לאישה מבורסת היהלומים - תכשיט בעיצוב אישי | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
@@ -381,6 +386,7 @@ h1{{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);
 .power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#33302a}}
 .power li::before{{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}}
 .from{{margin:-6px 0 14px;font-size:18px;font-weight:500;color:var(--gold-text)}}
+.cords{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-6px 0 16px;max-width:360px}} .cords figure{{margin:0;border-radius:5px;overflow:hidden;border:1px solid rgba(184,149,90,.25);background:var(--paper)}} .cords figure img{{width:100%!important;height:auto!important;max-height:none;aspect-ratio:1/1!important;object-fit:cover;display:block;border-radius:0}} .cords figcaption{{font:400 13px/1.3 var(--body);color:var(--ink);text-align:center;padding:6px 4px}}   /* 16:42: צמידי החוט ליד שורת המחיר */
 /* גרסה 16 (31.12, הצעת סיני): שני כפתורים במסך הראשון (וואטסאפ להצעת מחיר ראשי, חיוג משני) ובלוק המחיר */
 .sub2{{margin:-4px 0 10px;font-size:17px;line-height:1.5;color:#33302a}} .trustline{{margin:0 0 16px;font-size:15px;color:var(--gold-text);font-weight:500}}
 .ctas{{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}} .ctas .btn{{flex:1 1 220px;width:auto}} .ctas .btn2{{flex:1 1 130px;width:auto;margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px}} .ctas .btn2 svg{{width:16px;height:16px}}
@@ -954,7 +960,7 @@ def build(name, p):
                        + "\n".join('      <div class="ex"><b>%s</b><span>%s</span></div>' % (html.escape(a), html.escape(b)) for a, b in BUDGET_EXAMPLES[:3]) + '\n    </div>\n  </div>\n</section>\n')
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
-        power_html=power_html, sub_html=sub_html, ctas_html=ctas_html, budget_html_field=budget_field, price_html=price_html, from_html=('<p class="from">%s</p>' % html.escape(p["from_price"])) if p.get("from_price") else "", offer=html.escape(p["offer"]), offer_class=(" " + p["offer_class"]) if p.get("offer_class") else "", terms_link=terms_link, terms_box=terms_box,
+        power_html=power_html, sub_html=sub_html, ctas_html=ctas_html, budget_html_field=budget_field, price_html=price_html, from_html=(('<p class="from">%s</p>' % html.escape(p["from_price"])) + (('<div class="cords">' + "".join('<figure><img src="%s%s" alt="%s" %s loading="lazy"><figcaption>%s</figcaption></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)) for f, c in CORDS) + '</div>') if p.get("cords") else "")) if p.get("from_price") else "", offer=html.escape(p["offer"]), offer_class=(" " + p["offer_class"]) if p.get("offer_class") else "", terms_link=terms_link, terms_box=terms_box,
         primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
