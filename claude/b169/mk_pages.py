@@ -32,7 +32,8 @@ FORM_HOOK = "https://hook.eu1.make.com/e5iol36dawf3ai4hc7iluxy3gpl79dou"   # ב1
 SITE_URL = "https://sinai-jewelry.com"   # האתר - קישור רק בדף התודה.
 INSTAGRAM_URL = "https://www.instagram.com/sinai_diamond_jeweller_/"   # מהאתר שלה - קישור רק בדף התודה.
 ADS_LABELS = {"form_submit": "", "wa_click": "", "call_click": ""}  # תוויות המרה Google Ads (AW-XXXX/yyyy). ריק = בלי.
-WA_MSG = "היי, הגעתי מהאתר ואשמח לפרטים על {what}"   # גרסה 8: הודעה מוכנה לפי הדף (what של הדף)
+WA_MSG = "היי, הגעתי מהאתר ואשמח לפרטים על {what}"
+WA_MSG_QUOTE = "היי, הגעתי מהאתר ואשמח להצעת מחיר ל{what}"   # גרסה 16 (31.12, הצעת סיני פרק 2): הודעה מוכנה להצעת מחיר בדפי האירוסין   # גרסה 8: הודעה מוכנה לפי הדף (what של הדף)
 IMG = "img/"         # התמונות (זמנית מהאתר שלה; עד שמלי שולחת מקור)
 
 BIZ = "תכשיטי סיני"
@@ -205,23 +206,23 @@ LAB_CARD = ('    <div class="labcard" id="labring">\n      <div class="pics">\n'
 
 PAGES = {
     "sinai_engagement.html": {
-        "slug": "engagement", "from_price": "טבעות אירוסין החל מ-1,000 ₪", "index": True, "audience": "engagement",
+        "slug": "engagement", "from_price": "טבעות אירוסין החל מ-1,000 ₪", "hero_ctas": True, "budget_field": True, "price_block": True, "wa_what": "טבעת אירוסין", "index": True, "audience": "engagement",
         "title": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין · בורסת היהלומים",
         "h1": "טבעת אירוסין בעיצוב אישי, בבורסת היהלומים ברמת גן.",
         "power": ["עיצוב וייצור בסדנה שלנו, במחירי יצרן", "פגישה פרטית, בתיאום מראש, בקצב שלכם", "סקיצה אישית ואישור מראש לפני הייצור"],
         "offer": "ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,   # גרסה 13: בלי "סקיצה אישית..." (כבר בנקודה 3)
         "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
-        "rings": RINGS, "lab_card": "shapes",   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
-        "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": True,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
+        "rings": RINGS, "lab_card": "shapes",   # גרסה 16 (31.12, הצעת סיני): "shots": False - הבלוק "מה כתבו לנו זוגות" מוסתר עד שיש ביקורות אמיתיות   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
+        "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": False,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
-        "slug": "engagement-price", "from_price": "טבעות אירוסין החל מ-1,000 ₪", "index": True, "audience": "engagement",
+        "slug": "engagement-price", "from_price": "טבעות אירוסין החל מ-1,000 ₪", "hero_ctas": True, "budget_field": True, "price_block": True, "wa_what": "טבעת אירוסין לפי התקציב שלי", "index": True, "audience": "engagement",
         "title": "טבעת אירוסין לפי תקציב, בבורסת היהלומים | תכשיטי סיני", "kicker": "טבעות אירוסין לפי תקציב · בורסת היהלומים",
         "h1": "טבעת אירוסין לפי התקציב שלכם, במחירי יצרן, בבורסת היהלומים.",
         "power": ["אומרים לנו תקציב - מקבלים 2-3 כיוונים לפני שמגיעים", "מחירי יצרן - עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי התחייבות"],
         "offer": "ניקוי לכל החיים מתנה, ושינוי מידה אחרי ההצעה עלינו.", "has_offer": True,   # גרסה 13: במקום "התאמה אישית והצעת מחיר..." (כפול לנקודה 1)
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["ring-oval-yellow.jpg"], "hero_alt": IMG_ALT["ring-oval-yellow.jpg"],   # גרסה 12.3: תמונה של מלי במקום hero-ring.jpg
-        "lab_card": "top", "shots": True, "og_point": 0,   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
+        "lab_card": "top", "shots": False, "og_point": 0,   # גרסה 16: הבלוק "מה כתבו לנו זוגות" מוסתר   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
         "gallery_title": "מהקטלוג", "products": False, "shapes": True, "budget": True,   # גרסה 12.3: בלי בלוק הדגמים
     },
     "sinai_wedding.html": {
@@ -347,6 +348,10 @@ h1{{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);
 .power li{{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#33302a}}
 .power li::before{{content:"◇";color:var(--gold);font-size:12px;flex:0 0 auto}}
 .from{{margin:-6px 0 14px;font-size:18px;font-weight:500;color:var(--gold-text)}}
+/* גרסה 16 (31.12, הצעת סיני): שני כפתורים במסך הראשון (וואטסאפ להצעת מחיר ראשי, חיוג משני) ובלוק המחיר */
+.ctas{{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}} .ctas .btn{{flex:1 1 220px;width:auto}} .ctas .btn2{{flex:1 1 130px;width:auto;margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px}} .ctas .btn2 svg{{width:16px;height:16px}}
+.priceblk{{padding-block:22px 10px}} .priceblk .pb{{display:grid;gap:8px;margin-top:12px}} .priceblk .pbrow{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;background:var(--paper);border:1px solid rgba(184,149,90,.45);border-radius:8px}}
+.priceblk .pbrow b{{font-weight:500;color:var(--black)}} .priceblk .pbrow span{{color:var(--gold-text);font-weight:500;white-space:nowrap}} .priceblk .pblink{{display:inline-block;margin-top:10px;color:var(--gold-text);font-size:15px}} .priceblk .pbnote{{margin:12px 0 14px;color:var(--muted);font-size:15px;line-height:1.6}} .priceblk .btn{{max-width:360px}}
 .offer{{margin:0;font-size:15px;color:var(--muted)}} .offer.story{{font-size:17px;line-height:1.6;color:#33302a}}   /* גרסה 14: המשפט על התרומה */
 .offer a,.offer .lnk{{color:var(--gold-text)}} .lnk{{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}}
 .badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
@@ -526,6 +531,7 @@ BODY = """<body id="top">
 {power_html}
       </ul>
       {from_html}
+      {ctas_html}
       <p class="offer{offer_class}">{offer} <span class="badge">{approve}</span>{terms_link}</p>
       {terms_box}
     </div>
@@ -537,6 +543,7 @@ BODY = """<body id="top">
         <input id="name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לכם?" required aria-required="true">
         <label for="phone">טלפון</label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required aria-required="true">
+        {budget_html_field}
         <input type="hidden" id="shape" name="shape" value="">
         <p class="picked" id="picked" aria-live="polite"></p>
         <button class="btn" type="submit" id="ctaForm">{primary}</button>
@@ -555,6 +562,7 @@ BODY = """<body id="top">
   </div>
 </section>
 
+{price_html}
 <!-- רצועת אמון - רק מה שמלי מאשרת -->
 <section class="promise gut rv">
   <div class="wrap">
@@ -765,7 +773,7 @@ PAGE_TAIL = """  var tl=document.getElementById('termsLink');
     /* הליד: שם, טלפון, קהל, דף והמקור (מודעה) - רשומה אחת ל-FORM_HOOK */
     var lead={{lid:id, ts:new Date().toISOString(), audience:AUD, page:PAGE, name:n, phone:p,
       utm_source:qs('utm_source'), utm_medium:qs('utm_medium'), utm_campaign:qs('utm_campaign'), utm_content:qs('utm_content'), utm_term:qs('utm_term'),
-      gclid:qs('gclid'), fbclid:qs('fbclid'), ref:document.referrer||'', ua:navigator.userAgent.slice(0,160), shape:(document.getElementById('shape')||{{}}).value||''}};
+      gclid:qs('gclid'), fbclid:qs('fbclid'), ref:document.referrer||'', ua:navigator.userAgent.slice(0,160), shape:(document.getElementById('shape')||{{}}).value||'', budget:((document.getElementById('budget')||{{}}).value||'').trim().slice(0,40)}};
     track('form_submit', {{plen:p.length, lid:id}});  /* בלי השם והטלפון עצמם; generate_lead נשלח בדף התודה */
     btn.disabled=true; btn.textContent='שולחים...';
     var gone=false;
@@ -813,7 +821,7 @@ def common(slug, audience, what):
                 promise_note=html.escape(NO_COMMIT if PUBLIC else APPROVE + ": הנוסחים האלה יעלו רק אחרי שמלי מאשרת אותם. " + NO_COMMIT), nocommit=html.escape(NO_COMMIT), meta_id=META_PIXEL_ID, google_id=GOOGLE_TAG_ID,
                 phones_json=json.dumps(PHONES), names_json=json.dumps(NAMES, ensure_ascii=False),
                 hook=TRACK_HOOK, slug=slug, audience=audience, ads_json=json.dumps(ADS_LABELS),
-                wa_msg=WA_MSG.format(what=what).replace("'", "\\'"))
+                wa_msg=(WA_MSG_QUOTE.format(what=p["wa_what"]) if p.get("wa_what") else WA_MSG.format(what=what)).replace("'", "\\'"))
 
 
 LIVE_BASE = "https://go.sinai-jewelry.com/"   # גרסה 13: תגיות שיתוף (וואטסאפ/פייסבוק) לכל דף, מהטקסט שכבר בדף
@@ -872,6 +880,17 @@ def build(name, p):
                               % (IMG, g[(i + 1) % len(g)], i + 1) for i in range(PRODUCT_SLOTS))
             products_html = ('    <h2 class="sec" style="margin-top:28px">הדגמים <span class="badge" style="border-color:var(--gold-text);color:var(--gold-text)">%s: שמות, מחירים ותמונות אמיתיים</span></h2>\n'
                              '    <div class="products">\n%s\n    </div>\n    <p class="lead" style="margin-top:10px">מחיר "החל מ-" לכל דגם יוצג ברגע שמלי מעבירה דגמים ומחירים. אין כאן מבצע או הנחה עד שמלי מאשרת.</p>') % (html.escape(APPROVE), items)
+    # גרסה 16 (31.12, הצעת צ'אט סיני פרקים 1-5 דרך ראשי, מאשר יהב): וואטסאפ להצעת מחיר (ראשי) + חיוג (משני) במסך הראשון, שדה תקציב לא חובה, בלוק מחיר עם עוגן לטבעת המעבדה
+    ctas_html = ('<div class="ctas"><a class="btn" href="#" data-act="wa_click" id="waQuote">לקבלת הצעת מחיר בוואטסאפ</a>'
+                 '<a class="btn2" href="#" data-act="call_click" id="callHero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>לחיוג</a></div>') if p.get("hero_ctas") else ""
+    budget_field = ('<label for="budget">תקציב משוער <small>(לא חובה)</small></label>\n        <input id="budget" name="budget" type="text" inputmode="numeric" autocomplete="off" placeholder="למשל 5,000 ₪" maxlength="40">') if p.get("budget_field") else ""
+    price_html = ""
+    if p.get("price_block"):
+        price_html = ('<section class="priceblk gut rv" id="prices">\n  <div class="wrap">\n    <h2 class="sec">כמה עולה טבעת אירוסין אצלנו?</h2>\n    <div class="pb">\n'
+                      '      <div class="pbrow"><b>טבעות אירוסין</b><span>החל מ-1,000 ₪</span></div>\n'
+                      '      <div class="pbrow"><b>טבעת להצעה - יהלום מעבדה חצי קראט, זהב 14 קראט</b><span>החל מ-1,000 ₪</span></div>\n'
+                      '    </div>\n    <a class="pblink" href="#labring" data-act="lab_anchor">לפרטים על טבעת המעבדה להצעה ›</a>\n    <p class="pbnote">המחיר הסופי נקבע לפי היהלום, הזהב והעיצוב שבוחרים. סקיצה אישית ואישור מראש לפני הייצור, במחירי יצרן.</p>\n'
+                      '    <a class="btn" href="#" data-act="wa_click" id="waPrices">לקבלת הצעת מחיר בוואטסאפ</a>\n  </div>\n</section>\n')
     shapes_html = SHAPES_HTML if p.get("shapes") else ""
     lab_top = ""
     if p.get("lab_card") == "shapes":   # גרסה 10: הכרטיס מיד אחרי "יהלום טבעי או יהלום מעבדה - לבחירתכם"
@@ -886,7 +905,7 @@ def build(name, p):
                        + "\n".join('      <div class="ex"><b>%s</b><span>%s</span></div>' % (html.escape(a), html.escape(b)) for a, b in BUDGET_EXAMPLES[:3]) + '\n    </div>\n  </div>\n</section>\n')
     out = TEMPLATE.format(
         title=html.escape(p["title"]), kicker=html.escape(p["kicker"]), h1=html.escape(p["h1"]),
-        power_html=power_html, from_html=('<p class="from">%s</p>' % html.escape(p["from_price"])) if p.get("from_price") else "", offer=html.escape(p["offer"]), offer_class=(" " + p["offer_class"]) if p.get("offer_class") else "", terms_link=terms_link, terms_box=terms_box,
+        power_html=power_html, ctas_html=ctas_html, budget_html_field=budget_field, price_html=price_html, from_html=('<p class="from">%s</p>' % html.escape(p["from_price"])) if p.get("from_price") else "", offer=html.escape(p["offer"]), offer_class=(" " + p["offer_class"]) if p.get("offer_class") else "", terms_link=terms_link, terms_box=terms_box,
         primary=html.escape(PRIMARY), secondary=html.escape(SECONDARY),
         after_form=html.escape(AFTER_FORM), promise_html=promise_html, gallery_title=html.escape(p["gallery_title"]),
         photo_note=html.escape(PHOTO_NOTE), gallery_html=gallery_html, products_html=products_html, shapes_html=shapes_html,
