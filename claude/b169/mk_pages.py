@@ -37,10 +37,12 @@ WA_MSG_QUOTE = "היי, ראיתי את הטבעות באתר ואשמח להצ�
 PROPOSAL = {   # גרסה 16: הנוסחים המדויקים מההצעה של צ'אט סיני (ראשי 16:18) - רק טענות שכבר בדפים/אצל מלי
     "h1": "טבעת אירוסין החל מ-1,000 ₪ - ישירות מהסדנה בבורסת היהלומים",
     "sub": "עיצוב אישי, מחירי יצרן ותעודה לכל תכשיט. 40 שנות ניסיון.",
-    "trust": ["מחירי יצרן", "תעודה לכל תכשיט", "ניקוי לכל החיים מתנה"],
+    "trust": ["מחירי יצרן", "תעודה לכל תכשיט", "סקיצה ואישור לפני הייצור", "ניקוי לכל החיים", "שינוי מידה בלי תשלום"],   # 16:27: יהודה אישר (דרך יהב) סקיצה ואישור, ניקוי לכל החיים, שינוי מידה בלי תשלום
     "wa_btn": "וואטסאפ - קבלו הצעת מחיר", "call_btn": "חיוג",
-    "reasons": ["שלחו לנו תמונה של טבעת שאהבתם - נחזור עם הצעת מחיר לפי התקציב שלכם.", "יהלום טבעי או יהלום מעבדה - נסביר את ההבדל במחיר בשיחה קצרה.", "פגישה פרטית בבורסה או בבית שלכם, בתיאום מראש."],
+    "reasons": ["שלחו לנו תמונה של טבעת שאהבתם - נחזור עם הצעת מחיר לפי התקציב שלכם.", "יהלום טבעי או יהלום מעבדה - נסביר את ההבדל במחיר בשיחה קצרה.", "פגישה פרטית בבורסה או בבית שלכם, בתיאום מראש.", "סקיצה ואישור לפני הייצור, ניקוי לכל החיים ושינוי מידה בלי תשלום."],
     "price_row": "טבעת להצעה: יהלום מעבדה חצי קראט, זהב 14 קראט - החל מ-1,000 ₪",
+    "price_row2": "טבעת עם יהלום טבעי - החל מ-1,500 ₪", "price_note": "המחיר משתנה לפי גודל, צבע וניקיון האבן",   # 16:27: יהודה, דרך יהב
+    "reason4": "סקיצה ואישור לפני הייצור, ניקוי לכל החיים ושינוי מידה בלי תשלום.",   # 16:27
     "lab_anchor": "יהלום מעבדה חצי קראט מ-1,000 ₪",
     "budget_opts": ["עד 2,000 ₪", "2,000-5,000 ₪", "5,000 ₪ ומעלה"],
 }   # בחוץ עד אישור מלי: "לא משלמים על משהו שלא ראיתם", "שינוי מידה אחרי ההצעה עלינו"   # גרסה 8: הודעה מוכנה לפי הדף (what של הדף)
@@ -96,14 +98,33 @@ IMG_ALT = {
     "couple-proposal.jpg": "הצעת נישואין על ברך אחת בשקיעה, עם נרות ופרחים לבנים",
     "couple-ring-face.jpg": "יד עם טבעת אירוסין על לחי של גבר מחייך, על רקע הים",
 }
+# גרסה 16.1 (31.12 16:35, ראשי): 9 צילומים אמיתיים מהחנות + סרטון 5 שניות בלי קול (תיקיית Drive של יהב). WebP 900px, הסרטון 576x1024 בלי שמע. בלי תמונות בינה מלאכותית, בלי זוגות/לקוחות.
+REAL = ("מהסדנה שלנו בבורסה", [
+    ("real-video-vine-halo-ring.mp4", "טבעת הילה בסדנה"),
+    ("real-09-vine-halo-ring-sinai-cards.webp", "טבעת הילה - עם הכרטיסים שלנו"),
+    ("real-02-bracelet-and-rings-over-sketches.webp", "צמיד וטבעות על הסקיצות - סקיצה ואישור לפני הייצור"),
+    ("real-01-oval-and-square-rings.webp", "טבעת אובל וטבעת מרובעת"),
+    ("real-04-emerald-cut-ring-closeup.webp", "יהלום אמרלד מקרוב"),
+    ("real-06-radiant-ring-closeup.webp", "יהלום רדיאנט מקרוב"),
+    ("real-07-two-rings-square-and-pear.webp", "שתי טבעות - מרובעת וטיפה"),
+    ("real-03-ring-store-display.webp", "טבעת מול תצוגת החנות"),
+    ("real-05-ring-on-hand-table.webp", "טבעת על היד, בסדנה"),
+    ("real-08-ring-at-display-case.webp", "טבעת ליד הוויטרינה"),
+])
+REAL_ALT = {"real-01-oval-and-square-rings.webp": "יד עם טבעת יהלום אובל וטבעת יהלום מרובעת, בסדנה", "real-02-bracelet-and-rings-over-sketches.webp": "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים",
+    "real-03-ring-store-display.webp": "יד עם טבעת יהלום מול תצוגת שרשראות בחנות", "real-04-emerald-cut-ring-closeup.webp": "תקריב של טבעת יהלום אמרלד על אצבע", "real-05-ring-on-hand-table.webp": "יד עם טבעת יהלום ליד שולחן העבודה",
+    "real-06-radiant-ring-closeup.webp": "תקריב של טבעת יהלום רדיאנט על אצבע", "real-07-two-rings-square-and-pear.webp": "יד עם טבעת יהלום מרובע וטבעת יהלום טיפה", "real-08-ring-at-display-case.webp": "יד עם טבעת יהלום ליד ויטרינת החנות",
+    "real-09-vine-halo-ring-sinai-cards.webp": "יד עם טבעת הילה משובצת, ברקע כרטיסי ביקור של תכשיטי סיני", "real-video-poster.webp": "טבעת הילה משובצת על יד, בסדנה"}
+IMG_ALT.update(REAL_ALT)
 MOMENT = ("הרגע שאחרי ה'כן'", ["couple-proposal.jpg", "couple-ring-face.jpg", "couple-hands.jpg", "couple-hands-cactus.jpg"])   # גרסה 14: גם 11 ו-12 (היו רק בדף הנישואין)   # גרסה 11: שורה בדף האירוסין, בלי שמות ובלי "לקוחות"
 # גרסה 10: גלריית 6 הטבעות על היד בדף האירוסין - כיתוב רק לפי מה שרואים (בלי מחיר, בלי "מהקולקציה שלנו")
 RINGS = [("ring-emerald.jpg", "אמרלד"), ("ring-round.jpg", "עגול"), ("ring-oval-marquise.jpg", "אובל עם מרקיזות"),
          ("ring-oval-yellow.jpg", "אובל בזהב צהוב"), ("ring-radiant-yellow.jpg", "רדיאנט בזהב צהוב"), ("ring-round-thin-yellow.jpg", "עגול עדין בזהב צהוב")]
 LAB_TEXT = "טבעת להצעה - יהלום מעבדה חצי קראט, זהב 14 קראט, החל מ-1,000 ₪"   # גרסה 12 (25.12): מילה במילה כמו שמלי כתבה; המחיר כטקסט בדף, לא בתמונה
-IMG_TALL = {"couple-hands-cactus.jpg"}   # תמונות לאורך - נחתכות 4:5 במקום 16:10
+IMG_TALL = {"couple-hands-cactus.jpg", "real-02-bracelet-and-rings-over-sketches.webp"}   # תמונות לאורך - נחתכות 4:5 במקום 16:10
 # גרסה 13 (25.12, ראשי): תמונות המתנה ולעצמך ממלי (תיקיית Drive gift-*), WebP ברוחב 1200 ואיכות 75. כיתוב לפי הצורה בלבד, טקסט חלופי לפי מה שרואים.
 CATALOG = {
+    "real-02-bracelet-and-rings-over-sketches.webp": ("צמיד על הסקיצות - סקיצה ואישור לפני הייצור", "יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים"),   # גרסה 16.1: צילום אמיתי מהחנות (ראשי 16:35)
     "gift-03-tennis-oval.webp": ("צמיד טניס", "צמיד טניס עם אבנים אובליות על פרק יד"),
     "gift-11-pendant-green.webp": ("תליון טיפה", "תליון טיפה עם אבן ירוקה ומסגרת אבנים קטנות על שרשרת דקה"),
     "gift-13-earrings-sapphire.webp": ("עגילי פרח", "עגיל פרח עם אבן כחולה במרכז ואבנים קטנות מסביב, על אוזן"),
@@ -135,10 +156,10 @@ CATALOG = {
 }
 IMG_ALT.update({k: v[1] for k, v in CATALOG.items()})
 # גרסה 14 (25.12, מלי): כל 13 תמונות המתנה בשני הדפים ([0] = המסך הראשון); תליון אמא עבר למקבץ "מתנת לידה"
-GIFT_IMGS = ["gift-03-tennis-oval.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
+GIFT_IMGS = ["gift-03-tennis-oval.webp", "real-02-bracelet-and-rings-over-sketches.webp", "gift-11-pendant-green.webp", "gift-13-earrings-sapphire.webp", "gift-09-earrings-princess.webp", "gift-12-pendant-circle.webp",
              "gift-04-bracelet-marquise.webp", "gift-01-bracelet-letters.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp", "gift-05-ring-eternity-pear.webp",
              "gift-06-ring-emerald-heart.webp", "gift-07-bracelet-yellow-gold.webp", "gift-08-ring-sapphire-pear.webp"]
-SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
+SELF_IMGS = ["gift-06-ring-emerald-heart.webp", "real-02-bracelet-and-rings-over-sketches.webp", "gift-05-ring-eternity-pear.webp", "gift-08-ring-sapphire-pear.webp", "gift-10-ring-heart-red.webp", "gift-02-bracelets-set.webp",
              "gift-07-bracelet-yellow-gold.webp", "gift-09-earrings-princess.webp", "gift-13-earrings-sapphire.webp", "gift-12-pendant-circle.webp", "gift-01-bracelet-letters.webp",
              "gift-03-tennis-oval.webp", "gift-04-bracelet-marquise.webp", "gift-11-pendant-green.webp"]
 BIRTH = ("מתנת לידה", [   # גרסה 14: מקבץ קטן בדף המתנה, אחרי הגלריה; גרסה 14.1: "לאמא" 5 פריטים לפי הסדר של ראשי, "לאבא" כמו שהיה
@@ -153,6 +174,8 @@ ISRAELI_TEXT = "המקבץ הישראלי המיוחד. תכשיטים שנול�
 IMG_NOTE = "התמונות להמחשה."   # גרסה 13: שורה קטנה מתחת לכל גלריה
 # גרסה 13: רוחב וגובה לכל תמונה (מהקבצים עצמם) - למניעת קפיצות בטעינה
 IMG_SIZE = {
+    "real-01-oval-and-square-rings.webp": (900, 1200), "real-02-bracelet-and-rings-over-sketches.webp": (900, 1200), "real-03-ring-store-display.webp": (900, 1200), "real-04-emerald-cut-ring-closeup.webp": (900, 1200),
+    "real-05-ring-on-hand-table.webp": (900, 1200), "real-06-radiant-ring-closeup.webp": (900, 1200), "real-07-two-rings-square-and-pear.webp": (900, 1200), "real-08-ring-at-display-case.webp": (675, 1200), "real-09-vine-halo-ring-sinai-cards.webp": (900, 1200),
     "ring-emerald.jpg": (1100, 820), "ring-round.jpg": (1100, 949), "ring-oval-marquise.jpg": (1100, 908), "ring-oval-yellow.jpg": (1100, 908),
     "ring-radiant-yellow.jpg": (1100, 825), "ring-round-thin-yellow.jpg": (1100, 935), "couple-hands.jpg": (1100, 733), "couple-hands-cactus.jpg": (600, 900),
     "couple-proposal.jpg": (675, 900), "couple-ring-face.jpg": (675, 900), "necklace.jpg": (1024, 1024), "bracelet.jpg": (1024, 1024), "earrings.jpg": (1024, 1024), "pendant.jpg": (1024, 1024),
@@ -223,7 +246,7 @@ PAGES = {
         "offer": "", "has_offer": False,   # גרסה 16: "שינוי מידה אחרי ההצעה עלינו" בחוץ עד אישור מלי; "ניקוי לכל החיים מתנה" עבר לסימני האמון   # גרסה 13: בלי "סקיצה אישית..." (כבר בנקודה 3)
         "what": "טבעות אירוסין", "imgs": ["ring-round.jpg"], "hero_alt": IMG_ALT["ring-round.jpg"],
         "rings": RINGS, "lab_card": "shapes",   # גרסה 16 (31.12, הצעת סיני): "shots": False - הבלוק "מה כתבו לנו זוגות" מוסתר עד שיש ביקורות אמיתיות   # גרסה 10: גלריית 6 הטבעות, הכרטיס ליד "יהלום טבעי או יהלום מעבדה"
-        "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": False,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
+        "gallery_title": "מהקטלוג שלנו", "products": False, "shapes": True, "moment": True, "shots": False, "real": True,   # גרסה 12.3 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" הוסר; hero-ring.jpg (רקע שחור, לא ממלי) לא באתר   # גרסה 11: מלי אישרה שאלה הדגמים שלהם; שורת הזוגות
     },
     "sinai_engagement_price.html": {
         "slug": "engagement-price", "hero_ctas": True, "budget_field": True, "price_block": True, "wa_what": "טבעת אירוסין לפי התקציב שלי", "index": True, "audience": "engagement",
@@ -233,7 +256,7 @@ PAGES = {
         "offer": "", "has_offer": False,   # גרסה 16   # גרסה 13: במקום "התאמה אישית והצעת מחיר..." (כפול לנקודה 1)
         "what": "טבעת אירוסין בתקציב שלי", "imgs": ["ring-oval-yellow.jpg"], "hero_alt": IMG_ALT["ring-oval-yellow.jpg"],   # גרסה 12.3: תמונה של מלי במקום hero-ring.jpg
         "lab_card": "top", "shots": False, "og_point": 0,   # גרסה 16: הבלוק "מה כתבו לנו זוגות" מוסתר   # גרסה 10: הכרטיס "טבעת להצעה" בראש הדף, מיד אחרי המסך הראשון
-        "gallery_title": "מהקטלוג", "products": False, "shapes": True, "budget": True,   # גרסה 12.3: בלי בלוק הדגמים
+        "gallery_title": "מהקטלוג", "products": False, "shapes": True, "budget": True, "real": True,   # גרסה 12.3: בלי בלוק הדגמים
     },
     "sinai_wedding.html": {
         "slug": "wedding", "audience": "wedding",
@@ -246,7 +269,7 @@ PAGES = {
         "gallery_title": "הדגמים", "products": True, "wedding": True,
     },
     "sinai_selfgift.html": {
-        "slug": "self-gift", "from_price": "תליונים החל מ-800 ₪", "index": True, "audience": "selfgift",
+        "slug": "self-gift", "from_price": "תליונים החל מ-800 ₪ · צמידים החל מ-900 ₪", "index": True, "audience": "selfgift",
         "title": "תכשיט יהלום לעצמך, בבורסת היהלומים | תכשיטי סיני", "kicker": "תכשיטים לנשים · בורסת היהלומים",
         "h1": "תכשיט יהלום לעצמך, בבורסת היהלומים - בעיצוב אישי ובפגישה פרטית.",
         "power": ["תכשיט שמתאים לך, לא למישהי אחרת", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "פגישה פרטית, בתיאום מראש, בלי לחץ"],
@@ -255,7 +278,7 @@ PAGES = {
         "gallery_title": "מהקטלוג שלנו", "products": False,   # גרסה 12.2 (25.12, ראשי): בלוק הדגמים "יתווספו בקרוב" מוסתר עד שמלי שולחת תמונות של תכשיטים שאינם טבעות
     },
     "sinai_gift.html": {
-        "slug": "gift", "from_price": "תליונים החל מ-800 ₪", "index": True, "audience": "gift",
+        "slug": "gift", "from_price": "תליונים החל מ-800 ₪ · צמידים החל מ-900 ₪", "index": True, "audience": "gift",
         "title": "מתנה לאישה מבורסת היהלומים - תכשיט בעיצוב אישי | תכשיטי סיני", "kicker": "מתנה לאישה · בורסת היהלומים",
         "h1": "מתנה לאישה מבורסת היהלומים - תכשיט יהלום בעיצוב אישי, בפגישה פרטית.",
         "power": ["מספרים לנו עליה - ועוזרים לבחור", "עיצוב וייצור בסדנה שלנו, בבורסת היהלומים", "אפשר להחליף מידה אחר כך"],
@@ -362,7 +385,7 @@ h1{{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);
 .sub2{{margin:-4px 0 10px;font-size:17px;line-height:1.5;color:#33302a}} .trustline{{margin:0 0 16px;font-size:15px;color:var(--gold-text);font-weight:500}}
 .ctas{{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}} .ctas .btn{{flex:1 1 220px;width:auto}} .ctas .btn2{{flex:1 1 130px;width:auto;margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px}} .ctas .btn2 svg{{width:16px;height:16px}}
 .priceblk{{padding-block:22px 10px}} .priceblk .pb{{display:grid;gap:8px;margin-top:12px}} .priceblk .pbrow{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;background:var(--paper);border:1px solid rgba(184,149,90,.45);border-radius:8px}}
-.priceblk .pbrow b{{font-weight:500;color:var(--black)}} .priceblk .pbrow span{{color:var(--gold-text);font-weight:500;white-space:nowrap}} .priceblk .pblink{{display:block;margin:10px 0 14px;color:var(--gold-text);font-size:16px}} .priceblk .pbnote{{margin:12px 0 14px;color:var(--muted);font-size:15px;line-height:1.6}} .priceblk .btn{{max-width:360px}}
+.priceblk .pbnote{{margin:-2px 0 0;font-size:13px;color:#6b6457}} .priceblk .pbrow b{{font-weight:500;color:var(--black)}} .priceblk .pbrow span{{color:var(--gold-text);font-weight:500;white-space:nowrap}} .priceblk .pblink{{display:block;margin:10px 0 14px;color:var(--gold-text);font-size:16px}} .priceblk .pbnote{{margin:12px 0 14px;color:var(--muted);font-size:15px;line-height:1.6}} .priceblk .btn{{max-width:360px}}
 .offer{{margin:0;font-size:15px;color:var(--muted)}} .offer.story{{font-size:17px;line-height:1.6;color:#33302a}}   /* גרסה 14: המשפט על התרומה */
 .offer a,.offer .lnk{{color:var(--gold-text)}} .lnk{{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}}
 .badge{{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}}
@@ -414,6 +437,7 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .grid.rings{{grid-template-columns:repeat(2,1fr);margin-bottom:22px}} .grid.rings figure{{background:var(--paper);display:grid;grid-template-rows:auto auto}}
 .grid.rings figcaption{{display:block;font:400 14px/1.3 var(--body);color:var(--ink);text-align:center;padding:8px 6px}}   /* גרסה 10: כיתוב רק לפי מה שרואים */
 .grid figure.tall{{grid-column:1/-1;justify-self:center;width:min(100%,520px)}} .grid figure.tall img{{aspect-ratio:4/5}}
+.real{{margin:4px 0 22px}} .real h2{{margin-bottom:4px}} .real .realnote{{margin:0 0 12px;font-size:14px;color:#6b6457}} .real .grid.rings img,.real .grid.rings video{{aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;display:block;background:#000}}   /* גרסה 16.1 */
 .imgnote{{margin:-12px 0 22px;font-size:13px;color:var(--muted)}}   /* גרסה 13: "התמונות להמחשה." מתחת לכל גלריה */
 .labcard{{background:var(--paper);border:1px solid rgba(184,149,90,.5);border-radius:8px;padding:14px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(23,20,15,.1)}}
 .labcard .pics{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} .labcard .pics img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}}
@@ -858,8 +882,8 @@ def build(name, p):
     g = imgs[1:]
     captioned = p.get("rings") or (p.get("catalog") and [(f, CATALOG[f][0]) for f in g])   # גרסה 13: גם המתנה ולעצמך - גלריה עם כיתוב לפי הצורה
     if captioned:   # גרסה 10: גלריית הטבעות עם כיתוב גלוי (צורה וצבע בלבד)
-        gallery_html = ('    <div class="grid rings">\n' + "\n".join('      <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>'
-                        % (IMG, f, html.escape(IMG_ALT.get(f, "")), img_wh(f, (1100, 900)), html.escape(c)) for f, c in captioned) + '\n    </div>\n    <p class="imgnote">%s</p>' % html.escape(IMG_NOTE))
+        gallery_html = ('    <div class="grid rings">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>'
+                        % (' class="tall"' if f in IMG_TALL else "", IMG, f, html.escape(IMG_ALT.get(f, "")), img_wh(f, (1100, 900)), html.escape(c)) for f, c in captioned) + '\n    </div>\n    <p class="imgnote">%s</p>' % html.escape(IMG_NOTE))
     else:
         gallery_html = ('    <div class="grid">\n' + "\n".join('      <figure%s><img src="%s%s" alt="%s" loading="lazy" %s></figure>'
                         % (' class="tall"' if f in IMG_TALL else (' class="big"' if i == 0 else ""), IMG, f, html.escape(IMG_ALT.get(f, "")), img_wh(f)) for i, f in enumerate(g)) + '\n    </div>\n    <p class="imgnote">%s</p>' % html.escape(IMG_NOTE)) if g else ""
@@ -867,6 +891,14 @@ def build(name, p):
         gallery_html += '\n    <div class="birth">\n      <h2 class="sec">%s</h2>\n' % html.escape(BIRTH[0]) + "\n".join(
             '      <h3>%s</h3>\n      <div class="grid rings">\n' % html.escape(who) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)) for f, c in items) + '\n      </div>'
             for who, items in BIRTH[1]) + '\n      <p class="imgnote">%s</p>\n    </div>' % html.escape(IMG_NOTE)
+    if p.get("real"):   # גרסה 16.1: צילומים אמיתיים מהחנות + סרטון קצר (בלי קול, מתנגן בשקט)
+        tiles = []
+        for f, c in REAL[1]:
+            if f.endswith(".mp4"):
+                tiles.append('        <figure><video src="%s%s" poster="%sreal-video-poster.webp" muted autoplay loop playsinline preload="metadata" width="576" height="1024" aria-label="%s"></video><figcaption>%s</figcaption></figure>' % (IMG, f, IMG, html.escape(IMG_ALT["real-video-poster.webp"]), html.escape(c)))
+            else:
+                tiles.append('        <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)))
+        gallery_html += '\n    <div class="real">\n      <h2 class="sec">%s</h2>\n      <p class="realnote">צילומים מהסדנה שלנו בבורסת היהלומים.</p>\n      <div class="grid rings">\n' % html.escape(REAL[0]) + "\n".join(tiles) + '\n      </div>\n    </div>'
     if p.get("moment"):   # גרסה 11: שתי תמונות הזוגות בשורה עם הכותרת, אחרי הגלריה
         gallery_html += '\n    <div class="moment">\n      <h2 class="sec">%s</h2>\n      <div class="grid">\n' % html.escape(MOMENT[0]) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" %s></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f)) for f in MOMENT[1]) + '\n      </div>\n    </div>'
     pimgs = p.get("prod_imgs", imgs)   # גרסה 10: תמונות בלוק הדגמים בנפרד מהגלריה (אירוסין: כמו בגרסה 9; נישואין: אייקונים)
@@ -905,6 +937,7 @@ def build(name, p):
     if p.get("price_block"):
         price_html = ('<section class="priceblk gut rv" id="prices">\n  <div class="wrap">\n    <h2 class="sec">מחיר</h2>\n    <div class="pb">\n'
                       '      <div class="pbrow"><b>%s</b></div>\n' % html.escape(PROPOSAL["price_row"]) +
+                      '      <div class="pbrow"><b>%s</b></div>\n      <p class="pbnote">%s</p>\n' % (html.escape(PROPOSAL["price_row2"]), html.escape(PROPOSAL["price_note"])) +
                       '    </div>\n    <a class="pblink" href="#labring" data-act="lab_anchor">%s ›</a>\n' % html.escape(PROPOSAL["lab_anchor"]) +
                       '    <a class="btn" href="#" data-act="wa_click" id="waPrices">%s</a>\n  </div>\n</section>\n' % html.escape(PROPOSAL["wa_btn"]))
     shapes_html = SHAPES_HTML if p.get("shapes") else ""

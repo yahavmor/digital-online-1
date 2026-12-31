@@ -79,7 +79,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.8vw,48px);l
 .sub2{margin:-4px 0 10px;font-size:17px;line-height:1.5;color:#33302a} .trustline{margin:0 0 16px;font-size:15px;color:var(--gold-text);font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px} .ctas .btn{flex:1 1 220px;width:auto} .ctas .btn2{flex:1 1 130px;width:auto;margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px} .ctas .btn2 svg{width:16px;height:16px}
 .priceblk{padding-block:22px 10px} .priceblk .pb{display:grid;gap:8px;margin-top:12px} .priceblk .pbrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;background:var(--paper);border:1px solid rgba(184,149,90,.45);border-radius:8px}
-.priceblk .pbrow b{font-weight:500;color:var(--black)} .priceblk .pbrow span{color:var(--gold-text);font-weight:500;white-space:nowrap} .priceblk .pblink{display:block;margin:10px 0 14px;color:var(--gold-text);font-size:16px} .priceblk .pbnote{margin:12px 0 14px;color:var(--muted);font-size:15px;line-height:1.6} .priceblk .btn{max-width:360px}
+.priceblk .pbnote{margin:-2px 0 0;font-size:13px;color:#6b6457} .priceblk .pbrow b{font-weight:500;color:var(--black)} .priceblk .pbrow span{color:var(--gold-text);font-weight:500;white-space:nowrap} .priceblk .pblink{display:block;margin:10px 0 14px;color:var(--gold-text);font-size:16px} .priceblk .pbnote{margin:12px 0 14px;color:var(--muted);font-size:15px;line-height:1.6} .priceblk .btn{max-width:360px}
 .offer{margin:0;font-size:15px;color:var(--muted)} .offer.story{font-size:17px;line-height:1.6;color:#33302a}   /* גרסה 14: המשפט על התרומה */
 .offer a,.offer .lnk{color:var(--gold-text)} .lnk{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
 .badge{display:inline-block;vertical-align:middle;font-size:11px;border:1px solid var(--gold-text);color:var(--gold-text);border-radius:999px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap;font-weight:400}
@@ -131,6 +131,7 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px}
 .grid.rings{grid-template-columns:repeat(2,1fr);margin-bottom:22px} .grid.rings figure{background:var(--paper);display:grid;grid-template-rows:auto auto}
 .grid.rings figcaption{display:block;font:400 14px/1.3 var(--body);color:var(--ink);text-align:center;padding:8px 6px}   /* גרסה 10: כיתוב רק לפי מה שרואים */
 .grid figure.tall{grid-column:1/-1;justify-self:center;width:min(100%,520px)} .grid figure.tall img{aspect-ratio:4/5}
+.real{margin:4px 0 22px} .real h2{margin-bottom:4px} .real .realnote{margin:0 0 12px;font-size:14px;color:#6b6457} .real .grid.rings img,.real .grid.rings video{aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;display:block;background:#000}   /* גרסה 16.1 */
 .imgnote{margin:-12px 0 22px;font-size:13px;color:var(--muted)}   /* גרסה 13: "התמונות להמחשה." מתחת לכל גלריה */
 .labcard{background:var(--paper);border:1px solid rgba(184,149,90,.5);border-radius:8px;padding:14px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(23,20,15,.1)}
 .labcard .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px} .labcard .pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}
@@ -249,13 +250,14 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
       <p class="kicker">טבעות אירוסין · בורסת היהלומים</p>
       <h1>טבעת אירוסין החל מ-1,000 ₪ - ישירות מהסדנה בבורסת היהלומים</h1>
       <p class="sub2">עיצוב אישי, מחירי יצרן ותעודה לכל תכשיט. 40 שנות ניסיון.</p>
-      <p class="trustline">מחירי יצרן · תעודה לכל תכשיט · ניקוי לכל החיים מתנה</p>
+      <p class="trustline">מחירי יצרן · תעודה לכל תכשיט · סקיצה ואישור לפני הייצור · ניקוי לכל החיים · שינוי מידה בלי תשלום</p>
       
       <div class="ctas"><a class="btn" href="#" data-act="wa_click" id="waQuote">וואטסאפ - קבלו הצעת מחיר</a><a class="btn2" href="#" data-act="call_click" id="callHero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>חיוג</a></div>
       <ul class="power">
         <li>שלחו לנו תמונה של טבעת שאהבתם - נחזור עם הצעת מחיר לפי התקציב שלכם.</li>
         <li>יהלום טבעי או יהלום מעבדה - נסביר את ההבדל במחיר בשיחה קצרה.</li>
         <li>פגישה פרטית בבורסה או בבית שלכם, בתיאום מראש.</li>
+        <li>סקיצה ואישור לפני הייצור, ניקוי לכל החיים ושינוי מידה בלי תשלום.</li>
       </ul>
       
     </div>
@@ -292,6 +294,8 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     <h2 class="sec">מחיר</h2>
     <div class="pb">
       <div class="pbrow"><b>טבעת להצעה: יהלום מעבדה חצי קראט, זהב 14 קראט - החל מ-1,000 ₪</b></div>
+      <div class="pbrow"><b>טבעת עם יהלום טבעי - החל מ-1,500 ₪</b></div>
+      <p class="pbnote">המחיר משתנה לפי גודל, צבע וניקיון האבן</p>
     </div>
     <a class="pblink" href="#labring" data-act="lab_anchor">יהלום מעבדה חצי קראט מ-1,000 ₪ ›</a>
     <a class="btn" href="#" data-act="wa_click" id="waPrices">וואטסאפ - קבלו הצעת מחיר</a>
@@ -352,6 +356,22 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
       <figure><img src="img/ring-round-thin-yellow.jpg" alt="טבעת אירוסין עדינה מזהב צהוב עם יהלום עגול על יד" loading="lazy" width="1100" height="935"><figcaption>עגול עדין בזהב צהוב</figcaption></figure>
     </div>
     <p class="imgnote">התמונות להמחשה.</p>
+    <div class="real">
+      <h2 class="sec">מהסדנה שלנו בבורסה</h2>
+      <p class="realnote">צילומים מהסדנה שלנו בבורסת היהלומים.</p>
+      <div class="grid rings">
+        <figure><video src="img/real-video-vine-halo-ring.mp4" poster="img/real-video-poster.webp" muted autoplay loop playsinline preload="metadata" width="576" height="1024" aria-label="טבעת הילה משובצת על יד, בסדנה"></video><figcaption>טבעת הילה בסדנה</figcaption></figure>
+        <figure><img src="img/real-09-vine-halo-ring-sinai-cards.webp" alt="יד עם טבעת הילה משובצת, ברקע כרטיסי ביקור של תכשיטי סיני" loading="lazy" width="900" height="1200"><figcaption>טבעת הילה - עם הכרטיסים שלנו</figcaption></figure>
+        <figure><img src="img/real-02-bracelet-and-rings-over-sketches.webp" alt="יד עם צמיד זהב ושתי טבעות מונחת על דפי סקיצות של תכשיטים" loading="lazy" width="900" height="1200"><figcaption>צמיד וטבעות על הסקיצות - סקיצה ואישור לפני הייצור</figcaption></figure>
+        <figure><img src="img/real-01-oval-and-square-rings.webp" alt="יד עם טבעת יהלום אובל וטבעת יהלום מרובעת, בסדנה" loading="lazy" width="900" height="1200"><figcaption>טבעת אובל וטבעת מרובעת</figcaption></figure>
+        <figure><img src="img/real-04-emerald-cut-ring-closeup.webp" alt="תקריב של טבעת יהלום אמרלד על אצבע" loading="lazy" width="900" height="1200"><figcaption>יהלום אמרלד מקרוב</figcaption></figure>
+        <figure><img src="img/real-06-radiant-ring-closeup.webp" alt="תקריב של טבעת יהלום רדיאנט על אצבע" loading="lazy" width="900" height="1200"><figcaption>יהלום רדיאנט מקרוב</figcaption></figure>
+        <figure><img src="img/real-07-two-rings-square-and-pear.webp" alt="יד עם טבעת יהלום מרובע וטבעת יהלום טיפה" loading="lazy" width="900" height="1200"><figcaption>שתי טבעות - מרובעת וטיפה</figcaption></figure>
+        <figure><img src="img/real-03-ring-store-display.webp" alt="יד עם טבעת יהלום מול תצוגת שרשראות בחנות" loading="lazy" width="900" height="1200"><figcaption>טבעת מול תצוגת החנות</figcaption></figure>
+        <figure><img src="img/real-05-ring-on-hand-table.webp" alt="יד עם טבעת יהלום ליד שולחן העבודה" loading="lazy" width="900" height="1200"><figcaption>טבעת על היד, בסדנה</figcaption></figure>
+        <figure><img src="img/real-08-ring-at-display-case.webp" alt="יד עם טבעת יהלום ליד ויטרינת החנות" loading="lazy" width="675" height="1200"><figcaption>טבעת ליד הוויטרינה</figcaption></figure>
+      </div>
+    </div>
     <div class="moment">
       <h2 class="sec">הרגע שאחרי ה&#x27;כן&#x27;</h2>
       <div class="grid">
