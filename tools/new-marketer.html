@@ -1,0 +1,64 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>פתיחת משווק חדש</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#1d2530;--muted:#6b7280;--accent:#1a9c5b;--line:#e5e7eb}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--fg);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{max-width:640px;margin:0 auto;background:var(--card);border-radius:14px;padding:26px 24px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:6px solid var(--accent)}
+h1{margin:0 0 6px;font-size:22px}.sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.row{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:18px 0 0}legend{font-size:14px;padding:0 6px}
+.topics label{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:15px;cursor:pointer}.topics input{margin-top:3px}
+button{margin-top:20px;width:100%;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:14px;font-size:17px;cursor:pointer}
+.hint{font-size:12px;color:var(--muted)}#nokey{display:none;background:#fdecea;color:#8a1c1c;padding:10px 12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>פתיחת משווק חדש</h1>
+<p class="sub">ממלאים בסוף השיעור. פחות מדקה: פרטי המשווק, סימון מה עברנו, שורה אחת. הסיכום המעוצב נשלח לבד.</p>
+<div id="nokey">חסר מפתח בכתובת. לפתוח את הטופס מהקישור ששמור אצל בן או יהב.</div>
+<form id="f" method="post" action="https://hook.eu1.make.com/5owxkwdlyyahy87npws2qfv6vqasbxwb">
+<input type="hidden" name="k" id="k" value="">
+<div class="row">
+<div><label for="name">שם המשווק</label><input type="text" id="name" name="name" required maxlength="60" autocomplete="off"></div>
+<div><label for="code">קוד משווק (אנגלית קטנה ומספרים)</label><input type="text" id="code" name="code" required pattern="[a-z][a-z0-9]{1,14}" dir="ltr" placeholder="dana2" autocomplete="off"></div>
+</div>
+<div class="row">
+<div><label for="supplier">מספר הספק בליד מנג'ר</label><input type="text" id="supplier" name="supplier" required pattern="\d{4,6}" dir="ltr" inputmode="numeric"></div>
+<div><label for="business_id">מזהה התיק העסקי במטא (רשות)</label><input type="text" id="business_id" name="business_id" dir="ltr" inputmode="numeric"></div>
+</div>
+<div class="row">
+<div><label for="ad_account_id">מזהה חשבון המודעות (רשות)</label><input type="text" id="ad_account_id" name="ad_account_id" dir="ltr" inputmode="numeric"></div>
+<div><label for="submitter">המייל שלך (לאישור ולסיכום)</label><input type="email" id="submitter" name="submitter" required dir="ltr"></div>
+</div>
+<fieldset class="topics"><legend>מה עברנו בשיעור</legend>
+<label><input type="checkbox" name="topics" value="t1" checked> מה מוכרים ולמי</label>
+<label><input type="checkbox" name="topics" value="t2" checked> חשבון המודעות והתיק העסקי</label>
+<label><input type="checkbox" name="topics" value="t3" checked> בחירת הטופס במנהל המודעות</label>
+<label><input type="checkbox" name="topics" value="t4" checked> הגדרת קמפיין לידים</label>
+<label><input type="checkbox" name="topics" value="t5"> הקריאייטיב</label>
+<label><input type="checkbox" name="topics" value="t6" checked> קוד המשווק והקישור</label>
+<label><input type="checkbox" name="topics" value="t7"> לאן הלידים זורמים</label>
+<label><input type="checkbox" name="topics" value="t8" checked> תיבת ההסכמה לדיוור</label>
+<label><input type="checkbox" name="topics" value="t9"> הדוח היומי והעמלות</label>
+<label><input type="checkbox" name="topics" value="t10"> שיחת המכירה וקבוצת הוואטסאפ</label>
+</fieldset>
+<label for="note">שורה אחת למשווק (מה סיכמנו, מה הצעד הבא)</label>
+<textarea id="note" name="note" rows="2" maxlength="300" placeholder="למשל: עולים עם הקמפיין ביום ראשון, 50 ₪ ליום, הבאנר הכחול"></textarea>
+<button type="submit" id="btn">פתיחת המשווק ושליחת הסיכום</button>
+<p class="hint">מה קורה אחרי הלחיצה: נתפסת משבצת פנויה בדף של בן, המשווק נרשם במאגר, נשלח ליד בדיקה, ומייל עם ההנחיות וסיכום השיעור מגיע אליך תוך דקה.</p>
+</form>
+</div>
+<script>
+(function(){var k=new URLSearchParams(location.search).get('k')||'';document.getElementById('k').value=k;if(!k){document.getElementById('nokey').style.display='block';document.getElementById('btn').disabled=true}
+var f=document.getElementById('f');f.addEventListener('submit',function(){var b=document.getElementById('btn');b.disabled=true;b.textContent='שולח...'});})();
+</script>
+</body>
+</html>
