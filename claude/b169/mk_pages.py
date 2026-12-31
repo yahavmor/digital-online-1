@@ -118,6 +118,7 @@ REAL_MORE = {   # 16:46 (ראשי): עוד 18 צילומים - טבעות לדפ
     "engagement-price": [("all-20-model-oval-ring-b.webp", "טבעת אובל על היד"), ("all-14-two-rings-table-b.webp", "טבעת אובל וטבעת שתי אבנים"), ("all-13-eternity-band-finger.webp", "טבעת איטרניטי"),
                          ("all-03-marquise-ring-red-box-small.webp", "טבעת מרקיזה בקופסה"), ("all-24-model-round-ring.webp", "טבעת עגולה על היד"), ("all-22-proposal-desert-night.webp", "הרגע של ההצעה")],
 }
+REAL_SMALL = {"all-03-marquise-ring-red-box-small.webp"}   # 16:55 (ראשי): הקובץ הקטן - רק כאריח קטן
 CORDS = [("real-10-black-cord-bracelet-diamond.webp", "צמיד חוט שחור עם יהלום"), ("real-11-pink-cord-bracelet-diamond.webp", "צמיד חוט ורוד עם יהלום")]
 REAL_ALT = {"all-01-band-ring-hand.webp": "טבעת זהב עם שורת יהלומים על אצבע", "all-02-two-rings-table.webp": "יד עם טבעת יהלום אובל וטבעת שתי אבנים", "all-03-marquise-ring-red-box-small.webp": "טבעת זהב עם יהלום מרקיזה בקופסה אדומה",
     "all-04-star-hand-chain-sinai-bag.webp": "שרשרת יד זהב עם מגן דוד, לצד שקית וקופסה של תכשיטי סיני", "all-06-bracelet-rings-sofa.webp": "יד עם צמיד זהב, טבעת אובל וטבעת שורה על ספה", "all-12-model-oval-ring.webp": "טבעת יהלום אובל על יד, מקרוב",
@@ -459,7 +460,7 @@ h2.sec{{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px
 .grid.rings{{grid-template-columns:repeat(2,1fr);margin-bottom:22px}} .grid.rings figure{{background:var(--paper);display:grid;grid-template-rows:auto auto}}
 .grid.rings figcaption{{display:block;font:400 14px/1.3 var(--body);color:var(--ink);text-align:center;padding:8px 6px}}   /* גרסה 10: כיתוב רק לפי מה שרואים */
 .grid figure.tall{{grid-column:1/-1;justify-self:center;width:min(100%,520px)}} .grid figure.tall img{{aspect-ratio:4/5}}
-.real{{margin:4px 0 22px}} .real h2{{margin-bottom:4px}} .real .realnote{{margin:0 0 12px;font-size:14px;color:#6b6457}} .real .grid.rings img,.real .grid.rings video{{aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;display:block;background:#000}}   /* גרסה 16.1 */
+.real{{margin:4px 0 22px}} .real h2{{margin-bottom:4px}} .real .realnote{{margin:0 0 12px;font-size:14px;color:#6b6457}} .real .grid.rings img,.real .grid.rings video{{aspect-ratio:3/4;width:100%;height:auto;object-fit:cover;display:block;background:#000}} .real .grid.rings figure.sm{{width:min(100%,150px);justify-self:center;align-self:start}} .real .grid.rings figure.sm img{{aspect-ratio:auto}} .real .grid.rings figure.sm figcaption{{font-size:12px}}   /* גרסה 16.1 */
 .imgnote{{margin:-12px 0 22px;font-size:13px;color:var(--muted)}}   /* גרסה 13: "התמונות להמחשה." מתחת לכל גלריה */
 .labcard{{background:var(--paper);border:1px solid rgba(184,149,90,.5);border-radius:8px;padding:14px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(23,20,15,.1)}}
 .labcard .pics{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} .labcard .pics img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;max-width:100%}}
@@ -885,7 +886,7 @@ def common(slug, audience, what):
 LIVE_BASE = "https://go.sinai-jewelry.com/"   # גרסה 13: תגיות שיתוף (וואטסאפ/פייסבוק) לכל דף, מהטקסט שכבר בדף
 def og_tags(p):
     url = LIVE_BASE + p["slug"] + ".html"
-    desc = p["h1"] + " " + (p["power"][p.get("og_point", 1)] + "." if p["power"] else p["offer"])   # גרסה 14: בלי נקודות - המשפט של הדף   # 25.12 (ראשי, ליטוש): בתקציב, מתנה ולעצמך - הנקודה הראשונה של הדף, בלי חזרה
+    desc = (p["h1"].rstrip(".") + ". " + p["power"][p.get("og_point", 1)].rstrip(".") + ".") if p["power"] else (p["h1"] + " " + p["offer"])   # 16:55 (ראשי): בלי נקודה כפולה, נקודה ורווח בין הכותרת לנקודה   # גרסה 14: בלי נקודות - המשפט של הדף   # 25.12 (ראשי, ליטוש): בתקציב, מתנה ולעצמך - הנקודה הראשונה של הדף, בלי חזרה
     return ("<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"%s\">\n<meta property=\"og:locale\" content=\"he_IL\">\n"
             "<meta property=\"og:url\" content=\"%s\">\n<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n<meta name=\"description\" content=\"%s\">\n"
             "<meta property=\"og:image\" content=\"%simg/og-%s.jpg\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"%s\">\n"
@@ -919,7 +920,7 @@ def build(name, p):
             if f.endswith(".mp4"):
                 tiles.append('        <figure><video src="%s%s" poster="%sreal-video-poster.webp" muted autoplay loop playsinline preload="metadata" width="576" height="1024" aria-label="%s"></video><figcaption>%s</figcaption></figure>' % (IMG, f, IMG, html.escape(IMG_ALT["real-video-poster.webp"]), html.escape(c)))
             else:
-                tiles.append('        <figure><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)))
+                tiles.append('        <figure%s><img src="%s%s" alt="%s" loading="lazy" %s><figcaption>%s</figcaption></figure>' % (' class="sm"' if f in REAL_SMALL else "", IMG, f, html.escape(IMG_ALT[f]), img_wh(f), html.escape(c)))
         gallery_html += '\n    <div class="real">\n      <h2 class="sec">%s</h2>\n      <p class="realnote">צילומים מהסדנה שלנו בבורסת היהלומים.</p>\n      <div class="grid rings">\n' % html.escape(REAL[0]) + "\n".join(tiles) + '\n      </div>\n    </div>'
     if p.get("moment"):   # גרסה 11: שתי תמונות הזוגות בשורה עם הכותרת, אחרי הגלריה
         gallery_html += '\n    <div class="moment">\n      <h2 class="sec">%s</h2>\n      <div class="grid">\n' % html.escape(MOMENT[0]) + "\n".join('        <figure><img src="%s%s" alt="%s" loading="lazy" %s></figure>' % (IMG, f, html.escape(IMG_ALT[f]), img_wh(f)) for f in MOMENT[1]) + '\n      </div>\n    </div>'
