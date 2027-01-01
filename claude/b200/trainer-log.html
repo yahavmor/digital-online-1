@@ -1,0 +1,82 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>תיעוד הדרכה</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#1d2530;--muted:#6b7280;--accent:#1a6fd6;--line:#e5e7eb;--warn:#b45309}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--fg);padding-block:18px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.card{max-width:560px;margin:0 auto;background:var(--card);border-radius:14px;padding:22px 20px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:6px solid var(--accent)}
+h1{margin:0 0 4px;font-size:21px}.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;margin:14px 0 6px}
+select,input[type=text],input[type=number],input[type=datetime-local],textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:420px){.row{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 14px 10px;margin:16px 0 0}legend{font-size:14px;padding:0 6px}
+.topics label{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:15px;cursor:pointer}.topics input{margin-top:3px}
+.scale{display:flex;gap:6px}.scale label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:9px 0;text-align:center;font-size:16px;cursor:pointer}.scale input{display:none}.scale input:checked+span{font-weight:bold;color:var(--accent)}.scale label:has(input:checked){border-color:var(--accent);background:#eef5ff}
+.flag{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px;border:1px solid #fde4c8;background:#fff7ed;border-radius:10px;font-size:15px;cursor:pointer}.flag input{width:20px;height:20px}
+button{margin-top:18px;width:100%;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:14px;font-size:17px;cursor:pointer}button:disabled{opacity:.6}
+.hint{font-size:12px;color:var(--muted)}#msg{display:none;background:#fdecea;color:#8a1c1c;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:14px}
+#newwrap{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>תיעוד הדרכה</h1>
+<p class="sub" id="who">דקה אחרי כל הדרכה: תלמיד, מה עבר, משימות, דגל. נשמר לגיליון ולשיחת השירות של מחר.</p>
+<div id="msg"></div>
+<form id="f" method="post" action="https://hook.eu1.make.com/n6bmejlwm3mw94o6rnmrswb2qfkdo76a">
+<input type="hidden" name="t" id="t" value="">
+<label for="student">תלמיד</label>
+<select id="student" name="student" required><option value="">טוען רשימה...</option></select>
+<div id="newwrap"><label for="newname">שם התלמיד החדש (שם פרטי ומשפחה)</label><input type="text" id="newname" maxlength="60" autocomplete="off"></div>
+<div class="row">
+<div><label for="ts">מתי</label><input type="datetime-local" id="ts" name="ts"></div>
+<div><label for="lesson_no">הדרכה מספר</label><input type="number" id="lesson_no" name="lesson_no" min="1" max="200" inputmode="numeric"></div>
+</div>
+<fieldset class="topics" id="topics"><legend>מה עברנו</legend></fieldset>
+<label for="topic_other">נושא נוסף (רשות)</label>
+<input type="text" id="topic_other" name="topic_other" maxlength="200" autocomplete="off">
+<label for="tasks">משימות לתלמיד עד ההדרכה הבאה</label>
+<textarea id="tasks" name="tasks" rows="2" maxlength="500" placeholder="למשל: להעלות את הקמפיין עד יום ראשון, 50 ₪ ליום"></textarea>
+<label for="notes">הערות (מה שחשוב שבן ידע)</label>
+<textarea id="notes" name="notes" rows="2" maxlength="1000"></textarea>
+<label>מעורבות התלמיד</label>
+<div class="scale">
+<label><input type="radio" name="engagement" value="1"><span>1</span></label>
+<label><input type="radio" name="engagement" value="2"><span>2</span></label>
+<label><input type="radio" name="engagement" value="3"><span>3</span></label>
+<label><input type="radio" name="engagement" value="4"><span>4</span></label>
+<label><input type="radio" name="engagement" value="5"><span>5</span></label>
+</div>
+<p class="hint">1 = מנותק, 5 = מעורב מאוד</p>
+<label class="flag"><input type="checkbox" name="flag" value="1"><span><b>צריך תשומת לב</b> - בן יקבל הודעה מיד (לא מרוצה, תקוע, שוקל לעזוב)</span></label>
+<button type="submit" id="btn">שמירת התיעוד</button>
+<p class="hint">הפרטים נשמרים בגיליון הפרטי של הפרויקט בלבד. שיחת השירות לתלמיד תצא מהרשימה של מחר בבוקר.</p>
+</form>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),t=(q.get('t')||'').toLowerCase(),f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('btn'),sel=document.getElementById('student');
+document.getElementById('t').value=t;
+function err(s){msg.textContent=s;msg.style.display='block';btn.disabled=true}
+function pad(n){return (n<10?'0':'')+n}
+var d=new Date();document.getElementById('ts').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+if(!t){err('חסר הקישור האישי. לפתוח את הטופס מהקישור ששמור אצלך (או לבקש מיהב).');return}
+var data=null;
+fetch(f.action+'?t='+encodeURIComponent(t)+'&action=students',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+ if(!j||j.ok!==1){err(j&&j.error?j.error:'הקישור לא מוכר. לפנות ליהב.');return}
+ data=j;document.getElementById('who').textContent='היי '+j.trainer+'. דקה אחרי כל הדרכה: תלמיד, מה עבר, משימות, דגל.';
+ sel.innerHTML='<option value="">בחירת תלמיד</option>'+j.students.map(function(s){return '<option value="'+s.id+'" data-next="'+s.next+'">'+s.name+(s.last?' (הדרכה אחרונה '+s.last.slice(8,10)+'.'+s.last.slice(5,7)+')':'')+'</option>'}).join('')+'<option value="__new">תלמיד חדש...</option>';
+ var tp=document.getElementById('topics');Object.keys(j.topics).forEach(function(k){var l=document.createElement('label');l.innerHTML='<input type="checkbox" name="topics" value="'+k+'"> '+j.topics[k];tp.appendChild(l)});
+}).catch(function(){err('לא הצלחנו לטעון את רשימת התלמידים. לנסות שוב בעוד רגע.')});
+sel.addEventListener('change',function(){var o=sel.options[sel.selectedIndex];document.getElementById('newwrap').style.display=sel.value==='__new'?'block':'none';document.getElementById('lesson_no').value=sel.value==='__new'?1:(o.getAttribute('data-next')||'')});
+f.addEventListener('submit',function(e){
+ if(sel.value==='__new'){var n=document.getElementById('newname').value.trim();if(n.length<2){e.preventDefault();alert('חסר שם התלמיד החדש');return}var o=sel.options[sel.selectedIndex];o.value='new:'+n}
+ btn.disabled=true;btn.textContent='שומר...'});
+})();
+</script>
+</body>
+</html>
